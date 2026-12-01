@@ -73,9 +73,9 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
     characters.
 
   **The ruling.** The method code follows the 43-method table of the dissector at
-  `wireshark/source/packet-ja4.c:1099` to `:1143`, and a method that the table does not hold
+  `wireshark/source/packet-ja4.c:1106` to `:1151`, with its rows at `:1107` to `:1149`, and a method that the table does not hold
   writes `00`. The match ignores the case of the method, as `g_ascii_strcasecmp` does at
-  `wireshark/source/packet-ja4.c:1151`. The ruling holds for both repositories, and #906 is
+  `wireshark/source/packet-ja4.c:1160`. The ruling holds for both repositories, and #906 is
   the reversal path. The library applies the whole table, so R4a no longer limits it to
   `M-SEARCH`.
 
