@@ -11,12 +11,12 @@ The corpus holds the FoxIO commit `aaf2113031b76e98642355b69bf83799c3e6b9af`.
 | Measure | Count |
 |---|---|
 | Captures | 42 |
-| Matches | 1846 |
+| Matches | 1790 |
 | Deviations | 0 |
-| Accepted deviations | 724 |
+| Accepted deviations | 780 |
 | Unaccepted uncovered values | 166 |
 | Accepted uncovered values | 14 |
-| Accepted comparisons | 738 |
+| Accepted comparisons | 794 |
 | Stale register entries | 0 |
 | Orphan register entries | 0 |
 | Captures the suite compared | 39 |
@@ -27,7 +27,7 @@ The two vector sets cover different methods, so the report counts each one on it
 | Vector set | Matches | Deviations | Accepted deviations | Unaccepted uncovered values | Accepted uncovered values |
 |---|---|---|---|---|---|
 | per-stream | 1055 | 0 | 394 | 166 | 8 |
-| per-packet | 791 | 0 | 330 | 0 | 6 |
+| per-packet | 735 | 0 | 386 | 0 | 6 |
 
 An accepted deviation is an entry of `testdata/deviations.json`, which records a ruling.
 An accepted uncovered value is an entry of that file too, and `## Uncovered values` below states what an uncovered value is.
@@ -35,7 +35,7 @@ The register holds one entry for each accepted comparison, so the accepted compa
 
 ## Deviations
 
-The run reports 724 deviations in 95 groups. One group is one capture, one method and one vector set.
+The run reports 780 deviations in 96 groups. One group is one capture, one method and one vector set.
 
 This file is tracked in git, so the table holds at most 3 deviations of each group. The `Deviations` column counts the whole group.
 `conformance.log` holds every deviation, `make conformance` writes it in CI, and the conformance job uploads it as an artifact.
@@ -166,6 +166,9 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `ssh2.pcapng` | per-packet | JA4S | 4 | `ssh2.pcapng/237/JA4S.1` | the vector holds a value the library does not produce (accepted) | `t120300_c030_09f674154ab3` | (none) |
 | `ssh2.pcapng` | per-packet | JA4S | 4 | `ssh2.pcapng/237/JA4S_r.1` | the vector holds a value the library does not produce (accepted) | `t120300_c030_0005,0017,ff01` | (none) |
 | `ssh2.pcapng` | per-packet | JA4S | 4 | `ssh2.pcapng/259/JA4S.1` | the vector holds a value the library does not produce (accepted) | `t1205h2_c030_015e35fdd027` | (none) |
+| `ssh2.pcapng` | per-packet | JA4T | 56 | `ssh2.pcapng/1197/JA4T.1` | the vector holds a value the library does not produce (accepted) | `64240_2-1-3-1-1-4_1460_8` | (none) |
+| `ssh2.pcapng` | per-packet | JA4T | 56 | `ssh2.pcapng/1198/JA4T.1` | the vector holds a value the library does not produce (accepted) | `64240_2-1-3-1-1-4_1460_8` | (none) |
+| `ssh2.pcapng` | per-packet | JA4T | 56 | `ssh2.pcapng/124/JA4T.1` | the vector holds a value the library does not produce (accepted) | `64240_2-1-3-1-1-4_1460_8` | (none) |
 | `ssh2.pcapng` | per-stream | JA4 | 8 | `ssh2.pcapng/33/JA4` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0312h3_55b375c5d22e_73e2d9e6cde6` |
 | `ssh2.pcapng` | per-stream | JA4 | 8 | `ssh2.pcapng/33/JA4_o` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0312h3_55b375c5d22e_fde15aea1603` |
 | `ssh2.pcapng` | per-stream | JA4 | 8 | `ssh2.pcapng/33/JA4_r` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0312h3_1301,1302,1303_000a,000d,001b,0029,002a,002b,002d,0033,0039,4469_0403,0804,0401,0503,0805,0501,0806,0601,0201` |
@@ -687,7 +690,7 @@ The table holds one row for each capture and each method. A row records `not app
 | `ssh2.pcapng` | JA4SSH | per-packet and per-stream | deviation | 2 | 1 | — |
 | `ssh2.pcapng` | JA4L | per-packet and per-stream | deviation | 7 | 10 | — |
 | `ssh2.pcapng` | JA4LS | per-packet and per-stream | deviation | 7 | 11 | — |
-| `ssh2.pcapng` | JA4T | per-packet | match | 75 | 0 | — |
+| `ssh2.pcapng` | JA4T | per-packet | deviation | 19 | 56 | — |
 | `ssh2.pcapng` | JA4TS | per-packet | match | 11 | 0 | — |
 | `ssh2.pcapng` | JA4D | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `ssh2.pcapng` | JA4D6 | — | not applicable | 0 | 0 | FoxIO writes JA4D and JA4D6 under the single field `ja4.ja4d`, and FR-conformance-25 compares the two under JA4D. |

@@ -209,7 +209,10 @@ holds the reading, #495 built the change, and
 - **FR-parity-41** — The RST value reads part a through part d from the first SYN-ACK of
   the connection.
 - **FR-parity-42** — The RST test reads the RST bit of the flag byte, so a RST that also
-  carries ACK reaches the rule.
+  carries ACK reaches the rule. **The maintainer ruled on 2026-12-01 UTC, under #890, that this requirement
+  stands.** The dissector at `aaf2113` tests `tcp_flags == 0x004` at
+  `wireshark/source/packet-ja4.c:1317`, after it drops the congestion bits at
+  `wireshark/source/packet-ja4.c:1284`. No fingerprint value moves.
 - **FR-parity-43** — A RST on a connection that holds one SYN-ACK produces the stored
   four-part value. **The maintainer amended this requirement on 2026-08-14, and #484 is the
   reversal path.**

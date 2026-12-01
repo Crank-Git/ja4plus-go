@@ -32,7 +32,7 @@ var foxioTCPTranscriptionRuleStart = regexp.MustCompile(`(?m)^- \*\*R([0-9]+)\*\
 // implementation. The four path prefixes are the four implementation directories of the
 // FoxIO repository.
 var foxioTCPTranscriptionCitation = regexp.MustCompile(
-	"`(?:zeek|wireshark|rust|python)/[^`]+:[0-9]+(?:[-,][0-9]+)*`",
+	"`(?:testdata/foxio/reference/)?(?:zeek|wireshark|rust|python)/[^`]+:[0-9]+(?:[-,][0-9]+)*`",
 )
 
 // foxioTCPTranscriptionImplementation matches the name of one reference implementation.

@@ -5902,5 +5902,453 @@
     "theirs": "28494_61",
     "ruling": "#888",
     "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+  },
+  {
+    "key": "ssh2.pcapng/124/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1264/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1265/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1303/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1386/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1387/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1390/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/210/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/221/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/223/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/225/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/263/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/460/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/763/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/766/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/783/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/792/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/794/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/803/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/815/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/817/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/819/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/978/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/980/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/991/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1197/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1198/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1244/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1266/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1267/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1312/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1388/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1389/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1391/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/19/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/21/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/220/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/222/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/224/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/226/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/25/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/678/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/679/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/734/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/764/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/767/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/784/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/793/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/795/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/804/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/816/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/818/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/820/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/979/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/981/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/992/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
   }
 ]

@@ -16,7 +16,7 @@ put 13 more entries into it, issue #223 put 4 more, issue #285 put
 159 more, issue #361 put 2 more, issue #375 put 12 more, issue #387 put 10 more, issue
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
 issue #503 put 1 more, issue #528 put 3 more, issue #229 put 1 more,
-issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, issue #888 put 54 more, and issue #896 put 44 more.
+issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, issue #888 put 54 more, issue #896 put 44 more, and issue #890 put 56 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -128,11 +128,11 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1846 matches, 0
-deviations, 724 accepted deviations and 738 register keys. The run also reports 166 unaccepted
+reports 1790 matches, 0
+deviations, 780 accepted deviations and 794 register keys. The run also reports 166 unaccepted
 uncovered values and 14 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 724 and
-14 add up to the 738 register keys. A count that an entry below states therefore differs from
+An accepted deviation and an accepted uncovered value each name one register entry, so 780 and
+14 add up to the 794 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register now holds every deviation the run reports, so the run exits 0.**
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
@@ -941,9 +941,9 @@ that the interface declares.
   **This is a behavior change under `v1`**, and Crank-Git/ja4plus#826 holds the other half.
   The Zeek package writes a third part on a TLS connection alone, and it writes `q` on QUIC,
   so Zeek values that differ are recorded differences. FoxIO commit `691bfe6f` also removes
-  the whole-second loss of the third part, which #652 read. `make conformance` reports 1818
-  matches, 0 deviations and 842 accepted deviations before, and 1846, 0 and 724 after. The
-  register holds 862 keys before and 738 after. The change removes 154 entries of ruling
+  the whole-second loss of the third part, which #652 read. `make conformance` reports 1762
+  matches, 0 deviations and 898 accepted deviations before, and 1790, 0 and 780 after. The
+  register holds 918 keys before and 794 after. The change removes 154 entries of ruling
   #127, 4 of ruling #126, 6 of ruling #361 and the 14 first entries of ruling #888, and it
   writes 54 entries of ruling #888 for the frozen per-stream record. Issue #888 holds the
   ruling and the reversal path.

@@ -11,6 +11,12 @@ import (
 // cites, and a reader finds each file below `testdata/foxio-record/reference/`. The main pin
 // `aaf21130` moved the dissector lines.
 //
+// **The maintainer ruled on 2026-12-01 UTC, under #890, that ruling #543 stands.** The
+// dissector at `aaf2113` drops the congestion bits at `wireshark/source/packet-ja4.c:1284`,
+// and it tests `(tcp_flags & 0x012) == 0x002` at `wireshark/source/packet-ja4.c:1287` and
+// `(tcp_flags & 0x012) == 0x012` at `wireshark/source/packet-ja4.c:1300`. No value moves,
+// and #890 is the reversal path.
+//
 // The dissector tests the whole flag byte for equality, so a SYN that carries one more flag
 // bit reaches no branch. The connection record never fills, and the per-packet vector file
 // names no JA4L key for it. The library reads the SYN bit alone, so it publishes a value
