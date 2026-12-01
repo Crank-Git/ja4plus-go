@@ -136,8 +136,8 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
     two characters (lines 499-506). It pads with `0` to four characters (lines 510-512) and
     truncates to four (line 513). So `  en - US` gives `enus`, `*` gives `2a00`, and `1a`
     gives `31a0`.
-  - **The vector.** `pcap/http-accept-language.pcap` at `aaf2113` holds eight requests, and
-    `wireshark/http-accept-language.pcap.json` holds one value for each.
+  - **The vector.** `testdata/foxio-next/pcap/http-accept-language.pcap` holds eight requests, and
+    `testdata/foxio-next/wireshark/http-accept-language.pcap.json` holds one value for each.
     `TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector` compares the base value of
     each one. `ja4hLanguageCode` in `ja4h.go` implements the rule.
 
