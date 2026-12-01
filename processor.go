@@ -312,8 +312,13 @@ func closeConnectionWindow(fingerprinters []Fingerprinter, srcIP string, srcPort
 // The key is the sorted five-tuple, so a packet and its reply return one key.
 // The key reads no QUIC connection identifier, so every packet of one QUIC
 // connection returns one key after the identifier changes.
-// It returns an empty string for a packet that carries neither TCP nor UDP.
-// The caller decides what to do with an empty key.
+// An ICMP error message that quotes a TCP header returns the key of the connection it
+// names. The maintainer ruled on 2026-12-01 UTC, under #890, that a quoted SYN joins that
+// connection, so the quoted SYN and the SYN of the connection must reach one shard. The key
+// reads the addresses of the quoted IPv4 header, and it applies the same sort as a TCP
+// packet. A quoted header of any other protocol returns an empty key.
+// It returns an empty string for a packet that carries neither TCP nor UDP and quotes no TCP
+// header. The caller decides what to do with an empty key.
 // GetShardKey acquires no lock and holds no state.
 //
 // **`monitorConnectionKey` in `cmd/ja4plus/watch.go` holds a second copy of this grouping
@@ -342,6 +347,13 @@ func (p *Processor) GetShardKey(packet gopacket.Packet) string {
 		srcPort = uint16(udp.SrcPort)
 		dstPort = uint16(udp.DstPort)
 		proto = "udp"
+	} else if quoted, quotedSrc, quotedDst := parser.QuotedTCPConnection(packet); quoted != nil {
+		// The ICMP message names the connection by the quoted header, and its own addresses
+		// name a router.
+		srcIP, dstIP = quotedSrc, quotedDst
+		srcPort = uint16(quoted.SrcPort)
+		dstPort = uint16(quoted.DstPort)
+		proto = "tcp"
 	} else {
 		return ""
 	}

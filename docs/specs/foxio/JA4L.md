@@ -265,5 +265,10 @@ image.
   Two captures of the corpus open a connection with such a SYN, and they are
   `gre-sample.pcap` and `macos_tcp_flags.pcap`. `testdata/deviations.json` declines 6
   per-packet values under ruling #126 for that reason. **Issue #543 holds the ruling and
-  the reversal path.**
+  the reversal path.** **The maintainer ruled on 2026-12-01 UTC, under #890, that ruling #543 stands.**
+  The two Wireshark tests above read the frozen record. The dissector at `aaf2113` drops the
+  congestion bits at `wireshark/source/packet-ja4.c:1284`, and it tests
+  `(tcp_flags & 0x012) == 0x002` at `wireshark/source/packet-ja4.c:1287` and
+  `(tcp_flags & 0x012) == 0x012` at `wireshark/source/packet-ja4.c:1300`. The library reads the
+  SYN bit and the ACK bit, so no fingerprint value moves.
 - **R37** — **The maintainer ruled on 2026-11-30 UTC that part b reads the TTL of the innermost IP layer.** FoxIO `aaf21130` changed Zeek to read the inner header. `zeek/scripts/fingerprints/ja4l/main.zeek:83` states that `get_current_packet_header()` carries the tunnel TTL, and `zeek/scripts/fingerprints/ja4l/main.zeek:95` reads `pkt$ttl` from `connection_SYN_packet`, which the inner headers build. The baseline `zeek/testing/Baseline/tests.ja4-conn-geneve/output` holds `125000_60` for JA4L-S and `62500_50` for JA4L-C on the Geneve capture that FoxIO `aaf21130` adds. The Wireshark dissector reports no JA4L value in a tunnel, so Zeek decides. The library wrote the outer TTL `200` until this ruling. `testdata/deviations.json` registers the 2 per-stream values of `gre-sample.pcap`, because the Python vector holds the outer TTL there. **Issue #873 holds the ruling and the reversal path**, and Crank-Git/ja4plus#813 holds the other half.

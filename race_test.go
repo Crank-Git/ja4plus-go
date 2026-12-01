@@ -74,7 +74,10 @@ func TestSyncProcessor_ProcessesOneConnectionFromEightGoroutines(t *testing.T) {
 	wg.Wait()
 
 	// A run that produces no fingerprint measures an early return in every goroutine.
-	results, errs := sp.ProcessPacket(buildContendedPackets(t, 1)[0])
+	// The probe opens a second connection, because JA4T writes no value for the repeated
+	// SYN of the first one (#890).
+	probe := buildSYNPacket(contendedTupleSrcIP, contendedTupleDstIP, contendedTupleSrcPort+1, contendedTupleDstPort)
+	results, errs := sp.ProcessPacket(probe)
 	if len(errs) > 0 {
 		t.Fatalf("unexpected errors: %v", errs)
 	}
