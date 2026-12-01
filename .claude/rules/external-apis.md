@@ -56,7 +56,9 @@ The fingerprint definitions come from FoxIO. The wire formats come from these.
 - **The corpus is fetched, never committed.** It is FoxIO-licensed material. The pin in
   `testdata/foxio.pin` keeps the fetch reproducible, and it names the commit of the
   captures, the vectors and the reference tree that every reading cites. #801 removed the
-  second pin that #797 added. Move the pin in a commit that does nothing else.
+  second pin that #797 added. **#875 added `testdata/foxio-next.pin` on 2026-11-30 UTC**
+  for the files of FoxIO commit `aaf21130`, and #874 removes it when it moves the main pin.
+  Move the pin in a commit that does nothing else.
 - **The Wireshark core and the Zeek core each carry the version that the FoxIO pin
   records, and this project picks neither one.** A JA4 reference implementation reads a
   field that its host produces, so a reading of the implementation often has to read the

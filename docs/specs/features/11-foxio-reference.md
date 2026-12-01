@@ -108,7 +108,7 @@ the port's material. **A reader cites the port at the tag instead**, under
 
 ### The citation base
 
-`docs/specs/foxio/README.md` `## How to read a citation` declares seven bases. #254 wrote
+`docs/specs/foxio/README.md` `## How to read a citation` declares eight bases. #254 wrote
 that rule and repaired every citation against it. #335 holds the repair with a test,
 because a citation that resolves under no base fails silently. A writer joins
 `python/ja4.py` to `testdata/foxio/`. That directory exists, and the file does not.

@@ -138,9 +138,10 @@ func GetTCPPayload(packet gopacket.Packet) []byte {
 // GetIPInfo extracts source/destination IP addresses and TTL from a packet.
 // Supports both IPv4 and IPv6. For IPv6, ttl is the HopLimit field.
 //
-// It reads the outermost address layer, which is the layer a `FingerprintResult` reports
-// and the layer the time-to-live comes from, except for JA4L. Issue #873 moved the JA4L
-// time-to-live to the innermost layer, and GetInnermostTTL reads it. Use GetGroupingIPInfo for the address pair
+// It reads the outermost address layer, which is the layer a `FingerprintResult` reports.
+// No method reads the ttl it returns now. Issue #873 moved the JA4L and JA4LS time-to-live
+// to the innermost layer, and GetInnermostTTL reads it. The signature stays, because the
+// `v1` series freezes it. Use GetGroupingIPInfo for the address pair
 // that collects packets into one connection. `docs/specs/spec.md` `## Changelog` records
 // the ruling of 2026-08-11 that separates the two.
 func GetIPInfo(packet gopacket.Packet) (srcIP, dstIP string, ttl uint8, ok bool) {
@@ -186,9 +187,10 @@ func GetGroupingIPInfo(packet gopacket.Packet) (srcIP, dstIP string, ok bool) {
 // for IPv6. It reads the layer after the innermost tunnel layer, so a packet without a
 // tunnel returns the one layer it holds. ok is false when no such layer exists.
 //
-// JA4L reads this value and not the outer one. Issue #873 holds the ruling of 2026-11-30
-// UTC, which follows the Zeek baseline `tests.ja4-conn-geneve`. Crank-Git/ja4plus#813 holds
-// the other half. GetIPInfo still reports the outer layer for every other caller.
+// JA4L and JA4LS read this value and not the outer one. Issue #873 holds the ruling of
+// 2026-11-30 UTC, which follows the Zeek baseline `tests.ja4-conn-geneve`.
+// Crank-Git/ja4plus#813 holds the other half. GetIPInfo reports the outer layer, and no
+// method reads its ttl.
 func GetInnermostTTL(packet gopacket.Packet) (ttl uint8, ok bool) {
 	for _, layer := range innerLayers(packet) {
 		switch ip := layer.(type) {

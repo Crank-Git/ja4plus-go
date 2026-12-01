@@ -11,7 +11,7 @@ import (
 )
 
 // A page of `docs/specs/foxio/` cites a path, and the reader joins that path to a base
-// directory. `docs/specs/foxio/README.md` `## How to read a citation` declares seven
+// directory. `docs/specs/foxio/README.md` `## How to read a citation` declares eight
 // bases. #254 repaired every citation against that rule and could not hold the repair,
 // because its acceptance criteria barred a Go file change. This file holds it, and it
 // holds FR-reference-18a through FR-reference-18l.
@@ -30,6 +30,10 @@ import (
 // foxioCorpusReferenceDir holds the FoxIO repository at the pin.
 // `scripts/fetch-corpus.sh` writes it, and `make corpus` runs that script.
 const foxioCorpusReferenceDir = "testdata/foxio/reference"
+
+// foxioNextCorpusDir holds the second corpus of #875, which base 8 names. #874 removes it.
+// `scripts/fetch-corpus.sh` writes it from `testdata/foxio-next.pin`.
+const foxioNextCorpusDir = "testdata/foxio-next"
 
 // `foxio_deleted_specs_test.go` declares foxioDeletedSpecsPage, and that page is base 4.
 
@@ -625,6 +629,14 @@ func foxioShapeIsDeclared(resolver *foxioResolver, citation foxioCitation) bool 
 		if rest, found := strings.CutPrefix(path, moved[1]); found {
 			return foxioVectorExtension[foxioExtension(rest)]
 		}
+	}
+
+	// Base 8 reaches the second corpus. It holds three directories, and a checkout that
+	// ran no `make corpus` holds none of them, so the shape check reads the name alone.
+	if rest, found := strings.CutPrefix(path, foxioNextCorpusDir+"/"); found {
+		root, _, _ := strings.Cut(rest, "/")
+
+		return root == "pcap" || root == "reference" || root == "wireshark"
 	}
 
 	root, _, found := strings.Cut(path, "/")

@@ -1058,7 +1058,10 @@ func auditParserClientHello(t *testing.T, extensions []parser.TLSExtension) []by
 	return parser.BuildClientHello(0x0303, []uint16{0x1301, 0x1302}, extensions)
 }
 
-func TestF22_1_ALPNValueWritesTheValueTheFoxioVectorHolds(t *testing.T) {
+// This test asserts the specification rule of #871. It does not assert the vector value:
+// the vector at the pin holds `99` for `0xba 0xad`, and `testdata/deviations.json` declines
+// that value under ruling #871.
+func TestF22_1_ALPNValueWritesTheValueOfTheSpecificationRuleOf871(t *testing.T) {
 	// **F-22-1 is closed, and issue #50 closed it.** The finding recorded that the library
 	// wrote the first and last character of the hexadecimal form of the whole first ALPN
 	// value. The ruling of 2026-11-30 UTC restores a form of that rule.
