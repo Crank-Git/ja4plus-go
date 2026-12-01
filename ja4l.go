@@ -324,27 +324,28 @@ func holdsACompleteHTTPRequest(payload []byte) bool {
 	return parser.HoldsAHeaderBlockTerminator(payload)
 }
 
-// clientPoint moves the client measurement point to this packet, and it returns the JA4L-C
+// clientPoint fixes the client measurement point at this packet, and it returns the JA4L-C
 // value that the packet gives.
 //
-// The reference records the point on every packet that carries `ACK`, carries no `SYN`, and
-// holds the relative sequence number `1` and the relative acknowledgment number `1`. That is
-// the bare ACK of the handshake first, and then the first packet of the application
-// handshake. `testdata/foxio-record/reference/python/ja4.py:561` states the rule.
+// The point lands on the first packet that carries `ACK`, carries no `SYN`, and holds the
+// relative sequence number `1` and the relative acknowledgment number `1`. That is the bare
+// ACK of the handshake. The dissector writes that one value, and a later packet of the same
+// shape writes none.
 //
-// The point moves. `testdata/foxio-record/reference/python/common.py:101` omits `C` from the fields
-// that it declines to update, so a later packet replaces the point and the value.
-//
-// The point moves in either direction, and the value reads the client TTL for a packet of
-// either direction. `testdata/foxio-record/reference/python/ja4.py:170` reads `client_ttl`.
-//
-// Issue #196 holds the reading.
+// The point never moves. The maintainer ruled on 2026-12-01 UTC in #896 that JA4L-C writes the
+// bare-ACK value alone, and that ruling reverses #196. The second value of #196 rested on the
+// deleted `python/ja4.py:561` and `python/common.py:101`, which
+// `testdata/foxio-record/reference/` holds. Crank-Git/ja4plus#826 holds the other half.
 func (f *JA4LFingerprinter) clientPoint(
 	conn *connState,
 	tcpLayer *layers.TCP,
 	source, target string,
 	ts time.Time,
 ) []FingerprintResult {
+	if _, written := conn.timestamps["C"]; written {
+		return nil
+	}
+
 	synAckTime, held := conn.timestamps["B"]
 	if !held {
 		return nil

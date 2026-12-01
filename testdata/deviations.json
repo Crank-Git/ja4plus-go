@@ -2080,38 +2080,6 @@
     "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
   },
   {
-    "key": "badcurveball.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "2181_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "278_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/33/JA4L.1",
-    "capability": false,
-    "ours": "349_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/123/JA4L.1",
-    "capability": false,
-    "ours": "247_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
     "key": "browsers-x509.pcapng/128/JA4LS.1",
     "capability": true,
     "ours": "",
@@ -2120,76 +2088,12 @@
     "reason": "Ruling #127 declines part c on a TCP connection, so the library writes its value on frame 121 and no value on this frame, and part c of the vector also discards a whole second because testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1373 reads the nsecs field of a 1028110000 nanosecond interval, which issue #652 measured on 2026-08-15."
   },
   {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "149_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/52/JA4L.1",
     "capability": false,
     "ours": "113_64_quic",
     "theirs": "264_0_quic",
     "ruling": "#229",
     "reason": "The maintainer ruled in issue #229 on 2026-08-15 that this library writes the observed time-to-live, and ruling #528 of 2026-08-14 decides part a because JA4L point C is the last QUIC server handshake packet."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "2219_255",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/11/JA4LS.1",
-    "capability": false,
-    "ours": "1513_255",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/12/JA4L.1",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/20/JA4LS.1",
-    "capability": false,
-    "ours": "1948_255",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/21/JA4L.1",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "http2-with-cookies.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "470_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
   },
   {
     "key": "http2-with-cookies.pcapng/15/JA4H_ro.1",
@@ -2310,238 +2214,6 @@
     "theirs": "ge20cr18enus_sec-ch-ua,sec-ch-ua-mobile,user-agent,sec-ch-ua-arch,sec-ch-ua-full-version,sec-ch-ua-platform-version,sec-ch-ua-full-version-list,sec-ch-ua-bitness,sec-ch-ua-model,sec-ch-ua-wow64,sec-ch-ua-platform,accept,x-client-data,sec-fetch-site,sec-fetch-mode,sec-fetch-dest,accept-encoding,accept-language_VISITOR_INFO1_LIVE,LOGIN_INFO,SID,__Secure-1PSIDTS,__Secure-3PSIDTS,__Secure-1PSID,__Secure-3PSID,HSID,SSID,APISID,SAPISID,__Secure-1PAPISID,__Secure-3PAPISID,YSC,VISITOR_PRIVACY_METADATA,SIDCC,__Secure-1PSIDCC,__Secure-3PSIDCC_VISITOR_INFO1_LIVE=5CuVaSL9wDE,LOGIN_INFO=AFmmF2swRgIhAOltLQJUxXKDwpOeYd1REmFWIv-SZOX5_Mt3l8dB8TUyAiEAq9Hxidx9TIYr9Usi0QvZwoAY7hWdD0TrwUBJ-vDNhFw:QUQ3MjNmeHlXOVFoOGc1bWNjT2VKNnZPVlJzVktiM3pXc2ExNENfTkFqZzh6SEFIODBCWUo2d0hZU1preThtcjVjNW1oV1NXX2dXbV9laUsxN2gxNlRMZGM4QlVEMkJNVFR3UWpfbWtoSTdXSlVYUnRIekJiVmxXT0NLMklXRmxDSEZ1M2xDYkZjYld5NTg2azdMOTRuSFg0SEQ1NmhCcXJR,SID=bAiSGpEASIdYDutJlWaOLSpT-A0OtSymfAqQHglc8wCyKvJK3oyvm4YN6azbdj99oAEv6g.,__Secure-1PSIDTS=sidts-CjEB3e41hfRDIv3qE6IhIGL4regkBrZQzMepIsMI60XzPXMHjuDBFb8Jzi6e3Q_XguntEAA,__Secure-3PSIDTS=sidts-CjEB3e41hfRDIv3qE6IhIGL4regkBrZQzMepIsMI60XzPXMHjuDBFb8Jzi6e3Q_XguntEAA,__Secure-1PSID=bAiSGpEASIdYDutJlWaOLSpT-A0OtSymfAqQHglc8wCyKvJK3ZH4QQAFpOKIred2Wu8QgA.,__Secure-3PSID=bAiSGpEASIdYDutJlWaOLSpT-A0OtSymfAqQHglc8wCyKvJK9erTPZ3XpDCPS4p8f5PnjQ.,HSID=AOF5tyazl7ZAKFyZY,SSID=AqFHwVpJHIK9H1lfZ,APISID=pEXHoyISD5STpHG9/AajENhWjLXnfNmbhI,SAPISID=_4e9wsQoZw81B655/A2zwmxsRQhzaXtNW0,__Secure-1PAPISID=_4e9wsQoZw81B655/A2zwmxsRQhzaXtNW0,__Secure-3PAPISID=_4e9wsQoZw81B655/A2zwmxsRQhzaXtNW0,YSC=fmJvKZ98ZzM,VISITOR_PRIVACY_METADATA=CgJDQRICGgA%3D,SIDCC=APoG2W_-Qsh5iRlLVDzN2OkIW0cAz_0yN7-rr-KCkBL1IXxKRG0CdQP6-ZkTxzy7D4H-DselDw,__Secure-1PSIDCC=APoG2W-ysomredm6Llr5hD-_lAbJvmQ7uTdjhZQS5pPUXf4Avu9tKLhKjZXAlGhtseKPB6dC,__Secure-3PSIDCC=APoG2W-TOlRHTYrgLGQiaBdvBhHjJ9JVpf6IZAguDfwj958a7ObWfITcu9ql2EdL0cxQ_e33,",
     "ruling": "#285",
     "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "https3-301-get.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "206_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/10/JA4L.1",
-    "capability": false,
-    "ours": "513_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/75/JA4L.1",
-    "capability": false,
-    "ours": "449_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/101/JA4L.1",
-    "capability": false,
-    "ours": "188_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/158/JA4L.1",
-    "capability": false,
-    "ours": "513_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/188/JA4L.1",
-    "capability": false,
-    "ours": "487_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "socks-https-example.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "292_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "socks-https-example.pcap/34/JA4L.1",
-    "capability": false,
-    "ours": "30_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "socks-https-example.pcap/64/JA4L.1",
-    "capability": false,
-    "ours": "26_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-r.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "4991_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-r.pcap/299/JA4L.1",
-    "capability": false,
-    "ours": "2058_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-r.pcap/395/JA4L.1",
-    "capability": false,
-    "ours": "184_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-scp-1050.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "6615_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2-malformed.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "6310_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2-moloch-crash.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "6310_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/90/JA4L.1",
-    "capability": false,
-    "ours": "414_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/159/JA4L.1",
-    "capability": false,
-    "ours": "234_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/232/JA4L.1",
-    "capability": false,
-    "ours": "161_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/252/JA4L.1",
-    "capability": false,
-    "ours": "563_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/266/JA4L.1",
-    "capability": false,
-    "ours": "236_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/283/JA4L.1",
-    "capability": false,
-    "ours": "2645_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tcpdump-geneve.pcap/6/JA4L.1",
-    "capability": false,
-    "ours": "3418_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/63/JA4L.1",
-    "capability": false,
-    "ours": "86_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/172/JA4L.1",
-    "capability": false,
-    "ours": "66_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/278/JA4L.1",
-    "capability": false,
-    "ours": "78_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/281/JA4L.1",
-    "capability": false,
-    "ours": "64_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/584/JA4L.1",
-    "capability": false,
-    "ours": "71_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/588/JA4L.1",
-    "capability": false,
-    "ours": "53_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/734/JA4L.1",
-    "capability": false,
-    "ours": "360_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4L-C",
@@ -5106,7 +4778,7 @@
   {
     "key": "gre-sample.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "26150_64",
+    "ours": "36_64",
     "theirs": "26150_255",
     "ruling": "#873",
     "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
@@ -5136,14 +4808,6 @@
     "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
   },
   {
-    "key": "gre-sample.pcap/14/JA4L.1",
-    "capability": false,
-    "ours": "26150_64",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
-  },
-  {
     "key": "macos_tcp_flags.pcap/2/JA4LS.1",
     "capability": false,
     "ours": "17255_63",
@@ -5155,14 +4819,6 @@
     "key": "macos_tcp_flags.pcap/3/JA4L.1",
     "capability": false,
     "ours": "62_64",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
-  },
-  {
-    "key": "macos_tcp_flags.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "393_64",
     "theirs": "",
     "ruling": "#126",
     "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
@@ -6552,14 +6208,6 @@
     "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
-    "key": "sigalg-grease.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "303_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
     "key": "sigalg-grease.pcapng/17/JA4L.1",
     "capability": false,
     "ours": "",
@@ -6848,14 +6496,6 @@
     "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
-    "key": "sshv1.pcap/19/JA4L.1",
-    "capability": false,
-    "ours": "39940_64",
-    "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
     "key": "sshv1.pcap/22/JA4L.1",
     "capability": false,
     "ours": "",
@@ -6888,14 +6528,6 @@
     "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
-    "key": "v6.pcap/19/JA4L.1",
-    "capability": false,
-    "ours": "39940_64",
-    "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
     "key": "v6.pcap/22/JA4L.1",
     "capability": false,
     "ours": "",
@@ -6910,5 +6542,357 @@
     "theirs": "28494_61_44083",
     "ruling": "#888",
     "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+  },
+  {
+    "key": "badcurveball.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "2177_64",
+    "theirs": "2181_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "browsers-x509.pcapng/0/JA4L-C",
+    "capability": false,
+    "ours": "56_128",
+    "theirs": "278_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "browsers-x509.pcapng/1/JA4L-C",
+    "capability": false,
+    "ours": "73_128",
+    "theirs": "349_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "browsers-x509.pcapng/2/JA4L-C",
+    "capability": false,
+    "ours": "78_128",
+    "theirs": "247_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4L-C",
+    "capability": false,
+    "ours": "30_64",
+    "theirs": "149_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "http-empty-useragent.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "5_64",
+    "theirs": "177863_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "http1-with-cookies.pcapng/0/JA4L-C",
+    "capability": false,
+    "ours": "14_64",
+    "theirs": "20_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "http2-with-cookies.pcapng/0/JA4L-C",
+    "capability": false,
+    "ours": "47_128",
+    "theirs": "470_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "https3-301-get.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "33_64",
+    "theirs": "206_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ipv6.pcapng/0/JA4L-C",
+    "capability": false,
+    "ours": "35_64",
+    "theirs": "3911_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "latest.pcapng/1/JA4L-C",
+    "capability": false,
+    "ours": "62_128",
+    "theirs": "513_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "latest.pcapng/10/JA4L-C",
+    "capability": false,
+    "ours": "61_128",
+    "theirs": "487_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "latest.pcapng/3/JA4L-C",
+    "capability": false,
+    "ours": "57_128",
+    "theirs": "449_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "latest.pcapng/5/JA4L-C",
+    "capability": false,
+    "ours": "47_128",
+    "theirs": "188_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "latest.pcapng/9/JA4L-C",
+    "capability": false,
+    "ours": "40_128",
+    "theirs": "513_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "macos_tcp_flags.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "62_64",
+    "theirs": "393_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "sigalg-grease.pcapng/0/JA4L-C",
+    "capability": false,
+    "ours": "93_64",
+    "theirs": "303_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "socks-https-example.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "23_64",
+    "theirs": "292_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "socks-https-example.pcap/2/JA4L-C",
+    "capability": false,
+    "ours": "22_64",
+    "theirs": "30_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "socks-https-example.pcap/4/JA4L-C",
+    "capability": false,
+    "ours": "15_64",
+    "theirs": "26_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "socks4-https.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "119349_126",
+    "theirs": "119433_126",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh-r.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "94_128",
+    "theirs": "4991_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh-r.pcap/1/JA4L-C",
+    "capability": false,
+    "ours": "14_64",
+    "theirs": "2058_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh-r.pcap/2/JA4L-C",
+    "capability": false,
+    "ours": "12_64",
+    "theirs": "184_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh-scp-1050.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "179_128",
+    "theirs": "6615_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2-malformed.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "7_64",
+    "theirs": "6310_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2-moloch-crash.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "7_64",
+    "theirs": "6310_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2.pcapng/11/JA4L-C",
+    "capability": false,
+    "ours": "46_128",
+    "theirs": "161_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2.pcapng/12/JA4L-C",
+    "capability": false,
+    "ours": "55_128",
+    "theirs": "563_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2.pcapng/13/JA4L-C",
+    "capability": false,
+    "ours": "58_128",
+    "theirs": "236_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2.pcapng/14/JA4L-C",
+    "capability": false,
+    "ours": "77_128",
+    "theirs": "2645_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2.pcapng/5/JA4L-C",
+    "capability": false,
+    "ours": "44_128",
+    "theirs": "414_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "ssh2.pcapng/8/JA4L-C",
+    "capability": false,
+    "ours": "56_128",
+    "theirs": "234_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "sshv1.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "271_64",
+    "theirs": "39940_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tcpdump-geneve.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "93_64",
+    "theirs": "3418_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls-alpn-h2.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "35_64",
+    "theirs": "3911_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/10/JA4L-C",
+    "capability": false,
+    "ours": "15_128",
+    "theirs": "78_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/11/JA4L-C",
+    "capability": false,
+    "ours": "15_128",
+    "theirs": "66_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/12/JA4L-C",
+    "capability": false,
+    "ours": "11_128",
+    "theirs": "360_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/13/JA4L-C",
+    "capability": false,
+    "ours": "15_128",
+    "theirs": "71_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/14/JA4L-C",
+    "capability": false,
+    "ours": "11_128",
+    "theirs": "53_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/7/JA4L-C",
+    "capability": false,
+    "ours": "16_128",
+    "theirs": "86_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "tls3.pcapng/9/JA4L-C",
+    "capability": false,
+    "ours": "13_128",
+    "theirs": "64_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
+  },
+  {
+    "key": "v6.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "271_64",
+    "theirs": "39940_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here."
   }
 ]
