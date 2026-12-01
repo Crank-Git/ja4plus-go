@@ -17,7 +17,8 @@ import (
 const quicPort uint16 = 443
 
 // quicMarker names the protocol of a QUIC connection in the third part of a JA4L value.
-// A TCP connection carries two parts, and a QUIC connection carries three.
+// A TCP connection carries a latency as its third part since #888, and a QUIC connection carries
+// this marker.
 // `ja4plus/fingerprinters/ja4l.py:62` defines `QUIC_MARKER = "quic"`, and the port writes
 // three parts at `:549` and at `:602`. Issue #197 holds the ruling, and port issue #225
 // holds the other half.

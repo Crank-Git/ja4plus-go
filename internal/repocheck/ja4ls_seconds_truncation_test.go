@@ -32,9 +32,6 @@ const ja4lsSecondsTruncationKey = "browsers-x509.pcapng/128/JA4LS.1"
 // `testdata/foxio/wireshark/browsers-x509.pcapng.json` states it under `ja4.ja4ls`.
 const ja4lsSecondsTruncationVector = "2948_229_14055"
 
-// ja4lsSecondsTruncationRuling names the ruling that declines part c on a TCP connection.
-const ja4lsSecondsTruncationRuling = "#127"
-
 // ja4lsSecondsTruncationIssue names the issue that holds the reading.
 const ja4lsSecondsTruncationIssue = "#652"
 

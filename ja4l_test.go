@@ -193,21 +193,6 @@ func TestJA4L_Reset(t *testing.T) {
 	}
 }
 
-func buildTCPPacketWithIPv6(t *testing.T, srcIP, dstIP net.IP, hopLimit uint8, srcPort, dstPort uint16, syn, ack bool) gopacket.Packet {
-	t.Helper()
-	eth := &layers.Ethernet{SrcMAC: []byte{0, 0, 0, 0, 0, 1}, DstMAC: []byte{0, 0, 0, 0, 0, 2}, EthernetType: layers.EthernetTypeIPv6}
-	ip := &layers.IPv6{SrcIP: srcIP, DstIP: dstIP, NextHeader: layers.IPProtocolTCP, HopLimit: hopLimit}
-	seq, acknum := handshakeSequenceNumbers(syn, ack)
-	tcp := &layers.TCP{SrcPort: layers.TCPPort(srcPort), DstPort: layers.TCPPort(dstPort), SYN: syn, ACK: ack, Seq: seq, Ack: acknum, Window: 65535}
-	_ = tcp.SetNetworkLayerForChecksum(ip)
-	buf := gopacket.NewSerializeBuffer()
-	opts := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
-	if err := gopacket.SerializeLayers(buf, opts, eth, ip, tcp); err != nil {
-		t.Fatalf("failed to serialize IPv6 packet: %v", err)
-	}
-	return gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
-}
-
 // TestJA4L_IPv6Handshake holds the observed time-to-live ruling of #128.
 //
 // The maintainer ruled on 2026-08-11 UTC, in the second comment of #128. The library reads
@@ -1645,17 +1630,6 @@ func TestJA4LReportsBothValuesOnFrameFOfAReorderedCapture(t *testing.T) {
 //
 // The port writes `int((end - start) / LATENCY_DIVISOR)` at
 // `ja4plus/fingerprinters/ja4l.py:422` of tag `v1.3.0`, with no floor.
-
-// The two hosts and the two initial sequence numbers serve every connection of this file.
-var (
-	ja4lSubMicrosecondClient = net.IP{192, 168, 1, 1}
-	ja4lSubMicrosecondServer = net.IP{10, 0, 0, 1}
-)
-
-const (
-	ja4lSubMicrosecondClientISN uint32 = 1000
-	ja4lSubMicrosecondServerISN uint32 = 2000
-)
 
 // ja4lHandshake plays one connection with the three offsets for the SYN, the SYN-ACK and the
 // bare ACK, and it returns the two results of frame F. The three payload packets follow the
