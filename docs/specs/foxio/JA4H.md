@@ -20,7 +20,7 @@ states how to read a citation.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
 `testdata/foxio/reference/`.** Read `python/ja4h.py:13` as line 13 of
-`testdata/foxio-record/reference/python/ja4h.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio-record/reference/python/ja4h.py`. A citation of `python/` or `rust/` on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **`technical_details/JA4H.md` builds no fingerprint.** It holds one section, and that

@@ -137,8 +137,10 @@ The audit reads two specifications to decide whether a result is correct.
 | FoxIO JA4+ technical details | The definition of each method. | <https://github.com/FoxIO-LLC/ja4/tree/main/technical_details> |
 | RFC 8701 | The GREASE values that a parser must filter. | <https://www.rfc-editor.org/rfc/rfc8701> |
 
-The FoxIO Python reference at `python/` and the Wireshark plugin at `wireshark/` decide a
-disputed result. Both are read at commit `27f0cbf`.
+A disputed result follows the order of authority of #874. The specification text in
+`technical_details/` decides first. The Wireshark dissector decides second, and the Zeek
+package decides third. Each is read at the commit of `testdata/foxio.pin`. The per-stream
+record at `16b96d95` is a frozen record, and the conformance suite still compares against it.
 
 ## Edge cases & failures
 
