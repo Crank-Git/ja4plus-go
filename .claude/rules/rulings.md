@@ -202,8 +202,8 @@ A delegated ruling is permitted only when every one of these is true.
 1. A published rule states the answer, and that rule ranks at 1 or at 2 in the source
    ranking above. **Whether a rule of the Zeek package, at rank 3, qualifies is an open
    question.** The grant of 2026-08-12 named rank 1 and rank 2 sources, and #874 added the
-   Zeek package at rank 3 afterwards. This file does not decide the question, and #891
-   holds it.
+   Zeek package at rank 3 afterwards. The maintainer has not ruled the question, and this
+   file does not decide it.
 2. Every FoxIO implementation enforces that rule. One implementation that departs makes
    the question a reference split, and this section bars a reference split.
 3. A recorded measurement proves the violation, and each citation names a file and a line.
@@ -302,7 +302,8 @@ and decisive case 2 admits one. The two agree.** A rank order separates two sour
 address one question. Where no image addresses the question, a deleted text specification outranks no
 image, because no image states an answer. **The grant of 2026-08-13 quoted above writes that
 this file ranks a deleted text specification at 3, and #874 moved it to rank 4.** The
-question where it ranks under the new order is open, and #891 holds it.
+maintainer ruled on 2026-12-01 UTC, in #891, that a deleted text specification ranks 4,
+below the Zeek package. #891 is the reversal path.
 
 **So a deleted text specification states the answer only where each of these holds.**
 
