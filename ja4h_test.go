@@ -1092,7 +1092,7 @@ func TestTheProcessorReadsAnHTTP2RequestOfAProtectedTLS13Record(t *testing.T) {
 
 	wanted := []string{
 		"ge20cn03enus_user-agent,accept,accept-language_a_a=1",
-		"ge20nr010000_user-agent_",
+		"ge20nr010000_user-agent__",
 	}
 
 	if len(raw) != len(wanted) {
@@ -1506,7 +1506,7 @@ func TestTheProcessorReadsASecondHTTP2ConnectionOfOneFourTuple(t *testing.T) {
 // The values `testdata/foxio-record/python/http-empty-useragent.pcap.json` holds for stream 0.
 const (
 	emptyUserAgentJA4H   = "ge10nn010000_b8bcd45ac095_000000000000_000000000000"
-	emptyUserAgentJA4HRO = "ge10nn010000_User-Agent_"
+	emptyUserAgentJA4HRO = "ge10nn010000_User-Agent__"
 )
 
 // The three TCP segments of the request that `http-empty-useragent.pcap` carries.
@@ -1563,7 +1563,7 @@ func TestJA4H_KeepsAHeaderThatCarriesAnEmptyValue(t *testing.T) {
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expectedRaw = "ge11nn020000_Host,User-Agent_"
+	const expectedRaw = "ge11nn020000_Host,User-Agent__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -1677,7 +1677,7 @@ func TestJA4H_ReadsAHeaderBlockThatEndsWithACarriageReturnAndTwoLineFeeds(t *tes
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expectedRaw = "ge11nn010000_Host_"
+	const expectedRaw = "ge11nn010000_Host__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -1714,7 +1714,7 @@ func TestJA4H_ReadsAHeaderBlockThatEndsWithALineFeedAndACarriageReturn(t *testin
 
 	// The value matches the value of the same request under an unmixed terminator, because
 	// the line ending reaches no part of the JA4H value.
-	const expectedRaw = "ge11nn010000_Host_"
+	const expectedRaw = "ge11nn010000_Host__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -1751,7 +1751,7 @@ func TestJA4H_DropsAHeaderWithAnEmptyNameFromPartAAndFromPartB(t *testing.T) {
 		t.Errorf("the JA4H value is %q, and the test expects %q", results[0].Fingerprint, expected)
 	}
 
-	const expectedRaw = "ge11nn010000_Host_"
+	const expectedRaw = "ge11nn010000_Host__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -2111,7 +2111,7 @@ func TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie(t *testing.T
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expected = "ge11nn020000_Host,User-Agent_"
+	const expected = "ge11nn020000_Host,User-Agent__"
 	if results[0].Raw != expected {
 		t.Errorf("Raw is %q, and the test expects %q", results[0].Raw, expected)
 	}
@@ -2192,7 +2192,7 @@ func TestJA4H_RawOriginalOrderEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expected = "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language_"
+	const expected = "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language__"
 	if results[0].RawOriginalOrder != expected {
 		t.Errorf("RawOriginalOrder is %q, and the FoxIO vector holds %q",
 			results[0].RawOriginalOrder, expected)
@@ -2328,7 +2328,7 @@ func TestJA4H_RawOriginalOrderReachesTheReassembledPath(t *testing.T) {
 		t.Fatalf("the reassembled stream produced %d results, and the test expects 1", len(results))
 	}
 
-	const expected = "ge11nn020000_Host,User-Agent_"
+	const expected = "ge11nn020000_Host,User-Agent__"
 	if results[0].RawOriginalOrder != expected {
 		t.Errorf("RawOriginalOrder is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expected)

@@ -868,14 +868,15 @@ func ja4hSortedCookieStrings(req *parser.HTTPRequest) (string, string) {
 // hashes the sorted cookie name and the sorted cookie pair, so a sorted raw form would
 // carry no information the base value lacks.
 //
-// A request that carries no cookie ends after the header names and one underscore.
-// `testdata/foxio-record/reference/python/ja4h.py` appends the two cookie fields only when the
-// request holds a cookie, and 68 of the 89 per-stream vector values carry that shape.
+// A request that carries no cookie ends after the header names and two underscores, because
+// the two cookie parts are empty. The reference joins four parts with an underscore each:
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` and
+// `testdata/foxio/reference/zeek/src/ja4h.cc:70`. #887 moved this value to that shape.
 func computeJA4HRawOriginalOrder(req *parser.HTTPRequest) string {
 	raw := ja4hRawPrefix(req)
 
 	if len(req.CookieNames) == 0 {
-		return raw
+		return raw + "_"
 	}
 
 	pairs := make([]string, len(req.CookieNames))
@@ -900,17 +901,15 @@ func ja4hRawPrefix(req *parser.HTTPRequest) string {
 // cookie lists sort by the cookie name, which is what separates this value from
 // `JA4H_ro`. The base value hashes the same two strings, so the two forms read one input.
 //
-// A request that carries no cookie ends after the header names and one underscore.
-// `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields only when the
-// request holds a cookie, and `computeJA4HRawOriginalOrder` ends the same way.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` writes two trailing
-// underscores for that request. **#285 holds that reference split, and the maintainer rules
-// it.** This function follows `computeJA4HRawOriginalOrder`, so one ruling moves both forms.
+// A request that carries no cookie ends after the header names and two underscores, because
+// the two cookie parts are empty. `testdata/foxio/reference/wireshark/source/packet-ja4.c:626`
+// and `testdata/foxio/reference/zeek/src/ja4h.cc:70` agree on that shape, and #887 moved this
+// value to it. `computeJA4HRawOriginalOrder` ends the same way.
 func computeJA4HRaw(req *parser.HTTPRequest) string {
 	raw := ja4hRawPrefix(req)
 
 	if len(req.CookieNames) == 0 {
-		return raw
+		return raw + "_"
 	}
 
 	names, pairs := ja4hSortedCookieStrings(req)
