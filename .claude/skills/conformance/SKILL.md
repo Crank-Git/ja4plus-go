@@ -22,7 +22,7 @@ each one.
 | Directory | Holds |
 |---|---|
 | `testdata/foxio/pcap/` | The captures. |
-| `testdata/foxio/python/` | The per-stream vectors. |
+| `testdata/foxio-record/python/` | The per-stream vectors. |
 | `testdata/foxio/wireshark/` | The per-packet vectors. |
 | `testdata/foxio/reference/` | The rest of the FoxIO repository, which every reading cites. |
 

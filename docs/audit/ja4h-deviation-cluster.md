@@ -284,7 +284,7 @@ GET / HTTP/1.1\r\nHost: 192.168.235.136:8089\r\nConnection: keep-alive\r\n...
 
 **The vector holds frame 6 and frame 16 alone.** `testdata/foxio/wireshark/CVE-2018-6794.pcap.json`
 publishes `ja4.ja4h` for those two frames, and for no other frame of the capture. The
-per-stream vector `testdata/foxio/python/CVE-2018-6794.pcap.json` publishes one entry for
+per-stream vector `testdata/foxio-record/python/CVE-2018-6794.pcap.json` publishes one entry for
 stream 0 and one for stream 1.
 
 **The library held no record of the segment it read.** `ProcessPacket` of `ja4h.go` added
@@ -571,8 +571,8 @@ of the corpus writes `000000000000` in part b. Measured on 2026-08-14.
 **This project already records the same question for another method, and it records it as a
 reference split.** **R12 of `docs/specs/foxio/JA4X.md` states
 `**R12** — **Reference split.** An empty list produces two different values.`** It names
-`rust/ja4x/src/lib.rs:171` and `wireshark/source/packet-ja4.c:590` for the sentinel, and
-`python/ja4x.py:87` for the hash. **So the empty list question is open for JA4X today**, and
+`testdata/foxio-record/reference/rust/ja4x/src/lib.rs:171` and `wireshark/source/packet-ja4.c:590` for the sentinel, and
+`testdata/foxio-record/reference/python/ja4x.py:87` for the hash. **So the empty list question is open for JA4X today**, and
 rule 5b asks it for part b of JA4H.
 
 **One difference separates the two.** The JA4X image carries a value for each half of the
@@ -686,7 +686,7 @@ each one under ruling #285.** Each entry holds `ge10nn000000__` against
 above predicted both entries.**
 
 **Rule 5a also opened three uncovered values, and the reading above predicted none of
-them.** The per-stream vector file `testdata/foxio/python/gre-erspan-vxlan.pcap.json`
+them.** The per-stream vector file `testdata/foxio-record/python/gre-erspan-vxlan.pcap.json`
 holds `JA4L-S` and `JA4L-C` for stream 0, and it holds no JA4H key. The library now
 produces `gre-erspan-vxlan.pcap/0/JA4H`, `/JA4H_r` and `/JA4H_ro` for that stream, so the
 per-stream unaccepted uncovered count rises from 144 to 147. **The JA4H value of the

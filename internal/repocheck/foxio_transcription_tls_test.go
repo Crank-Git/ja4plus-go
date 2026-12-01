@@ -38,7 +38,7 @@ var tlsTranscriptionImplementationRoots = []string{
 }
 
 // tlsTranscriptionCitationPattern matches one `file:line` citation. FR-reference-10 names
-// the implementation, the file and the line, in the form `python/ja4/ja4.py:120`. The
+// the implementation, the file and the line, in the form `testdata/foxio-record/reference/python/ja4/ja4.py:120`. The
 // first group holds the path, so a caller reads which implementation the citation reaches.
 var tlsTranscriptionCitationPattern = regexp.MustCompile(`([A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+\.[A-Za-z]+):[0-9]+`)
 

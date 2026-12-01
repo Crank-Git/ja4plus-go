@@ -391,7 +391,7 @@ func TestJA4TReportsTheOuterAddressPairOfAnICMPErrorMessage(t *testing.T) {
 //
 // Four sources write one entry for each byte, and one source writes none.
 // `wireshark/source/packet-ja4.c:1456` appends one entry for each `tcp.option_kind` field
-// occurrence, and `rust/ja4/src/tcp.rs:70` reads that same field list. The port reads the
+// occurrence, and `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70` reads that same field list. The port reads the
 // raw option bytes in `ja4plus/utils/tcp_options.py`. The per-packet vectors hold two
 // entries. `zeek/src/ja4t.cc:71-73` breaks the loop before the append, so Zeek writes
 // none. `docs/specs/foxio/JA4T.md` R10 marks that break a reference split.
@@ -630,7 +630,7 @@ func TestTCPOptionEntriesReadsNoValueFromAShortOption(t *testing.T) {
 // UTC, and #814 holds the ruling and is the reversal path.
 //
 // The port holds the same rule at `ja4plus/utils/tcp_options.py:115-118`, at tag `v1.3.0`
-// of Crank-Git/ja4plus. FoxIO `rust/ja4/src/tcp.rs:76-82` and
+// of Crank-Git/ja4plus. FoxIO `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:76-82` and
 // `wireshark/source/packet-ja4.c:1461-1466` at `16b96d95` read the field that Wireshark
 // core adds only at those lengths. FoxIO `zeek/src/ja4t.cc:87-93` reads any length, and
 // the ruling declines that reading.
@@ -731,7 +731,7 @@ func TestJA4TSReadsNoValueFromAnOptionOfAnotherLength(t *testing.T) {
 // not the kinds of a fixed name list. #808 records the defect.
 //
 // Every FoxIO implementation writes each kind it reads, at FoxIO `16b96d95`.
-// `rust/ja4/src/tcp.rs:70` pushes every `tcp.option_kind`, and
+// `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70` pushes every `tcp.option_kind`, and
 // `wireshark/source/packet-ja4.c:1456-1458` appends every `tcp.option_kind` with `"%d-"`.
 // `zeek/src/ja4t.cc:69-75` pushes every kind except kind 0, and `docs/specs/foxio/JA4T.md`
 // R10 records that one exception as the split that #297 ruled. The port appends every kind
@@ -854,13 +854,13 @@ func TestTCPOptionEntriesStopsAtAMalformedLengthOfAnUnnamedOption(t *testing.T) 
 // `## Parity with ja4plus` section of `docs/specs/spec.md` names no row for the rule, and
 // #126 writes none.
 //
-// The rule separates two readings of the reference. `rust/ja4/src/tcp.rs:151` tests the SYN
-// bit and the ACK bit, and `rust/ja4/src/tcp.rs:159` asserts `is_initial_syn(0xC2)`.
-// `rust/ja4/src/tcp.rs:162` asserts that `0x12` reaches no value, which is the SYN-ACK half.
+// The rule separates two readings of the reference. `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:151` tests the SYN
+// bit and the ACK bit, and `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:159` asserts `is_initial_syn(0xC2)`.
+// `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:162` asserts that `0x12` reaches no value, which is the SYN-ACK half.
 // `zeek/scripts/fingerprints/ja4t/main.zeek:64` and `wireshark/source/packet-ja4.c:1266` each test the whole
 // flag byte against `0x02`, so each one declines a SYN that carries the ECN flags.
 //
-// The ruling of 2026-08-13 cites the `0xC2` assertion at `rust/ja4/src/tcp.rs:158`, and that
+// The ruling of 2026-08-13 cites the `0xC2` assertion at `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:158`, and that
 // line holds the comment above the assertion. This file cites `:154`, which holds the
 // assertion at the commit in `testdata/foxio.pin`.
 //
@@ -948,7 +948,7 @@ func buildFlaggedTCPPacket(t *testing.T, flags synFlags, window uint16) gopacket
 
 // TestJA4TReadsASYNThatCarriesTheECNFlags holds the ruling of #126.
 //
-// The flag byte reads `0xC2`, which is the value `rust/ja4/src/tcp.rs:159` asserts. An
+// The flag byte reads `0xC2`, which is the value `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:159` asserts. An
 // equality test against `0x02` declines this packet, and the bit test reads it.
 func TestJA4TReadsASYNThatCarriesTheECNFlags(t *testing.T) {
 	packet := buildFlaggedTCPPacket(t, synFlags{SYN: true, ECE: true, CWR: true}, 29200)
@@ -990,7 +990,7 @@ func TestJA4TReadsNoSYNThatCarriesTheACKFlag(t *testing.T) {
 // `zeek/scripts/fingerprints/ja4t/main.zeek:140` and `"00"` for a zero part d at `zeek/scripts/fingerprints/ja4t/main.zeek:143`.
 // Wireshark writes the same three forms at `wireshark/source/packet-ja4.c:664-673`. Rust
 // wrote one digit at `27f0cbf9`, and it writes the same three forms at `16b96d95`:
-// `rust/ja4/src/tcp.rs:136` and `rust/ja4/src/tcp.rs:143`. So the three implementations
+// `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:136` and `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:143`. So the three implementations
 // now agree. `docs/specs/foxio/JA4T.md` R26, R27 and R28 hold the reading.
 //
 // The rule keys on the value, and never on the presence of the option. A SYN that carries

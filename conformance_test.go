@@ -1056,7 +1056,7 @@ func TestTheSuiteReadsEveryCaptureOfTheCorpus(t *testing.T) {
 // conformanceStreamNonMethodKeys names every per-stream vector key that holds no
 // fingerprint.
 //
-// A count over `testdata/foxio/python/` at the commit in `testdata/foxio.pin` reports these
+// A count over `testdata/foxio-record/python/` at the commit in `testdata/foxio.pin` reports these
 // nine keys and no other. `stream`, `src`, `dst`, `srcport` and `dstport` name the
 // connection. `domain`, `client_ttl`, `server_ttl` and `ssh_extras` hold an input of a
 // fingerprint, and never a fingerprint.

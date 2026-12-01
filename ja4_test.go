@@ -936,7 +936,7 @@ func TestTheLibraryHoldsNoPlausibilityGuardOnTheClientHelloBody(t *testing.T) {
 // Crank-Git/ja4plus#784 holds the repair and the four bounds.
 
 // The FoxIO values of `sigalg-grease.pcapng`, verbatim from
-// `testdata/foxio/python/sigalg-grease.pcapng.json` at FoxIO commit `16b96d95`.
+// `testdata/foxio-record/python/sigalg-grease.pcapng.json` at FoxIO commit `16b96d95`.
 const (
 	sigalgGreaseJA4   = "t13d1517h2_8daaf6152771_cb7bf5808d99"
 	sigalgGreaseJA4o  = "t13d1517h2_acb858a92679_88bf22a3e888"
@@ -1707,7 +1707,7 @@ func FuzzJA4ReadsAnySequenceOfTCPSegments(f *testing.F) {
 //
 // The extension list holds SNI alone, and the client hello carries no signature algorithm.
 // The sorted form removes SNI, so the sorted extension string is empty and the wire-order
-// extension string is `0000`. `testdata/foxio/python/https3-301-get.pcap.json` holds that
+// extension string is `0000`. `testdata/foxio-record/python/https3-301-get.pcap.json` holds that
 // shape, and issue #287 records the split it reaches.
 func ja4EmptySortedExtensionPacket(t *testing.T) gopacket.Packet {
 	t.Helper()

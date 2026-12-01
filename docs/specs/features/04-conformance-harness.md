@@ -16,7 +16,7 @@ two methods on one capture. #35 removed the file, and the `Data touched` table r
 the removal.
 
 FoxIO publishes a corpus. It holds 38 captures, 37 per-stream vectors under
-`python/test/testdata/`, and 37 per-packet vectors under `wireshark/test/testdata/`. The
+`testdata/foxio-record/reference/python/test/testdata/`, and 37 per-packet vectors under `wireshark/test/testdata/`. The
 two vector sets cover different methods, so the harness needs both.
 
 This feature set fetches the corpus and tests every method against it. It produces the
@@ -61,7 +61,7 @@ deviation list that Epic 5 closes.
 - **FR-conformance-38** — The script writes the reference to `testdata/foxio/reference/`,
   under the path names that the FoxIO repository uses.
 - **FR-conformance-39** — The reference holds no capture and no vector, because
-  `testdata/foxio/pcap/`, `testdata/foxio/python/` and `testdata/foxio/wireshark/` hold
+  `testdata/foxio/pcap/`, `testdata/foxio-record/python/` and `testdata/foxio/wireshark/` hold
   them.
 - **FR-conformance-40** — The script downloads again when `testdata/foxio/.fetched` names
   the pinned commit and a corpus directory is absent.

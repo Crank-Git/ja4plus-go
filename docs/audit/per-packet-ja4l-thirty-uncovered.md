@@ -212,9 +212,9 @@ the TCP site.
 
 ### The other three implementations read the hop limit
 
-- Python maps `'ttl': 'hlim'` for an IPv6 packet at `python/ja4.py:59`.
+- Python maps `'ttl': 'hlim'` for an IPv6 packet at `testdata/foxio-record/reference/python/ja4.py:59`.
 - Zeek reads `rp$ip6$hlim` at `zeek/ja4l/main.zeek:93` and at `zeek/ja4l/main.zeek:147`.
-- Rust reads `ipv6.hlim` at `rust/ja4/src/time.rs:66`.
+- Rust reads `ipv6.hlim` at `testdata/foxio-record/reference/rust/ja4/src/time.rs:66`.
 
 `docs/specs/foxio/JA4L.md` R32 records the same split, and it names issue #128.
 
@@ -270,16 +270,16 @@ agree.
 ### The other three implementations test the bit
 
 - Python tests `(flags & TCP_FLAGS['SYN']) and not (flags & TCP_FLAGS['ACK'])` at
-  `python/ja4.py:563`, and `(flags & TCP_FLAGS['SYN']) and (flags & TCP_FLAGS['ACK'])` at
-  `python/ja4.py:567`.
+  `testdata/foxio-record/reference/python/ja4.py:563`, and `(flags & TCP_FLAGS['SYN']) and (flags & TCP_FLAGS['ACK'])` at
+  `testdata/foxio-record/reference/python/ja4.py:567`.
 - Zeek tests `(rp$tcp$flags & TH_SYN) == 0 || (rp$tcp$flags & TH_ACK) == TH_ACK` at
   `zeek/ja4l/main.zeek:84`.
 - Rust reads `tcp.flags.ack` and `tcp.flags.syn` as separate fields at
-  `rust/ja4/src/time/tcp.rs:211` and `rust/ja4/src/time/tcp.rs:212`.
+  `testdata/foxio-record/reference/rust/ja4/src/time/tcp.rs:211` and `testdata/foxio-record/reference/rust/ja4/src/time/tcp.rs:212`.
 
 **The FoxIO reference Python publishes a JA4L value for both captures.**
-`testdata/foxio/python/gre-sample.pcap.json` holds `JA4L-S` as `22952_236` and `JA4L-C` as
-`26150_255`. `testdata/foxio/python/macos_tcp_flags.pcap.json` holds `JA4L-S` as
+`testdata/foxio-record/python/gre-sample.pcap.json` holds `JA4L-S` as `22952_236` and `JA4L-C` as
+`26150_255`. `testdata/foxio-record/python/macos_tcp_flags.pcap.json` holds `JA4L-S` as
 `17255_63` and `JA4L-C` as `393_64`.
 
 **So three FoxIO implementations write a JA4L value for a connection that opens with an
@@ -370,8 +370,8 @@ confirmed ruling #127 on 2026-08-12 under #247**, and round 25 of the `## Change
 `docs/specs/spec.md` records it.
 
 **So this project writes a two-part value at point `C`, and it waits for no application
-packet.** `python/ja4.py:572` calls `calculate_ja4_latency` on the packet that fills point
-`C`, and `python/ja4.py:161` writes two parts. The library follows that rule.
+packet.** `testdata/foxio-record/reference/python/ja4.py:572` calls `calculate_ja4_latency` on the packet that fills point
+`C`, and `testdata/foxio-record/reference/python/ja4.py:161` writes two parts. The library follows that rule.
 
 **Group C and group D name captures where the dissector reaches no part c packet.** The two
 implementations therefore write a value on no common frame, and the vector file names no

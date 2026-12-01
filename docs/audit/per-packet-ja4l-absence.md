@@ -19,7 +19,7 @@ generator publishes no JA4L key for them.
 | N | The question | The answer |
 |---|---|---|
 | 1 | Why does the generator publish no JA4L key for the two captures? | **Two different causes.** Neither capture reaches the dissector's client measurement point `C`. |
-| 2 | Does the per-stream reason reach the per-packet set? | **No.** `python/ja4.py:340` states a fact about one program, and the generator is another program. |
+| 2 | Does the per-stream reason reach the per-packet set? | **No.** `testdata/foxio-record/reference/python/ja4.py:340` states a fact about one program, and the generator is another program. |
 | 3 | Does the port compare a per-packet JA4L value for these captures? | **No.** The port compares JA4TS, JA4D and JA4D6 against the per-packet set, and no other method. |
 | 4 | Do the FoxIO implementations disagree? | **Yes, and the maintainer already ruled it.** Ruling #196 of 2026-08-12 settles it, so this page reaches no stop condition. |
 
@@ -139,19 +139,19 @@ condition.** The filter
 `CVE-2018-6794.pcap`.
 
 **This library fills the point from frame 3, and the ruling of #196 states why.**
-`clientPoint` in `ja4l.go` follows `python/ja4.py:570`, which sets no condition on the
+`clientPoint` in `ja4l.go` follows `testdata/foxio-record/reference/python/ja4.py:570`, which sets no condition on the
 payload length.
 
 ## Answer 2 — the per-stream reason does not reach the per-packet set
 
-**`python/ja4.py:340` states a fact about the FoxIO reference Python, and it states nothing
+**`testdata/foxio-record/reference/python/ja4.py:340` states a fact about the FoxIO reference Python, and it states nothing
 about the Wireshark dissector.** The line reads:
 
 ```python
         delete_keys(['JA4L-S', 'JA4L-C'], final)
 ```
 
-`python/ja4.py:339` states the condition that reaches it:
+`testdata/foxio-record/reference/python/ja4.py:339` states the condition that reaches it:
 
 ```python
     if 'ja4l' not in output_types:
@@ -163,7 +163,7 @@ the value and then declined to print it.**
 
 **Three facts separate that reason from the per-packet set.**
 
-1. **The two sets come from two programs.** The per-stream set comes from `python/ja4.py`,
+1. **The two sets come from two programs.** The per-stream set comes from `testdata/foxio-record/reference/python/ja4.py`,
    and the per-packet set comes from `tshark` with the JA4 dissector.
 2. **The dissector holds no `output_types` filter.** No line of
    `wireshark/source/packet-ja4.c` reads an option that selects a method.
@@ -176,7 +176,7 @@ never computed.**
 
 **A register entry must therefore state a different reason for each set.** The eight
 entries of ruling #361 in `testdata/deviations.json` state the per-stream reason, and each
-one names `python/ja4.py:340`. **No one of the eight describes a per-packet value.**
+one names `testdata/foxio-record/reference/python/ja4.py:340`. **No one of the eight describes a per-packet value.**
 
 ## Answer 3 — the port
 
@@ -212,7 +212,7 @@ half in the port.
 repairs neither.** A repair belongs to the port.
 
 1. **The port's cause text cites the wrong line.** It states
-   `` `python/ja4.py:339` runs `delete_keys(['JA4L-S','JA4L-C'], final)` ``. Line 339 holds
+   `` `testdata/foxio-record/reference/python/ja4.py:339` runs `delete_keys(['JA4L-S','JA4L-C'], final)` ``. Line 339 holds
    the `if` statement, and line 340 holds the call. **This repository cites 340**, in the
    eight entries of ruling #361.
 2. **One sentence of the port's `docs/specs/foxio/JA4L.md` is falsified by the port's own
@@ -226,7 +226,7 @@ repairs neither.** A repair belongs to the port.
 **The FoxIO implementations disagree about the client measurement point, and that
 disagreement is the whole cause of Answer 1.** `docs/specs/foxio/JA4L.md` R33 records the
 split. Python fills point `C` from any packet that carries `ACK` and no `SYN` with the
-relative numbers `1` and `1`, at `python/ja4.py:570`. Wireshark adds `tcp_len == 0`, at
+relative numbers `1` and `1`, at `testdata/foxio-record/reference/python/ja4.py:570`. Wireshark adds `tcp_len == 0`, at
 `wireshark/source/packet-ja4.c:1302`.
 
 **The maintainer ruled that split on 2026-08-12, and #196 holds the ruling.** Round 15 of

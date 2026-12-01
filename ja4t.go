@@ -40,7 +40,7 @@ func (f *JA4TFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 	}
 	// The line below tests two bits, and it reads no other flag. The maintainer ruled that
 	// selection on 2026-08-13, under #126, so a SYN that carries the ECN flags reaches a
-	// value. `rust/ja4/src/tcp.rs:151` tests the same two bits, and
+	// value. `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:151` tests the same two bits, and
 	// `zeek/scripts/fingerprints/ja4t/main.zeek:64` and `wireshark/source/packet-ja4.c:1266` each test the whole
 	// flag byte against `0x02`. The port holds the bit test at
 	// `ja4plus/fingerprinters/ja4t.py:159`. `Crank-Git/ja4plus#603` is open, and it adds the
@@ -101,12 +101,12 @@ func tcpOptionEntries(region []byte) (entries []string, mss uint16, wscale uint8
 			data = region[i+2 : i+length]
 		}
 		// Part b holds the kind of every option, and not the kinds of a name list. #808
-		// records the reading: `rust/ja4/src/tcp.rs:70` and
+		// records the reading: `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70` and
 		// `wireshark/source/packet-ja4.c:1456-1458` each write every `tcp.option_kind`.
 		entries = append(entries, strconv.Itoa(int(kind)))
 		// The segment size is read only from an option of length 4, and the window scale
 		// only from an option of length 3. The maintainer ruled this on 2026-10-01 UTC, and
-		// #814 is the reversal path. FoxIO `rust/ja4/src/tcp.rs:76-82` and
+		// #814 is the reversal path. FoxIO `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:76-82` and
 		// `wireshark/source/packet-ja4.c:1461-1466` at `16b96d95` read the fields that the
 		// Wireshark core adds only at those lengths. The port reads the same lengths at
 		// `ja4plus/utils/tcp_options.py:115-118`, at tag `v1.3.0`. The ruling declines

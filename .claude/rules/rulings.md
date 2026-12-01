@@ -346,8 +346,9 @@ questions, and no one of the three is one of the four.
 FoxIO value contradicts a rule that every implementation enforces.
 `docs/specs/foxio/JA4SSH.md` R13 is a rank 1 rule, and it states that the mode is `0` when
 the side sent no SSH packet. `zeek/src/ja4ssh.cc:32`,
-`wireshark/source/packet-ja4.c:400`, `rust/ja4/src/ssh.rs:284` and `python/ja4ssh.py:51`
-each enforce R13. `testdata/foxio/python/ssh-scp-1050.pcap.json` holds
+`wireshark/source/packet-ja4.c:400`, `testdata/foxio-record/reference/rust/ja4/src/ssh.rs:284` and
+`testdata/foxio-record/reference/python/ja4ssh.py:51`
+each enforce R13. `testdata/foxio-record/python/ssh-scp-1050.pcap.json` holds
 `c112s1460_c0s200_c36s0`, which pairs a client mode of `112` with a client packet count of
 `0`. The five narrow conditions each hold, and one answer is right.
 

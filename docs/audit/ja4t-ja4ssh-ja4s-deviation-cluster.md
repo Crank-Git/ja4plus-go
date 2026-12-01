@@ -286,13 +286,13 @@ the decode path, and `ja4t_test.go` holds the rule.
 - **The Wireshark dissector produces one.** `wireshark/source/packet-ja4.c:1261` and
   `wireshark/source/packet-ja4.c:1266` state the mechanism, and the per-packet vector holds
   31 such values in `ssh2.pcapng`.
-- **The Rust reference produces none.** `rust/ja4/src/tcp.rs:59` reads
+- **The Rust reference produces none.** `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:59` reads
   `tcp.first("tcp.flags")`, which reads a top-level `tcp` object of the `tshark` JSON. A
   measurement of frame 19 records the layer keys of that JSON as
   `['frame', 'eth', 'ip', 'icmp']`, so the object carries no top-level `tcp` key.
 - **Zeek produces none.** `zeek/ja4t/main.zeek:126` reads `rph$tcp`, which is the TCP header
   of the raw packet.
-- **The Python reference produces none.** It computes no JA4T value at all. `python/ja4.py`
+- **The Python reference produces none.** It computes no JA4T value at all. `testdata/foxio-record/reference/python/ja4.py`
   holds no JA4T branch.
 
 **The candidate answers.**
@@ -455,8 +455,8 @@ ssh-r.pcap/0/JA4SSH.2  expected: "c64s64_c0s0_c0s1"  produced: "c64s64_c33s48_c4
 ```
 
 **The Python reference reaches the same second emission through a different path.**
-`python/ja4.py:555-556` calls `finalize_ja4ssh` for a packet that carries the FIN flag and
-the ACK flag, and `python/ja4.py:374-376` computes the value and deletes the cache entry. A
+`testdata/foxio-record/reference/python/ja4.py:555-556` calls `finalize_ja4ssh` for a packet that carries the FIN flag and
+the ACK flag, and `testdata/foxio-record/reference/python/ja4.py:374-376` computes the value and deletes the cache entry. A
 later packet of the connection opens a new entry, and the second FIN+ACK packet then emits a
 window whose packet counts are zero.
 
@@ -568,7 +568,7 @@ documentation round repaired the heading and this section.
 
 **The reference is not unanimous on `sshv1.pcap`.** Only the Wireshark plugin publishes
 `c20s12_c18s21_c10s1`. `testdata/foxio/wireshark/sshv1.pcap.json` holds that value.
-`testdata/foxio/python/sshv1.pcap.json` holds one stream entry with `ssh_extras` and no JA4SSH
+`testdata/foxio-record/python/sshv1.pcap.json` holds one stream entry with `ssh_extras` and no JA4SSH
 value. **The corpus holds no Zeek vector and no Rust vector for that capture.** So row 1 of
 `.claude/rules/parity.md` `## Where a difference comes from` does not govern this cause. **The
 paragraph this round replaced stated that it does.**
@@ -590,8 +590,8 @@ half.
 
 **The three sentences below hold for a candidate change that this cause no longer needs.** Each
 implementation counts a packet that the SSH dissector labels. Zeek counts the payload vectors at
-`zeek/ja4ssh/main.zeek:140`. Rust counts the SSH packet counters at `rust/ja4/src/ssh.rs:35`.
-Python counts a packet whose protocol list holds `ssh` at `python/ja4ssh.py:99`. **None of the
+`zeek/ja4ssh/main.zeek:140`. Rust counts the SSH packet counters at `testdata/foxio-record/reference/rust/ja4/src/ssh.rs:35`.
+Python counts a packet whose protocol list holds `ssh` at `testdata/foxio-record/reference/python/ja4ssh.py:99`. **None of the
 three publishes a value for `sshv1.pcap`**, which is why they settle nothing here.
 
 **One fact a later issue needs.** **The library labels no frame that `tshark` leaves unlabeled,
@@ -636,15 +636,15 @@ ssh.pcapng/0/JA4SSH.2  expected: ""  produced: "c36s52_c42s76_c0s0"
 
 **The library publishes the window that a connection holds open when the packet source
 ends.** `CloseOpenWindows` of `ja4ssh.go` is that rule, and its doc comment cites
-`rust/ja4/src/ssh.rs:45-55` and `zeek/ja4ssh/main.zeek:160-164`. **The transcription states
+`testdata/foxio-record/reference/rust/ja4/src/ssh.rs:45-55` and `zeek/ja4ssh/main.zeek:160-164`. **The transcription states
 the same rule.** `docs/specs/foxio/JA4SSH.md` R9 states
 `Zeek, Wireshark and Rust each write one value for an open window at the end of the
 connection.`
 
-**The Python reference publishes no such value.** `python/ja4.py:610` holds the call as a
+**The Python reference publishes no such value.** `testdata/foxio-record/reference/python/ja4.py:610` holds the call as a
 comment: `#finalize_ja4ssh() if 'ja4ssh' in output_types else None`. So the per-stream vector
 holds the last window only where a FIN+ACK packet reaches
-`python/ja4.py:556`. `ssh.pcapng` sends no such packet on the connection, and
+`testdata/foxio-record/reference/python/ja4.py:556`. `ssh.pcapng` sends no such packet on the connection, and
 `ssh-scp-1050.pcap` ends with a window that no FIN+ACK packet closes.
 
 ### This cause needs a register entry, and it needs no code change
@@ -736,7 +736,7 @@ count depends on how the conformance suite keys a per-stream JA4S value that the
 
 - **The FoxIO implementations disagree, and the disagreement is a limit rather than a rule.**
   The Wireshark dissector publishes the value on the frame that completes the record. The
-  Python reference publishes none, and `python/ja4.py:591` holds the branch
+  Python reference publishes none, and `testdata/foxio-record/reference/python/ja4.py:591` holds the branch
   `if x['hl'] == 'tls' and x.get('type') == '2':`. **The highest layer of each of the 6 frames
   is `ocsp` or `x509ce`, and never `tls`.** **This page does not determine the reference's own
   reason**, and the `## What this reading does not answer` section states why.
@@ -819,8 +819,8 @@ reads `tls-handshake.pcapng/142.251.111.101:443-192.168.1.168:60486/JA4S`, and t
   fingerprinter and an error line of the run names none. **#501 closed both lines** at
   `74c8827`, and neither one was a deviation.
 - **Why the Python reference publishes no JA4S for the 6 reassembled streams of cause 6.**
-  `python/ja4.py:591` names the highest layer, and the highest layer of each frame is `ocsp`
-  or `x509ce`. `python/ja4.py:430-431` reads the first element of a handshake type list, and
+  `testdata/foxio-record/reference/python/ja4.py:591` names the highest layer, and the highest layer of each frame is `ocsp`
+  or `x509ce`. `testdata/foxio-record/reference/python/ja4.py:430-431` reads the first element of a handshake type list, and
   that element is `2`. **The two facts do not compose into one reason**, and this page runs
   the reference never.
 - **The exact per-stream cost of cause 6. This page states about 12, and it builds no

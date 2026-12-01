@@ -1503,7 +1503,7 @@ func TestTheProcessorReadsASecondHTTP2ConnectionOfOneFourTuple(t *testing.T) {
 // `ja4plus/utils/http_utils.py:40` holds the pattern `re.compile(r"\r\n|\n")`, and
 // `ja4plus/fingerprinters/ja4h.py:149-151` returns no value until the header block ends.
 
-// The values `testdata/foxio/python/http-empty-useragent.pcap.json` holds for stream 0.
+// The values `testdata/foxio-record/python/http-empty-useragent.pcap.json` holds for stream 0.
 const (
 	emptyUserAgentJA4H   = "ge10nn010000_b8bcd45ac095_000000000000_000000000000"
 	emptyUserAgentJA4HRO = "ge10nn010000_User-Agent_"
@@ -1761,7 +1761,7 @@ func TestJA4H_DropsAHeaderWithAnEmptyNameFromPartAAndFromPartB(t *testing.T) {
 // The port's register row `The JA4H method code for a method outside the nine the Rust
 // reference names` holds this reading, and the port decided it at its issue #219 on
 // 2026-08-08. The three FoxIO references disagree, so the port follows
-// `python/ja4h.py:9`, which reads `method.lower()[:2]` and names no method. The
+// `testdata/foxio-record/reference/python/ja4h.py:9`, which reads `method.lower()[:2]` and names no method. The
 // maintainer ruled on 2026-08-13 that a row the port's register already holds lands in
 // this repository as a reading. FR-parity-47 and FR-parity-48 of
 // `docs/specs/features/08-python-parity.md` state the rule.
@@ -1856,10 +1856,10 @@ const ja4hPipelinedSecondRequest = "GET /second HTTP/1.1\r\n" +
 // The ruling rests on the four readings below. Each one reads the corpus at the pinned commit
 // that `testdata/foxio.pin` holds.
 //
-//   - The Rust implementation produces one value. `rust/ja4/src/http.rs:22` selects the layer
-//     with `pkt.find_proto("http")`, and `rust/ja4/src/pcap.rs:51` states
+//   - The Rust implementation produces one value. `testdata/foxio-record/reference/rust/ja4/src/http.rs:22` selects the layer
+//     with `pkt.find_proto("http")`, and `testdata/foxio-record/reference/rust/ja4/src/pcap.rs:51` states
 //     `/// Gets the first protocol with the given name.`
-//   - The Python implementation produces one value. `python/ja4.py:405` reads
+//   - The Python implementation produces one value. `testdata/foxio-record/reference/python/ja4.py:405` reads
 //     `l = l[0] if isinstance(l, list) else l`, so it keeps the first layer alone.
 //   - The Zeek package produces two values. `zeek/scripts/fingerprints/ja4h/main.zeek:145` computes the value in
 //     `event http_message_done(c: connection, is_orig: bool, stat: http_message_stat)`, and
@@ -2171,7 +2171,7 @@ func TestJA4H_RawReachesTheReassembledPath(t *testing.T) {
 // three-field shape that 68 of the 89 per-stream vector values carry.
 //
 // The expected value is the `JA4H_ro` value of
-// `testdata/foxio/python/CVE-2018-6794.pcap.json`, reproduced verbatim.
+// `testdata/foxio-record/python/CVE-2018-6794.pcap.json`, reproduced verbatim.
 func TestJA4H_RawOriginalOrderEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie(t *testing.T) {
 	raw := "GET /index.php HTTP/1.1\r\n" +
 		"Host: example.com\r\n" +
@@ -2252,7 +2252,7 @@ func TestJA4H_RawOriginalOrderHoldsTheCookieWireOrder(t *testing.T) {
 func TestJA4H_ThePerStreamVectorSetPublishesNoRawKey(t *testing.T) {
 	// The conformance suite carries a build tag, so this test names the directory itself.
 	// `keylog_test.go` and `tunnel_test.go` skip on an absent corpus the same way.
-	const streamVectorDir = "testdata/foxio/python"
+	const streamVectorDir = "testdata/foxio-record/python"
 
 	if _, statErr := os.Stat(streamVectorDir); statErr != nil {
 		t.Skipf("%s is absent, so run `make corpus` to fetch the FoxIO corpus", streamVectorDir)
@@ -2630,7 +2630,7 @@ const ja4hRetransmittedCapture = "CVE-2018-6794.pcap"
 // ja4hRetransmittedCaptureValue names the frame that carries each request of the capture,
 // and the value the FoxIO vectors publish for it.
 //
-// `testdata/foxio/python/CVE-2018-6794.pcap.json` holds one entry for stream 0 and one for
+// `testdata/foxio-record/python/CVE-2018-6794.pcap.json` holds one entry for stream 0 and one for
 // stream 1. `testdata/foxio/wireshark/CVE-2018-6794.pcap.json` attributes a `ja4.ja4h`
 // value to frame 6 and to frame 16, and to no other frame.
 var ja4hRetransmittedCaptureValue = []struct {

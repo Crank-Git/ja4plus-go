@@ -85,11 +85,11 @@ var foxioTopLevelDirectory = map[string]bool{
 }
 
 // foxioVectorExtension names the extension a file of a moved corpus directory carries.
-// `testdata/foxio/pcap/` holds the captures, `testdata/foxio/python/` holds the per-stream
+// `testdata/foxio/pcap/` holds the captures, `testdata/foxio-record/python/` holds the per-stream
 // vectors, and `testdata/foxio/wireshark/` holds the per-packet vectors.
 //
 // None of the three holds a source file. The shape check reads this set, so it names
-// `testdata/foxio/python/ja4.py` a defect on a checkout that ran no `make corpus`.
+// `testdata/foxio-record/python/ja4.py` a defect on a checkout that ran no `make corpus`.
 var foxioVectorExtension = map[string]bool{
 	"json": true, "pcap": true, "pcapng": true, "txt": true,
 }

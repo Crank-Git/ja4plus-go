@@ -29,8 +29,8 @@ const ja4lPointCRulingIssue = "#528"
 // `16b96d95` the Zeek line is `zeek/scripts/fingerprints/ja4l/main.zeek:253`.
 var ja4lPointCRulingCitations = []string{
 	"wireshark/source/packet-ja4.c:1426-1430",
-	"python/common.py:109-112",
-	"rust/ja4/src/time/udp.rs:181-184",
+	"testdata/foxio-record/reference/python/common.py:109-112",
+	"testdata/foxio-record/reference/rust/ja4/src/time/udp.rs:181-184",
 	"zeek/ja4l/main.zeek:254",
 }
 
