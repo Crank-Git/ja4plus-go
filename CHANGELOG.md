@@ -13,8 +13,7 @@ never states the count that the issue first wrote, so the enumeration is a state
 present and never a history. Issue #42 put 254
 entries into `testdata/deviations.json`, and the register held no entry before that. Issue #196
 put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issue #285 put
-21 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
-#441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
+21 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
 issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
 more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 68 more, and issue #888 put 16 more.
@@ -122,13 +121,13 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1950 matches, 0
-deviations, 750 accepted deviations and 776 register keys. The run also reports 192 unaccepted
+reports 2058 matches, 72
+deviations, 642 accepted deviations and 668 register keys. The run also reports 228 unaccepted
 uncovered values and 26 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 750 and
-26 add up to the 776 register keys. A count that an entry below states therefore differs from
+An accepted deviation and an accepted uncovered value each name one register entry, so 642 and
+26 add up to the 668 register keys. A count that an entry below states therefore differs from
 a fresh run.
-**The register now holds every deviation the run reports, so the run exits 0.**
+**The register held every deviation the run reported at that time, so the run exited 0.** Issue #895 then read the UDP datagram, and the 72 per-stream comparisons of the SSDP streams stay unregistered until the maintainer rules on them, so the run exits 2 today.
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
 status unblocks the `v1.0.0` tag.
 The last 2 rows are two per-stream `JA4L-S` comparisons, and the maintainer declined each one
@@ -931,6 +930,12 @@ that the interface declares.
   QUIC capture of the corpus that carries a client hello. Issue #42 holds the measurement.
 
 ### Changed
+
+- **JA4H reads an HTTP request over UDP on port 1900.** The maintainer ruled on 2026-12-01
+  UTC, in #895, that JA4H follows the Wireshark dissector, which reads an SSDP request over
+  UDP. Ruling #441 is reversed, and the 108 entries under it leave the register. An SSDP
+  `M-SEARCH` request now produces a JA4H value with method code `ms`. A datagram on another
+  port produces no value. The port half is `Crank-Git/ja4plus#824`.
 
 - **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
   record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the

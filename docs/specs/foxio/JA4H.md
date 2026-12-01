@@ -71,6 +71,16 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
     `zeek/scripts/fingerprints/ja4h/main.zeek:130` writes nothing, and `python/ja4h.py:10` writes the first two
     characters.
 
+- **R4a** — **Transport.** The dissector fingerprints each `http.request.method` field
+  that its HTTP reader produces, and it names no transport. Wireshark routes a UDP datagram
+  to that reader when either port is 1900:
+  `dissector_add_uint_with_preference("udp.port", UDP_PORT_SSDP, ssdp_handle)`. So an SSDP
+  `M-SEARCH` request over UDP produces a value, and `wireshark/source/packet-ja4.c:1127`
+  gives `M-SEARCH` the code `ms`. The maintainer ruled on 2026-12-01 UTC, in #895, that the
+  library follows the dissector, and ruling #441 is reversed. The library reads the one
+  datagram, and it keeps no stream state. The library applies the table entry for `M-SEARCH`
+  alone, and R4 still holds the split for every other method.
+
 - **R5** — Part a carries a 2-character HTTP version. The image states `HTTP Version, 2.0
   = “20”, 1.1 = “11”`. `python/ja4h.py:32` corroborates, and `zeek/scripts/fingerprints/ja4h/main.zeek:134`
   corroborates.
