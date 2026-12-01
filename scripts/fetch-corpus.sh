@@ -226,9 +226,11 @@ fetch_corpus() (
 
 	echo "fetch-corpus: the corpus is at $commit."
 
+	# The wireshark directory also holds a capture that has no vector, so the count of vectors
+	# reads the JSON files alone.
 	echo "fetch-corpus: $(find "$corpus_dir/pcap" -type f 2>/dev/null | wc -l | tr -d ' ') captures, \
-$(find "$corpus_dir/python" -type f 2>/dev/null | wc -l | tr -d ' ') per-stream vectors, \
-$(find "$corpus_dir/wireshark" -type f 2>/dev/null | wc -l | tr -d ' ') per-packet vectors, \
+$(find "$corpus_dir/python" -type f -name '*.json' 2>/dev/null | wc -l | tr -d ' ') per-stream vectors, \
+$(find "$corpus_dir/wireshark" -type f -name '*.json' 2>/dev/null | wc -l | tr -d ' ') per-packet vectors, \
 $(find "$corpus_dir/reference" -type f | wc -l | tr -d ' ') reference files."
 )
 

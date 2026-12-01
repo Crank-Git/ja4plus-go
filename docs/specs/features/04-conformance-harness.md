@@ -15,8 +15,10 @@ expected-output file, `testdata/http1-with-cookies.expected.json`. It held the v
 two methods on one capture. #35 removed the file, and the `Data touched` table records
 the removal.
 
-FoxIO publishes a corpus. It holds 38 captures, 37 per-stream vectors under
-`python/test/testdata/` (fetched into `testdata/foxio-record/python/` since #874), and 37 per-packet vectors under `wireshark/test/testdata/`. The
+FoxIO publishes a corpus. It holds the captures, the per-stream vectors under
+`python/test/testdata/` (fetched into `testdata/foxio-record/python/` since #874), and the
+per-packet vectors under `wireshark/test/testdata/`. `TestTheSuiteReadsEveryCaptureOfTheCorpus`
+states the count of each one, and this page states none. The
 two vector sets cover different methods, so the harness needs both.
 
 This feature set fetches the corpus and tests every method against it. It produces the

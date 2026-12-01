@@ -103,14 +103,10 @@ and it calls `parser.TruncatedHash` for part c and for part d. **So one request 
 
 ## Where the register records a difference
 
-`testdata/deviations.json` holds 36 entries under `JA4H.1`, 104 under `JA4H_r.1` and 110
-under `JA4H_ro.1`, measured on this branch. Two rulings cover them.
-
-| Key | Ruling `#441` | Ruling `#285` |
-|---|---|---|
-| `JA4H.1` | 36 | 0 |
-| `JA4H_r.1` | 36 | 68 |
-| `JA4H_ro.1` | 36 | 74 |
+`testdata/deviations.json` holds the entries under `JA4H.1`, `JA4H_r.1` and `JA4H_ro.1`.
+Count them with the ruling field of that file, because this page states no count. Three
+rulings cover them. Ruling `#441` covers all three keys, ruling `#285` covers the raw
+keys, and ruling `#887` covers the raw keys of the requests that carry no cookie.
 
 **Ruling `#441` records a capability decline.**
 
@@ -119,3 +115,8 @@ under `JA4H_ro.1`, measured on this branch. Two rulings cover them.
 **Ruling `#285` records a disagreement between the two FoxIO vector sets.**
 
 > The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set.
+
+**Ruling `#887` records a provisional difference.** The dissector and the Zeek package write
+two underscores at the end of a raw value with an empty cookie part, and this library writes
+one. The maintainer ruled on 2026-12-01 UTC that each entry stays provisional until #887
+lands, and then it leaves the register.
