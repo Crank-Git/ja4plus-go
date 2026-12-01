@@ -117,13 +117,14 @@ the dissector does. The frozen record of the Python value stays a recorded diffe
 maintainer ruled on 2026-12-01 UTC in #896 that point C lands on the first bare ACK and never
 moves, as the Wireshark dissector does. A later packet writes no second JA4L-C value.
 
-## Two rulings that the maintainer made on 2026-08-14
+## Two rulings that the maintainer made on 2026-08-14, and one that #927 superseded
 
-**A coalesced QUIC datagram does not fill point C.** The library reads the first QUIC
-packet of a datagram alone. The Wireshark dissector reads every QUIC packet of a datagram,
-and the reference Python and the reference Rust each read the first packet alone. **The
-ruling keeps the reading that the FoxIO Python states.** Issue #449 is the reversal path,
-and the port half is `Crank-Git/ja4plus#613`.
+**A coalesced QUIC datagram fills a point for each packet.** Ruling #449 of 2026-08-15 read
+the first QUIC packet of a datagram alone. **Issue #927 superseded it for this case on
+2026-12-01 UTC**, under the order of authority of #874. The Wireshark dissector runs its QUIC
+branch for each packet of a frame, and Zeek raises one QUIC event for each packet, so the
+library reads every packet. The Handshake packet behind an Initial packet fills its point.
+Issue #927 is the reversal path, and the port half is `Crank-Git/ja4plus#826`.
 
 **The SYN selection rule of ruling #126 reaches JA4L.** A SYN packet with a clear ACK bit
 is the packet that fills point A, for JA4L as well as for JA4T.
@@ -140,7 +141,7 @@ holds the entries, and this page states no count of them.
 | Key | Rulings |
 |---|---|
 | `JA4L-C` | `#197`, `#361`, `#873`, `#888`, `#896` |
-| `JA4L.1` | `#229`, `#449`, `#528` |
+| `JA4L.1` | `#229`, `#528`, `#927` |
 
 **Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4L reads the time-to-live of the
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
