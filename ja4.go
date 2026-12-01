@@ -134,7 +134,22 @@ func (f *JA4Fingerprinter) ProcessPacket(packet gopacket.Packet) ([]FingerprintR
 			return nil, foreignUDPLayerError(packet)
 		}
 
+		// A DTLS ClientHello arrives whole in one datagram, so it needs no table. #897 holds
+		// the ruling that JA4 reads it. A QUIC datagram never starts with a DTLS record,
+		// because a QUIC long header sets its top bit and a DTLS record type does not.
 		if len(udp.Payload) > 0 {
+			var err error
+
+			ch, err = parser.ParseDTLSClientHello(udp.Payload)
+			if err != nil {
+				return nil, err
+			}
+
+			srcPort = uint16(udp.SrcPort)
+			dstPort = uint16(udp.DstPort)
+		}
+
+		if ch == nil && len(udp.Payload) > 0 {
 			// DecryptQUICInitialCrypto returns the fragments it read beside a truncation
 			// error. The fingerprinter keeps them, because a whole client hello can sit
 			// in front of the truncated frame.
@@ -361,6 +376,10 @@ func ja4PartA(ch *parser.ClientHello) string {
 	version := ch.Version
 	sv := parser.FilterGreaseValues(ch.SupportedVersions)
 	if len(sv) > 0 {
+		// `technical_details/JA4.md:58` states that the version is the highest value in the
+		// extension, so the hello version plays no part. That is a reading of rank 1 text, and
+		// the ruling of #903 covers only a hello without the extension. The dissector and Zeek
+		// compare the values as numbers, and so does this loop.
 		maxV := sv[0]
 		for _, v := range sv[1:] {
 			if v > maxV {

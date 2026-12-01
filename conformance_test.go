@@ -1107,9 +1107,11 @@ const conformanceMovingPointFingerprinter = "JA4LFingerprinter"
 // conformanceLastEmissionMethods names every per-stream method whose bare vector key
 // compares the last value the library reports.
 //
-// The maintainer ruled on 2026-08-12 in issue #196 that the harness compares the last JA4L
-// emission of one stream. `docs/specs/foxio/JA4L.md` R33 names the measurement point that
-// moves, and `ja4l_test.go` holds the rule that point B never moves.
+// The harness compares the last JA4L emission of one stream, because the reference
+// publishes the final state of its cache. The maintainer reversed ruling #196 on 2026-12-01
+// UTC in #896, so a TCP connection never moves point C. Point C of a QUIC connection moves
+// with every server Handshake packet, and `ja4l_test.go` holds the rule that point B never
+// moves. `docs/specs/foxio/JA4L.md` R33 records the Python rule that moved point C.
 //
 // The collapse reads one connection, and never one stream number. FoxIO writes one
 // per-stream entry for one connection, and two entries of one capture can carry one stream
@@ -1596,8 +1598,9 @@ func conformanceStreamValuesOfResult(result FingerprintResult) []conformanceMeth
 // batch program that publishes the final state of its cache, and this library is a streaming
 // interface that reports a value for each packet. A moved measurement point therefore
 // reports twice, and the last report holds the value that the reference publishes.
-// `docs/specs/foxio/JA4L.md` R33 names the measurement point that moves, and the maintainer
-// ruled on 2026-08-12 in issue #196.
+// Point C of a QUIC connection moves, so the last report holds the value that the reference
+// publishes. `docs/specs/foxio/JA4L.md` R33 records the Python rule that moved point C of a
+// TCP connection until #896.
 //
 // Every other method gains an occurrence number for the second value and for each value
 // after it. Such a method emits once per protocol, or once per request, so the second value
@@ -3971,8 +3974,8 @@ func TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector(t *testing.T) {
 // The maintainer ruled on 2026-11-30 UTC, in #871, to follow the FoxIO text at
 // `technical_details/JA4.md:95-101`. `Crank-Git/ja4plus#811` holds the port half and the table
 // of the eleven inputs. The capture holds 17 TLS ServerHello messages and one DTLS 1.2
-// ServerHello on UDP port 4433. The library reads no DTLS, so it writes no JA4S for the
-// last one, and #871 records that gap as out of scope.
+// ServerHello on UDP port 4433. #897 made the library read DTLS, so the last value is the
+// DTLS one, and `test_ja4s_alpn_encoding` of FoxIO expects it.
 func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) {
 	conformanceSkipWithoutCorpus(t)
 
@@ -3986,6 +3989,9 @@ func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) 
 		want = append(want, "t1201"+code+"_002f_0b08e3dcc50f")
 		wantRaw = append(wantRaw, "t1201"+code+"_002f_0010")
 	}
+
+	want = append(want, "dd201ad_002f_0b08e3dcc50f")
+	wantRaw = append(wantRaw, "dd201ad_002f_0010")
 
 	packets := loadPCAP(t, filepath.Join(conformanceCorpusDir, "wireshark", "ja4s-alpn.pcap"))
 	processor := NewProcessor()
@@ -4008,5 +4014,40 @@ func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) 
 
 	if !slices.Equal(gotRaw, wantRaw) {
 		t.Errorf("JA4S_r values = %q, want %q", gotRaw, wantRaw)
+	}
+}
+
+// TestTheDTLSCaptureWritesTheProtocolCharacterD is the test that holds the ruling of #897.
+//
+// FoxIO marks `dtls-udp.notest.cap` `notest`, and the per-stream vectors hold no value for
+// it, so no register entry reaches it. The Zeek baseline of `tests.ja4-dtls`
+// at `zeek/testing/Baseline/tests.ja4-dtls/output` holds `td1i440200_49bcda3e7ebf_18d1e47e0978`
+// and `td10300_0035_cef8820c8f19`. Only the first character differs. The test fails when
+// the ruling is reversed. `Crank-Git/ja4plus#828` holds the port half.
+func TestTheDTLSCaptureWritesTheProtocolCharacterD(t *testing.T) {
+	conformanceSkipWithoutCorpus(t)
+
+	packets := loadPCAP(t, filepath.Join(conformanceCaptureDir, "dtls-udp.notest.cap"))
+	ja4 := NewJA4()
+	ja4s := NewJA4S()
+
+	var gotJA4, gotJA4S []string
+
+	for _, packet := range packets {
+		if results, _ := ja4.ProcessPacket(packet); len(results) > 0 {
+			gotJA4 = append(gotJA4, results[0].Fingerprint)
+		}
+
+		if results, _ := ja4s.ProcessPacket(packet); len(results) > 0 {
+			gotJA4S = append(gotJA4S, results[0].Fingerprint)
+		}
+	}
+
+	if want := []string{"dd1i440200_49bcda3e7ebf_18d1e47e0978"}; !slices.Equal(gotJA4, want) {
+		t.Errorf("JA4 values = %q, want %q", gotJA4, want)
+	}
+
+	if want := []string{"dd10300_0035_cef8820c8f19"}; !slices.Equal(gotJA4S, want) {
+		t.Errorf("JA4S values = %q, want %q", gotJA4S, want)
 	}
 }

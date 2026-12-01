@@ -105,6 +105,19 @@ This project declines `ja4l_delta` and `ja4ls_delta` as a reference value for an
 FoxIO defines no method that emits either field. `zeek/scripts/fingerprints/ja4l/main.zeek:270` and
 `zeek/scripts/fingerprints/ja4l/main.zeek:275` write them with the format `%.1f`.
 
+### The Zeek DTLS protocol character
+
+**This project declines the Zeek protocol character `t` for a DTLS handshake.** The
+maintainer ruled on 2026-12-01 UTC, in #897, that part a opens with `d`.
+`technical_details/JA4.md:54` states `if DTLS it is "d"`, and
+`wireshark/source/packet-ja4.c:754` sets it. The baseline
+`zeek/testing/Baseline/tests.ja4-dtls/output` holds `td1i440200_49bcda3e7ebf_18d1e47e0978`
+and `td10300_0035_cef8820c8f19`. This library writes `dd1i440200_49bcda3e7ebf_18d1e47e0978`
+and `dd10300_0035_cef8820c8f19` for the same capture. **Only the first character differs.**
+FoxIO marks `dtls-udp.notest.cap` `notest`, so no vector holds a value for it and the
+register holds no entry. `TestTheDTLSCaptureWritesTheProtocolCharacterD` holds the ruling.
+Issue #897 is the reversal path, and `Crank-Git/ja4plus#828` holds the port half.
+
 ### The Zeek JA4TS delay
 
 **This project declines the Zeek JA4TS delay.** Zeek truncates each delay to a whole

@@ -80,7 +80,10 @@ ends.
 
 **The method code of an unusual method.** R3 and R4 record four different answers. The
 Wireshark dissector holds a table of 43 methods, the Zeek package holds a table of nine,
-and the reference Python lowercases the first two characters of any method.
+and the reference Python lowercases the first two characters of any method. **The
+maintainer ruled on 2026-12-01 UTC, in #906, that the library follows the table of the
+dissector.** `PROPFIND` writes `pf`, `MKCOL` writes `ml`, and a method that the table does
+not hold writes `00`. The match ignores case. Issue #906 is the reversal path.
 
 **The non-alphabetic Accept-Language character.** R17 records two answers.
 
@@ -104,19 +107,35 @@ and it calls `parser.TruncatedHash` for part c and for part d. **So one request 
 ## Where the register records a difference
 
 `testdata/deviations.json` holds the entries under `JA4H.1`, `JA4H_r.1` and `JA4H_ro.1`.
-Count them with the ruling field of that file, because this page states no count. Three
-rulings cover them. Ruling `#441` covers all three keys, ruling `#285` covers the raw
-keys, and ruling `#887` covers the raw keys of the requests that carry no cookie.
+Count them with the ruling field of that file, because this page states no count. Two
+rulings cover them. Ruling `#887` covers the `JA4H_ro` keys and the `JA4H_ro.1` and
+`JA4H_ro.2` keys of the per-stream set. Ruling `#895` covers the `JA4H` and `JA4H_ro` keys of
+the SSDP streams, with the numbered keys `.2`, `.3` and `.4`. Ruling `#285` holds no entry
+today.
 
-**Ruling `#441` records a capability decline.**
+**The library reads an HTTP request over UDP on port 1900.** The maintainer ruled on
+2026-12-01 UTC that JA4H follows the Wireshark dissector, and #895 built it. The dissector
+routes a datagram to its HTTP reader when either UDP port is 1900, the SSDP port, so an SSDP
+`M-SEARCH` request produces a value. The library reads one datagram and keeps no stream
+state. A datagram on another port produces no value. The method code of `M-SEARCH` is `ms`,
+as `packet-ja4.c` holds it. Ruling `#441` is reversed, and issue #895 is the reversal path.
+The port half is `Crank-Git/ja4plus#824`.
 
-> #467 records ruling #441, and the library reads TCP alone as testdata/foxio-record/reference/python/ja4.py:505 does, so this SSDP request over UDP produces no value.
-
-**Ruling `#285` records a disagreement between the two FoxIO vector sets.**
+**Ruling `#285` recorded a disagreement between the two FoxIO vector sets, and it holds no entry today.**
 
 > The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set.
 
-**Ruling `#887` records a provisional difference.** The dissector and the Zeek package write
-two underscores at the end of a raw value with an empty cookie part, and this library writes
-one. The maintainer ruled on 2026-12-01 UTC that each entry stays provisional until #887
-lands, and then it leaves the register.
+**Ruling `#887` records an accepted difference from the frozen record.** The dissector and the
+Zeek package write two underscores at the end of a raw value with an empty cookie part, and
+this library writes the same two. The frozen per-stream record of `16b96d95` holds one
+underscore, so each of those per-stream comparisons stays in the register. The maintainer
+ruled on 2026-12-01 UTC that the frozen record ranks below the dissector and the Zeek
+package. Ruling `#887` supersedes ruling `#285` for the raw forms. It also covers the
+trailing comma of the cookie lists in the `JA4H_ro.1` keys: the dissector and the Zeek
+package write no trailing comma, and the frozen record writes one.
+
+**The method code follows the table of the dissector.** The maintainer ruled on 2026-12-01
+UTC, in #906, that a method of the 43-method table writes its code and any other method
+writes `00`. So `PROPFIND` writes `pf` and `MKCOL` writes `ml`. The match folds the case of
+ASCII letters alone, as `g_ascii_strcasecmp` does. The port's issue `Crank-Git/ja4plus#830`
+holds the other half.

@@ -83,7 +83,11 @@ type JA4XFingerprinter struct {
 	// every byte the stream offered, which includes a duplicate and a byte the byte bound
 	// refused.
 	streamBytes map[string]int
-	lastCleanup time.Time
+	// quicConnections holds the QUIC connections whose client Initial packet the reader saw.
+	// Its key is the client direction, srcIP:srcPort-dstIP:dstPort. `ja4x_quic.go` bounds it
+	// at ja4xMaxStreams, and CleanupConnection and Reset remove its entries.
+	quicConnections map[string]*ja4xQUICConnection
+	lastCleanup     time.Time
 	// keyLog holds the TLS secrets that the caller supplied, and nil when the caller
 	// supplied none. `WithKeyLog` writes it, and the constructor leaves it nil.
 	//
@@ -96,11 +100,12 @@ type JA4XFingerprinter struct {
 // NewJA4X creates a new JA4XFingerprinter.
 func NewJA4X() *JA4XFingerprinter {
 	return &JA4XFingerprinter{
-		reassembler:    parser.NewTCPStreamReassembler(ja4xMaxStreams, ja4xMaxStreamBytes),
-		processedCerts: make(map[string]struct{}),
-		certsByStream:  make(map[string]map[string]struct{}),
-		streamBytes:    make(map[string]int),
-		lastCleanup:    time.Now(),
+		reassembler:     parser.NewTCPStreamReassembler(ja4xMaxStreams, ja4xMaxStreamBytes),
+		processedCerts:  make(map[string]struct{}),
+		certsByStream:   make(map[string]map[string]struct{}),
+		streamBytes:     make(map[string]int),
+		quicConnections: make(map[string]*ja4xQUICConnection),
+		lastCleanup:     time.Now(),
 	}
 }
 
@@ -135,6 +140,10 @@ func (f *JA4XFingerprinter) ensure() {
 		f.streamBytes = make(map[string]int)
 	}
 
+	if f.quicConnections == nil {
+		f.quicConnections = make(map[string]*ja4xQUICConnection)
+	}
+
 	if f.lastCleanup.IsZero() {
 		f.lastCleanup = time.Now()
 	}
@@ -146,6 +155,11 @@ func (f *JA4XFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 
 	payload := parser.GetTCPPayload(packet)
 	if payload == nil {
+		// A packet without a TCP payload may carry a QUIC datagram.
+		if results := f.processQUIC(packet); len(results) > 0 {
+			return results, nil
+		}
+
 		return nil, nil
 	}
 
@@ -203,6 +217,7 @@ func (f *JA4XFingerprinter) Reset() {
 	f.processedCerts = make(map[string]struct{})
 	f.certsByStream = make(map[string]map[string]struct{})
 	f.streamBytes = make(map[string]int)
+	f.quicConnections = make(map[string]*ja4xQUICConnection)
 	f.lastCleanup = time.Now()
 }
 
@@ -218,6 +233,8 @@ func (f *JA4XFingerprinter) CleanupConnection(srcIP string, srcPort uint16, dstI
 	f.reassembler.RemoveStream(rev)
 	delete(f.streamBytes, fwd)
 	delete(f.streamBytes, rev)
+	delete(f.quicConnections, fwd)
+	delete(f.quicConnections, rev)
 
 	// certsByStream is the reverse lookup that processedCerts needs. The key of
 	// processedCerts names one certificate of one stream, so a caller who names a
@@ -479,8 +496,16 @@ func ja4xCertificatesInTLS13Handshake(handshake []byte) [][]byte {
 			break
 		}
 
-		if handshake[offset] == tlsHandshakeCertificate {
+		switch handshake[offset] {
+		case tlsHandshakeCertificate:
 			certs = append(certs, ja4xCertificatesInTLS13Message(handshake[offset+4:offset+4+messageLength])...)
+		case parser.TLSHandshakeCompressedCertificate:
+			// The dissector reads type 25 beside type 11, and RFC 8879 section 4 states that
+			// the decompressed bytes are the body of the Certificate message. A message that
+			// fails to decompress yields no certificate, as the dissector yields none.
+			if body, err := parser.DecompressCertificate(handshake[offset+4 : offset+4+messageLength]); err == nil {
+				certs = append(certs, ja4xCertificatesInTLS13Message(body)...)
+			}
 		}
 
 		offset += 4 + messageLength

@@ -23,6 +23,7 @@ hold each rule.
 |---|---|
 | a | The one-way latency, in microseconds, between the server SYN-ACK and the client SYN. |
 | b | The observed time-to-live of the server SYN-ACK. |
+| c | The one-way latency, in microseconds, between the first client payload packet and the next server payload packet. |
 
 **On a QUIC connection part a measures the first server handshake packet against the first
 client packet.** The [JA4L](ja4l.md) page names the four measurement points.
@@ -45,8 +46,12 @@ label.
 value, and a connection whose server measurement point never fills produces no value at
 all.
 
-**The value writes two parts on a TCP connection, and three on a QUIC connection.** The
-third part holds the protocol marker `quic`.
+**The value writes three parts on a TCP connection, whether or not the connection carries TLS, and three on a QUIC connection.** The
+maintainer ruled on 2026-12-01 UTC in #888 that this library follows the Wireshark dissector.
+**The value lands on the second client packet that carries a payload**, and it never lands on
+the SYN-ACK frame. A server packet at frame E that carries an HTTP request writes the value
+on its own frame, and the third part is the literal `tcp`. The third part of a QUIC value holds the protocol
+marker `quic`. R38 of `docs/specs/foxio/JA4L.md` states the rule.
 
 ## Four requirements that carry a provisional amendment
 
@@ -72,19 +77,20 @@ holds the entries, and this page states no count of them.
 
 | Key | Rulings |
 |---|---|
-| `JA4L-S` | `#197`, `#249`, `#361`, `#675`, `#686`, `#873` |
-| `JA4LS.1` | `#126`, `#127`, `#196`, `#449`, `#888` |
+| `JA4L-S` | `#197`, `#249`, `#361`, `#675`, `#686`, `#873`, `#888` |
+| `JA4LS.1` | `#449` |
 
 **Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4LS reads the time-to-live of the
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
 #873 is the reversal path.
 
-**Ruling `#888` is provisional, and the maintainer ruled it on 2026-12-01 UTC.** The
-dissector writes a third field on one frame of a connection, and this library writes the
-two-field value on the frames before it. Each entry leaves the register when #888 lands.
+**Ruling `#888` is the maintainer's, of 2026-12-01 UTC.** The library
+writes the value of the dissector, and the frozen per-stream record holds a different value
+for each entry. Each entry names the frozen record. Issue #888 is the reversal path.
 
-**Ruling `#126` reached this table on 2026-08-14.** The maintainer ruled that the SYN
-selection rule of that ruling covers JA4L and JA4LS, and not JA4T alone.
+**Ruling `#126` and ruling `#127` left this table on 2026-12-01 UTC.** The library writes no
+value on a SYN-ACK frame and it writes the third part, so each comparison matches the
+per-packet vector.
 
 **One open issue holds the per-packet values that no register entry covers.** Issue #376
 records the reading, and `docs/audit/per-packet-ja4l-absence.md` holds the measurement.

@@ -139,6 +139,8 @@ on the day #661 landed it.
 1.3 record decryptor and #529 built the HPACK decoder, so `JA4XFingerprinter` and
 `JA4HFingerprinter` each read the key log today. **#164 closed without code on 2026-08-16
 UTC**, so no fingerprinter reads an HTTP/3 request.
+**#889 added the RFC 8879 decoder on 2026-12-01 UTC**, so `JA4XFingerprinter` also reads a
+compressed certificate on TCP and in the Handshake packets of a QUIC connection.
 
 **One gap stays open, and this requirement does not close it.** `NewJA4SSH(packetCount int)`
 in `ja4ssh.go` accepts a window size, and `NewProcessor` calls `NewJA4SSH(0)`. So a caller

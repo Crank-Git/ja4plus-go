@@ -19,8 +19,8 @@ import (
 // pins the first packet, so no FoxIO text settles the split.
 //
 // The per-packet vector set carries the Wireshark reading, so each comparison below reads
-// the first server handshake packet and the library reads the last one. Issue #528 is the
-// reversal path.
+// the first server handshake packet and the library reads the last one. #918 confirmed
+// ruling #528 on 2026-12-01 UTC, and a reversal acts on both.
 
 // ja4lPointCRulingIssue names the issue that holds the ruling of 2026-08-14.
 const ja4lPointCRulingIssue = "#528"
@@ -45,10 +45,14 @@ type ja4lPointCDecline struct {
 // ja4lPointCDeclines names each per-packet comparison that the point C reading alone
 // holds. A candidate that pins point C to the first server handshake packet closes these
 // three comparisons and no other one, measured with `make conformance` on 2026-08-14.
+// `tls3.pcapng/153/JA4L.1` joined them on 2026-12-01 UTC, because #927 reads the Handshake
+// packet that frame 149 coalesces behind its Initial packet, and the library then reads the
+// last server Handshake packet where the dissector reads the first.
 var ja4lPointCDeclines = map[string]ja4lPointCDecline{
 	"tls3.pcapng/147/JA4L.1": {ours: "59_128_quic", theirs: "90_128_quic"},
 	"tls3.pcapng/167/JA4L.1": {ours: "59_128_quic", theirs: "81_128_quic"},
 	"tls3.pcapng/312/JA4L.1": {ours: "45_128_quic", theirs: "83_128_quic"},
+	"tls3.pcapng/153/JA4L.1": {ours: "40_128_quic", theirs: "101_128_quic"},
 }
 
 func TestTheRegisterDeclinesEachFirstPacketPointCValueUnderRuling528(t *testing.T) {
@@ -91,7 +95,10 @@ func TestTheRegisterDeclinesEachFirstPacketPointCValueUnderRuling528(t *testing.
 
 		// The reason names the line that pins point C to the first packet, because that line
 		// is the whole difference the entry accepts.
-		if !strings.Contains(entry.Reason, ja4lPointCRulingCitations[0]) {
+		// An entry of 2026-12-01 UTC reads the guard at the main pin, where the dissector holds it
+		// at line 1455 of the same file.
+		if !strings.Contains(entry.Reason, ja4lPointCRulingCitations[0]) &&
+			!strings.Contains(entry.Reason, "testdata/foxio/reference/wireshark/source/packet-ja4.c:1455") {
 			t.Errorf("entry %q states the reason %q, and it cites %q nowhere",
 				key, entry.Reason, ja4lPointCRulingCitations[0])
 		}

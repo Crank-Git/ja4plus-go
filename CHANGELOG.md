@@ -10,20 +10,17 @@ this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Every measurement in this section names the base of the run that produced it. **The
 enumeration below states the count that the register holds today under each ruling.** It
 never states the count that the issue first wrote, so the enumeration is a statement of the
-present and never a history. Issue #42 put 254
-entries into `testdata/deviations.json`, and the register held no entry before that. Issue #196
-put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issue #285 put
-159 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
-#441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
-issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
-issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, and issue #888 put 16 more.
+present and never a history. Issue #42 put 256
+entries into `testdata/deviations.json`, and the register held no entry before that. Issue #197
+put 13 more entries into it, issue #223 put 4 more, issue #361 put 2 more, issue #375 put 12 more, issue #387 put 10 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
+issue #503 put 1 more, issue #528 put 4 more, issue #229 put 1 more,
+issue #249 put 1 more, issue #650 put 12 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 89 more, issue #888 put 54 more, issue #896 put 44 more, issue #890 put 56 more, issue #895 put 72 more, and issue #927 put 4 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
 TCP segments. **Issue #795 removed those 4 entries on 2026-10-01 UTC**, because the library
 now reassembles the ClientHello, and each of the 4 comparisons matches the FoxIO value. 4 more
-carry ruling #127 and 1 more carries ruling #196,
+carried ruling #127 and 1 more carried ruling #196, which #896 removed,
 because the maintainer ruled that each one matches an entry of `badcurveball.pcap`. **The 9
 entries moved no fingerprint value of an earlier capture**, because the vectors of the 38
 earlier captures are byte-identical at the two commits.
@@ -37,10 +34,11 @@ because the run reports 1754 matches before the change and 1754 after it.
 **Issue #492 then built the capability that its own ruling declined**, and it removed 9 of
 its 11 entries on 2026-08-15 UTC. The library now decrypts a protected TLS 1.3 handshake
 record on TCP where the key log holds the secret, so the 9 comparisons of
-`http2-with-cookies.pcapng` each match the FoxIO value. **The 2 entries that stay hold the
+`http2-with-cookies.pcapng` each match the FoxIO value. **The 2 entries that stayed held the
 comparisons of `chrome-cloudflare-quic-with-secrets.pcapng`**, whose QUIC handshake carries
 the compressed certificate of RFC 8879. Issue #492 declined that decoder, and the body of
-that issue permits the split. **The removal moved 9 fingerprint values on 1 capture**,
+that issue permits the split. **Issue #889 then removed those 2 on 2026-12-01 UTC**, and the
+register holds no entry under ruling #492 today. **The removal moved 9 fingerprint values on 1 capture**,
 because the run reports 1754 matches before the change and 1763 after it.
 **Issue #529 then built the capability that ruling #529 declined**, and the register now
 holds no entry under that ruling. The library decrypts the client application records of a
@@ -55,11 +53,13 @@ ruling #164 today. **Issue #164 closed without code on 2026-08-16 UTC**, because
 target: the register carries no entry under its ruling, and the 5 entries that named it
 described an HTTP/2 request on TCP. **So no open issue holds an HTTP/3 half of this gap.**
 **The removal moved 63 fingerprint values on 2 captures**, because the run reports 1763
-matches before the change and 1826 after it. **The change also wrote 17 entries of the
-ruling #285 count**, because 17 of the new values reach the reference split that the
-maintainer ruled on 2026-08-12. 15 of the 17 hold the trailing comma that the Wireshark
-dissector writes on the unsorted cookie value list, and 2 hold the two trailing underscores
-that it writes for a request without a cookie.
+matches before the change and 1826 after it. **The change also wrote 17 entries under
+ruling #285**, because 17 of the new values reached the reference split that the
+maintainer ruled on 2026-08-12. 15 of the 17 held the trailing comma that the frozen record
+writes on the unsorted cookie value list, and 2 held the one trailing underscore that it
+writes for a request without a cookie. **Ruling #285 holds no entry today.** Issue #887
+moved the entries of the raw forms under its own ruling on 2026-12-01 UTC, because the
+dissector and the Zeek package at `aaf2113` rank above the frozen record.
 Issue #682 wrote 149 of the 150 entries of the ruling #127 count on 2026-08-15 UTC, and
 issue #652 wrote the 150th. **That 150 counts register entries.** The maintainer kept
 ruling #127 on that day.
@@ -83,12 +83,21 @@ reference publishes none for the same six. **The same ruling kept the source ran
 `.claude/rules/rulings.md` unchanged**, so this library keeps its own record-length bound and
 declines the bound that `Crank-Git/ja4plus#151` gave the port.
 `docs/audit/ja4s-segment-span-measurement.md` holds the measurement that both halves rest on.
-Issue #683 wrote 4 of the 254 entries of the ruling #42 count on 2026-08-15 UTC. The
+Issue #683 wrote 4 of the 256 entries of the ruling #42 count on 2026-08-15 UTC. The
 maintainer confirmed ruling #42 on that day for the four per-stream JA4 comparisons of
 `chrome-cloudflare-quic-with-secrets.pcapng/0:50280`, at comment 5300957840 of #441. The
 FoxIO Python vector for that stream holds `JA4L-S` and `JA4L-C` alone, so it publishes no
 JA4 value to compare against. **The four entries carry ruling #42 and never a new number**,
 because ruling #42 already declines this cause for 250 other comparisons.
+Issue #889 wrote 2 of the 256 entries of the ruling #42 count on 2026-12-01 UTC, and it
+removed the 10 entries of ruling #492 that remained. The library now decodes the RFC 8879
+compressed certificate, so the per-packet and per-stream JA4X comparisons of
+`chrome-cloudflare-quic-with-secrets.pcapng` on the TCP connection and on frame 51 each match
+the FoxIO value. The 2 new entries are the per-stream JA4X values of the QUIC stream
+`0:50280`, which the FoxIO Python vector omits for the reason that ruling #42 states. **The
+change moved 10 fingerprint values to a match**, because the run at base `b838e5e` reports 1862 matches
+before it and 1872 after it. Issue #887 measured against the same base, so the two
+measurements do not stack.
 Issue #652 wrote 1 of the 150 entries of the ruling #127 count on 2026-08-15. The maintainer kept
 ruling #127 on that day, so the library writes two parts on a TCP connection. It therefore
 produces no value on frame 128 of `browsers-x509.pcapng`.
@@ -98,6 +107,13 @@ the difference.
 Issue #543 wrote the 6 entries of the ruling #126 count. The maintainer ruled on 2026-08-14
 that the SYN bit test of ruling #126 reaches JA4L, and `docs/specs/foxio/JA4L.md` R36 holds
 that ruling.
+**Ruling #888 of 2026-12-01 UTC then closed every entry of rulings #127 and #126, and it
+closed 6 entries of ruling #361.** The library writes each JA4L and JA4LS value on the frame
+that the dissector writes it, with the third part, so 154 entries of ruling #127, 4 entries of
+ruling #126, 6 entries of ruling #361 and the 14 first entries of ruling #888 each name a
+comparison that now matches. The same change wrote 54 entries of ruling #888 that name the
+frozen per-stream record. The sentences above record the earlier state, and the enumeration
+states the present.
 Issue #528 wrote the 3 entries of its own count. The maintainer ruled on 2026-08-14 that
 JA4L point C is the last QUIC server handshake packet, and the per-packet vector set reads
 the first one.
@@ -110,11 +126,11 @@ a server Initial packet, so the library fills no point C there. Ruling #528 then
 C to frame 151. `docs/audit/ja4l-deviation-cluster.md`
 `### The remainder of tls3.pcapng/153/JA4L.1` holds the reading, and issue #692 wrote no
 ruling.
-Issue #527 wrote the last 2 entries of the ruling #285 count. The maintainer ruled on
+Issue #527 wrote the last 2 entries of the ruling #285 count, and #887 moved them. The maintainer ruled on
 2026-08-14 that JA4H part b hashes an empty header list, and frame 4 of
 `gre-erspan-vxlan.pcap` then reached a value and revealed the #285 difference in its two
 raw forms.
-Issue #455 wrote 32 entries of the ruling #285 count, because the body gate moved
+Issue #455 wrote 32 entries of the ruling #285 count, and #887 removed them, because the body gate moved
 16 frames of `http1.pcapng` to a match and left the raw forms of those frames in deviation.
 Issue #409 extended the ruling of #387 to the hashed JA4S value, and it wrote the last 5
 of those 10 entries. Issue #447 removed 21 entries, because the library no longer produces
@@ -122,24 +138,27 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1862 matches, 0
-deviations, 838 accepted deviations and 864 register keys. The run also reports 192 unaccepted
-uncovered values and 26 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 838 and
-26 add up to the 864 register keys. A count that an entry below states therefore differs from
+reports 2000 matches, 0
+deviations, 646 accepted deviations and 660 register keys. The run also reports 206 unaccepted
+uncovered values and 14 accepted uncovered values, and #361 states what an uncovered value is.
+An accepted deviation and an accepted uncovered value each name one register entry, so 646 and
+14 add up to the 660 register keys. A count that an entry below states therefore differs from
 a fresh run.
-**The register now holds every deviation the run reports, so the run exits 0.**
+**The register holds every deviation the run reports, so the run exits 0.** Issue #895 registered the 72 per-stream comparisons of the SSDP streams under ruling #895, because the frozen record holds no value for them.
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
 status unblocks the `v1.0.0` tag.
-The last 2 rows are two per-stream `JA4L-S` comparisons, and the maintainer declined each one
-provisionally on 2026-08-15 UTC at comment 5303123055 of #701. Issue #675 put 1 more entry
-into the register, and issue #686 put 1 more. **The entry of #675 names the point C
-fall-through of `processUDP`, and the entry of #686 names the unruled point B reference
-split.** Each issue stays open, and each one is the reversal path of its own entry.
-**The 2 entries moved no fingerprint value**, because the run reports 1754 matches before the
-change and 1754 after it. **Batch #701 reached this paragraph holding 3 such rows, and issue
-#692 closed one of them on 2026-08-15 UTC.** That row is `tls3.pcapng/153/JA4L.1`, and its
-entry carries ruling #449.
+Issue #675 and issue #686 each wrote one per-stream `JA4L-S` entry, and the maintainer
+declined each one provisionally on 2026-08-15 UTC at comment 5303123055 of #701. **Issue #927
+removed both on 2026-12-01 UTC.** The library now reads every QUIC packet of a coalesced
+datagram, so `ssh2.pcapng/33/JA4L-S` and `tls3.pcapng/25/JA4L-S` produce a value, and each one
+moved to ruling #927 with the value that the library produces. **Issue #927 supersedes ruling #449
+for this case**, and the register holds no entry under ruling #449 today. Issue #927 removed the 4
+per-packet entries of ruling #449 that now match, because `ssh2.pcapng/1046/JA4L.1`,
+`ssh2.pcapng/1046/JA4LS.1`, `tls3.pcapng/297/JA4L.1` and `tls3.pcapng/297/JA4LS.1` each match
+the FoxIO value. It moved `tls3.pcapng/153/JA4L.1` to ruling #528 with the reason of #918, because that row now differs by the last-packet reading of point C alone, and it registered the two
+per-stream `JA4L-C` comparisons of the same two connections, which the frozen record holds no
+value for. **The change moved 4 fingerprint values on 2 captures**, because the run reports 1996
+matches before it and 2000 after it, and the register held 662 keys before it and 660 after it.
 
 **A guard holds this paragraph true, and `changelog_counts_freshness_test.go` is that guard.**
 It reads the four counts and the enumeration above, and it compares each one against
@@ -191,6 +210,34 @@ Issue #290 records this measurement.
 
 An entry counts an interface as one exported name. It counts no second name for the method
 that the interface declares.
+
+- **JA4X reads an RFC 8879 `CompressedCertificate` message, on TCP and on QUIC.** #889 added
+  it on 2026-12-01 UTC, after the maintainer ruled the decoder in on that day, and it is a
+  minor-version addition: it changes no exported name. The decoder reads the algorithms
+  zlib, brotli and zstd, the same three that the Wireshark dissector decompresses. It bounds
+  the uncompressed length at 1 MiB before it allocates, and it stops each stream one byte
+  past the stated length. **The Handshake packets of a QUIC connection are new input for
+  JA4X.** The reader needs a key log that holds the `SERVER_HANDSHAKE_TRAFFIC_SECRET` of the
+  connection, and it produces no value without one. It reads the client random from the
+  client Initial packet. `chrome-cloudflare-quic-with-secrets.pcapng` now produces the JA4X
+  values that the dissector writes at frame 8 and at frame 51.
+
+- **JA4 and JA4S read a DTLS handshake, and part a opens with `d`.** #897 added it on
+  2026-12-01 UTC, and it changes no exported name. The maintainer ruled the character, and
+  `technical_details/JA4.md:54` and `wireshark/source/packet-ja4.c:754` state it. A DTLS
+  ClientHello and a DTLS ServerHello that one UDP datagram holds whole now give a value.
+  The version characters read the Protocol Version of the hello. #903 records the
+  maintainer ruling of 2026-12-01 UTC for a hello without `supported_versions`:
+  `technical_details/JA4.md:58` ranks above the dissector, which reads the record version at
+  `wireshark/source/packet-ja4.c:1014`. With `supported_versions` the version is the highest
+  value of the extension, compared as numbers, and the hello version plays no part. That
+  case is a reading of `technical_details/JA4.md:58` at rank 1 under the order of authority
+  of #874, and the maintainer ruling does not cover it. DTLS JA4S with the extension also
+  moves where the record version was numerically larger than the extension value. A fragmented DTLS hello gives no value, because the library keeps no fragment table
+  for DTLS. The Zeek baseline of `tests.ja4-dtls` writes `t` for the same capture, and this
+  library declines that character. The register holds no entry for it, because FoxIO marks
+  the capture `notest` and the vectors hold no value for it. `TestTheDTLSCaptureWritesTheProtocolCharacterD`
+  holds the ruling.
 
 - **The JA4TScan active scanner, in the new package `scan`, and the `ja4plus scan`
   subcommand.** #796 added it on 2026-10-01 UTC, and it is a minor-version addition: it
@@ -561,6 +608,44 @@ that the interface declares.
 
 ### Fixed
 
+- **JA4L reads the time-to-live of the opening SYN and of the first SYN-ACK, and a test holds
+  it.** The maintainer ruled on 2026-12-01 UTC in #919 that a retransmitted SYN or SYN-ACK
+  does not change part b, as `zeek/scripts/fingerprints/ja4l/main.zeek:91-104` does. The
+  dissector overwrites the value, and the ruling declines that. The library already kept the
+  first value, so no fingerprint moves, and `make conformance` reports no change. Rule R39 of
+  `docs/specs/foxio/JA4L.md` states it.
+- **JA4L writes no value after an HTTP request fills point F, and JA4T keys a connection by
+  the innermost IP pair.** Batch #900 holds both repairs. A TCP connection whose first client
+  payload after point E is an HTTP request fills point F and writes nothing, as
+  `wireshark/source/packet-ja4.c:1385-1390` does, and a later client packet writes no value.
+  JA4T keys each direction by the grouping pair, so a tunneled SYN and its quoted copy give
+  one value, and two inner connections under one outer pair give two. `make conformance`
+  reports no change.
+
+- **JA4H part a folds the case of a method with ASCII rules alone.** The dissector compares
+  with `g_ascii_strcasecmp` (`packet-ja4.c:1160`), and the library lowered the method with
+  Unicode rules, so a method that holds the Kelvin sign U+212A matched `MKCOL` here and wrote
+  `00` there. The library now writes `00` for it, on the HTTP/1 and the HTTP/2 path. This
+  changes no fingerprint of the corpus.
+
+- **The memory bound of the compressed certificate decoder is stated, and a test holds it.**
+  The zstd decoder allocates its whole window at once, and the cap stays at the 8 MiB of
+  RFC 8878 section 3.1.1.1.2. The brotli reader grows its history with the output. A bomb
+  allocated about 8 MiB in a measurement of 2026-12-01 UTC, and the output stays bounded at
+  1 MiB. The comment that claimed a cost of the output bound alone is repaired.
+
+- **The raw JA4H values write a request with no cookie as a trailing double underscore.**
+  Issue #887 records the defect. The dissector (`packet-ja4.c:626`) and the Zeek package
+  (`ja4h.cc:70`) at `aaf2113` join four parts, so `JA4H_r` and `JA4H_ro` end in `__` when the
+  cookie parts are empty. The library wrote one underscore. The #874 ruling of 2026-12-01 UTC
+  ranks the frozen record below both, so #887 supersedes ruling #285 for the raw forms. The
+  hashed JA4H value is unchanged. At base `b838e5e`, `make conformance` reports 1862 matches, 0 deviations and
+  838 accepted deviations before, and 1950, 0 and 750 after. The register holds 864 keys
+  before and 776 after: 18 per-packet #887 entries and 138 #285 entries leave, and 68
+  per-stream #887 entries join. The batch gate round of #899 then moved the 21 per-stream
+  `JA4H_ro.1` entries from #285 to #887 on 2026-12-01 UTC. It changed no value, so the run
+  and the register key count stay the same.
+
 - **JA4 now produces a value for a TLS ClientHello that spans more than one TCP segment.**
   Issue #795 records the defect. A post-quantum key share makes the hello of a current
   browser longer than one segment, and the library produced no JA4 value for it.
@@ -922,6 +1007,70 @@ that the interface declares.
 
 ### Changed
 
+- **JA4L reads every QUIC packet of a datagram.** Issue #927 follows the order of authority
+  of #874 on 2026-12-01 UTC. The Wireshark dissector runs its QUIC branch for each
+  `quic.long.packet_type` field of a frame (`testdata/foxio/reference/wireshark/source/packet-ja4.c:1435`), and Zeek
+  raises one QUIC event for each packet (`testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek:199,238`).
+  So the Handshake packet behind an Initial packet fills its point. `tls3.pcapng` stream 25
+  now writes `271_128_quic`, and `ssh2.pcapng` stream 33 writes `279_128_quic`. **Issue #927
+  supersedes ruling #449 for this case**, and the port half is `Crank-Git/ja4plus#826`.
+  `TestJA4LReadsEveryQUICPacketOfACoalescedDatagram` holds it.
+
+- **QUIC JA4L point C stays the last server Handshake packet, and no fingerprint value
+  moves.** The maintainer ruled on 2026-12-01 UTC in #918 that ruling #528 stands for both
+  repositories. Zeek holds the last server Handshake packet before the client Handshake
+  packet (`zeek/scripts/fingerprints/ja4l/main.zeek:239,255`), and the dissector holds the
+  first (`wireshark/source/packet-ja4.c:1454-1458`). `docs/specs/foxio/JA4L.md` R8 and the
+  comment of `ja4l.go` record the ruling, and
+  `TestJA4LMovesTheQUICClientPointToTheLastServerPacket` holds it.
+
+- **JA4L and JA4LS follow the dissector: the value carries a third part, and it lands on a
+  payload frame.** The maintainer ruled on 2026-12-01 UTC in #888 that a TCP connection
+  writes both values on the frame that `wireshark/source/packet-ja4.c:1338-1417` writes
+  them. The bare ACK fills point C, the first client packet with a payload fills point D, the
+  next server packet with a payload fills point E, and the next client packet with a payload
+  fills point F. **Both values land on frame F with a third part**, which is half the interval
+  between D and E for JA4LS and half the interval between E and F for JA4L. A server packet
+  that carries an HTTP request writes both values on frame E with the token `tcp`. The
+  SYN-ACK frame and the bare ACK frame write no value. This reverses ruling #127, which
+  declined part c on a TCP connection, and the QUIC value keeps the marker `quic`.
+  **This is a behavior change under `v1`**, and Crank-Git/ja4plus#826 holds the other half.
+  The Zeek package writes a third part on a TLS connection alone, and it writes `q` on QUIC,
+  so Zeek values that differ are recorded differences. FoxIO commit `691bfe6f` also removes
+  the whole-second loss of the third part, which #652 read. `make conformance` reports 1762
+  matches, 0 deviations and 898 accepted deviations before, and 1790, 0 and 780 after. The
+  register holds 918 keys before and 794 after. The change removes 154 entries of ruling
+  #127, 4 of ruling #126, 6 of ruling #361 and the 14 first entries of ruling #888, and it
+  writes 54 entries of ruling #888 for the frozen per-stream record. Issue #888 holds the
+  ruling and the reversal path.
+- **JA4L-C writes the bare-ACK value alone, and the second value of ruling #196 is gone.**
+  The maintainer ruled on 2026-12-01 UTC in #896 that a TCP connection writes one JA4L-C
+  value, as the Wireshark dissector does, and that ruling reverses #196. The point of part a
+  lands on the first bare ACK that holds the relative sequence number `1` and the relative
+  acknowledgment number `1`. A bare ACK carries `ACK`, no payload, and none of `SYN`, `FIN`,
+  `RST`, `PSH` and `URG`, and `holdsABareACK` states that test. A later packet of that shape
+  writes no value. The second value rested on the deleted `python/ja4.py:561` and
+  `python/common.py:101`. **This is a behavior change under `v1`**, and Crank-Git/ja4plus#826
+  holds the other half. The change removes the 42 entries of ruling #196, and it removes 4
+  orphan entries of rulings #126 and #888 that named the frame of the second value. It writes
+  44 entries of ruling #896, one for each per-stream comparison where the frozen record
+  holds the second value. `make conformance` reports 1862 matches, 0 deviations and 838
+  accepted deviations before, and 1818, 0 and 842 after. The register holds 864 keys before
+  and 862 after. The frame placement and the third field stay with #888.
+
+- **The JA4H method code follows the 43-method table of the Wireshark dissector.** The
+  maintainer ruled on 2026-12-01 UTC, in #906, that part a writes the code of
+  `http_method_map` in `packet-ja4.c`, and `00` for a method that the table does not hold.
+  `PROPFIND` now writes `pf`, `MKCOL` writes `ml`, and `FOO` writes `00`. `GET` and `POST`
+  are unchanged. The special case for `M-SEARCH` leaves, because the table holds it. The
+  match ignores case. No capture of the corpus changes its value.
+
+- **JA4H reads an HTTP request over UDP on port 1900.** The maintainer ruled on 2026-12-01
+  UTC, in #895, that JA4H follows the Wireshark dissector, which reads an SSDP request over
+  UDP. Ruling #441 is reversed, and the 108 entries under it leave the register. An SSDP
+  `M-SEARCH` request now produces a JA4H value with method code `ms`. A datagram on another
+  port produces no value. The port half is `Crank-Git/ja4plus#824`.
+
 - **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
   record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the
   specification text decides first, the Wireshark dissector second, and the Zeek package
@@ -1270,6 +1419,103 @@ that the interface declares.
     `v1.7.7` holds. `docs/audit/gopacket-tcp-option-panic.md` `## The re-read at v1.8.0`
     holds the reading. **The release holds no repair for #862.**
   - `golang.org/x/net` to v0.63.0. Pull request #867 proposed the move.
+- **Two modules joined `go.mod` on 2026-12-01 UTC, for the decoder of #889.** Both are pure
+  Go, so the default build still holds no cgo.
+  - `github.com/dsnet/compress` to v0.0.2-0.20230904184137-39efe44ab707. Only its `brotli`
+    package reads a stream. The module holds no tagged release after `v0.0.1`, and the
+    commit is the latest one of the default branch. **The module `github.com/andybalholm/brotli`
+    is the maintained alternative, and it imports `net/http`**, so the network boundary guard
+    (FR-lookup-4) bars it: it fails `TestTheDependencyGraphOfTheCorePackageHoldsNoHTTPClient`.
+    No person ruled on this module.
+  - `github.com/klauspost/compress` to v1.20.5. Only its `zstd` package reads a stream.
+
+## [v1.5.0]
+
+This section is the release record of `v1.5.0`. It carries no date, because FR-release-40
+creates the tag and no tag exists at this head.
+
+**`v1.5.0` is a minor version, because the rulings of 2026-12-01 UTC move fingerprint values
+on the same input.** It changes no exported name. The diff of the exported declarations of
+the root package between the `v1.4.0` tag and this head adds and removes none.
+`Processor.GetShardKey` keeps its signature, and its result changes for an ICMP packet that
+quotes a TCP header. **No change of this release is breaking under the `v1` API freeze.**
+`docs/api/v1.md` records every exported name, and `docs/audit/conformance.md` owns the
+conformance figures.
+
+**Every change below follows the order of authority of #874**: the specification text, then
+the Wireshark dissector, then the Zeek package. The frozen per-stream record at `16b96d95`
+decides no value.
+
+### Changed
+
+- **JA4H writes the raw forms with two underscores at the end of a request that holds no
+  cookie.** The value of `http-accept-language.pcap` frame 1 wrote
+  `ge11nn03enus_Host,User-Agent,Accept-Language_` before, and it writes
+  `ge11nn03enus_Host,User-Agent,Accept-Language__` now, as the dissector and the Zeek
+  package write it. Issue #887 holds the ruling.
+- **JA4H reads an HTTP request in one UDP datagram on port 1900.** An SSDP `M-SEARCH`
+  request wrote no JA4H before, and it writes one now, as the dissector does. Issue #895
+  holds the ruling, and it reverses #441.
+- **JA4H writes the method code of the method table of the dissector.** The table holds 43
+  methods, and a method outside it writes `00`. Issue #906 holds the ruling.
+- **JA4X decodes the RFC 8879 compressed certificate.** The decoder reads zlib, brotli and
+  zstd, and it caps the decompressed size at 1 MiB. The QUIC handshake of
+  `chrome-cloudflare-quic-with-secrets.pcapng` wrote no JA4X before, and it writes one now.
+  Issue #889 holds the ruling, and it reverses the decline of #492 for this case.
+- **JA4 and JA4S read a DTLS handshake.** A DTLS ClientHello and ServerHello wrote no value
+  before, and each writes one now with the protocol character `d`. Issue #897 holds the
+  ruling.
+- **JA4 and JA4S of a DTLS handshake read the version of the hello.** Without the
+  `supported_versions` extension, part a reads the Protocol Version of the hello and never
+  the record version. With the extension, part a reads the highest value of the extension
+  and ignores GREASE. Issue #903 holds the ruling. No capture of the corpus separates the
+  two readings.
+- **JA4L-C writes the bare ACK value alone.** The library wrote a second value at a later
+  point before, and the dissector writes none. Issue #896 holds the ruling, and it reverses
+  #196.
+- **JA4L and JA4LS write the third field of the dissector.** A TCP connection without TLS
+  writes the field on the frame that the dissector names, an HTTP connection writes `tcp`,
+  and a QUIC connection writes `quic`. The library wrote no third field on TCP before. Issue
+  #888 holds the ruling, and it supersedes #127.
+- **JA4L reads every QUIC packet of a UDP datagram.** The library read the first QUIC packet
+  alone before, so `tls3.pcapng` stream 25 wrote another value than `271_128_quic` and
+  `ssh2.pcapng` stream 33 wrote another value than `279_128_quic`. Issue #927 holds the
+  work, and it supersedes #449 for this case.
+- **JA4T reads the opening SYN of a connection alone.** A repeated SYN, and a SYN that an
+  ICMP error message quotes after the SYN of its connection, write no second value. A
+  quoted SYN joins the connection that it names. Issue #890 holds the ruling.
+- **`Processor.GetShardKey` returns the key of the connection that an ICMP packet names,
+  where the packet quotes a TCP header.** The function keeps its signature. A caller that
+  shards by this key now routes the quoted SYN to the shard of its connection.
+- **Two modules join `go.mod` for the decoder of #889.** `github.com/dsnet/compress`
+  reads brotli, and `github.com/klauspost/compress` reads zstd. Both are pure Go, so the
+  default build still holds no cgo.
+- The three pre-release tag constants, from `v1.4.0` to `v1.5.0`, and `docs/api/v1.md`,
+  which states the value that the three constants hold.
+
+### Unchanged by ruling
+
+- **JA4L keeps the time-to-live of the opening SYN and of the first SYN-ACK.** The
+  dissector overwrites it on each retransmission, and the Zeek package keeps the first.
+  Issue #919 holds the ruling, and three tests pin it. No value moves.
+- **QUIC JA4L point C stays at the last server Handshake packet**, under ruling #528.
+  Issue #918 holds the ruling. No value moves.
+- **The narrow delegation of `.claude/rules/rulings.md` stays at rank 1 and rank 2
+  sources.** Issue #915 holds the ruling, and the change is documentation only.
+- **A deleted text specification ranks 4**, below the Zeek package. Issue #891 holds the
+  ruling.
+
+### Known differences
+
+- **`testdata/deviations.json` marks no ruling as provisional today.** The register holds
+  each accepted difference under a ruling issue, and `docs/audit/conformance.md` owns the
+  figures.
+- **Two tests of `internal/capture/libpcap_test.go` skip on macOS.**
+  `TestTheLibpcapBuildCompilesACaptureFilterExpression` and
+  `TestTheLibpcapBuildDeclinesAFilterExpressionThatItCannotParse` stop with `SIGSEGV` on
+  Apple libpcap 1.10.1 under gopacket v1.7.7 and later. Issue #862 is open and holds the
+  work. The release holds no repair for it, and the released binaries carry no `libpcap`
+  build tag.
 
 ## [v1.4.0]
 
@@ -1322,10 +1568,6 @@ that moves it. `docs/audit/conformance.md` owns the conformance figures.
   with no cookie leaves the fourth part empty. The dissector and the Zeek package write the
   separator before that empty part, and the library writes it once. #887 holds the work, and
   the register holds 18 provisional entries for it, under the ruling of 2026-12-01 UTC.
-- **The dissector writes a third field of JA4L and JA4LS on some frames, and the library
-  writes no value on them.** The library also writes a value on three frames of two
-  captures where the dissector writes none. FoxIO commit `691bfe6f` is the likely source.
-  #888 holds the work, and the register holds 16 provisional entries for it.
 - **JA4X does not decode the compressed certificate of RFC 8879.** The QUIC handshake of
   `chrome-cloudflare-quic-with-secrets.pcapng` carries one, and the dissector decodes it
   since FoxIO commit `bbe4ad15`. This is the capability decline of #492, and #889 holds the

@@ -312,12 +312,19 @@ func closeConnectionWindow(fingerprinters []Fingerprinter, srcIP string, srcPort
 // The key is the sorted five-tuple, so a packet and its reply return one key.
 // The key reads no QUIC connection identifier, so every packet of one QUIC
 // connection returns one key after the identifier changes.
-// It returns an empty string for a packet that carries neither TCP nor UDP.
-// The caller decides what to do with an empty key.
+// An ICMP error message that quotes a TCP header returns the key of the connection it
+// names. The maintainer ruled on 2026-12-01 UTC, under #890, that a quoted SYN joins that
+// connection, so the quoted SYN and the SYN of the connection must reach one shard. The key
+// reads the addresses of the quoted IPv4 header, and it applies the same sort as a TCP
+// packet. A quoted header of any other protocol returns an empty key.
+// It returns an empty string for a packet that carries neither TCP nor UDP and quotes no TCP
+// header. The caller decides what to do with an empty key.
 // GetShardKey acquires no lock and holds no state.
 //
 // **`monitorConnectionKey` in `cmd/ja4plus/watch.go` holds a second copy of this grouping
-// rule.** #80 wrote it for the connection table of `ja4plus watch`, and it returns a
+// rule, and the copy differs in one case.** The rule here keys an ICMP error message that
+// quotes a TCP header, and the copy keys none. The project manager decided that difference
+// on 2026-12-01 UTC, under #890. #80 wrote it for the connection table of `ja4plus watch`, and it returns a
 // `connectionKey` where this method returns a formatted string. **A change to the rule
 // below changes that function too.** This method is exported and it decides the rule; that
 // function follows it. The Epic 13 cross-member review found the pair, and issue #614 holds
@@ -342,6 +349,13 @@ func (p *Processor) GetShardKey(packet gopacket.Packet) string {
 		srcPort = uint16(udp.SrcPort)
 		dstPort = uint16(udp.DstPort)
 		proto = "udp"
+	} else if quoted, quotedSrc, quotedDst := parser.QuotedTCPConnection(packet); quoted != nil {
+		// The ICMP message names the connection by the quoted header, and its own addresses
+		// name a router.
+		srcIP, dstIP = quotedSrc, quotedDst
+		srcPort = uint16(quoted.SrcPort)
+		dstPort = uint16(quoted.DstPort)
+		proto = "tcp"
 	} else {
 		return ""
 	}

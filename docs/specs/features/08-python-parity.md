@@ -120,10 +120,15 @@ builds the method itself.
 - **FR-parity-16** — `JA4LFingerprinter` reports one client value for one connection.
 - **FR-parity-17** — `JA4LFingerprinter` reports one server value for one connection.
 - **FR-parity-18** — A retransmitted SYN-ACK produces no second server value.
-- **FR-parity-19** — A JA4L value on a TCP connection holds two timing parts.
+- **FR-parity-19** — A JA4L value on a TCP connection holds three parts: the latency, the
+  time-to-live and a third part. **The maintainer ruled on 2026-12-01 UTC in #888 that the
+  third part follows the Wireshark dissector**, and the requirement read `two timing parts`
+  until that ruling. `docs/specs/foxio/JA4L.md` R38 states the rule.
 - **FR-parity-20** — A JA4L value and a JA4LS value on a QUIC connection hold `quic` as a
   third part.
-- **FR-parity-21** — No JA4L value and no JA4LS value holds the literal `tcp`.
+- **FR-parity-21** — No JA4L value and no JA4LS value of a connection that carries no HTTP
+  request holds the literal `tcp`. A server packet that carries an HTTP request writes the
+  literal, under ruling #888.
 - **FR-parity-22** — The register holds one value decline for each JA4L comparison of the
   three reference files that publish no JA4L key. The port writes five keys, because a port
   key names a capture and a method. A key of this repository names a capture, a stream and a
@@ -204,7 +209,10 @@ holds the reading, #495 built the change, and
 - **FR-parity-41** — The RST value reads part a through part d from the first SYN-ACK of
   the connection.
 - **FR-parity-42** — The RST test reads the RST bit of the flag byte, so a RST that also
-  carries ACK reaches the rule.
+  carries ACK reaches the rule. **The maintainer ruled on 2026-12-01 UTC, under #890, that this requirement
+  stands.** The dissector at `aaf2113` tests `tcp_flags == 0x004` at
+  `wireshark/source/packet-ja4.c:1317`, after it drops the congestion bits at
+  `wireshark/source/packet-ja4.c:1284`. No fingerprint value moves.
 - **FR-parity-43** — A RST on a connection that holds one SYN-ACK produces the stored
   four-part value. **The maintainer amended this requirement on 2026-08-14, and #484 is the
   reversal path.**
@@ -219,9 +227,11 @@ holds the reading, #495 built the change, and
 
 The port's issues #138, #219, #231 and #271 hold these rulings.
 
-- **FR-parity-47** — The JA4H method code reads the first two characters of any method
-  token, in lower case.
-- **FR-parity-48** — A test asserts that `PROPFIND` writes `pr` and `MKCOL` writes `mk`.
+- **FR-parity-47** — The JA4H method code follows the 43-method table of the dissector,
+  and a method outside the table writes `00`. The maintainer ruled this on 2026-12-01 UTC,
+  in #906, and it replaced the rule of the port's issue #219 (the first two characters in
+  lower case).
+- **FR-parity-48** — A test asserts that `PROPFIND` writes `pf` and `MKCOL` writes `ml`.
 - **FR-parity-49** — JA4X reads the TLS record layer without regard to the tunnel protocol
   that carries it.
 - **FR-parity-50** — A test asserts three JA4X values on the SOCKS4 tunnel of
@@ -314,7 +324,7 @@ that FR-parity-32 adds a line to.
 | `ja4t.go`, `ja4ts.go` | The two-digit form, part e, the RST value, the JA4TS state table. |
 | `ja4x.go` | The stream reader. The tunnel rule already matched, and two defects gave the SOCKS4 tunnel no value: the reader concatenated the segments in arrival order, and it read the first handshake message of a TLS record alone. |
 | `ja4d.go`, `ja4d6.go` | The repeated option 57, the BOOTP rule, the relay message. |
-| `ja4h.go` | A test only. `ja4h.go:201-205` already reads the first two characters of the method token. |
+| `ja4h.go` | `ja4hMethodCodeOf` writes the method code from the dissector table, under #906. |
 | `internal/parser/http.go` | The request-line pattern reads any method token, and `IsHTTPRequest` admits any method that a whole request line names. The nine-method list gave `PROPFIND` no JA4H value, so FR-parity-47 needs this file. |
 | `types.go` | `WindowCloser` declares `CloseOpenWindows`, `ConnectionWindowCloser` declares `CloseConnectionWindow`, and `Fingerprinter` does not change. |
 | `processor.go` | `Processor.CloseOpenWindows`, `Processor.CloseConnectionWindow`. |

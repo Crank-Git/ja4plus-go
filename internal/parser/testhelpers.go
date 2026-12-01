@@ -155,3 +155,41 @@ func MakeSignatureAlgorithmsExtension(algs ...uint16) TLSExtension {
 	}
 	return TLSExtension{Typ: ExtSignatureAlgorithms, Data: data}
 }
+
+// BuildDTLSRecord rewrites a TLS handshake record as a DTLS record.
+//
+// The input is the output of `BuildClientHello` or `BuildServerHello`. The result carries the
+// 13-byte DTLS record header and the 12-byte DTLS handshake header, and it holds the message
+// in one fragment. A ClientHello also gains the cookie field that DTLS puts after the
+// session identifier.
+func BuildDTLSRecord(recordVersion uint16, tlsRecord, cookie []byte) []byte {
+	handshakeType := tlsRecord[5]
+	body := append([]byte(nil), tlsRecord[9:]...)
+
+	if handshakeType == TLSHandshakeClientHello {
+		// The test builders write an empty session identifier, so the field ends at byte 35.
+		cut := 35 + int(body[34])
+		withCookie := append([]byte(nil), body[:cut]...)
+		withCookie = append(withCookie, byte(len(cookie)))
+		withCookie = append(withCookie, cookie...)
+		body = append(withCookie, body[cut:]...)
+	}
+
+	length := []byte{byte(len(body) >> 16), byte(len(body) >> 8), byte(len(body))}
+
+	var handshake []byte
+	handshake = append(handshake, handshakeType)
+	handshake = append(handshake, length...)
+	handshake = append(handshake, 0x00, 0x00)       // message_seq
+	handshake = append(handshake, 0x00, 0x00, 0x00) // fragment_offset
+	handshake = append(handshake, length...)        // fragment_length
+	handshake = append(handshake, body...)
+
+	var record []byte
+	record = append(record, TLSRecordTypeHandshake, byte(recordVersion>>8), byte(recordVersion))
+	record = append(record, 0x00, 0x00)                         // epoch
+	record = append(record, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00) // sequence_number
+	record = append(record, byte(len(handshake)>>8), byte(len(handshake)))
+
+	return append(record, handshake...)
+}

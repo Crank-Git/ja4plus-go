@@ -68,9 +68,22 @@ carries an ECN flag still produces a value.**
 of the reference Rust over the split that R29 records. `ja4t.go` holds the comment, and
 `ja4t_test.go` holds the tests. **The measurement that earned the ruling: 2
 of 38 captures of the corpus carry an ECN-marked SYN, across 4 packets.**
+**The maintainer ruled on 2026-12-01 UTC, under #890, that the ruling stands.** The dissector
+at the pin masks the congestion bits, and it tests `(tcp_flags & 0x012) == 0x002` at
+`wireshark/source/packet-ja4.c:1287`. No fingerprint value moves.
+
+**The fingerprinter reads the SYN that opened the connection alone.** A retransmitted SYN
+writes no value, and a connection that the capture picked up mid-stream writes no value. The
+maintainer ruled this on 2026-12-01 UTC, under #890, and R32 records the rule. The Zeek package
+states it at `zeek/scripts/fingerprints/ja4t/main.zeek:86-90`, and the dissector writes a value
+on every SYN. The register records each such value of the corpus. The fingerprinter holds one
+entry for each direction of a connection, with a cap of 10000 entries and an age of 600 seconds.
 
 **The fingerprinter also reads a TCP header that an ICMP error quotes**, under ruling #484,
-and `ja4t_test.go` holds it.
+and `ja4t_test.go` holds it. **The maintainer narrowed that ruling on 2026-12-01 UTC, under
+#890.** A quoted SYN joins the connection it names, by the addresses of the quoted IPv4
+header. The quoted SYN and the SYN of that connection give one value between them, and
+whichever packet arrives first writes it. `ja4t_opening_syn_test.go` holds the tests.
 
 ## Seven questions that the FoxIO implementations split on
 
@@ -86,7 +99,7 @@ and `ja4t_test.go` holds it.
 | What a window scale of zero writes. | R28 |
 | Whether the SYN selection tests two bits or the whole flag byte. | R29 |
 
-R30 records one more split, and it reaches the reset packet of a JA4TS value. R31 records
+R32 records the choice of the opening SYN, and ruling #890 holds it. R30 records one more split, and it reaches the reset packet of a JA4TS value. R31 records
 another, and it reaches a segment size option or a window scale option of another length.
 
 **The maintainer ruled the option-byte question at issue #297 on 2026-08-12**, and this
@@ -94,5 +107,7 @@ library writes one entry for each option byte. The Zeek package is the one outli
 
 ## Where the register records a difference
 
-**`testdata/deviations.json` holds no entry whose key names JA4T**, measured on this
-branch. So this method carries no accepted difference from a FoxIO value.
+**`testdata/deviations.json` holds entries under ruling `#890` whose key names JA4T.** Each
+one records a frozen-record comparison where the library follows the dissector and the Zeek
+package, and writes a value only for the SYN that opened the connection. The register owns
+the entry count.

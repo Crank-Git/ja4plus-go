@@ -117,7 +117,8 @@ commit `a9fcfd21` of 2026-11-17, so two implementations remain at the pin.
 3. **The Zeek package.** It is the second reading. It decides where the dissector reports
    no value, for example JA4L in a tunnel. `docs/specs/foxio/zeek.md` names each exception.
 4. **A deleted FoxIO text specification.** It corroborates, and **it never outranks an
-   image**. `docs/specs/foxio/deleted-text-specifications.md` holds the seven of them.
+   image**. `docs/specs/foxio/deleted-text-specifications.md` holds the seven of them. The
+   maintainer ruled this rank on 2026-12-01 UTC, in #891, and #891 is the reversal path.
 
 **Where the dissector and the Zeek package disagree, a reading records both and asks the
 maintainer.** That disagreement is a reference split, and the stop conditions below apply.
@@ -200,10 +201,13 @@ publishes both of them.
 A delegated ruling is permitted only when every one of these is true.
 
 1. A published rule states the answer, and that rule ranks at 1 or at 2 in the source
-   ranking above. **Whether a rule of the Zeek package, at rank 3, qualifies is an open
-   question.** The grant of 2026-08-12 named rank 1 and rank 2 sources, and #874 added the
-   Zeek package at rank 3 afterwards. This file does not decide the question, and #891
-   holds it.
+   ranking above. **The narrow delegation stays at rank 1 and rank 2 sources.** The grant
+   of 2026-08-12 named those two ranks, and #874 added the Zeek package at rank 3
+   afterwards. **A schema question that rests on a Zeek rule alone goes to the
+   maintainer.** The maintainer ruled this on 2026-12-01 UTC. The ruling of #915 names the
+   current rank 1 and rank 2 sources: the specification text and the dissector. The question
+   to the maintainer stated them, and the grant of 2026-08-12 used the older numbers. Issue
+   #915 is the reversal path.
 2. Every FoxIO implementation enforces that rule. One implementation that departs makes
    the question a reference split, and this section bars a reference split.
 3. A recorded measurement proves the violation, and each citation names a file and a line.
@@ -302,7 +306,8 @@ and decisive case 2 admits one. The two agree.** A rank order separates two sour
 address one question. Where no image addresses the question, a deleted text specification outranks no
 image, because no image states an answer. **The grant of 2026-08-13 quoted above writes that
 this file ranks a deleted text specification at 3, and #874 moved it to rank 4.** The
-question where it ranks under the new order is open, and #891 holds it.
+maintainer ruled on 2026-12-01 UTC, in #891, that a deleted text specification ranks 4,
+below the Zeek package. #891 is the reversal path.
 
 **So a deleted text specification states the answer only where each of these holds.**
 
@@ -368,10 +373,11 @@ Narrow condition 1 fails, and the choice is a genuine one.
 
 **#247 belongs to the maintainer, and the project manager ruled nothing.** The question is
 the JA4L part count on a TCP connection. `docs/specs/foxio/JA4L.md` R3 is a rank 1 image
-rule that states three parts, and ruling #127 declines part c on a TCP connection. The four
+rule that states three parts, and ruling #127 declined part c on a TCP connection. The four
 FoxIO implementations split two against two, so narrow condition 2 fails. The maintainer ruled the
 question on 2026-08-12, and round 25 of the `## Changelog` of `docs/specs/spec.md` records
-that ruling.
+that ruling. The maintainer superseded ruling #127 on 2026-12-01 UTC in #888, and the library
+writes the third part on a TCP connection now.
 
 ## Every ruling is reversible
 
