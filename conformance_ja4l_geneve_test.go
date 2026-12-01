@@ -18,9 +18,9 @@ import (
 // 2026-11-30 UTC, and Crank-Git/ja4plus#813 holds the other half. FoxIO `aaf21130` holds the
 // capture and the baseline.
 func TestJA4LWritesTheValuesOfTheZeekBaselineOnGenevePcap(t *testing.T) {
-	conformanceSkipWithoutNextCorpus(t)
+	conformanceSkipWithoutCorpus(t)
 
-	baseline, err := os.ReadFile(filepath.Join(foxioNextCorpusDir,
+	baseline, err := os.ReadFile(filepath.Join(conformanceCorpusDir,
 		"reference/zeek/testing/Baseline/tests.ja4-conn-geneve/output"))
 	if err != nil {
 		t.Fatalf("the baseline is unreadable: %v", err)
@@ -48,7 +48,7 @@ func TestJA4LWritesTheValuesOfTheZeekBaselineOnGenevePcap(t *testing.T) {
 
 	processor := NewProcessor()
 
-	for _, packet := range loadPCAP(t, filepath.Join(foxioNextCorpusDir, "pcap/geneve.pcap")) {
+	for _, packet := range loadPCAP(t, filepath.Join(conformanceCorpusDir, "pcap/geneve.pcap")) {
 		results, _ := processor.ProcessPacket(packet)
 
 		for _, result := range results {
