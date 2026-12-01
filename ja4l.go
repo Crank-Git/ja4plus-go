@@ -519,13 +519,38 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 		f.indexReported(conn)
 	}
 
+	// The reference reads every QUIC packet of a datagram, and each one fills its own point.
+	// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1435` runs once for each `quic.long.packet_type` field of
+	// a frame, and Zeek raises one QUIC event for each packet (`testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek:199,238`). Issue #927 holds the reading,
+	// and the port half is Crank-Git/ja4plus#826.
+	// A datagram whose first length field the parser cannot bound reads as one packet, so
+	// a malformed tail never hides the packet before it.
+	packets := parser.SplitQUICDatagram(udp.Payload)
+	if len(packets) == 0 {
+		packets = [][]byte{udp.Payload}
+	}
+
+	var results []FingerprintResult
+	for _, packet := range packets {
+		if !parser.HasQUICLongHeader(packet) {
+			continue
+		}
+		results = append(results, f.readQUICPacket(conn, packet, isClient, ts, ttl)...)
+	}
+
+	return results, nil
+}
+
+// readQUICPacket fills the next QUIC measurement point from one packet of a datagram.
+// It returns the JA4LS and JA4L values when the packet fills point D.
+func (f *JA4LFingerprinter) readQUICPacket(conn *connState, packet []byte, isClient bool, ts time.Time, ttl uint8) []FingerprintResult {
 	// 4-point QUIC timing: A (client) -> B (server) -> C (server) -> D (client)
 	// `ja4plus/fingerprinters/ja4l.py:589-599` fills the two client points in that order.
 	// Issue #186 holds the reading.
 	if _, ok := conn.timestamps["A"]; !ok && isClient {
 		conn.timestamps["A"] = ts
 		conn.ttls["client"] = ttl
-		return nil, nil
+		return nil
 	}
 
 	// Point B fills here, and the server value reaches the caller at point D below.
@@ -536,15 +561,15 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 		if _, ok := conn.timestamps["B"]; !ok && !isClient {
 			conn.timestamps["B"] = ts
 			conn.ttls["server"] = ttl
-			return nil, nil
+			return nil
 		}
 	}
 
 	// The two client points read a Handshake packet only, and every other long-header type
 	// fills neither of them.
 	// `ja4plus/fingerprinters/ja4l.py:580-581` states the rule.
-	if !parser.IsQUICHandshakePacket(udp.Payload) {
-		return nil, nil
+	if !parser.IsQUICHandshakePacket(packet) {
+		return nil
 	}
 
 	// The server sends one to five Handshake packets. The client measurement starts at the
@@ -556,7 +581,7 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 	if _, ok := conn.timestamps["B"]; ok {
 		if _, ok := conn.timestamps["D"]; !ok && !isClient {
 			conn.timestamps["C"] = ts
-			return nil, nil
+			return nil
 		}
 	}
 
@@ -570,11 +595,11 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 			serverDelay := conn.timestamps["B"].Sub(conn.timestamps["A"])
 			results := f.emitResult("JA4L-S", serverDelay, conn.ttls["server"], conn, ts, quicMarker)
 			clientTTL := conn.ttls["client"]
-			return append(results, f.emitResult("JA4L-C", ts.Sub(conn.timestamps["C"]), clientTTL, conn, ts, quicMarker)...), nil
+			return append(results, f.emitResult("JA4L-C", ts.Sub(conn.timestamps["C"]), clientTTL, conn, ts, quicMarker)...)
 		}
 	}
 
-	return nil, nil
+	return nil
 }
 
 func (f *JA4LFingerprinter) normalizeKey(proto, srcIP string, srcPort uint16, dstIP string, dstPort uint16) (string, string) {

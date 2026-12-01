@@ -13,8 +13,8 @@ never states the count that the issue first wrote, so the enumeration is a state
 present and never a history. Issue #42 put 256
 entries into `testdata/deviations.json`, and the register held no entry before that. Issue #197
 put 13 more entries into it, issue #223 put 4 more, issue #361 put 2 more, issue #375 put 12 more, issue #387 put 10 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
-issue #503 put 1 more, issue #528 put 3 more, issue #229 put 1 more,
-issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 89 more, issue #888 put 54 more, issue #896 put 44 more, issue #890 put 56 more, and issue #895 put 72 more.
+issue #503 put 1 more, issue #528 put 4 more, issue #229 put 1 more,
+issue #249 put 1 more, issue #650 put 12 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 89 more, issue #888 put 54 more, issue #896 put 44 more, issue #890 put 56 more, issue #895 put 72 more, and issue #927 put 4 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -138,24 +138,27 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1996 matches, 0
-deviations, 648 accepted deviations and 662 register keys. The run also reports 206 unaccepted
+reports 2000 matches, 0
+deviations, 646 accepted deviations and 660 register keys. The run also reports 206 unaccepted
 uncovered values and 14 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 648 and
-14 add up to the 662 register keys. A count that an entry below states therefore differs from
+An accepted deviation and an accepted uncovered value each name one register entry, so 646 and
+14 add up to the 660 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register holds every deviation the run reports, so the run exits 0.** Issue #895 registered the 72 per-stream comparisons of the SSDP streams under ruling #895, because the frozen record holds no value for them.
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
 status unblocks the `v1.0.0` tag.
-The last 2 rows are two per-stream `JA4L-S` comparisons, and the maintainer declined each one
-provisionally on 2026-08-15 UTC at comment 5303123055 of #701. Issue #675 put 1 more entry
-into the register, and issue #686 put 1 more. **The entry of #675 names the point C
-fall-through of `processUDP`, and the entry of #686 names the unruled point B reference
-split.** Each issue stays open, and each one is the reversal path of its own entry.
-**The 2 entries moved no fingerprint value**, because the run reports 1754 matches before the
-change and 1754 after it. **Batch #701 reached this paragraph holding 3 such rows, and issue
-#692 closed one of them on 2026-08-15 UTC.** That row is `tls3.pcapng/153/JA4L.1`, and its
-entry carries ruling #449.
+Issue #675 and issue #686 each wrote one per-stream `JA4L-S` entry, and the maintainer
+declined each one provisionally on 2026-08-15 UTC at comment 5303123055 of #701. **Issue #927
+removed both on 2026-12-01 UTC.** The library now reads every QUIC packet of a coalesced
+datagram, so `ssh2.pcapng/33/JA4L-S` and `tls3.pcapng/25/JA4L-S` produce a value, and each one
+moved to ruling #927 with the value that the library produces. **Issue #927 supersedes ruling #449
+for this case**, and the register holds no entry under ruling #449 today. Issue #927 removed the 4
+per-packet entries of ruling #449 that now match, because `ssh2.pcapng/1046/JA4L.1`,
+`ssh2.pcapng/1046/JA4LS.1`, `tls3.pcapng/297/JA4L.1` and `tls3.pcapng/297/JA4LS.1` each match
+the FoxIO value. It moved `tls3.pcapng/153/JA4L.1` to ruling #528 with the reason of #918, because that row now differs by the last-packet reading of point C alone, and it registered the two
+per-stream `JA4L-C` comparisons of the same two connections, which the frozen record holds no
+value for. **The change moved 4 fingerprint values on 2 captures**, because the run reports 1996
+matches before it and 2000 after it, and the register held 662 keys before it and 660 after it.
 
 **A guard holds this paragraph true, and `changelog_counts_freshness_test.go` is that guard.**
 It reads the four counts and the enumeration above, and it compares each one against
@@ -1003,6 +1006,15 @@ that the interface declares.
   QUIC capture of the corpus that carries a client hello. Issue #42 holds the measurement.
 
 ### Changed
+
+- **JA4L reads every QUIC packet of a datagram.** Issue #927 follows the order of authority
+  of #874 on 2026-12-01 UTC. The Wireshark dissector runs its QUIC branch for each
+  `quic.long.packet_type` field of a frame (`testdata/foxio/reference/wireshark/source/packet-ja4.c:1435`), and Zeek
+  raises one QUIC event for each packet (`testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek:199,238`).
+  So the Handshake packet behind an Initial packet fills its point. `tls3.pcapng` stream 25
+  now writes `271_128_quic`, and `ssh2.pcapng` stream 33 writes `279_128_quic`. **Issue #927
+  supersedes ruling #449 for this case**, and the port half is `Crank-Git/ja4plus#826`.
+  `TestJA4LReadsEveryQUICPacketOfACoalescedDatagram` holds it.
 
 - **QUIC JA4L point C stays the last server Handshake packet, and no fingerprint value
   moves.** The maintainer ruled on 2026-12-01 UTC in #918 that ruling #528 stands for both

@@ -2218,10 +2218,10 @@
   {
     "key": "ssh2.pcapng/33/JA4L-S",
     "capability": false,
-    "ours": "",
+    "ours": "16192_57_quic",
     "theirs": "16192_57",
-    "ruling": "#675",
-    "reason": "The point C fall-through of `processUDP` in `ja4l.go` gates point D on point C, so the library publishes no value on this connection, and the maintainer declined this row provisionally on 2026-08-15 until issue #675 closes."
+    "ruling": "#927",
+    "reason": "Issue #927 of 2026-12-01 UTC reads every QUIC packet of a coalesced datagram, so the library publishes the value of the per-packet vector at frame 1046, and the frozen per-stream record at `16b96d95` holds the same value without the marker of issue #197."
   },
   {
     "key": "ssh2.pcapng/36/JA4L-S",
@@ -2242,10 +2242,10 @@
   {
     "key": "tls3.pcapng/25/JA4L-S",
     "capability": false,
-    "ours": "",
+    "ours": "3051_57_quic",
     "theirs": "3583_57",
-    "ruling": "#686",
-    "reason": "The point B reference split is unruled, and the point C fall-through of issue #675 also empties this row, so the maintainer declined this row provisionally on 2026-08-15 until issue #686 closes."
+    "ruling": "#927",
+    "reason": "Issue #927 of 2026-12-01 UTC reads every QUIC packet of a coalesced datagram, so the library publishes the value of the per-packet vector at frame 297, and the frozen per-stream record at `16b96d95` holds `3583_57`."
   },
   {
     "key": "tls3.pcapng/21/JA4L-S",
@@ -2768,44 +2768,12 @@
     "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "ssh2.pcapng/1046/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "279_128_quic",
-    "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
-  },
-  {
-    "key": "ssh2.pcapng/1046/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "16192_57_quic",
-    "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
-  },
-  {
-    "key": "tls3.pcapng/297/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "271_128_quic",
-    "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
-  },
-  {
-    "key": "tls3.pcapng/297/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "3051_57_quic",
-    "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
-  },
-  {
     "key": "tls3.pcapng/153/JA4L.1",
     "capability": false,
     "ours": "40_128_quic",
     "theirs": "101_128_quic",
-    "ruling": "#449",
-    "reason": "Ruling #449 of 2026-08-15 reads the first QUIC packet of frame 149 alone, so the Handshake packet behind its Initial packet fills no point C, and ruling #528 of 2026-08-14 then moves point C to frame 151."
+    "ruling": "#528",
+    "reason": "The maintainer ruled in issue #918 on 2026-12-01 UTC that ruling #528 stands, so JA4L point C is the last QUIC server Handshake packet as Zeek holds it, and `testdata/foxio/reference/wireshark/source/packet-ja4.c:1455` pins the first one."
   },
   {
     "key": "tls3.pcapng/147/JA4L.1",
@@ -5294,5 +5262,21 @@
     "theirs": "",
     "ruling": "#895",
     "reason": "The frozen per-stream record holds no value for this SSDP stream over UDP, because the deleted Python read HTTP over TCP alone, and the dissector writes JA4H for HTTP over UDP port 1900, so the maintainer ruled on #895 to follow the dissector."
+  },
+  {
+    "key": "ssh2.pcapng/33/JA4L-C",
+    "capability": false,
+    "ours": "279_128_quic",
+    "theirs": "",
+    "ruling": "#927",
+    "reason": "Issue #927 of 2026-12-01 UTC reads every QUIC packet of a coalesced datagram, so the library publishes the value of the per-packet vector at frame 1046, and the frozen per-stream record at `16b96d95` holds no value."
+  },
+  {
+    "key": "tls3.pcapng/25/JA4L-C",
+    "capability": false,
+    "ours": "271_128_quic",
+    "theirs": "",
+    "ruling": "#927",
+    "reason": "Issue #927 of 2026-12-01 UTC reads every QUIC packet of a coalesced datagram, so the library publishes the value of the per-packet vector at frame 297, and the frozen per-stream record at `16b96d95` holds no value."
   }
 ]

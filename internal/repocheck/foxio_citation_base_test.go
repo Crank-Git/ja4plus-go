@@ -948,8 +948,8 @@ var foxioRegisterCitationAnchor = map[string]string{
 	"python/ja4.py:601":                       `#finalize_ja4ssh()`,
 	"python/ja4ssh.py:8":                      `ja4sh_stats = {`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1296":      `(tcp_flags == 0x004)`,
-	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408":      `"quic.long.packet_type"`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430": `get_value_ptr(field)) == 2`,
+	"testdata/foxio/reference/wireshark/source/packet-ja4.c:1455":             `nstime_is_zero(&conn->timestamp_C)`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1600":      `conn_lookup(ja4_data.proto, stream)`,
 	"zeek/scripts/fingerprints/ja4t/main.zeek:86-90":                          `if ( pkt$is_orig ) {`,
 }
