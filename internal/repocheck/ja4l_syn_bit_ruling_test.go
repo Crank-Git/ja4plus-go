@@ -47,10 +47,8 @@ var ja4lSYNBitRulingCitations = []string{
 var ja4lSYNBitDeclines = map[string]string{
 	"gre-sample.pcap/12/JA4LS.1":     "22952_63",
 	"gre-sample.pcap/13/JA4L.1":      "36_64",
-	"gre-sample.pcap/14/JA4L.1":      "26150_64",
 	"macos_tcp_flags.pcap/2/JA4LS.1": "17255_63",
 	"macos_tcp_flags.pcap/3/JA4L.1":  "62_64",
-	"macos_tcp_flags.pcap/4/JA4L.1":  "393_64",
 }
 
 func TestTheRegisterDeclinesEachExtraFlagBitSYNValueUnderRuling126(t *testing.T) {

@@ -160,3 +160,78 @@ func TestJA4TKeepsTheConnectionTableAtItsCap(t *testing.T) {
 		t.Errorf("the recency order holds %d keys, want %d", got, maxJA4TConnections)
 	}
 }
+
+// The maintainer ruled on 2026-12-01 UTC, under #890, that a SYN quoted in an ICMP error
+// message joins the connection it names. The quoted SYN and the SYN of that connection give
+// one value between them. #890 narrows split T1 of #484, and the port reads the same rule.
+// `buildICMPQuotedSYNPacket` quotes the SYN of 172.16.225.48:55606 to 172.16.225.46:22.
+
+// buildQuotedConnectionSYN returns the SYN that `buildICMPQuotedSYNPacket` quotes.
+func buildQuotedConnectionSYN(t *testing.T) gopacket.Packet {
+	t.Helper()
+
+	eth := &layers.Ethernet{
+		SrcMAC:       []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x01},
+		DstMAC:       []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x02},
+		EthernetType: layers.EthernetTypeIPv4,
+	}
+	ip := &layers.IPv4{
+		SrcIP:    []byte{172, 16, 225, 48},
+		DstIP:    []byte{172, 16, 225, 46},
+		Protocol: layers.IPProtocolTCP,
+		Version:  4,
+		TTL:      64,
+	}
+	tcp := &layers.TCP{SrcPort: 55606, DstPort: 22, SYN: true, Window: 64240}
+	_ = tcp.SetNetworkLayerForChecksum(ip)
+
+	buf := gopacket.NewSerializeBuffer()
+	opts := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
+	if err := gopacket.SerializeLayers(buf, opts, eth, ip, tcp); err != nil {
+		t.Fatalf("the serializer failed: %v", err)
+	}
+
+	return gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
+}
+
+func TestJA4TWritesOneValueForAQuotedSYNThenTheSYNOfThatConnection(t *testing.T) {
+	fp := NewJA4T()
+
+	quoted, _ := fp.ProcessPacket(buildICMPQuotedSYNPacket(t, 0x02))
+	opening, _ := fp.ProcessPacket(buildQuotedConnectionSYN(t))
+
+	if len(quoted) != 1 || len(opening) != 0 {
+		t.Errorf("the quoted SYN wrote %d values and the SYN wrote %d, want 1 and 0", len(quoted), len(opening))
+	}
+}
+
+func TestJA4TWritesOneValueForTheSYNThenAQuotedCopyOfIt(t *testing.T) {
+	fp := NewJA4T()
+
+	opening, _ := fp.ProcessPacket(buildQuotedConnectionSYN(t))
+	quoted, _ := fp.ProcessPacket(buildICMPQuotedSYNPacket(t, 0x02))
+
+	if len(opening) != 1 || len(quoted) != 0 {
+		t.Errorf("the SYN wrote %d values and the quoted copy wrote %d, want 1 and 0", len(opening), len(quoted))
+	}
+}
+
+func TestJA4TWritesOneValueForTwoQuotedCopiesOfOneSYN(t *testing.T) {
+	fp := NewJA4T()
+
+	first, _ := fp.ProcessPacket(buildICMPQuotedSYNPacket(t, 0x02))
+	second, _ := fp.ProcessPacket(buildICMPQuotedSYNPacket(t, 0x02))
+
+	if len(first) != 1 || len(second) != 0 {
+		t.Errorf("the two quoted copies wrote %d and %d values, want 1 and 0", len(first), len(second))
+	}
+}
+
+func TestJA4TJoinsAQuotedSYNToNoOtherAddressPair(t *testing.T) {
+	fp := NewJA4T()
+
+	_, _ = fp.ProcessPacket(buildICMPQuotedSYNPacket(t, 0x02))
+	if got, _ := fp.ProcessPacket(buildTCPPacket(t, 55606, 22, true, false, 64240, nil)); len(got) != 1 {
+		t.Errorf("a SYN of another address pair wrote %d values, want 1", len(got))
+	}
+}

@@ -251,7 +251,10 @@ func TestJA4T_Reset(t *testing.T) {
 
 // The maintainer ruled split T1 on 2026-08-14, under #484, and the library reads the TCP
 // header that an ICMP error message quotes. This file holds that ruling, and #484 is the
-// reversal path. The port half is `Crank-Git/ja4plus#610`, and a reversal changes both
+// reversal path. **The maintainer narrowed the ruling on
+// 2026-12-01 UTC, under #890.** A quoted SYN joins the connection it names, and it writes a
+// value only when no SYN of that connection wrote one first. `ja4t_opening_syn_test.go`
+// holds the tests of the narrowing. The port half is `Crank-Git/ja4plus#610`, and a reversal changes both
 // repositories.
 //
 // The vector holds `64240_2-1-3-1-1-4_1460_8` on each of the 31 deviating frames of

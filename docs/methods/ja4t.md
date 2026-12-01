@@ -80,7 +80,10 @@ on every SYN. The register records each such value of the corpus. The fingerprin
 entry for each direction of a connection, with a cap of 10000 entries and an age of 600 seconds.
 
 **The fingerprinter also reads a TCP header that an ICMP error quotes**, under ruling #484,
-and `ja4t_test.go` holds it.
+and `ja4t_test.go` holds it. **The maintainer narrowed that ruling on 2026-12-01 UTC, under
+#890.** A quoted SYN joins the connection it names, by the addresses of the quoted IPv4
+header. The quoted SYN and the SYN of that connection give one value between them, and
+whichever packet arrives first writes it. `ja4t_opening_syn_test.go` holds the tests.
 
 ## Seven questions that the FoxIO implementations split on
 

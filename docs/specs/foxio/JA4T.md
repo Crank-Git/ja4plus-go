@@ -251,10 +251,10 @@ and `docs/specs/features/17-active-scan.md` states what this project builds from
   SYN retransmissions and connections picked up mid-stream.` The dissector keeps no such
   state. It tests each frame at `testdata/foxio/reference/wireshark/source/packet-ja4.c:1287`.
   **The library reads the opening SYN alone.** A retransmitted SYN and a connection picked up
-  mid-stream write no value. The 25 dissector values of `ssh2.pcapng` on a repeated SYN are
-  register entries under ruling #890. A SYN that an ICMP error message quotes writes a value
-  each time, because the Zeek script reads no ICMP message and ruling #484 holds that
-  reading. **Issue #890 holds the ruling and the reversal path.** The port holds the same
+  mid-stream write no value. The 56 dissector values of `ssh2.pcapng` that this rule declines
+  are register entries under ruling #890. **A quoted SYN joins the connection it names**, and the
+  maintainer narrowed split T1 of #484 so on 2026-12-01 UTC. The Zeek script reads no ICMP
+  message. **Issue #890 holds the ruling and the reversal path.** The port holds the same
   rule, in `Crank-Git/ja4plus#829`.
 - **R33** — **The maintainer ruled on 2026-12-01 UTC, under #890, that rulings #126 and
   #543 and FR-parity-42 stand.** R19, R29 and R30 read the frozen record, where the

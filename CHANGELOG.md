@@ -11,19 +11,19 @@ Every measurement in this section names the base of the run that produced it. **
 enumeration below states the count that the register holds today under each ruling.** It
 never states the count that the issue first wrote, so the enumeration is a statement of the
 present and never a history. Issue #42 put 254
-entries into `testdata/deviations.json`, and the register held no entry before that. Issue #196
-put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issue #285 put
+entries into `testdata/deviations.json`, and the register held no entry before that. Issue #197
+put 13 more entries into it, issue #223 put 4 more, issue #285 put
 159 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
-issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
+issue #503 put 1 more, issue #126 put 4 more, issue #528 put 3 more, issue #229 put 1 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, issue #888 put 16 more, and issue #890 put 25 more.
+more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, issue #888 put 14 more, issue #896 put 44 more, and issue #890 put 56 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
 TCP segments. **Issue #795 removed those 4 entries on 2026-10-01 UTC**, because the library
 now reassembles the ClientHello, and each of the 4 comparisons matches the FoxIO value. 4 more
-carry ruling #127 and 1 more carries ruling #196,
+carry ruling #127 and 1 more carried ruling #196, which #896 removed,
 because the maintainer ruled that each one matches an entry of `badcurveball.pcap`. **The 9
 entries moved no fingerprint value of an earlier capture**, because the vectors of the 38
 earlier captures are byte-identical at the two commits.
@@ -122,11 +122,11 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1837 matches, 0
-deviations, 863 accepted deviations and 889 register keys. The run also reports 192 unaccepted
-uncovered values and 26 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 863 and
-26 add up to the 889 register keys. A count that an entry below states therefore differs from
+reports 1762 matches, 0
+deviations, 898 accepted deviations and 918 register keys. The run also reports 192 unaccepted
+uncovered values and 20 accepted uncovered values, and #361 states what an uncovered value is.
+An accepted deviation and an accepted uncovered value each name one register entry, so 898 and
+20 add up to the 918 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register now holds every deviation the run reports, so the run exits 0.**
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
@@ -922,6 +922,19 @@ that the interface declares.
 
 ### Changed
 
+- **JA4L-C writes the bare-ACK value alone, and the second value of ruling #196 is gone.**
+  The maintainer ruled on 2026-12-01 UTC in #896 that a TCP connection writes one JA4L-C
+  value, as the Wireshark dissector does, and that ruling reverses #196. The point of part a
+  lands on the first packet that carries `ACK` and no `SYN` and holds the relative sequence
+  number `1` and the relative acknowledgment number `1`. A later packet of that shape writes
+  no value. The second value rested on the deleted `python/ja4.py:561` and
+  `python/common.py:101`. **This is a behavior change under `v1`**, and Crank-Git/ja4plus#826
+  holds the other half. The change removes the 42 entries of ruling #196, and it removes 4
+  orphan entries of rulings #126 and #888 that named the frame of the second value. It writes
+  44 entries of ruling #896, one for each per-stream comparison where the frozen record
+  holds the second value. `make conformance` reports 1862 matches, 0 deviations and 838
+  accepted deviations before, and 1818, 0 and 842 after. The register holds 864 keys before
+  and 862 after. The frame placement and the third field stay with #888.
 - **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
   record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the
   specification text decides first, the Wireshark dissector second, and the Zeek package

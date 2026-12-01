@@ -73,7 +73,7 @@ holds the entries, and this page states no count of them.
 | Key | Rulings |
 |---|---|
 | `JA4L-S` | `#197`, `#249`, `#361`, `#675`, `#686`, `#873` |
-| `JA4LS.1` | `#126`, `#127`, `#196`, `#449`, `#888` |
+| `JA4LS.1` | `#126`, `#127`, `#449`, `#888` |
 
 **Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4LS reads the time-to-live of the
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue

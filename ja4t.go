@@ -70,9 +70,17 @@ func (f *JA4TFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 		// anywhere in the protocol tree, and the per-packet vector holds 31 such values in
 		// `ssh2.pcapng`. `ja4t_test.go` holds the ruling, #484 is the reversal
 		// path, and `Crank-Git/ja4plus#610` carries the port half.
-		// The Zeek script of #890 reads no ICMP message, so the quoted SYN touches no state
-		// and it writes a value each time.
-		tcp = parser.QuotedTCPHeader(packet)
+		// **The maintainer narrowed that ruling on 2026-12-01 UTC, under #890.** A quoted SYN
+		// joins the connection it names, by the addresses of the quoted IPv4 header. The quoted
+		// SYN and the SYN of that connection give one value between them, and whichever packet
+		// arrives first writes it. The Zeek script reads no ICMP message, and the port reads the
+		// same rule. `ja4t_opening_syn_test.go` holds the tests.
+		var srcIP, dstIP string
+		tcp, srcIP, dstIP = parser.QuotedTCPConnection(packet)
+		if tcp != nil {
+			opens = f.admitKey(ja4tConnectionKey(srcIP, uint16(tcp.SrcPort), dstIP, uint16(tcp.DstPort)),
+				parser.GetPacketTimestamp(packet))
+		}
 	}
 	if tcp == nil {
 		return nil, nil
@@ -125,9 +133,19 @@ func (f *JA4TFingerprinter) dropConnection(key string) {
 func (f *JA4TFingerprinter) admitDirection(packet gopacket.Packet, tcp *layers.TCP) bool {
 	srcIP, dstIP, _, _ := parser.GetIPInfo(packet)
 	srcPort, dstPort := uint16(tcp.SrcPort), uint16(tcp.DstPort)
-	key := ja4tConnectionKey(srcIP, srcPort, dstIP, dstPort)
+	opens := f.admitKey(ja4tConnectionKey(srcIP, srcPort, dstIP, dstPort), parser.GetPacketTimestamp(packet))
 
-	f.connectionKeys.admit(key, parser.GetPacketTimestamp(packet), maxJA4TConnections,
+	if tcp.FIN || tcp.RST {
+		f.CleanupConnection(srcIP, srcPort, dstIP, dstPort, "tcp")
+	}
+
+	return opens
+}
+
+// admitKey records one packet of the direction, and it holds the entry bound and the age
+// bound. It returns true when the table held no entry for the direction before this packet.
+func (f *JA4TFingerprinter) admitKey(key string, now time.Time) bool {
+	f.connectionKeys.admit(key, now, maxJA4TConnections,
 		ja4tConnectionAge, ja4tConnectionEvictionInterval, f.dropConnection)
 
 	// The age pass of admit can remove this key, and the packet then opens the connection
@@ -135,10 +153,6 @@ func (f *JA4TFingerprinter) admitDirection(packet gopacket.Packet, tcp *layers.T
 	_, held := f.connections[key]
 	if !held {
 		f.connections[key] = struct{}{}
-	}
-
-	if tcp.FIN || tcp.RST {
-		f.CleanupConnection(srcIP, srcPort, dstIP, dstPort, "tcp")
 	}
 
 	return !held
