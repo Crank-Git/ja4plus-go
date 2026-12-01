@@ -1092,7 +1092,7 @@ func TestTheProcessorReadsAnHTTP2RequestOfAProtectedTLS13Record(t *testing.T) {
 
 	wanted := []string{
 		"ge20cn03enus_user-agent,accept,accept-language_a_a=1",
-		"ge20nr010000_user-agent_",
+		"ge20nr010000_user-agent__",
 	}
 
 	if len(raw) != len(wanted) {
@@ -1506,7 +1506,7 @@ func TestTheProcessorReadsASecondHTTP2ConnectionOfOneFourTuple(t *testing.T) {
 // The values `testdata/foxio-record/python/http-empty-useragent.pcap.json` holds for stream 0.
 const (
 	emptyUserAgentJA4H   = "ge10nn010000_b8bcd45ac095_000000000000_000000000000"
-	emptyUserAgentJA4HRO = "ge10nn010000_User-Agent_"
+	emptyUserAgentJA4HRO = "ge10nn010000_User-Agent__"
 )
 
 // The three TCP segments of the request that `http-empty-useragent.pcap` carries.
@@ -1563,7 +1563,7 @@ func TestJA4H_KeepsAHeaderThatCarriesAnEmptyValue(t *testing.T) {
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expectedRaw = "ge11nn020000_Host,User-Agent_"
+	const expectedRaw = "ge11nn020000_Host,User-Agent__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -1677,7 +1677,7 @@ func TestJA4H_ReadsAHeaderBlockThatEndsWithACarriageReturnAndTwoLineFeeds(t *tes
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expectedRaw = "ge11nn010000_Host_"
+	const expectedRaw = "ge11nn010000_Host__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -1714,7 +1714,7 @@ func TestJA4H_ReadsAHeaderBlockThatEndsWithALineFeedAndACarriageReturn(t *testin
 
 	// The value matches the value of the same request under an unmixed terminator, because
 	// the line ending reaches no part of the JA4H value.
-	const expectedRaw = "ge11nn010000_Host_"
+	const expectedRaw = "ge11nn010000_Host__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
@@ -1751,23 +1751,18 @@ func TestJA4H_DropsAHeaderWithAnEmptyNameFromPartAAndFromPartB(t *testing.T) {
 		t.Errorf("the JA4H value is %q, and the test expects %q", results[0].Fingerprint, expected)
 	}
 
-	const expectedRaw = "ge11nn010000_Host_"
+	const expectedRaw = "ge11nn010000_Host__"
 	if results[0].RawOriginalOrder != expectedRaw {
 		t.Errorf("the JA4H_ro value is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expectedRaw)
 	}
 }
 
-// The port's register row `The JA4H method code for a method outside the nine the Rust
-// reference names` holds this reading, and the port decided it at its issue #219 on
-// 2026-08-08. The three FoxIO references disagree, so the port follows
-// `testdata/foxio-record/reference/python/ja4h.py:9`, which reads `method.lower()[:2]` and names no method. The
-// maintainer ruled on 2026-08-13 that a row the port's register already holds lands in
-// this repository as a reading. FR-parity-47 and FR-parity-48 of
-// `docs/specs/features/08-python-parity.md` state the rule.
-//
-// No vector carries a method outside the nine, so these constructed requests are the
-// separating input that `.claude/rules/rulings.md` requires.
+// The maintainer ruled on 2026-12-01 UTC, in #906, that the method code follows the
+// 43-method table of the dissector. That ruling replaces the reading of the port's issue
+// #219, which took the first two characters of any method. The port's issue
+// `Crank-Git/ja4plus#830` holds the method table question of #906. `ja4h_method_table_test.go` holds the whole table, and the
+// cases below read the method code through the packet path.
 
 // ja4hMethodCode returns the first two characters of part a of the JA4H value.
 // It fails the test when the packet produces no JA4H value.
@@ -1793,32 +1788,33 @@ func ja4hWebDAVRequest(method string) string {
 		"\r\n"
 }
 
-func TestJA4HWritesPrForThePropfindMethod(t *testing.T) {
-	if got := ja4hMethodCode(t, ja4hWebDAVRequest("PROPFIND")); got != "pr" {
-		t.Errorf("PROPFIND writes the method code %q, want %q", got, "pr")
+func TestJA4HWritesPfForThePropfindMethod(t *testing.T) {
+	if got := ja4hMethodCode(t, ja4hWebDAVRequest("PROPFIND")); got != "pf" {
+		t.Errorf("PROPFIND writes the method code %q, want %q", got, "pf")
 	}
 }
 
-func TestJA4HWritesMkForTheMkcolMethod(t *testing.T) {
-	if got := ja4hMethodCode(t, ja4hWebDAVRequest("MKCOL")); got != "mk" {
-		t.Errorf("MKCOL writes the method code %q, want %q", got, "mk")
+func TestJA4HWritesMlForTheMkcolMethod(t *testing.T) {
+	if got := ja4hMethodCode(t, ja4hWebDAVRequest("MKCOL")); got != "ml" {
+		t.Errorf("MKCOL writes the method code %q, want %q", got, "ml")
 	}
 }
 
-// TestJA4HWritesTwoLowerCaseCharactersForAnyMethodToken holds the rule that
-// FR-parity-47 states. A method that the Wireshark map omits writes a code, and a method
-// shorter than two characters writes the whole token.
-func TestJA4HWritesTwoLowerCaseCharactersForAnyMethodToken(t *testing.T) {
+// TestJA4HWritesTheTableCodeAndZeroZeroForAnUnknownMethod holds the ruling of #906. A
+// method of the table writes its code, and a method outside the table writes `00`.
+func TestJA4HWritesTheTableCodeAndZeroZeroForAnUnknownMethod(t *testing.T) {
 	cases := []struct {
 		method string
 		want   string
 	}{
-		{"PROPFIND", "pr"},
-		{"MKCOL", "mk"},
-		{"PROPPATCH", "pr"},
-		{"REPORT", "re"},
-		{"UNLOCK", "un"},
+		{"PROPFIND", "pf"},
+		{"MKCOL", "ml"},
+		{"PROPPATCH", "pp"},
+		{"REPORT", "rp"},
+		{"UNLOCK", "uo"},
 		{"GET", "ge"},
+		{"POST", "po"},
+		{"BREW", "00"},
 	}
 	for _, c := range cases {
 		t.Run(c.method, func(t *testing.T) {
@@ -2030,10 +2026,10 @@ func TestJA4H_ProducesNoDuplicateForARetransmissionOfAPipelinedSegment(t *testin
 // and `testdata/foxio-record/reference/python/ja4h.py:68` sorts it by name too. The two cookie
 // fields of the raw sorted form therefore hold the two strings the base value hashes.
 //
-// The two references disagree on one point, and #285 holds that question. Wireshark writes
-// four fields always, and the FoxIO Python reference writes three when the request holds no
-// cookie. `Raw` follows `RawOriginalOrder`, which #274 built in the Python shape, so one
-// ruling on #285 moves both fields together.
+// The two references disagree on one point. Wireshark writes four fields always, and the
+// FoxIO Python reference writes three when the request holds no cookie. The #874 ruling of
+// 2026-12-01 UTC ranks the dissector above the frozen record, so #887 moved `Raw` and
+// `RawOriginalOrder` to the four-field shape together. #285 held the earlier ruling.
 
 // TestJA4H_RawHoldsTheSortedCookieOrder holds the per-packet vector value verbatim.
 //
@@ -2082,20 +2078,17 @@ func TestJA4H_RawHoldsTheSortedCookieOrder(t *testing.T) {
 	}
 }
 
-// TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie holds the three-field
-// shape that `RawOriginalOrder` already carries.
+// TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie holds the four-field
+// shape that the dissector writes for a request with no cookie.
 //
-// `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields under
-// `if 'cookie_fields' in x`, so a request with no cookie ends after one underscore.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` writes two trailing
-// underscores for the same request. **#285 held that reference split, and the maintainer
-// ruled it on 2026-08-12. The library keeps the per-stream shape.** This test fails when a
-// later ruling reverses the shape, which is the point of it.
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` joins four parts with an
+// underscore each, so the two empty cookie parts leave two trailing underscores. The frozen
+// record's `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields
+// only when the request holds a cookie, so it ends after one underscore. **#285 ruled the
+// per-stream shape on 2026-08-12. The #874 ruling of 2026-12-01 UTC superseded #285 for the
+// raw forms, and #887 holds the change.** This test fails when a later ruling reverses it.
 //
-// `Crank-Git/ja4plus` holds no issue for this question, and the port needs no change. The
-// port writes the same three-field shape. `ja4plus/fingerprinters/ja4h.py:532` builds
-// `f"{part_a}_{headers_str}_"`. Lines 535 to 538 append the two cookie fields only when the
-// request carries a cookie. The docstring at lines 516 to 518 states the same rule.
+// The port carries the same work at `Crank-Git/ja4plus#823`.
 func TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie(t *testing.T) {
 	raw := "GET /p HTTP/1.1\r\n" +
 		"Host: example.com\r\n" +
@@ -2111,7 +2104,7 @@ func TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie(t *testing.T
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expected = "ge11nn020000_Host,User-Agent_"
+	const expected = "ge11nn020000_Host,User-Agent__"
 	if results[0].Raw != expected {
 		t.Errorf("Raw is %q, and the test expects %q", results[0].Raw, expected)
 	}
@@ -2168,7 +2161,8 @@ func TestJA4H_RawReachesTheReassembledPath(t *testing.T) {
 // fields only when the request holds a cookie.
 
 // TestJA4H_RawOriginalOrderEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie holds the
-// three-field shape that 68 of the 89 per-stream vector values carry.
+// four-field shape of the dissector. 68 of the 89 per-stream vector values of the frozen record
+// end one underscore short, and the register holds each one under ruling #887.
 //
 // The expected value is the `JA4H_ro` value of
 // `testdata/foxio-record/python/CVE-2018-6794.pcap.json`, reproduced verbatim.
@@ -2192,7 +2186,7 @@ func TestJA4H_RawOriginalOrderEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie
 		t.Fatalf("ProcessPacket returned %d results, and the test expects 1", len(results))
 	}
 
-	const expected = "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language_"
+	const expected = "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language__"
 	if results[0].RawOriginalOrder != expected {
 		t.Errorf("RawOriginalOrder is %q, and the FoxIO vector holds %q",
 			results[0].RawOriginalOrder, expected)
@@ -2328,7 +2322,7 @@ func TestJA4H_RawOriginalOrderReachesTheReassembledPath(t *testing.T) {
 		t.Fatalf("the reassembled stream produced %d results, and the test expects 1", len(results))
 	}
 
-	const expected = "ge11nn020000_Host,User-Agent_"
+	const expected = "ge11nn020000_Host,User-Agent__"
 	if results[0].RawOriginalOrder != expected {
 		t.Errorf("RawOriginalOrder is %q, and the test expects %q",
 			results[0].RawOriginalOrder, expected)

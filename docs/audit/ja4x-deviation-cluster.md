@@ -3,6 +3,10 @@
 This page is a reading. **It moves no fingerprint value, and it adds no register entry.**
 Issue #458 produced it, under Epic #441.
 
+**Supersession of 2026-12-01 UTC.** Issue #889 resolved the entries of ruling #492 that this
+page describes. The library now decodes the RFC 8879 compressed certificate, and the register
+holds no entry under ruling #492 today. The dated history below stays as measured.
+
 It reads every JA4X and JA4X_r deviation that `testdata/deviations.json` does not hold. It
 names one cause for each one. It states the count each cause closes, measured against the
 corpus at the pin of `testdata/foxio.pin`.

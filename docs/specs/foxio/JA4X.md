@@ -149,3 +149,16 @@ A reading is a conclusion about a source. None of these carries a rule.
   `55040b`. That removal serves the `_Issuer` and `_Subject` report fields of
   `python/ja4x.py:72`, and no part of the JA4X value reads its result. This page records
   the removal so that a reader does not carry it into R4 or R5.
+
+- **Reading 4** — **The dissector reads a `CompressedCertificate` message, and it reads
+  one on TCP and on QUIC.** `wireshark/source/packet-ja4.c:35` names handshake type 25
+  beside handshake type 11 in `IS_CERTIFICATE_HANDSHAKE`. The decompression sits in the
+  Wireshark core: `ssl_dissect_hnd_compress_certificate` of the Wireshark file `packet-tls-utils`
+  at `v4.6.0` decompresses algorithm 1 (zlib), 2 (brotli) and 3 (zstd), and it refuses an
+  output whose length differs from `uncompressed_length`. RFC 8879 section 4 states the message and the three
+  algorithm values. `chrome-cloudflare-quic-with-secrets.pcapng` carries one on TCP at frame
+  8, with brotli, and one in the CRYPTO frames of two QUIC Handshake packets that end at frame
+  51. **The maintainer ruled on 2026-12-01 UTC, in #889, that this library decodes the
+  message.** The ruling reverses the capability decline of #492, and #889 is the reversal
+  path. The library bounds the uncompressed length at 1 MiB, which is below the 16 MiB that
+  RFC 8879 section 5 states, because a chain beyond 1 MiB fits in no stream that JA4X keeps.

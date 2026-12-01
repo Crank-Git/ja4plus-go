@@ -59,8 +59,9 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   `HTTP Method, GET = “ge”, PUT = “pu”, POST = “po”, etc`. `python/ja4h.py:10`
   corroborates, and `zeek/scripts/fingerprints/ja4h/main.zeek:112` corroborates.
 
-- **R4** — **Reference split.** The references derive the two method characters three
-  ways, and the three disagree on a method the image does not name.
+- **R4** — **Reference split, and the maintainer ruled it on 2026-12-01 UTC, in #906.**
+  The references derive the two method characters three ways, and the three disagree on a
+  method the image does not name.
   - `python/ja4h.py:10` takes the first two characters of the method and lowers their
     case, for every method. `PROPFIND` produces `pr`.
   - `wireshark/source/packet-ja4.c:1106` holds a table of 43 methods whose codes are not
@@ -70,6 +71,22 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   - An unknown method also splits them. `wireshark/source/packet-ja4.c:1157` writes `00`,
     `zeek/scripts/fingerprints/ja4h/main.zeek:130` writes nothing, and `python/ja4h.py:10` writes the first two
     characters.
+
+  **The ruling.** The method code follows the 43-method table of the dissector at
+  `wireshark/source/packet-ja4.c:1106` to `:1151`, with its rows at `:1107` to `:1149`, and a method that the table does not hold
+  writes `00`. The match ignores the case of the method, as `g_ascii_strcasecmp` does at
+  `wireshark/source/packet-ja4.c:1160`. The ruling holds for both repositories, and #906 is
+  the reversal path. The library applies the whole table, so R4a no longer limits it to
+  `M-SEARCH`.
+
+- **R4a** — **Transport.** The dissector fingerprints each `http.request.method` field
+  that its HTTP reader produces, and it names no transport. Wireshark routes a UDP datagram
+  to that reader when either port is 1900:
+  `dissector_add_uint_with_preference("udp.port", UDP_PORT_SSDP, ssdp_handle)`. So an SSDP
+  `M-SEARCH` request over UDP produces a value, and `wireshark/source/packet-ja4.c:1127`
+  gives `M-SEARCH` the code `ms`. The maintainer ruled on 2026-12-01 UTC, in #895, that the
+  library follows the dissector, and ruling #441 is reversed. The library reads the one
+  datagram, and it keeps no stream state. R4 applies the whole table.
 
 - **R5** — Part a carries a 2-character HTTP version. The image states `HTTP Version, 2.0
   = “20”, 1.1 = “11”`. `python/ja4h.py:32` corroborates, and `zeek/scripts/fingerprints/ja4h/main.zeek:134`
@@ -206,3 +223,11 @@ A reading is a conclusion about a source. None of these carries a rule.
 - **Reading 3** — **The example value of the image holds the Accept-Language value
   `enus`.** Part a is `ge20cr13enus`: `ge`, `20`, `c`, `r`, `13`, `enus`. R14 explains why
   the value holds no hyphen.
+
+- **Reading 4** — **The dissector and the Zeek package write an empty cookie part of a raw
+  value as an empty string between two underscores.** `wireshark/source/packet-ja4.c:626`
+  joins four parts with `_` for `JA4H_r`, and `zeek/src/ja4h.cc:70` joins four parts with
+  the delimiter. So a request with no cookie ends in `__`. The frozen record at `16b96d95`
+  holds one underscore, because `python/ja4h.py:80` appends the cookie parts only when the
+  request holds a cookie. The #874 ruling ranks the dissector above the record, and #887
+  moved this library to the four-part shape.

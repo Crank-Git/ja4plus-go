@@ -227,9 +227,11 @@ holds the reading, #495 built the change, and
 
 The port's issues #138, #219, #231 and #271 hold these rulings.
 
-- **FR-parity-47** — The JA4H method code reads the first two characters of any method
-  token, in lower case.
-- **FR-parity-48** — A test asserts that `PROPFIND` writes `pr` and `MKCOL` writes `mk`.
+- **FR-parity-47** — The JA4H method code follows the 43-method table of the dissector,
+  and a method outside the table writes `00`. The maintainer ruled this on 2026-12-01 UTC,
+  in #906, and it replaced the rule of the port's issue #219 (the first two characters in
+  lower case).
+- **FR-parity-48** — A test asserts that `PROPFIND` writes `pf` and `MKCOL` writes `ml`.
 - **FR-parity-49** — JA4X reads the TLS record layer without regard to the tunnel protocol
   that carries it.
 - **FR-parity-50** — A test asserts three JA4X values on the SOCKS4 tunnel of
@@ -322,7 +324,7 @@ that FR-parity-32 adds a line to.
 | `ja4t.go`, `ja4ts.go` | The two-digit form, part e, the RST value, the JA4TS state table. |
 | `ja4x.go` | The stream reader. The tunnel rule already matched, and two defects gave the SOCKS4 tunnel no value: the reader concatenated the segments in arrival order, and it read the first handshake message of a TLS record alone. |
 | `ja4d.go`, `ja4d6.go` | The repeated option 57, the BOOTP rule, the relay message. |
-| `ja4h.go` | A test only. `ja4h.go:201-205` already reads the first two characters of the method token. |
+| `ja4h.go` | `ja4hMethodCodeOf` writes the method code from the dissector table, under #906. |
 | `internal/parser/http.go` | The request-line pattern reads any method token, and `IsHTTPRequest` admits any method that a whole request line names. The nine-method list gave `PROPFIND` no JA4H value, so FR-parity-47 needs this file. |
 | `types.go` | `WindowCloser` declares `CloseOpenWindows`, `ConnectionWindowCloser` declares `CloseConnectionWindow`, and `Fingerprinter` does not change. |
 | `processor.go` | `Processor.CloseOpenWindows`, `Processor.CloseConnectionWindow`. |
