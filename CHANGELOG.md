@@ -1429,6 +1429,94 @@ that the interface declares.
     No person ruled on this module.
   - `github.com/klauspost/compress` to v1.20.5. Only its `zstd` package reads a stream.
 
+## [v1.5.0]
+
+This section is the release record of `v1.5.0`. It carries no date, because FR-release-40
+creates the tag and no tag exists at this head.
+
+**`v1.5.0` is a minor version, because the rulings of 2026-12-01 UTC move fingerprint values
+on the same input.** It changes no exported name. The diff of the exported declarations of
+the root package between the `v1.4.0` tag and this head adds and removes none.
+`Processor.GetShardKey` keeps its signature, and its result changes for an ICMP packet that
+quotes a TCP header. **No change of this release is breaking under the `v1` API freeze.**
+`docs/api/v1.md` records every exported name, and `docs/audit/conformance.md` owns the
+conformance figures.
+
+**Every change below follows the order of authority of #874**: the specification text, then
+the Wireshark dissector, then the Zeek package. The frozen per-stream record at `16b96d95`
+decides no value.
+
+### Changed
+
+- **JA4H writes the raw forms with two underscores at the end of a request that holds no
+  cookie.** The value of `http-accept-language.pcap` frame 1 wrote
+  `ge11nn03enus_Host,User-Agent,Accept-Language_` before, and it writes
+  `ge11nn03enus_Host,User-Agent,Accept-Language__` now, as the dissector and the Zeek
+  package write it. Issue #887 holds the ruling.
+- **JA4H reads an HTTP request in one UDP datagram on port 1900.** An SSDP `M-SEARCH`
+  request wrote no JA4H before, and it writes one now, as the dissector does. Issue #895
+  holds the ruling, and it reverses #441.
+- **JA4H writes the method code of the method table of the dissector.** The table holds 43
+  methods, and a method outside it writes `00`. Issue #906 holds the ruling.
+- **JA4X decodes the RFC 8879 compressed certificate.** The decoder reads zlib, brotli and
+  zstd, and it caps the decompressed size at 1 MiB. The QUIC handshake of
+  `chrome-cloudflare-quic-with-secrets.pcapng` wrote no JA4X before, and it writes one now.
+  Issue #889 holds the ruling, and it reverses the decline of #492 for this case.
+- **JA4 and JA4S read a DTLS handshake.** A DTLS ClientHello and ServerHello wrote no value
+  before, and each writes one now with the protocol character `d`. Issue #897 holds the
+  ruling.
+- **JA4 and JA4S of a DTLS handshake read the version of the hello.** Without the
+  `supported_versions` extension, part a reads the Protocol Version of the hello and never
+  the record version. With the extension, part a reads the highest value of the extension
+  and ignores GREASE. Issue #903 holds the ruling. No capture of the corpus separates the
+  two readings.
+- **JA4L-C writes the bare ACK value alone.** The library wrote a second value at a later
+  point before, and the dissector writes none. Issue #896 holds the ruling, and it reverses
+  #196.
+- **JA4L and JA4LS write the third field of the dissector.** A TCP connection without TLS
+  writes the field on the frame that the dissector names, an HTTP connection writes `tcp`,
+  and a QUIC connection writes `quic`. The library wrote no third field on TCP before. Issue
+  #888 holds the ruling, and it supersedes #127.
+- **JA4L reads every QUIC packet of a UDP datagram.** The library read the first QUIC packet
+  alone before, so `tls3.pcapng` stream 25 wrote another value than `271_128_quic` and
+  `ssh2.pcapng` stream 33 wrote another value than `279_128_quic`. Issue #927 holds the
+  work, and it supersedes #449 for this case.
+- **JA4T reads the opening SYN of a connection alone.** A repeated SYN, and a SYN that an
+  ICMP error message quotes after the SYN of its connection, write no second value. A
+  quoted SYN joins the connection that it names. Issue #890 holds the ruling.
+- **`Processor.GetShardKey` returns the key of the connection that an ICMP packet names,
+  where the packet quotes a TCP header.** The function keeps its signature. A caller that
+  shards by this key now routes the quoted SYN to the shard of its connection.
+- **Two modules join `go.mod` for the decoder of #889.** `github.com/dsnet/compress`
+  reads brotli, and `github.com/klauspost/compress` reads zstd. Both are pure Go, so the
+  default build still holds no cgo.
+- The three pre-release tag constants, from `v1.4.0` to `v1.5.0`, and `docs/api/v1.md`,
+  which states the value that the three constants hold.
+
+### Unchanged by ruling
+
+- **JA4L keeps the time-to-live of the opening SYN and of the first SYN-ACK.** The
+  dissector overwrites it on each retransmission, and the Zeek package keeps the first.
+  Issue #919 holds the ruling, and three tests pin it. No value moves.
+- **QUIC JA4L point C stays at the last server Handshake packet**, under ruling #528.
+  Issue #918 holds the ruling. No value moves.
+- **The narrow delegation of `.claude/rules/rulings.md` stays at rank 1 and rank 2
+  sources.** Issue #915 holds the ruling, and the change is documentation only.
+- **A deleted text specification ranks 4**, below the Zeek package. Issue #891 holds the
+  ruling.
+
+### Known differences
+
+- **`testdata/deviations.json` marks no ruling as provisional today.** The register holds
+  each accepted difference under a ruling issue, and `docs/audit/conformance.md` owns the
+  figures.
+- **Two tests of `internal/capture/libpcap_test.go` skip on macOS.**
+  `TestTheLibpcapBuildCompilesACaptureFilterExpression` and
+  `TestTheLibpcapBuildDeclinesAFilterExpressionThatItCannotParse` stop with `SIGSEGV` on
+  Apple libpcap 1.10.1 under gopacket v1.7.7 and later. Issue #862 is open and holds the
+  work. The release holds no repair for it, and the released binaries carry no `libpcap`
+  build tag.
+
 ## [v1.4.0]
 
 This section is the release record of `v1.4.0`. It carries no date, because FR-release-40
