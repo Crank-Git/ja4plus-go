@@ -187,7 +187,7 @@ image.
 
 - **R29** — **Reference split.** Zeek and Wireshark write three parts, and Rust and Python
   write two parts. Zeek appends part c at `zeek/scripts/fingerprints/ja4l/main.zeek:162`. Wireshark writes three
-  parts at `wireshark/source/packet-ja4.c:1408`. Rust writes two parts at
+  parts at `testdata/foxio/reference/wireshark/source/packet-ja4.c:1413`. Rust writes two parts at
   `rust/ja4/src/time/tcp.rs:188`. Python writes two parts at `python/ja4.py:172`.
   **The maintainer ruled on 2026-12-01 UTC in #888 that this library follows Wireshark and
   writes the third part, and R38 states the rule.** Issue #127 holds the earlier ruling, which
