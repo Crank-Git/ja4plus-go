@@ -745,10 +745,10 @@ that the interface declares.
   Issue #274 read the per-stream set and left the field empty, and issue #290 recorded that the
   two sets differ. The form is
   `<part a>_<header names>_<sorted cookie names>_<sorted cookie pairs>`.
-  `testdata/foxio/reference/wireshark/source/packet-ja4.c:603` writes the four fields, and
+  `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` writes the four fields, and
   `testdata/foxio-record/reference/python/ja4h.py:82` writes the same four. Both references sort the
   cookie by the cookie name alone:
-  `testdata/foxio/reference/wireshark/source/packet-ja4.c:525` writes the pair list in the name
+  `testdata/foxio/reference/wireshark/source/packet-ja4.c:537` writes the pair list in the name
   order, and `testdata/foxio-record/reference/python/ja4h.py:68` sorts the pair list by the name. The
   base value hashes the same two strings, so `ja4hSortedCookieStrings` builds them once for both
   forms and the base value cannot drift from the raw form. The two references disagree on the

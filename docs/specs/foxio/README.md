@@ -60,7 +60,8 @@ ruling for both repositories.
    for example JA4L in a tunnel.
 
 Where the dissector and the Zeek package disagree, a reading records both and asks the
-maintainer. **The frozen record ranks below all three.** It decides no value, and a
+maintainer. **The frozen record ranks below every rank of `.claude/rules/rulings.md` `## The source
+ranking`, and the deleted text specifications rank 4 there.** It decides no value, and a
 register entry names each place where the record and the order above differ.
 
 | N | Base | A citation of that base | Where a reader resolves it |
@@ -73,6 +74,10 @@ register entry names each place where the record and the order above differ.
 | 6 | The FoxIO repository at a commit that the sentence names | `technical_details/JA4L.md` | The FoxIO repository at that commit. FoxIO deleted the file before the pin, so the corpus holds it at no path. |
 | 7 | The port repository `Crank-Git/ja4plus` | `ja4plus/fingerprinters/ja4ssh.py` | The port, at the tag that the sentence around the citation names |
 | 8 | The frozen record, at the commit of `testdata/foxio-record.pin` | `python/ja4.py:172`, `rust/ja4/src/tcp.rs:136` | The same path below `testdata/foxio-record/reference/`, after `make corpus`. FoxIO deleted `python/` and `rust/` before the pin, so a citation of either one reads here. A citation of the record may also write the full path `testdata/foxio-record/reference/python/ja4.py`. |
+
+**One page overrides base 1.** `docs/specs/foxio/JA4T.md` joins every citation to
+`testdata/foxio-record/reference/`, because the page reads `zeek/src/ja4t.cc`, which the pin no
+longer holds, and the Zeek script of JA4T as the record holds it. Its own opening paragraph states the override.
 
 **Every page of this directory uses more than one base, and this page states no count of
 pages.** A count of pages goes stale at the next edit. The stale rule then sends a reader

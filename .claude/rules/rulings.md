@@ -122,7 +122,7 @@ commit `a9fcfd21` of 2026-11-17, so two implementations remain at the pin.
 **Where the dissector and the Zeek package disagree, a reading records both and asks the
 maintainer.** That disagreement is a reference split, and the stop conditions below apply.
 
-**The frozen record ranks below all four, and it decides no value.** The maintainer ruled
+**The frozen record ranks below all four ranks, and it decides no value.** The maintainer ruled
 on 2026-12-01 UTC, in #874, to keep the per-stream vector set and the deleted `python/` and
 `rust/` sources as a record at `testdata/foxio-record.pin`, which names `16b96d95`. The
 suite still compares against the per-stream vectors, and the register records an accepted
@@ -136,9 +136,13 @@ For JA4TScan the FoxIO scanner at `https://github.com/FoxIO-LLC/ja4tscan` states
 rule. #796 built the method from the transcription that the port holds at tag `v1.3.0`, and
 `docs/specs/features/17-active-scan.md` cites that transcription.
 
-**Rank 3 never outranks an image, and a question that no image addresses reaches no image
-to outrank.** `### A rank 3 source, and the source ranking` below states the reconciliation,
-and it states the measurement that supports it.
+**A deleted text specification, at rank 4, never outranks an image, and a question that no
+image addresses reaches no image to outrank.** `### A deleted text specification, and the
+source ranking` below states the reconciliation, and it states the measurement that
+supports it. **The rank numbers of this file are the numbers of the list above.** Before
+#874, a deleted text specification ranked 3, and the Zeek package ranked 4. Every record of
+2026-08-13 and 2026-08-14 that writes rank 3 for a deleted text specification uses the old
+number.
 
 ## Where a ruling is recorded
 
@@ -196,7 +200,10 @@ publishes both of them.
 A delegated ruling is permitted only when every one of these is true.
 
 1. A published rule states the answer, and that rule ranks at 1 or at 2 in the source
-   ranking above.
+   ranking above. **Whether a rule of the Zeek package, at rank 3, qualifies is an open
+   question.** The grant of 2026-08-12 named rank 1 and rank 2 sources, and #874 added the
+   Zeek package at rank 3 afterwards. This file does not decide the question, and #891
+   holds it.
 2. Every FoxIO implementation enforces that rule. One implementation that departs makes
    the question a reference split, and this section bars a reference split.
 3. A recorded measurement proves the violation, and each citation names a file and a line.
@@ -288,20 +295,22 @@ that question, and it invents no answer.
 - **Every delegated decision is provisional under both delegations**, and each one names a
   reversal path.
 
-### A rank 3 source, and the source ranking
+### A deleted text specification, and the source ranking
 
-**`## The source ranking` states that a rank 3 source never outranks an image, and decisive
-case 2 admits a rank 3 source. The two agree.** A rank order separates two sources that each
-address one question. Where no image addresses the question, a rank 3 source outranks no
-image, because no image states an answer.
+**`## The source ranking` states that a deleted text specification never outranks an image,
+and decisive case 2 admits one. The two agree.** A rank order separates two sources that each
+address one question. Where no image addresses the question, a deleted text specification outranks no
+image, because no image states an answer. **The grant of 2026-08-13 quoted above writes that
+this file ranks a deleted text specification at 3, and #874 moved it to rank 4.** The
+question where it ranks under the new order is open, and #891 holds it.
 
-**So a rank 3 source states the answer only where each of these holds.**
+**So a deleted text specification states the answer only where each of these holds.**
 
 1. No image addresses the question.
-2. No image contradicts the rank 3 source.
-3. The rank 3 source states the answer, and a reader reproduces the reading from the text.
+2. No image contradicts the deleted text specification.
+3. The deleted text specification states the answer, and a reader reproduces the reading from the text.
 
-**A rank 3 source that an image contradicts settles nothing**, and the second stop condition
+**A deleted text specification that an image contradicts settles nothing**, and the second stop condition
 above sends that question to the maintainer.
 
 **The JA4TS part e count is the measured case.** `JA4T.png` addresses part e in three rules
@@ -311,8 +320,8 @@ records the reset letter. R18 states `The image states no count of its own.` The
 source is `docs/specs/foxio/deleted-text-specifications.md`, under the `### JA4T.md`
 heading. It states
 `The max is 10 retransmissions counted and the timeout is 2 minutes after the last SYNACK.`
-**Each of the three tests above holds, so the rank 3 source states the count and it outranks
-no image.**
+**Each of the three tests above holds, so the deleted text specification states the count and it
+outranks no image.**
 
 ### Every delegated decision of session 9
 

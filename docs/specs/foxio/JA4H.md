@@ -19,8 +19,8 @@ states how to read a citation.
 **This page reproduces no image.** Follow the link above to read it.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `python/ja4h.py:13` as line 13 of
-`testdata/foxio-record/reference/python/ja4h.py`. A citation of `python/` or `rust/` on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio/reference/`, except a `python/` or `rust/` path.** Such a citation on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. Read `python/ja4h.py:13` as line 13 of
+`testdata/foxio-record/reference/python/ja4h.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **`technical_details/JA4H.md` builds no fingerprint.** It holds one section, and that
@@ -126,7 +126,8 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   - `python/ja4h.py:13` keeps the character, and it removes only a hyphen and a semicolon.
   - **The maintainer ruled this split on 2026-11-30 UTC, in #872, and the dissector
     decides.** The ruling reads `decode_http_lang` at `wireshark/source/packet-ja4.c:487-518`
-    at FoxIO `aaf2113031b76e98642355b69bf83799c3e6b9af`, which is the second pin. A reader
+    at FoxIO `aaf2113031b76e98642355b69bf83799c3e6b9af`, which is the pin of
+    `testdata/foxio.pin` since #874. A reader
     finds that file at `testdata/foxio/reference/wireshark/source/packet-ja4.c`.
     Crank-Git/ja4plus#812 holds the port half, and #872 is the reversal path.
   - **The rule at `aaf2113`.** The function reads one byte at a time. It stops at the end

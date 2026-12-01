@@ -19,8 +19,8 @@ states how to read a citation.
 **This page reproduces no image.** Follow the link above to read it.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `python/ja4.py:222` as line 222 of
-`testdata/foxio-record/reference/python/ja4.py`. A citation of `python/` or `rust/` on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio/reference/`, except a `python/` or `rust/` path.** Such a citation on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. Read `python/ja4.py:222` as line 222 of
+`testdata/foxio-record/reference/python/ja4.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 JA4 is the one method that holds a complete text specification at the pinned commit. The
