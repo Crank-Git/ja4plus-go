@@ -5080,9 +5080,25 @@
     "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
   },
   {
+    "key": "gre-sample.pcap/0/JA4L-C",
+    "capability": false,
+    "ours": "26150_64",
+    "theirs": "26150_255",
+    "ruling": "#873",
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the vector holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+  },
+  {
+    "key": "gre-sample.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "22952_63",
+    "theirs": "22952_236",
+    "ruling": "#873",
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the vector holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+  },
+  {
     "key": "gre-sample.pcap/12/JA4LS.1",
     "capability": false,
-    "ours": "22952_236",
+    "ours": "22952_63",
     "theirs": "",
     "ruling": "#126",
     "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
@@ -5090,7 +5106,7 @@
   {
     "key": "gre-sample.pcap/13/JA4L.1",
     "capability": false,
-    "ours": "36_255",
+    "ours": "36_64",
     "theirs": "",
     "ruling": "#126",
     "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
@@ -5098,7 +5114,7 @@
   {
     "key": "gre-sample.pcap/14/JA4L.1",
     "capability": false,
-    "ours": "26150_255",
+    "ours": "26150_64",
     "theirs": "",
     "ruling": "#126",
     "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
