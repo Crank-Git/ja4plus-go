@@ -10,14 +10,14 @@ this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Every measurement in this section names the base of the run that produced it. **The
 enumeration below states the count that the register holds today under each ruling.** It
 never states the count that the issue first wrote, so the enumeration is a statement of the
-present and never a history. Issue #42 put 254
+present and never a history. Issue #42 put 256
 entries into `testdata/deviations.json`, and the register held no entry before that. Issue #196
 put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issue #285 put
 21 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
 issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 68 more, and issue #888 put 16 more.
+more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 68 more, and issue #888 put 16 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -89,6 +89,14 @@ maintainer confirmed ruling #42 on that day for the four per-stream JA4 comparis
 FoxIO Python vector for that stream holds `JA4L-S` and `JA4L-C` alone, so it publishes no
 JA4 value to compare against. **The four entries carry ruling #42 and never a new number**,
 because ruling #42 already declines this cause for 250 other comparisons.
+Issue #889 wrote 2 of the 256 entries of the ruling #42 count on 2026-12-01 UTC, and it
+removed the 10 entries of ruling #492 that remained. The library now decodes the RFC 8879
+compressed certificate, so the per-packet and per-stream JA4X comparisons of
+`chrome-cloudflare-quic-with-secrets.pcapng` on the TCP connection and on frame 51 each match
+the FoxIO value. The 2 new entries are the per-stream JA4X values of the QUIC stream
+`0:50280`, which the FoxIO Python vector omits for the reason that ruling #42 states. **The
+change moved 10 fingerprint values to a match**, because the run reports 1862 matches before
+it and 1872 after it.
 Issue #652 wrote 1 of the 150 entries of the ruling #127 count on 2026-08-15. The maintainer kept
 ruling #127 on that day, so the library writes two parts on a TCP connection. It therefore
 produces no value on frame 128 of `browsers-x509.pcapng`.
@@ -122,11 +130,11 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1950 matches, 0
-deviations, 750 accepted deviations and 776 register keys. The run also reports 192 unaccepted
+reports 1960 matches, 0
+deviations, 742 accepted deviations and 768 register keys. The run also reports 196 unaccepted
 uncovered values and 26 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 750 and
-26 add up to the 776 register keys. A count that an entry below states therefore differs from
+An accepted deviation and an accepted uncovered value each name one register entry, so 742 and
+26 add up to the 768 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register now holds every deviation the run reports, so the run exits 0.**
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
@@ -191,6 +199,17 @@ Issue #290 records this measurement.
 
 An entry counts an interface as one exported name. It counts no second name for the method
 that the interface declares.
+
+- **JA4X reads an RFC 8879 `CompressedCertificate` message, on TCP and on QUIC.** #889 added
+  it on 2026-12-01 UTC, after the maintainer ruled the decoder in on that day, and it is a
+  minor-version addition: it changes no exported name. The decoder reads the algorithms
+  zlib, brotli and zstd, the same three that the Wireshark dissector decompresses. It bounds
+  the uncompressed length at 1 MiB before it allocates, and it stops each stream one byte
+  past the stated length. **The Handshake packets of a QUIC connection are new input for
+  JA4X.** The reader needs a key log that holds the `SERVER_HANDSHAKE_TRAFFIC_SECRET` of the
+  connection, and it produces no value without one. It reads the client random from the
+  client Initial packet. `chrome-cloudflare-quic-with-secrets.pcapng` now produces the JA4X
+  values that the dissector writes at frame 8 and at frame 51.
 
 - **JA4 and JA4S read a DTLS handshake, and part a opens with `d`.** #897 added it on
   2026-12-01 UTC, and it changes no exported name. The maintainer ruled the character, and
@@ -1291,6 +1310,15 @@ that the interface declares.
     `v1.7.7` holds. `docs/audit/gopacket-tcp-option-panic.md` `## The re-read at v1.8.0`
     holds the reading. **The release holds no repair for #862.**
   - `golang.org/x/net` to v0.63.0. Pull request #867 proposed the move.
+- **Two modules joined `go.mod` on 2026-12-01 UTC, for the decoder of #889.** Both are pure
+  Go, so the default build still holds no cgo.
+  - `github.com/dsnet/compress` to v0.0.2-0.20230904184137-39efe44ab707. Only its `brotli`
+    package reads a stream. The module holds no tagged release after `v0.0.1`, and the
+    commit is the latest one of the default branch. **The module `github.com/andybalholm/brotli`
+    is the maintained alternative, and it imports `net/http`**, so it fails
+    `TestTheDependencyGraphOfTheCorePackageHoldsNoHTTPClient` (FR-lookup-4), and the
+    project manager ruled on 2026-12-01 UTC that this module stays out.
+  - `github.com/klauspost/compress` to v1.20.5. Only its `zstd` package reads a stream.
 
 ## [v1.4.0]
 
