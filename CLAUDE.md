@@ -28,9 +28,13 @@ history.** No current work waits on one of them.
 3. The license states the FoxIO terms.
 4. This library and the Python port produce the same fingerprint.
 
-**The `v1.3.4` release is a patch version, and it changes no exported name.** It is
-prepared on 2026-11-15 UTC. It moves the build toolchain to go1.26.11, and #856 holds that
-move. The `v1.3.3` tag exists, and that release moves the build toolchain to go1.26.10 under
+**The `v1.4.0` release is a minor version, and it changes no exported name.** It is
+prepared on 2026-12-01 UTC. It moves three fingerprint values on the same input: the ALPN
+end bytes of JA4 and JA4S (#871), the JA4H language code (#872), and the inner tunnel
+time-to-live of JA4L and JA4LS (#873). It moves the FoxIO pin to `aaf21130` and adopts a new
+order of authority under #874, and it takes gopacket v1.8.0 and `golang.org/x/net` v0.63.0
+under #870. The `v1.3.4` tag exists, and that release moves the build toolchain to go1.26.11
+under #856. The `v1.3.3` tag exists, and that release moves the build toolchain to go1.26.10 under
 #849. The `v1.3.2` tag exists, and that release moves the build toolchain to go1.26.9 under
 #844. The `v1.3.1` tag exists, and that release holds the JA4T option length rule of #814.
 The `v1.3.0` tag exists,

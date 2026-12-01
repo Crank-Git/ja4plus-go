@@ -778,7 +778,7 @@ that the interface declares.
   occurrence. `rust/ja4/src/tcp.rs:70` reads that same field list. The port reads the raw
   option bytes in `ja4plus/utils/tcp_options.py`. Each of the three writes two entries for
   `badcurveball.pcap` frame 1, and the per-packet vector holds
-  `65535_2-1-3-1-1-8-4-0-0_1386_6`. `zeek/ja4t/main.zeek:96-98` breaks before the append and
+  `65535_2-1-3-1-1-8-4-0-0_1386_6`. `testdata/foxio-record/reference/zeek/src/ja4t.cc:71-75` breaks before the append and
   writes no entry, so Zeek is the single outlier. The maintainer ruled the split on
   2026-08-12, and issue #297 records the ruling. `docs/specs/foxio/JA4T.md` R10 now carries
   the reference split mark. The library reads `tcp.Contents`, which `layers/tcp.go:270`
@@ -1270,6 +1270,66 @@ that the interface declares.
     `v1.7.7` holds. `docs/audit/gopacket-tcp-option-panic.md` `## The re-read at v1.8.0`
     holds the reading. **The release holds no repair for #862.**
   - `golang.org/x/net` to v0.63.0. Pull request #867 proposed the move.
+
+## [v1.4.0]
+
+This section is the release record of `v1.4.0`. It carries no date, because FR-release-40
+creates the tag and no tag exists at this head.
+
+**`v1.4.0` is a minor version, because three rules of it move a fingerprint value on the
+same input, and a new order of authority decides every later question about a FoxIO
+value.** It changes no exported name. The diff of the exported declarations of the root
+package between the `v1.3.4` tag and this head adds and removes none, measured on
+2026-12-01 UTC. `GetInnermostTTL` is a function of `internal/parser`, so it is no exported
+name of the module. **No change of this release is breaking under the `v1` API freeze.**
+`docs/api/v1.md` records every exported name.
+
+**Three rules of this release move a fingerprint value.** Each item below names the input
+that moves it. `docs/audit/conformance.md` owns the conformance figures.
+
+### Changed
+
+- **JA4 and JA4S write the FoxIO form of an ALPN value whose end byte is not ASCII
+  alphanumeric.** The field writes the high hex digit of the first byte and the low hex
+  digit of the last byte, so `0xba 0xad` writes `bd` and `0x20 0x61` writes `21`. The value
+  `0xba 0xad` wrote `99` before. The maintainer ruled it on 2026-11-30 UTC, and issue #871 holds
+  the ruling. It reverses the ALPN rule of #801.
+- **JA4H writes the language code that `decode_http_lang` of the FoxIO Wireshark dissector
+  writes.** The code skips whitespace and `-`, writes a letter in lower case, and writes
+  any other byte as two hex digits, so `  en - US` writes `enus` and `*` writes `2a00`. The
+  maintainer ruled it on 2026-11-30 UTC, and issue #872 holds the ruling.
+- **JA4L and JA4LS read the time-to-live of the innermost IP layer of a tunnel.** The
+  library wrote the outer value before, so `geneve.pcap` wrote the outer value `200` where the
+  FoxIO baseline expects `125000_60` and `62500_50`. The maintainer ruled it on 2026-11-30 UTC, and issue
+  #873 holds the ruling. `GetIPInfo` still reports the outer layer.
+- **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
+  record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the
+  specification text decides first, the Wireshark dissector second, and the Zeek package
+  third. The maintainer ruled the order on 2026-11-30 UTC and the record on 2026-12-01 UTC,
+  and issue #874 holds both. The move changes no library behavior. #875 added the second
+  corpus pin first, and #874 replaced it with the record. `make corpus` writes both trees.
+- `github.com/gopacket/gopacket` to v1.8.0 (#870), after v1.7.7 (#855). `golang.org/x/net`
+  to v0.63.0 (#870), and `golang.org/x/crypto` to v0.59.0 (#861). `x/crypto` reaches the
+  QUIC key derivation alone, and it reaches no JA4SSH value.
+- `actions/setup-go` to v7.1.0 (#869). The change reaches the CI workflows alone, and no
+  released artifact reads it.
+- The three pre-release tag constants, from `v1.3.4` to `v1.4.0`, and `docs/api/v1.md`,
+  which states the value that the three constants hold.
+
+### Known differences
+
+- **The raw JA4H value ends in one underscore where the FoxIO value ends in two.** A request
+  with no cookie leaves the fourth part empty. The dissector and the Zeek package write the
+  separator before that empty part, and the library writes it once. #887 holds the work, and
+  the register holds 18 provisional entries for it, under the ruling of 2026-12-01 UTC.
+- **The dissector writes a third field of JA4L and JA4LS on some frames, and the library
+  writes no value on them.** The library also writes a value on three frames of two
+  captures where the dissector writes none. FoxIO commit `691bfe6f` is the likely source.
+  #888 holds the work, and the register holds 16 provisional entries for it.
+- **JA4X does not decode the compressed certificate of RFC 8879.** The QUIC handshake of
+  `chrome-cloudflare-quic-with-secrets.pcapng` carries one, and the dissector decodes it
+  since FoxIO commit `bbe4ad15`. This is the capability decline of #492, and #889 holds the
+  question whether the library builds the decoder.
 
 ## [v1.3.4]
 
