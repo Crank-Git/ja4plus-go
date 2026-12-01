@@ -1061,28 +1061,20 @@ func auditParserClientHello(t *testing.T, extensions []parser.TLSExtension) []by
 func TestF22_1_ALPNValueWritesTheValueTheFoxioVectorHolds(t *testing.T) {
 	// **F-22-1 is closed, and issue #50 closed it.** The finding recorded that the library
 	// wrote the first and last character of the hexadecimal form of the whole first ALPN
-	// value. No FoxIO implementation writes that value.
+	// value. The ruling of 2026-11-30 UTC restores a form of that rule.
 	//
-	// The FoxIO vector for `tls-non-ascii-alpn.pcapng` stream 0 holds
-	// `t13d151699_8daaf6152771_e5627efa2ab1`. The library wrote
-	// `t13d1516bd_8daaf6152771_e5627efa2ab1` before the repair, and only the two ALPN
-	// characters differed. `docs/audit/conformance.md:410` records the pair.
-	//
-	// `docs/specs/foxio/JA4.md` R19 records a reference split of four results for a
-	// non-alphanumeric ALPN value. `.claude/rules/parity.md` rule 1 settles it, because a
-	// vector reaches the value, and the vector holds `99`. `python/ja4.py:156-157` writes
-	// `9` for each non-ASCII end, and `wireshark/source/packet-ja4.c:1027-1028` writes `99`.
-	//
-	// The `hexForm` column records the value the finding measured. This test asserts the
-	// FoxIO value, so it fails when a reader restores the hexadecimal rule.
+	// The first ALPN value `0xba 0xad` of `tls-non-ascii-alpn.pcapng` writes `bd` under the
+	// FoxIO rule at `technical_details/JA4.md:95-101`. The maintainer ruled on 2026-11-30 UTC,
+	// and issue #871 holds the ruling. It reverses #801, and `Crank-Git/ja4plus#811` holds
+	// the port half. The `hexForm` column records the value that finding F-22-1 measured.
 	cases := []struct {
 		alpn    string
 		hexForm string
 		foxio   string
 	}{
-		{"\xbd\x99", "b9", "99"},
+		{"\xbd\x99", "b9", "b9"},
 		{"\x99", "99", "99"},
-		{"\x00h2", "02", "99"},
+		{"\x00h2", "02", "02"},
 	}
 
 	for _, testCase := range cases {

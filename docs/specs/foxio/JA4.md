@@ -127,7 +127,9 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
 - **R18** — **Reference split.** An ALPN value of one character produces two different
   results. The image states no rule for it. **The maintainer ruled the split on 2026-10-01
   UTC**, and issue #801 holds the ruling: the one character writes both characters, so `-`
-  writes `--`. `Crank-Git/ja4plus#789` holds the port half.
+  writes `--`. `Crank-Git/ja4plus#789` holds the port half. **The ruling of 2026-11-30 UTC
+  in issue #871 supersedes that value**: a printable byte that is not alphanumeric writes
+  its hex digits, so `-` writes `2d`. R19 states the rule.
   - `technical_details/JA4.md:93` states that the one character serves as both the first
     character and the last character. **That line holds two sentences, and R17 above cites
     the first one for the empty value.**
@@ -166,6 +168,17 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
   confirmed the control-byte case on 2026-10-01 UTC**, and issue #801 holds the
   confirmation: an end byte below `0x20` or the byte `0x7F` writes `99`. That value is the
   `99` of `Crank-Git/ja4plus#162`, and the port takes the same rule.
+
+  **The maintainer reversed that ruling on 2026-11-30 UTC**, and issue #871 holds the new
+  ruling. The library now follows `technical_details/JA4.md:95-101`: when the first byte or
+  the last byte is not ASCII alphanumeric, the field writes the high hex digit of the first
+  byte and the low hex digit of the last byte. **FoxIO deleted `python/ja4.py` and
+  `rust/ja4/src/tls.rs` in commit `a9fcfd21`, and commit `aaf21130` applied the text in
+  `set_ja4s_alpn` of `wireshark/source/packet-ja4.c`.** So `0xba 0xad` writes `bd`, `68 ff`
+  writes `6f`, and `0x20` writes `20`. The ruling of 2026-10-01 UTC is superseded, and the
+  paragraph above stays as its record. `Crank-Git/ja4plus#811` holds the port half and the table of eleven
+  measured inputs. The vector `tls-non-ascii-alpn.pcapng` at `16b96d95` still holds `99`, so
+  the register holds four entries under ruling #871 until the pin moves.
 
   **The results agree on two inputs, and Reading 5 states the measurement.** FoxIO Python
   and Rust agree on every input whose first byte and last byte fall inside `0x20-0x7E`.
