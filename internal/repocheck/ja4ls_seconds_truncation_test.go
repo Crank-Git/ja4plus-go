@@ -17,8 +17,8 @@ import (
 // value on frame 128.
 //
 // Part c of the vector also discards a whole second. `wireshark/source/packet-ja4.c:1373`
-// reads `latency2.nsecs`, which is the sub-second field of `nstime_t`. The interval that
-// the field describes is 1028110000 nanoseconds, so the published value states the
+// at FoxIO `16b96d95`, below `testdata/foxio-record/reference/`, reads `latency2.nsecs`,
+// which is the sub-second field of `nstime_t`. The interval that the field describes is 1028110000 nanoseconds, so the published value states the
 // remainder and never the whole interval.
 //
 // The tests below hold the arithmetic and the register entry. They fail when a later

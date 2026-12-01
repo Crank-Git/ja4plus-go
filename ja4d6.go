@@ -186,7 +186,7 @@ type ja4d6Inputs struct {
 // Message, carries.
 //
 // R11, R19, R20 and R23 of `docs/specs/foxio/JA4D6.md` each name one field that the
-// Wireshark dissector reads. `wireshark/source/packet-ja4.c:1500-1578` reads one flat
+// Wireshark dissector reads. `wireshark/source/packet-ja4.c:1529-1607` reads one flat
 // array of the fields of the whole dissection tree, and it matches each field on the
 // field name alone. So no depth limits any part of the value.
 func walkDHCPv6Options(opts []layers.DHCPv6Option) *ja4d6Inputs {

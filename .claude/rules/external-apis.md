@@ -18,7 +18,7 @@ Never describe an external interface from memory. A capability you cannot confir
 | Interface | Version pinned | Documentation |
 |---|---|---|
 | FoxIO JA4+ reference | The commit in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4> |
-| FoxIO per-stream vectors | The commit in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/python/test/testdata> |
+| FoxIO per-stream vectors | The frozen record, the commit in `testdata/foxio-record.pin` | <https://github.com/FoxIO-LLC/ja4/tree/16b96d95c220762cf658f67d678cda2aac95c81e/python/test/testdata> |
 | FoxIO per-packet vectors | The commit in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/wireshark/test/testdata> |
 | FoxIO License 1.1 | Read 2026-08-06 at `27f0cbf` | <https://github.com/FoxIO-LLC/ja4/blob/main/LICENSE> |
 | Wireshark core dissectors | `v4.6.0`, which the pin records | <https://gitlab.com/wireshark/wireshark/-/tree/v4.6.0/epan/dissectors> |
@@ -56,8 +56,10 @@ The fingerprint definitions come from FoxIO. The wire formats come from these.
 - **The corpus is fetched, never committed.** It is FoxIO-licensed material. The pin in
   `testdata/foxio.pin` keeps the fetch reproducible, and it names the commit of the
   captures, the vectors and the reference tree that every reading cites. #801 removed the
-  second pin that #797 added. **#875 added `testdata/foxio-next.pin` on 2026-11-30 UTC**
-  for the files of FoxIO commit `aaf21130`, and #874 removes it when it moves the main pin.
+  second pin that #797 added. **#875 added a second pin on 2026-11-30 UTC** for the files of
+  FoxIO commit `aaf21130`, and #874 removed it when it moved the main pin on 2026-12-01 UTC.
+  **`testdata/foxio-record.pin` names `16b96d95`**, the frozen record of the deleted
+  per-stream vectors, `python/` and `rust/`.
   Move the pin in a commit that does nothing else.
 - **The Wireshark core and the Zeek core each carry the version that the FoxIO pin
   records, and this project picks neither one.** A JA4 reference implementation reads a

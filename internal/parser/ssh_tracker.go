@@ -58,8 +58,8 @@ var sshBannerPrefix = []byte("SSH-")
 //
 // The FoxIO reference counts the packets `tshark` labels `ssh`. `tshark` reassembles an SSH
 // message that spans two TCP segments, and it labels only the segment that completes the
-// message. `wireshark/source/packet-ja4.c:1469` counts one packet for each `ssh.direction`
-// field, and `python/ja4ssh.py:94` counts the packet whose protocol list holds `ssh`. This
+// message. `wireshark/source/packet-ja4.c:1498` counts one packet for each `ssh.direction`
+// field, and `testdata/foxio-record/reference/python/ja4ssh.py:94` counts the packet whose protocol list holds `ssh`. This
 // type reproduces that boundary, so the JA4SSH packet count reads the SSH message and not
 // the TCP segment.
 //

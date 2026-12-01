@@ -182,8 +182,8 @@ func TestJA4L_MinimumLatency(t *testing.T) {
 //
 // A repeated bare ACK holds the relative sequence number `1` and the relative
 // acknowledgment number `1`, so it meets the rule that
-// `python/ja4.py:561` states.
-// `python/common.py:101` omits `C` from the fields it declines to
+// `testdata/foxio-record/reference/python/ja4.py:561` states.
+// `testdata/foxio-record/reference/python/common.py:101` omits `C` from the fields it declines to
 // update, so the second packet replaces the point and the reference reports the later value.
 // Issue #196 holds the reading, and it replaces the earlier expectation that the second
 // packet reports nothing.
@@ -264,9 +264,9 @@ func buildTCPPacketWithIPv6(t *testing.T, srcIP, dstIP net.IP, hopLimit uint8, s
 // the IPv6 hop limit as the observed time-to-live, and it writes JA4L over IPv6. That is
 // candidate 1 of the issue, and the library declines the Wireshark restriction to IPv4.
 //
-// The references split two against one. `zeek/scripts/fingerprints/ja4l/main.zeek:94` and
-// `zeek/scripts/fingerprints/ja4l/main.zeek:146` read `rp$ip6$hlim`, and `rust/ja4/src/time.rs:66` reads
-// `ipv6.hlim`. `wireshark/source/packet-ja4.c:1218` reads `ip.ttl` alone, and it holds no
+// The references split two against one. `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:94` and
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:146` read `rp$ip6$hlim`, and `testdata/foxio-record/reference/rust/ja4/src/time.rs:66` reads
+// `ipv6.hlim`. `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1218` reads `ip.ttl` alone, and it holds no
 // IPv6 branch. `JA4L.png` labels part b `Observed TTL`, and it names no address family.
 //
 // The maintainer records the answer as a reading of the port, and not as a ruling of this
@@ -1022,9 +1022,9 @@ func ja4lLastFingerprint(t *testing.T, results []FingerprintResult) string {
 // TestJA4LMovesTheClientPointToTheClientHelloOfBadcurveballPcap holds the client point rule
 // of the reference on the four frames that open stream 0 of `badcurveball.pcap`.
 //
-// `python/ja4.py:561` records the client point on every packet that
+// `testdata/foxio-record/reference/python/ja4.py:561` records the client point on every packet that
 // carries `ACK`, carries no `SYN`, and holds the relative sequence number `1` and the
-// relative acknowledgment number `1`. `python/common.py:101` omits
+// relative acknowledgment number `1`. `testdata/foxio-record/reference/python/common.py:101` omits
 // `C` from the fields it declines to update, so a later packet moves the point.
 //
 // The bare ACK arrives at `+0.005918s` and the Client Hello at `+0.005925s`, so the point
@@ -1084,7 +1084,7 @@ func TestJA4LMovesTheClientPointToTheClientHelloOfBadcurveballPcap(t *testing.T)
 // TestJA4LMovesNoClientPointForAPacketThatAcknowledgesPayload holds the second half of the
 // relative number rule. Frame 5 of `badcurveball.pcap` acknowledges the 517 payload bytes of
 // the Client Hello, so its relative acknowledgment number is 518 and it moves no point.
-// `python/ja4.py:561` states the rule. Issue #196 holds the reading.
+// `testdata/foxio-record/reference/python/ja4.py:561` states the rule. Issue #196 holds the reading.
 func TestJA4LMovesNoClientPointForAPacketThatAcknowledgesPayload(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
@@ -1124,7 +1124,7 @@ func TestJA4LMovesNoClientPointForAPacketThatAcknowledgesPayload(t *testing.T) {
 // TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6 holds the first half of the
 // complete request rule.
 //
-// `python/common.py:77-83` returns a separate cache for a packet
+// `testdata/foxio-record/reference/python/common.py:77-83` returns a separate cache for a packet
 // whose highest layer is `http` or `http2`. That cache holds no point `A` and no point `B`,
 // so a packet carrying a whole HTTP request moves the client point of no connection.
 //
@@ -1187,7 +1187,7 @@ func TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6(t *testing.T) 
 //
 // Frame 4 is a bare ACK the server sends, and it holds the relative sequence number `1` and
 // the relative acknowledgment number `1`. It moves the point, and
-// `python/ja4.py:170` reads `client_ttl` for every client value.
+// `testdata/foxio-record/reference/python/ja4.py:170` reads `client_ttl` for every client value.
 // Issue #196 holds the reading.
 func TestJA4LMovesTheClientPointToThePartialRequestOfHttpEmptyUseragentPcap(t *testing.T) {
 	fp := NewJA4L()
@@ -1256,7 +1256,7 @@ func TestJA4LMovesTheClientPointToThePartialRequestOfHttpEmptyUseragentPcap(t *t
 
 // TestJA4LMovesNoServerPointForARepeatedSynAck holds the rule that point B never moves.
 //
-// `python/common.py:101` names `A` and `B` among the fields that the reference declines to
+// `testdata/foxio-record/reference/python/common.py:101` names `A` and `B` among the fields that the reference declines to
 // update, so a repeated SYN-ACK keeps the first timestamp. A second server value would repeat
 // the first, and the reference publishes one server value for one connection.
 // `ja4plus/fingerprinters/ja4l.py:456-461` holds the same rule, and the port measured the
@@ -1306,7 +1306,7 @@ func TestJA4LMovesNoServerPointForARepeatedSynAck(t *testing.T) {
 }
 
 // TestJA4LMovesNoClientPointWhenTheCaptureHoldsNoSYN holds the guard that a relative number
-// needs. `python/ja4.py:561` reads the relative sequence number that
+// needs. `testdata/foxio-record/reference/python/ja4.py:561` reads the relative sequence number that
 // the dissector counts from the initial sequence number of each endpoint. A capture that
 // holds no SYN for one endpoint reaches no relative number, so it reaches no client point.
 // Issue #196 holds the reading.
@@ -1548,7 +1548,7 @@ func TestJA4LTimesASecondConnectionOnOneGroupingKeyFromItsOwnPoints(t *testing.T
 //
 // A retransmitted SYN carries the initial sequence number the connection already holds, so it
 // opens no second connection. `ja4plus/fingerprinters/ja4l.py:435` tests the sequence number
-// before it restarts, and `python/common.py:101` names `A` among the fields that the reference
+// before it restarts, and `testdata/foxio-record/reference/python/common.py:101` names `A` among the fields that the reference
 // declines to update. Issue #211 holds the reading, and issue #196 measured the guard on
 // `ssh2.pcapng` stream 15.
 func TestJA4LKeepsPointAWhenARepeatedSYNCarriesTheSameInitialSequenceNumber(t *testing.T) {
@@ -1685,9 +1685,9 @@ func TestJA4LHoldsOneClientValueForOneConnection(t *testing.T) {
 // TestJA4LWritesNoTCPLiteralInAnyValue holds FR-parity-21.
 //
 // `docs/specs/foxio/JA4L.md` R30 records the split that this project declines. Wireshark
-// writes the format `"%d_%d_tcp"` at `wireshark/source/packet-ja4.c:1348` and at
-// `wireshark/source/packet-ja4.c:1354`, and Zeek writes no such marker at
-// `zeek/scripts/fingerprints/ja4l/main.zeek:134`. The maintainer ruled on issue #247, and round 25 of the
+// writes the format `"%d_%d_tcp"` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1348` and at
+// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354`, and Zeek writes no such marker at
+// `zeek/scripts/fingerprints/ja4l/main.zeek:162`. The maintainer ruled on issue #247, and round 25 of the
 // `## Changelog` of `docs/specs/spec.md` records it: "The maintainer ruled on #247, and
 // `#127` stands."
 //
@@ -1756,10 +1756,10 @@ func TestJA4LWritesNoTCPLiteralInAnyValue(t *testing.T) {
 //
 // The two libraries now agree on the bookkeeping as well as on the observable behavior.
 //
-// The mechanism is not specific to JA4L. `testdata/foxio/python/socks4-https.pcap.json`
+// The mechanism is not specific to JA4L. `testdata/foxio-record/python/socks4-https.pcap.json`
 // publishes no JA4X key, and issue #57 owns FR-parity-50 and the JA4X entries.
 func TestTheRegisterHoldsAJA4LDeclineForEveryFileThatPublishesNoJA4LKey(t *testing.T) {
-	// The three reference files that publish no JA4L key. `python/ja4.py:331` runs
+	// The three reference files that publish no JA4L key. `testdata/foxio-record/reference/python/ja4.py:331` runs
 	// `delete_keys(['JA4L-S', 'JA4L-C'], final)` when the run names another method, so the
 	// method filter removed the key from each file.
 	captures := []string{"CVE-2018-6794.pcap", "https-connect.pcap", "tls-handshake.pcapng"}
@@ -1850,7 +1850,7 @@ func ja4lCollectValues(t *testing.T, fp *JA4LFingerprinter, packets ...gopacket.
 // ruled the header block terminator of `internal/parser/http.go`, which answers where a
 // JA4H value ends its header block. This gate answers a different question: does the
 // reference route the packet to a cache that holds no measurement point.
-// `python/common.py:78` routes on `hl`. `python/ja4.py:389` sets `hl` from the layer name
+// `testdata/foxio-record/reference/python/common.py:78` routes on `hl`. `testdata/foxio-record/reference/python/ja4.py:389` sets `hl` from the layer name
 // that tshark reports. So the Wireshark HTTP dissector decides.
 //
 // **Wireshark v4.6.0 reads `\n\r\n` as a complete header block.** `epan/tvbuff.c:4203`
@@ -2024,10 +2024,10 @@ func TestAMixedLineEndingRequestMovesNoClientMeasurementPoint(t *testing.T) {
 // reference implementations disagree on a reordered capture.
 //
 // The three references at the commit in `testdata/foxio.pin` behave as follows.
-// `wireshark/source/packet-ja4.c:1346` measures `timestamp_B` against `timestamp_A` and
-// reports the value on a later application packet. `python/ja4.py:165` reads
+// `wireshark/source/packet-ja4.c:1368` measures `timestamp_B` against `timestamp_A` and
+// reports the value on a later application packet. `testdata/foxio-record/reference/python/ja4.py:165` reads
 // `if 'B' in conn and 'A' in conn` and reports the value on the bare ACK at
-// `python/ja4.py:563`. `zeek/scripts/fingerprints/ja4l/main.zeek:151-156` returns before it assigns `ja4l_s` when
+// `testdata/foxio-record/reference/python/ja4.py:563`. `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:151-156` returns before it assigns `ja4l_s` when
 // the interval is below zero, and `zeek/scripts/fingerprints/ja4l/main.zeek:7` states
 // `# NOTE: JA4L can not work when traffic is out of order`.
 //
@@ -2071,10 +2071,10 @@ func TestJA4LReportsNoServerValueOnAReorderedCapture(t *testing.T) {
 }
 
 // TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture records the gap that
-// issue #212 measures against `python/ja4.py`.
+// issue #212 measures against `testdata/foxio-record/reference/python/ja4.py`.
 //
-// `python/ja4.py:563` calls `calculate_ja4_latency` on the bare ACK, and
-// `python/ja4.py:165-168` reports JA4L-S there whenever the connection holds both server
+// `testdata/foxio-record/reference/python/ja4.py:563` calls `calculate_ja4_latency` on the bare ACK, and
+// `testdata/foxio-record/reference/python/ja4.py:165-168` reports JA4L-S there whenever the connection holds both server
 // points. The packet order moves neither test. This library reports the client value alone on
 // that packet, so a reordered capture reaches no server value at all.
 //
@@ -2122,11 +2122,11 @@ func TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture(t *testing
 // Each FoxIO implementation at commit `16b96d95c220762cf658f67d678cda2aac95c81e` writes 0 for
 // an interval of 1 microsecond.
 //
-//   - `python/common.py:184` returns `(dt2 - dt1) // timedelta(microseconds=2)`.
-//   - `rust/ja4/src/time/tcp.rs:179` divides the interval by 2, and `:180` holds the comment
+//   - `testdata/foxio-record/reference/python/common.py:184` returns `(dt2 - dt1) // timedelta(microseconds=2)`.
+//   - `testdata/foxio-record/reference/rust/ja4/src/time/tcp.rs:179` divides the interval by 2, and `:180` holds the comment
 //     `// 0 if the difference == 1`.
-//   - `wireshark/source/packet-ja4.c:1354` writes `latency.nsecs / 2 / 1000`.
-//   - `zeek/scripts/fingerprints/ja4l/main.zeek:113` writes `double_to_count(dt)` of the
+//   - `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354` writes `latency.nsecs / 2 / 1000`.
+//   - `zeek/scripts/fingerprints/ja4l/main.zeek:133` writes `double_to_count(dt)` of the
 //     halved interval.
 //
 // The port writes `int((end - start) / LATENCY_DIVISOR)` at

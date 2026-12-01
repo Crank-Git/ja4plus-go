@@ -184,8 +184,8 @@ reversal path.** The requirement read
 `A RST on a connection that holds no delay produces no value.` The maintainer ruled split T2
 on that date, and the ruling contradicts that sentence. A connection that holds one SYN-ACK
 holds no delay, and the library now publishes the stored four-part value for a reset of it.
-`wireshark/source/packet-ja4.c:1599-1608` writes the four-part value above the delay guard
-of `wireshark/source/packet-ja4.c:684`. `docs/audit/ja4t-ja4ssh-ja4s-deviation-cluster.md`
+`wireshark/source/packet-ja4.c:1628-1637` writes the four-part value above the delay guard
+of `wireshark/source/packet-ja4.c:707`. `docs/audit/ja4t-ja4ssh-ja4s-deviation-cluster.md`
 `## Cause 2 — the library returns no JA4TS value on a reset of a connection that holds one SYN-ACK`
 holds the reading, #495 built the change, and
 `TestJA4TS_PublishesTheStoredFourPartValueOnAResetOfAOneSynAckConnection` of

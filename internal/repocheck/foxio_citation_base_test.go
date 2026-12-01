@@ -31,9 +31,11 @@ import (
 // `scripts/fetch-corpus.sh` writes it, and `make corpus` runs that script.
 const foxioCorpusReferenceDir = "testdata/foxio/reference"
 
-// foxioNextCorpusDir holds the second corpus of #875, which base 8 names. #874 removes it.
-// `scripts/fetch-corpus.sh` writes it from `testdata/foxio-next.pin`.
-const foxioNextCorpusDir = "testdata/foxio-next"
+// foxioRecordCorpusDir holds the frozen record of #874, which base 8 names.
+// `scripts/fetch-corpus.sh` writes it from `testdata/foxio-record.pin`. It holds the
+// per-stream vectors and the FoxIO repository at the commit before FoxIO deleted `python/`
+// and `rust/`.
+const foxioRecordCorpusDir = "testdata/foxio-record"
 
 // `foxio_deleted_specs_test.go` declares foxioDeletedSpecsPage, and that page is base 4.
 
@@ -64,7 +66,7 @@ var foxioCitationExtension = map[string]bool{
 // citation of one of the three reaches no path under `testdata/foxio/reference/`.
 var foxioMovedDirectory = [][2]string{
 	{"pcap/", "testdata/foxio/pcap/"},
-	{"python/test/testdata/", "testdata/foxio/python/"},
+	{"python/test/testdata/", "testdata/foxio-record/python/"},
 	{"wireshark/test/testdata/", "testdata/foxio/wireshark/"},
 }
 
@@ -83,11 +85,11 @@ var foxioTopLevelDirectory = map[string]bool{
 }
 
 // foxioVectorExtension names the extension a file of a moved corpus directory carries.
-// `testdata/foxio/pcap/` holds the captures, `testdata/foxio/python/` holds the per-stream
+// `testdata/foxio/pcap/` holds the captures, `testdata/foxio-record/python/` holds the per-stream
 // vectors, and `testdata/foxio/wireshark/` holds the per-packet vectors.
 //
 // None of the three holds a source file. The shape check reads this set, so it names
-// `testdata/foxio/python/ja4.py` a defect on a checkout that ran no `make corpus`.
+// `testdata/foxio-record/python/ja4.py` a defect on a checkout that ran no `make corpus`.
 var foxioVectorExtension = map[string]bool{
 	"json": true, "pcap": true, "pcapng": true, "txt": true,
 }
@@ -324,6 +326,8 @@ type foxioResolver struct {
 	captureName map[string][]string
 	// recoveredLines maps a recovered file name to the line count of its block.
 	recoveredLines map[string]int
+	// recordName maps a bare file name to each path of the frozen record that holds it.
+	recordName map[string][]string
 }
 
 // newFoxioResolver builds the resolver. It reads the corpus when the corpus is present,
@@ -334,6 +338,7 @@ func newFoxioResolver(t *testing.T) *foxioResolver {
 	resolver := &foxioResolver{
 		referenceName:  map[string][]string{},
 		captureName:    map[string][]string{},
+		recordName:     map[string][]string{},
 		recoveredLines: foxioRecoveredLineCount(t),
 	}
 
@@ -348,7 +353,16 @@ func newFoxioResolver(t *testing.T) *foxioResolver {
 	resolver.index(t, foxioCorpusReferenceDir, resolver.referenceName)
 
 	for _, moved := range foxioMovedDirectory {
+		// The record corpus is absent on a checkout that fetched the main corpus alone.
+		if _, err := os.Stat(strings.TrimSuffix(moved[1], "/")); err != nil {
+			continue
+		}
+
 		resolver.index(t, strings.TrimSuffix(moved[1], "/"), resolver.captureName)
+	}
+
+	if _, err := os.Stat(foxioRecordCorpusDir + "/reference"); err == nil {
+		resolver.index(t, foxioRecordCorpusDir+"/reference", resolver.recordName)
 	}
 
 	return resolver
@@ -421,6 +435,16 @@ func (r *foxioResolver) resolve(citation foxioCitation) (foxioResolution, bool) 
 		// would otherwise read as base 5, and the line bound would then read the wrong file.
 		if match, ok := r.unique(r.referenceName, path); ok {
 			return foxioResolution{base: 1, file: match}, true
+		}
+
+		// Base 8. FoxIO deleted `python/` and `rust/` before the pin, so a citation of
+		// either one reads the frozen record at `testdata/foxio-record.pin`.
+		if file := filepath.Join(foxioRecordCorpusDir, "reference", path); foxioFileExists(file) {
+			return foxioResolution{base: 8, file: file}, true
+		}
+
+		if match, ok := r.unique(r.recordName, path); ok {
+			return foxioResolution{base: 8, file: match}, true
 		}
 	}
 
@@ -631,12 +655,12 @@ func foxioShapeIsDeclared(resolver *foxioResolver, citation foxioCitation) bool 
 		}
 	}
 
-	// Base 8 reaches the second corpus. It holds three directories, and a checkout that
-	// ran no `make corpus` holds none of them, so the shape check reads the name alone.
-	if rest, found := strings.CutPrefix(path, foxioNextCorpusDir+"/"); found {
+	// Base 8 reaches the frozen record. It holds two directories, and a checkout that ran
+	// no `make corpus` holds neither of them, so the shape check reads the name alone.
+	if rest, found := strings.CutPrefix(path, foxioRecordCorpusDir+"/"); found {
 		root, _, _ := strings.Cut(rest, "/")
 
-		return root == "pcap" || root == "reference" || root == "wireshark"
+		return root == "python" || root == "reference"
 	}
 
 	root, _, found := strings.Cut(path, "/")
@@ -805,6 +829,20 @@ func TestTheFoxioTopLevelDirectorySetMatchesTheCorpus(t *testing.T) {
 		}
 	}
 
+	// The set holds the directories of the record corpus too. FoxIO deleted `python/` and
+	// `rust/` before the pin, and base 8 reads them at the record pin.
+	recordEntries, err := os.ReadDir(foxioRecordCorpusDir + "/reference")
+	if err != nil {
+		t.Fatalf("read %s/reference: %v", foxioRecordCorpusDir, err)
+	}
+
+	for _, entry := range recordEntries {
+		// The record reference tree keeps `pcap/`, which the main corpus moves out.
+		if entry.IsDir() && entry.Name() != "pcap" {
+			found[entry.Name()] = true
+		}
+	}
+
 	for name := range foxioTopLevelDirectory {
 		if !found[name] {
 			t.Errorf("foxioTopLevelDirectory names %q, and the corpus holds no such directory", name)
@@ -857,12 +895,11 @@ func foxioSortedKeys(set map[string]bool) string {
 	return strings.Join(names, ", ")
 }
 
-// #801 — a citation resolves under the reference tree of `testdata/foxio.pin`. #797 read
-// the reference tree at a second pin, `27f0cbf9`, and #801 removed that pin.
+// #874 — a citation of a deleted `rust/` file resolves under the frozen record of
+// `testdata/foxio-record.pin`, which is base 8. FoxIO deleted `rust/` before
+// `testdata/foxio.pin`, so the main reference tree holds no such file.
 //
-// FoxIO rewrote the cited line between the two commits, so the line text separates them.
-// `rust/ja4/src/tcp.rs:136` holds `opts.push_str("00");` at `16b96d95`, and it held the
-// JA4T format string at `27f0cbf9`.
+// `rust/ja4/src/tcp.rs:136` holds `opts.push_str("00");` at `16b96d95`.
 func TestACitationResolvesUnderTheReferenceTreeOfThePin(t *testing.T) {
 	resolver := newFoxioResolver(t)
 	if !resolver.corpus {
@@ -877,8 +914,8 @@ func TestACitationResolvesUnderTheReferenceTreeOfThePin(t *testing.T) {
 	}
 
 	resolution, ok := resolver.resolve(citation)
-	if !ok || resolution.base != 1 {
-		t.Fatalf("%q resolves at base %d (ok %v), and the reference tree holds it at base 1",
+	if !ok || resolution.base != 8 {
+		t.Fatalf("%q resolves at base %d (ok %v), and the frozen record holds it at base 8",
 			citation.span, resolution.base, ok)
 	}
 
@@ -889,7 +926,7 @@ func TestACitationResolvesUnderTheReferenceTreeOfThePin(t *testing.T) {
 
 	lines := strings.Split(string(content), "\n")
 	if len(lines) < citation.number || !strings.Contains(lines[citation.number-1], `opts.push_str("00");`) {
-		t.Errorf("%s does not hold the JA4T empty-option write at line %d, so the reference tree is not at the pin",
+		t.Errorf("%s does not hold the JA4T empty-option write at line %d, so the record corpus is not at the record pin",
 			resolution.file, citation.number)
 	}
 }
@@ -906,19 +943,19 @@ var foxioRegisterCitationShape = regexp.MustCompile(`[A-Za-z0-9_./-]+:[0-9]+(?:-
 // then named a line inside the file, and that line held different code. A reason that adds
 // a citation adds its anchor here, and the test fails until it does.
 var foxioRegisterCitationAnchor = map[string]string{
-	"python/ja4.py:331":                          `delete_keys(['JA4L-S', 'JA4L-C'], final)`,
-	"testdata/foxio/reference/python/ja4.py:505": `if 'tcp' in x['protos']:`,
-	"python/ja4.py:601":                          `#finalize_ja4ssh()`,
-	"python/ja4ssh.py:8":                         `ja4sh_stats = {`,
-	"wireshark/source/packet-ja4.c:1266":         `if (tcp_flags == 0x02) {`,
-	"wireshark/source/packet-ja4.c:1279":         `if (tcp_flags == 0x012) {`,
-	"wireshark/source/packet-ja4.c:1296":         `(tcp_flags == 0x004)`,
-	"wireshark/source/packet-ja4.c:1302":         `(tcp_flags == 0x010)`,
-	"wireshark/source/packet-ja4.c:1362-1394":    `!nstime_is_zero(&conn->timestamp_E)`,
-	"wireshark/source/packet-ja4.c:1373":         `latency2.nsecs / 2 / 1000`,
-	"wireshark/source/packet-ja4.c:1408":         `"quic.long.packet_type"`,
-	"wireshark/source/packet-ja4.c:1426-1430":    `get_value_ptr(field)) == 2`,
-	"wireshark/source/packet-ja4.c:1600":         `conn_lookup(ja4_data.proto, stream)`,
+	"python/ja4.py:331": `delete_keys(['JA4L-S', 'JA4L-C'], final)`,
+	"testdata/foxio-record/reference/python/ja4.py:505": `if 'tcp' in x['protos']:`,
+	"python/ja4.py:601":  `#finalize_ja4ssh()`,
+	"python/ja4ssh.py:8": `ja4sh_stats = {`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266":      `if (tcp_flags == 0x02) {`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279":      `if (tcp_flags == 0x012) {`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1296":      `(tcp_flags == 0x004)`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302":      `(tcp_flags == 0x010)`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394": `!nstime_is_zero(&conn->timestamp_E)`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1373":      `latency2.nsecs / 2 / 1000`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408":      `"quic.long.packet_type"`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430": `get_value_ptr(field)) == 2`,
+	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1600":      `conn_lookup(ja4_data.proto, stream)`,
 }
 
 // foxioRegisterCitation returns each distinct path-shaped `file:line` token of the reasons

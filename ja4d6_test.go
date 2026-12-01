@@ -238,7 +238,7 @@ func buildDHCPv6Packet(tb testing.TB, message []byte) gopacket.Packet {
 // The port's register row `Subfield 1 of JA4D6 on a relay message` holds the reading, and
 // the port decided it as D3 of its issue #271 on 2026-08-08. R2 of
 // `docs/specs/foxio/JA4D.md` gives part a eleven characters and subfield 1 five of them,
-// and the image decides schema. `wireshark/source/packet-ja4.c:1537-1546` appends a
+// and the image decides schema. `wireshark/source/packet-ja4.c:1566-1575` appends a
 // five-character name for every `dhcpv6.msgtype` field, so it writes `rlayfsolct` and a
 // part a of sixteen characters. This project declines that defect.
 //
@@ -289,7 +289,7 @@ func dhcpv6NestedRelayBytes(levels int, inner []byte) []byte {
 
 // TestJA4D6ReadsTheInnerMessageOfARelayMessage holds the reading of issue #370.
 //
-// `wireshark/source/packet-ja4.c:1500-1578` reads one flat array of the fields of the
+// `wireshark/source/packet-ja4.c:1529-1607` reads one flat array of the fields of the
 // whole dissection tree, and it matches each field on the field name alone. So every
 // option of the inner message reaches the value. R19 of `docs/specs/foxio/JA4D6.md`
 // records that it reads `dhcpv6.option.type`, and R20 records that part b skips no

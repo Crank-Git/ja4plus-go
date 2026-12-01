@@ -10,15 +10,15 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | <https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4T.png> |
-| Pinned commit | `16b96d95c220762cf658f67d678cda2aac95c81e` |
+| Image | <https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4T.png> |
+| Pinned commit | `aaf2113031b76e98642355b69bf83799c3e6b9af` |
 | Retrieval date | 2026-08-11 |
 
 **This page reproduces no image.** The link above reaches it.
 
-A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `zeek/scripts/fingerprints/ja4t/main.zeek:114` as line 114 of
-`testdata/foxio/reference/zeek/scripts/fingerprints/ja4t/main.zeek`. `docs/specs/foxio/README.md` states the
+A citation names a path in the FoxIO repository at `16b96d95`, the frozen record. **Join it to
+`testdata/foxio-record/reference/`.** Read `zeek/scripts/fingerprints/ja4t/main.zeek:114` as line 114 of
+`testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek`. `docs/specs/foxio/README.md` states the
 rule, and it names each path that the rule does not cover.
 
 ## What the image specifies
@@ -132,19 +132,19 @@ and `docs/specs/features/17-active-scan.md` states what this project builds from
     of them states a count.
   - **#369 applied ten delays on 2026-08-13, under a delegation the maintainer widened on
     that date.** **`.claude/rules/rulings.md` now holds the widened delegation, under
-    `### The widened delegation of 2026-08-13`.** That section admits a FoxIO text
-    specification that ranks at 3, where no image contradicts it. It names that decisive
-    case 2. #398 landed the section on 2026-08-13, so a later reader finds the rule in the
-    tree rather than in an issue.
+    `### The widened delegation of 2026-08-13`.** That section admits a deleted FoxIO text
+    specification, which ranked 3 then and ranks 4 under #874. It names that decisive case
+    2. #398 landed the section on 2026-08-13, so a later reader finds the rule in the tree
+    rather than in an issue.
   - **The maintainer has not confirmed the ruling, so it is provisional.** **#369 holds the
     reversal path, and it also holds the reset value past the bound.**
-  - **This question leaves the narrow delegation of 2026-08-12.** The deciding source ranks
-    at 3, so narrow condition 1 fails. One implementation departs, so narrow condition 2
-    fails. That condition names a reference split.
+  - **This question leaves the narrow delegation of 2026-08-12.** The deciding source is a deleted text
+    specification, so narrow condition 1 fails. One implementation departs, so narrow
+    condition 2 fails. That condition names a reference split.
     `### How the two delegations relate` states the separation. It names #369 question 1 as
     the question that fails the narrow conditions and meets decisive case 2.
-  - **No image addresses the part e count, so the rank 3 source outranks no image.**
-    `.claude/rules/rulings.md` `### A rank 3 source, and the source ranking` states why the
+  - **No image addresses the part e count, so the deleted text specification outranks no
+    image.** `.claude/rules/rulings.md` `### A deleted text specification, and the source ranking` states why the
     source ranking and decisive case 2 agree. It cites R13, R14, R15 and this rule as the
     measurement.
   - **This rule cites `.claude/rules/rulings.md` and the grant comment, because each one

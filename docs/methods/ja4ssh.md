@@ -77,7 +77,7 @@ this branch. Three rulings cover them: 4 under `#223`, 14 under `#484` and 2 und
 
 **Ruling `#223`, which the maintainer confirmed on 2026-08-12.**
 
-> The maintainer ruled on 2026-08-12 that the part a mode reads its own window, and `python/ja4ssh.py:8` shares one payload list across the windows.
+> The maintainer ruled on 2026-08-12 that the part a mode reads its own window, and `testdata/foxio-record/reference/python/ja4ssh.py:8` shares one payload list across the windows.
 
 **Ruling `#484`, of 2026-08-14.**
 

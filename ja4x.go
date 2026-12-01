@@ -697,7 +697,7 @@ func ja4xParts(certDER []byte) ([3]string, bool) {
 // certificate. It returns two empty strings when the certificate cannot be read.
 //
 // Both values read the same three lists, so the raw form is the exact preimage of the
-// fingerprint. `testdata/foxio/reference/rust/ja4x/src/lib.rs:49` hashes each part into
+// fingerprint. `testdata/foxio-record/reference/rust/ja4x/src/lib.rs:49` hashes each part into
 // the fingerprint, and `:50` writes the raw form as
 // `let ja4x_r = with_raw.then(|| parts.join("_"));`. An empty list reaches the raw form as
 // an empty part, and `parser.TruncatedHashNoSentinel` of that empty part is the hashed

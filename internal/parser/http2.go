@@ -19,9 +19,9 @@ const HTTP2ClientPreface = "PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n"
 // http2VersionToken names the HTTP version of every request this reader returns.
 //
 // `ja4hNormalizeVersion` in `ja4h.go` reads this token and writes the JA4H version code
-// `20`. `testdata/foxio/reference/wireshark/source/packet-ja4.c:1152-1153` writes that code
+// `20`. `testdata/foxio/reference/wireshark/source/packet-ja4.c:1171-1172` writes that code
 // for a frame that carries `http2.headers.method`, and
-// `testdata/foxio/reference/python/ja4h.py:31-32` writes it for the `http2` layer.
+// `testdata/foxio-record/reference/python/ja4h.py:31-32` writes it for the `http2` layer.
 const http2VersionToken = "HTTP/2"
 
 // The frame header of RFC 9113 section 4.1, and the two frame types that carry a field
@@ -369,7 +369,7 @@ func http2HeadersFragment(payload []byte, flags byte) ([]byte, bool) {
 //
 // It returns nil for a block that names no `:method` pseudo-header, because a trailer
 // section and a response section each reach this function and neither one is a request.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1152` reads
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1171` reads
 // `http2.headers.method` the same way.
 //
 // The header name list holds the wire order and it holds every name, including each
@@ -412,14 +412,14 @@ func http2RequestOfFields(fields []hpack.HeaderField) *HTTPRequest {
 // **One cookie field states one cookie pair, and this reader splits no field on a
 // semicolon.** RFC 9113 section 8.2.3 permits a sender to split the Cookie header field
 // into separate fields, and this capture shape is what the reference reads.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1174-1175` splits one
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1193-1194` splits one
 // `http2.headers.cookie` field on `=` into two parts and reads no semicolon, and
-// `testdata/foxio/reference/python/ja4h.py:59` reads one pair from each entry of the list
+// `testdata/foxio-record/reference/python/ja4h.py:59` reads one pair from each entry of the list
 // that `tshark` supplies. The HTTP/1.x reader splits the one Cookie header on a semicolon,
 // which is what RFC 9113 section 8.2.3 states for that context.
 //
 // A field that holds no `=` reaches no cookie name.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1176` states the same decline,
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1195` states the same decline,
 // and `ParseHTTPRequest` declines the same field of an HTTP/1.x request.
 func http2AddCookie(request *HTTPRequest, field string) {
 	index := strings.Index(field, "=")

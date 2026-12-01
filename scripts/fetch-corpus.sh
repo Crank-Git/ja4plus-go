@@ -7,33 +7,31 @@
 # 2026-10-01 UTC. #801 reread each citation at `testdata/foxio.pin` and removed the second pin, so
 # a reading and a vector name one commit again.
 #
-# #875 also fetches a second corpus at `testdata/foxio-next.pin`, into `testdata/foxio-next/`.
-# The maintainer ruled on 2026-11-30 UTC to keep the main pin for the batch of #871, #872 and
-# #873, and each of the three tests against a FoxIO file that exists at the second commit
-# alone. The second corpus holds `pcap/`, `wireshark/` and `reference/`, because FoxIO deleted
-# `python/` and `rust/` before that commit. #874 moves the main pin, and the
-# second pin goes away with it, as #801 removed the second pin of #797.
+# #874 moved the main pin to the FoxIO commit that holds the Wireshark dissector and the Zeek
+# package as the two reference implementations, because FoxIO deleted `python/` and `rust/`
+# before it. The maintainer ruled on 2026-12-01 UTC to keep the per-stream vector set as a
+# frozen record. So the script also fetches a second corpus at `testdata/foxio-record.pin`,
+# into `testdata/foxio-record/`. #875 added a second pin for the batch of #871, #872 and
+# #873, and #874 removed it.
 #
 # The corpus is FoxIO-licensed material, so `.gitignore` keeps `testdata/foxio/` and
-# `testdata/foxio-next/` out of the repository. Never commit a fetched file.
+# `testdata/foxio-record/` out of the repository. Never commit a fetched file.
 #
-# The script writes four directories for the main pin and three for the second pin.
+# The script writes three directories for the main pin and two for the record pin.
 #
-#   testdata/foxio/pcap/        the captures
-#   testdata/foxio/python/      the per-stream vectors
-#   testdata/foxio/wireshark/   the per-packet vectors
-#   testdata/foxio/reference/   the rest of the FoxIO repository
-#   testdata/foxio-next/pcap/        the captures at the second pin
-#   testdata/foxio-next/wireshark/   the per-packet vectors at the second pin
-#   testdata/foxio-next/reference/   the rest of the FoxIO repository at the second pin
+#   testdata/foxio/pcap/             the captures
+#   testdata/foxio/wireshark/        the per-packet vectors
+#   testdata/foxio/reference/        the rest of the FoxIO repository
+#   testdata/foxio-record/python/    the per-stream vectors, frozen at the record pin
+#   testdata/foxio-record/reference/ the rest of the FoxIO repository at the record pin,
+#                                    which holds the deleted `python/` and `rust/` sources
 #
 # `.claude/rules/rulings.md` requires a reading to cite a file and a line at the pinned
 # commit. The reference tree holds each cited file under the name the FoxIO repository
-# uses, so `reference/python/test/test_ja4_output.py:15` reads here. #165 opened because
+# uses, so `reference/wireshark/source/packet-ja4.c:15` reads here. #165 opened because
 # the corpus held no such file, and three slices had already paid for that.
 #
-# The reference tree holds the whole repository except the captures and the two vector
-# directories, which the three directories above already hold.
+# The reference tree holds the whole repository except the moved directories above.
 #
 # `JA4PLUS_CORPUS_URL` names the archive. The tests set it to a local archive, so that no
 # test reaches the network.
@@ -42,7 +40,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 pin_file="$root/testdata/foxio.pin"
-next_pin_file="$root/testdata/foxio-next.pin"
+record_pin_file="$root/testdata/foxio-record.pin"
 
 fail() {
 	echo "fetch-corpus: $1" >&2
@@ -67,18 +65,28 @@ read_pin() {
 
 # The archive holds the source paths on the left, and the corpus holds the names on the
 # right. A missing source path means that FoxIO moved the corpus at the pin.
-full_sources=(pcap python/test/testdata wireshark/test/testdata)
-full_targets=(pcap python wireshark)
+full_sources=(pcap wireshark/test/testdata)
+full_targets=(pcap wireshark)
 
 # Each path here carries a citation that `docs/specs/foxio/` already holds, so a silent
 # loss of one breaks a reading this repository depends on. `technical_details/` decides
-# every schema. The two harness files state which captures FoxIO enumerates. The four
-# reference implementations decide behavior where the image is silent, and
-# `wireshark/source/packet-ja4.c` alone carries 147 citations.
+# every schema. The harness file states which captures FoxIO enumerates. The Wireshark
+# dissector and the Zeek package decide behavior where the text is silent.
 #
 # A missing path here means that the pin names a commit that moved the material, and the
 # script stops rather than write a reference tree that a reading cannot cite.
 full_cited=(
+	technical_details
+	wireshark/source/packet-ja4.c
+	wireshark/test/test_tshark_output.py
+	zeek
+)
+
+# The record corpus holds the per-stream vectors and the reference tree of the commit
+# before FoxIO deleted `python/` and `rust/`.
+record_sources=(python/test/testdata)
+record_targets=(python)
+record_cited=(
 	technical_details
 	python/ja4.py
 	python/test/test_ja4_output.py
@@ -149,13 +157,10 @@ fetch_corpus() (
 	local pin_path="$1" corpus_dir="$2"
 	local sources=("${full_sources[@]}") targets=("${full_targets[@]}") cited=("${full_cited[@]}")
 
-	# FoxIO deleted `python/` and `rust/` before `aaf2113031b76e98642355b69bf83799c3e6b9af`,
-	# so the second corpus holds no per-stream vectors and cites no Rust file. #875 measured
-	# the archive on 2026-11-30 UTC.
-	if [ "$pin_path" = "$next_pin_file" ]; then
-		sources=(pcap wireshark/test/testdata)
-		targets=(pcap wireshark)
-		cited=(technical_details wireshark/source/packet-ja4.c wireshark/test/test_tshark_output.py zeek)
+	if [ "$pin_path" = "$record_pin_file" ]; then
+		sources=("${record_sources[@]}")
+		targets=("${record_targets[@]}")
+		cited=("${record_cited[@]}")
 	fi
 	local fetched_file="$corpus_dir/.fetched"
 	local commit
@@ -210,16 +215,24 @@ fetch_corpus() (
 	done
 	replace "$stage/archive" "${corpus_dir:?}/reference"
 
+	# A corpus that an earlier version wrote holds `python/` beside the captures. The per-stream
+	# vectors live in the record corpus now, so a stale copy here would mislead a reader.
+	if [ "$pin_path" = "$pin_file" ]; then
+		rm -rf "${corpus_dir:?}/python"
+	fi
+
 	# The fetched file is the last write, so it names a complete corpus and never a partial one.
 	echo "$commit" >"$fetched_file"
 
 	echo "fetch-corpus: the corpus is at $commit."
 
-	echo "fetch-corpus: $(find "$corpus_dir/pcap" -type f | wc -l | tr -d ' ') captures, \
-$(find "$corpus_dir/python" -type f 2>/dev/null | wc -l | tr -d ' ') per-stream vectors, \
-$(find "$corpus_dir/wireshark" -type f | wc -l | tr -d ' ') per-packet vectors, \
+	# The wireshark directory also holds a capture that has no vector, so the count of vectors
+	# reads the JSON files alone.
+	echo "fetch-corpus: $(find "$corpus_dir/pcap" -type f 2>/dev/null | wc -l | tr -d ' ') captures, \
+$(find "$corpus_dir/python" -type f -name '*.json' 2>/dev/null | wc -l | tr -d ' ') per-stream vectors, \
+$(find "$corpus_dir/wireshark" -type f -name '*.json' 2>/dev/null | wc -l | tr -d ' ') per-packet vectors, \
 $(find "$corpus_dir/reference" -type f | wc -l | tr -d ' ') reference files."
 )
 
 fetch_corpus "$pin_file" "$root/testdata/foxio"
-fetch_corpus "$next_pin_file" "$root/testdata/foxio-next"
+fetch_corpus "$record_pin_file" "$root/testdata/foxio-record"

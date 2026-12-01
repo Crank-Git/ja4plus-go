@@ -273,9 +273,9 @@ func TestZeekPageDeclinesTheZeekJA4TSDelay(t *testing.T) {
 		"### The Zeek JA4TS delay",
 		// The two lines that truncate.
 		"zeek/scripts/fingerprints/ja4t/main.zeek:114",
-		"zeek/scripts/fingerprints/ja4t/main.zeek:169",
+		"zeek/scripts/fingerprints/ja4t/main.zeek:258",
 		// The line that rounds.
-		"wireshark/source/packet-ja4.c:277",
+		"wireshark/source/packet-ja4.c:280",
 		// The port commit that holds the ruling this reading adopts.
 		"21299645366591331eb93155355b65a76a3729f3",
 		"R12 rule 2",

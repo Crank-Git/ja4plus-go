@@ -12,7 +12,9 @@ import (
 //
 // The question was a genuine reference split. Wireshark pins point C to the first server
 // handshake packet, and the FoxIO Python implementation, the Rust implementation and the
-// Zeek package each move point C to the last one. `wireshark/source/packet-ja4.c:1425`
+// Zeek package each move point C to the last one. The dissector lines of this file read
+// FoxIO `16b96d95`, below `testdata/foxio-record/reference/`, and the main pin `aaf21130`
+// moved them. `wireshark/source/packet-ja4.c:1425`
 // carries the comment `keep updating C until D is found`, and the code below that comment
 // pins the first packet, so no FoxIO text settles the split.
 //

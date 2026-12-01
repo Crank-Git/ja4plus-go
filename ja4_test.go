@@ -652,11 +652,11 @@ func ja4OriginalOrderPacket(t *testing.T) gopacket.Packet {
 // TestJA4OriginalOrderHoldsTheHashedWireOrderForm asserts the `JA4_o` value of one client
 // hello.
 //
-// `testdata/foxio/reference/python/ja4.py:282` builds `JA4_o` from the same part a as
+// `testdata/foxio-record/reference/python/ja4.py:282` builds `JA4_o` from the same part a as
 // `JA4`, from a hash of the wire-order cipher list, and from a hash of the wire-order
-// extension list. `testdata/foxio/reference/python/common.py:144` keeps SNI and ALPN in
+// extension list. `testdata/foxio-record/reference/python/common.py:144` keeps SNI and ALPN in
 // that list, because it removes the two only when it sorts.
-// `testdata/foxio/reference/python/ja4.py:248` appends the signature algorithms to the
+// `testdata/foxio-record/reference/python/ja4.py:248` appends the signature algorithms to the
 // hashed string. Issue #277 records the field that carries the value.
 func TestJA4OriginalOrderHoldsTheHashedWireOrderForm(t *testing.T) {
 	results, err := NewJA4().ProcessPacket(ja4OriginalOrderPacket(t))
@@ -680,8 +680,8 @@ func TestJA4OriginalOrderHoldsTheHashedWireOrderForm(t *testing.T) {
 // TestJA4OriginalOrderHashesEachPartOfTheRawWireOrderForm proves that the hashed form and
 // the raw form read one input.
 //
-// `testdata/foxio/reference/python/ja4.py:282` and
-// `testdata/foxio/reference/python/ja4.py:284` build `JA4_o` and `JA4_ro` from the same two
+// `testdata/foxio-record/reference/python/ja4.py:282` and
+// `testdata/foxio-record/reference/python/ja4.py:284` build `JA4_o` and `JA4_ro` from the same two
 // strings, so the part count of the two values differs. `JA4_ro` carries the signature
 // algorithms as a fourth part, and `JA4_o` hashes them into the third part.
 func TestJA4OriginalOrderHashesEachPartOfTheRawWireOrderForm(t *testing.T) {
@@ -739,7 +739,7 @@ func TestJA4OriginalOrderDiffersFromTheSortedFingerprint(t *testing.T) {
 // the new field.
 //
 // FoxIO publishes `JA4_o` and publishes no `JA4S_o`.
-// `testdata/foxio/reference/python/ja4.py:282` writes the one key, and `conformance_test.go`
+// `testdata/foxio-record/reference/python/ja4.py:282` writes the one key, and `conformance_test.go`
 // builds the key from the method name, so a value in this field emits a key the vector
 // never holds. Issue #277 records the rule.
 func TestTheJA4SResultLeavesTheOriginalOrderEmpty(t *testing.T) {
@@ -936,7 +936,7 @@ func TestTheLibraryHoldsNoPlausibilityGuardOnTheClientHelloBody(t *testing.T) {
 // Crank-Git/ja4plus#784 holds the repair and the four bounds.
 
 // The FoxIO values of `sigalg-grease.pcapng`, verbatim from
-// `testdata/foxio/python/sigalg-grease.pcapng.json` at FoxIO commit `16b96d95`.
+// `testdata/foxio-record/python/sigalg-grease.pcapng.json` at FoxIO commit `16b96d95`.
 const (
 	sigalgGreaseJA4   = "t13d1517h2_8daaf6152771_cb7bf5808d99"
 	sigalgGreaseJA4o  = "t13d1517h2_acb858a92679_88bf22a3e888"
@@ -1707,7 +1707,7 @@ func FuzzJA4ReadsAnySequenceOfTCPSegments(f *testing.F) {
 //
 // The extension list holds SNI alone, and the client hello carries no signature algorithm.
 // The sorted form removes SNI, so the sorted extension string is empty and the wire-order
-// extension string is `0000`. `testdata/foxio/python/https3-301-get.pcap.json` holds that
+// extension string is `0000`. `testdata/foxio-record/python/https3-301-get.pcap.json` holds that
 // shape, and issue #287 records the split it reaches.
 func ja4EmptySortedExtensionPacket(t *testing.T) gopacket.Packet {
 	t.Helper()
@@ -1759,10 +1759,10 @@ func ja4EmptySortedExtensionResult(t *testing.T) FingerprintResult {
 // TestJA4OriginalOrderWritesTheZeroSentinelWhenTheSortedExtensionListIsEmpty holds the
 // maintainer's ruling of 2026-08-12 on issue #287.
 //
-// The ruling follows the Python reference. `testdata/foxio/reference/python/ja4.py:250`
-// tests the sorted extension string, and `testdata/foxio/reference/python/ja4.py:255`
+// The ruling follows the Python reference. `testdata/foxio-record/reference/python/ja4.py:250`
+// tests the sorted extension string, and `testdata/foxio-record/reference/python/ja4.py:255`
 // writes `000000000000` into the wire-order part from that test. The Rust reference hashes
-// the wire-order string on its own at `testdata/foxio/reference/rust/ja4/src/tls.rs:382`.
+// the wire-order string on its own at `testdata/foxio-record/reference/rust/ja4/src/tls.rs:382`.
 // The Wireshark dissector emits no `JA4_o` key and the Zeek scripts emit none, so the
 // split reaches the two references alone.
 //

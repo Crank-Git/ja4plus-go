@@ -246,8 +246,8 @@ func TestJA4TS_WritesTwoPartEDelaysWhenTheServerAnswersThreeTimes(t *testing.T) 
 // Each part e delay rounds to the nearest second, half away from zero.
 //
 // `docs/specs/foxio/JA4T.md` R24 records a reference split. Zeek truncates each delay at
-// `zeek/scripts/fingerprints/ja4t/main.zeek:114`, and Wireshark rounds each delay at
-// `wireshark/source/packet-ja4.c:277`. R24 names issue #18, which recorded the split.
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:114`, and Wireshark rounds each delay at
+// `wireshark/source/packet-ja4.c:280`. R24 names issue #18, which recorded the split.
 // Issue #56 holds the reading this library follows, and the maintainer read the port's
 // shipped rule on 2026-08-13. The port holds `_delay_seconds` at
 // `ja4plus/fingerprinters/ja4ts.py:43` of tag `v1.1.0`. The register row
@@ -288,12 +288,12 @@ func TestJA4TS_RoundsAPartEDelayToTheNearestSecond(t *testing.T) {
 // Part e holds at most ten delays. `docs/specs/foxio/JA4T.md` R18 states the count of each
 // implementation, and the two counts differ.
 //
-// Zeek writes at most ten delays. `zeek/scripts/fingerprints/ja4t/main.zeek:119` reads
+// Zeek writes at most ten delays. `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:119` reads
 // `if (|c$fp$ja4t$synack_delays| == 10) {` and returns.
 //
-// Wireshark writes at most nine delays. `wireshark/source/packet-ja4.c:1290` stores a
+// Wireshark writes at most nine delays. `wireshark/source/packet-ja4.c:1311` stores a
 // timestamp only while `conn->syn_ack_count < MAX_SYN_ACK_TIMES`, so the array holds ten
-// timestamps at most. `wireshark/source/packet-ja4.c:686` then reads
+// timestamps at most. `wireshark/source/packet-ja4.c:709` then reads
 // `for (int i = 1; i < conn->syn_ack_count; i++)`, and ten timestamps give nine delays.
 //
 // This library writes ten delays. The port holds `MAX_SYN_ACK_DELAYS` at
@@ -336,9 +336,9 @@ func TestJA4TS_AZeroValueFingerprinterReadsItsFirstPacketWithNoPanic(t *testing.
 // **The maintainer ruled this question on 2026-08-13, under #369 question 2.** This library
 // reads the eleventh timestamp, and the ruling keeps that behavior. Three implementations
 // hold three readings. Wireshark stores no time after the tenth at
-// `wireshark/source/packet-ja4.c:1290-1291`, and it reads the frozen tenth time at
-// `wireshark/source/packet-ja4.c:694`. Zeek stops setting the next packet threshold at
-// `zeek/scripts/fingerprints/ja4t/main.zeek:119-124`, so it observes no RST of such a connection and writes no
+// `wireshark/source/packet-ja4.c:1311-1312`, and it reads the frozen tenth time at
+// `wireshark/source/packet-ja4.c:717`. Zeek stops setting the next packet threshold at
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:119-124`, so it observes no RST of such a connection and writes no
 // reset value. The port also reads the eleventh timestamp, at
 // `ja4plus/fingerprinters/ja4ts.py:161` of tag `v1.1.0`, under its issue #246.
 //
@@ -405,7 +405,7 @@ func TestJA4TS_CleanupConnectionRemovesTheNamedConnection(t *testing.T) {
 // A connection that receives no SYN-ACK for 120 seconds leaves the table.
 // The deleted FoxIO file states the bound as "the timeout is 2 minutes after the last
 // SYNACK", and `docs/specs/foxio/JA4T.md` R22 records the Zeek test at
-// `zeek/scripts/fingerprints/ja4t/main.zeek:96`. The port holds `SYN_ACK_TIMEOUT_SECONDS` at
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:96`. The port holds `SYN_ACK_TIMEOUT_SECONDS` at
 // `ja4plus/fingerprinters/ja4ts.py:25` of tag `v1.1.0`.
 //
 // The pass reads the capture timestamp and never the wall clock, because a capture
@@ -475,8 +475,8 @@ func TestJA4TS_AppendsTheResetDelayToPartE(t *testing.T) {
 // ACK reaches the rule.
 //
 // `docs/specs/foxio/JA4T.md` R30 records a reference split. Zeek tests
-// `rph$tcp$flags & TH_RST != 0` at `zeek/scripts/fingerprints/ja4t/main.zeek:101`, and Wireshark tests
-// `tcp_flags == 0x004` for equality at `wireshark/source/packet-ja4.c:1296`. The maintainer
+// `rph$tcp$flags & TH_RST != 0` at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:101`, and Wireshark tests
+// `tcp_flags == 0x004` for equality at `wireshark/source/packet-ja4.c:1317`. The maintainer
 // read the port's shipped rule on 2026-08-13, at issue #126, and this library follows Zeek.
 // The register row `The JA4TS value that a RST produces` carries the port half, in the
 // `## Parity with ja4plus-go` section of `docs/specs/spec.md` in `Crank-Git/ja4plus` at
@@ -518,9 +518,9 @@ func TestJA4TS_ProducesNoValueForARSTBeforeAnySynAck(t *testing.T) {
 //
 // The maintainer ruled split T2 on 2026-08-14, at #484, and #484 states the reversal path.
 // The dissector writes the four-part value outside the delay guard.
-// `wireshark/source/packet-ja4.c:1599-1608` reads the window size, the maximum segment
+// `wireshark/source/packet-ja4.c:1628-1637` reads the window size, the maximum segment
 // size, the window scale and the option list from the stored connection state.
-// `wireshark/source/packet-ja4.c:684` guards the delay list and the reset letter alone, on
+// `wireshark/source/packet-ja4.c:707` guards the delay list and the reset letter alone, on
 // `conn->syn_ack_count > 1`.
 //
 // Six per-packet comparisons of the FoxIO corpus name a reset frame of a one-SYN-ACK

@@ -44,7 +44,7 @@ const ja4tCitationCorpusAbsentMessage = "this guard read no FoxIO corpus at " +
 type ja4tCitation struct {
 	// pageLine is the line of `docs/specs/foxio/JA4T.md` that holds the citation.
 	pageLine int
-	// path names the file, joined to `testdata/foxio/reference/`.
+	// path names the file, joined to `testdata/foxio-record/reference/`.
 	path string
 	// number is the cited line of that file.
 	number int
@@ -209,7 +209,10 @@ func ja4tPageCitation(t *testing.T) []foxioCitation {
 func ja4tSourceLine(t *testing.T, path string, number int) string {
 	t.Helper()
 
-	file := filepath.Join(foxioCorpusReferenceDir, filepath.FromSlash(path))
+	// #874 — the page reads the frozen record of `testdata/foxio-record.pin`, because FoxIO
+	// changed the JA4T code of `zeek/` and `wireshark/` in the commit of the main pin and
+	// deleted `rust/` before it.
+	file := filepath.Join(foxioRecordCorpusDir, "reference", filepath.FromSlash(path))
 
 	content, err := os.ReadFile(file)
 	if err != nil {
@@ -251,7 +254,7 @@ func TestTheJA4TCitationTableHoldsEveryCitationOfThePage(t *testing.T) {
 // what that line holds. This test reads the line. #726 measured three citations of this
 // page that name a line in range and hold no text of the claim.
 func TestEveryCitationOfTheJA4TPageNamesALineThatHoldsItsClaim(t *testing.T) {
-	if _, err := os.Stat(foxioCorpusReferenceDir); err != nil {
+	if _, err := os.Stat(foxioRecordCorpusDir + "/reference"); err != nil {
 		t.Skip(ja4tCitationCorpusAbsentMessage)
 	}
 

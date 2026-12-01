@@ -8,8 +8,8 @@ This directory holds the register, the corpus pin and the fixtures the tests rea
 | `foxio.pin` | The pin: the FoxIO commit of the captures, the vectors and the reference tree that `make corpus` fetches. | Yes |
 | `foxio-license-1.1.txt` | The FoxIO License 1.1 text that the license tests read. | Yes |
 | `foxio/` | The fetched FoxIO corpus. It is FoxIO-licensed material. | No |
-| `foxio-next.pin` | The second pin: the FoxIO commit that `make corpus` fetches into `foxio-next/` for the batch of #871, #872 and #873. FoxIO deleted `python/` before that commit. | Yes |
-| `foxio-next/` | The fetched FoxIO corpus at the second pin. It is FoxIO-licensed material. | No |
+| `foxio-record.pin` | The record pin: the FoxIO commit of the per-stream vectors and of the reference tree that holds the deleted `python/` and `rust/`. `make corpus` fetches it into `foxio-record/`. | Yes |
+| `foxio-record/` | The frozen record at the record pin. It is FoxIO-licensed material. | No |
 
 **This directory holds no expected-output fixture.**
 `docs/specs/features/04-conformance-harness.md` passes that role to the corpus, and the
