@@ -48,6 +48,10 @@ const (
 	conformancePacketVectorDir = conformanceCorpusDir + "/wireshark"
 	// conformanceFetchedFile records the commit that `make corpus` fetched.
 	conformanceFetchedFile = conformanceCorpusDir + "/.fetched"
+	// foxioNextCorpusDir holds the corpus at `testdata/foxio-next.pin`. #875 added it for the
+	// batch of #871, #872 and #873, which test against FoxIO files that exist at the second
+	// commit alone. `make corpus` fetches it, and the layout matches the main corpus.
+	foxioNextCorpusDir = "testdata/foxio-next"
 )
 
 // conformanceNotestMarker names a capture that FoxIO excludes from its own tests.
@@ -117,6 +121,18 @@ func conformanceSkipWithoutCorpus(t *testing.T) {
 	if conformanceCorpusIsAbsent() {
 		t.Log(conformanceSkipMarker)
 		t.Skipf("%s is absent, so run `make corpus` to fetch the FoxIO corpus", conformanceCorpusDir)
+	}
+}
+
+// conformanceSkipWithoutNextCorpus skips the test when the second corpus is absent. It
+// writes the same message as `conformanceSkipWithoutCorpus`, so the message names
+// `make corpus` for the second corpus too.
+func conformanceSkipWithoutNextCorpus(t *testing.T) {
+	t.Helper()
+
+	if _, err := os.Stat(foxioNextCorpusDir); err != nil {
+		t.Log(conformanceSkipMarker)
+		t.Skipf("%s is absent, so run `make corpus` to fetch the FoxIO corpus", foxioNextCorpusDir)
 	}
 }
 

@@ -7,8 +7,15 @@
 # 2026-10-01 UTC. #801 reread each citation at `testdata/foxio.pin` and removed the second pin, so
 # a reading and a vector name one commit again.
 #
-# The corpus is FoxIO-licensed material, so `.gitignore` keeps `testdata/foxio/` out of the
-# repository. Never commit a fetched file.
+# #875 also fetches a second corpus at `testdata/foxio-next.pin`, into `testdata/foxio-next/`.
+# The maintainer ruled on 2026-11-30 UTC to keep the main pin for the batch of #871, #872 and
+# #873, and each of the three tests against a FoxIO file that exists at the second commit
+# alone. The second corpus holds `pcap/`, `wireshark/` and `reference/`, because FoxIO deleted
+# `python/` and `rust/` before that commit. #874 moves the main pin, and the
+# second pin goes away with it, as #801 removed the second pin of #797.
+#
+# The corpus is FoxIO-licensed material, so `.gitignore` keeps `testdata/foxio/` and
+# `testdata/foxio-next/` out of the repository. Never commit a fetched file.
 #
 # The script writes four directories.
 #
@@ -32,8 +39,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 pin_file="$root/testdata/foxio.pin"
-corpus_dir="$root/testdata/foxio"
-fetched_file="$corpus_dir/.fetched"
+next_pin_file="$root/testdata/foxio-next.pin"
 
 fail() {
 	echo "fetch-corpus: $1" >&2
@@ -55,12 +61,11 @@ read_pin() {
 	echo "$pin"
 }
 
-commit="$(read_pin "$pin_file")"
 
 # The archive holds the source paths on the left, and the corpus holds the names on the
 # right. A missing source path means that FoxIO moved the corpus at the pin.
-sources=(pcap python/test/testdata wireshark/test/testdata)
-targets=(pcap python wireshark)
+full_sources=(pcap python/test/testdata wireshark/test/testdata)
+full_targets=(pcap python wireshark)
 
 # Each path here carries a citation that `docs/specs/foxio/` already holds, so a silent
 # loss of one breaks a reading this repository depends on. `technical_details/` decides
@@ -70,7 +75,7 @@ targets=(pcap python wireshark)
 #
 # A missing path here means that the pin names a commit that moved the material, and the
 # script stops rather than write a reference tree that a reading cannot cite.
-cited=(
+full_cited=(
 	technical_details
 	python/ja4.py
 	python/test/test_ja4_output.py
@@ -94,29 +99,6 @@ corpus_is_complete() {
 		[ -d "$corpus_dir/$directory" ] || return 1
 	done
 }
-
-if corpus_is_complete; then
-	echo "fetch-corpus: the corpus is present at $commit. The script downloads nothing."
-	exit 0
-fi
-
-mkdir -p "$corpus_dir"
-
-# A run that a `SIGKILL` stops never reaches the trap, so it leaves a staging directory.
-# This sweep removes the leftovers of such a run.
-rm -rf "${corpus_dir:?}"/.stage.* "${corpus_dir:?}"/*.previous
-
-# The staging directory sits below the ignored corpus directory, so an interrupted run
-# leaves nothing that git reports.
-stage="$(mktemp -d "$corpus_dir/.stage.XXXXXX")"
-
-# `rmdir` removes the corpus directory only when this run created it and left it empty. An
-# empty directory would tell the conformance suite that a corpus is present.
-cleanup() {
-	rm -rf "$stage"
-	rmdir "$corpus_dir" 2>/dev/null || true
-}
-trap cleanup EXIT
 
 # download extracts the archive of the URL into the directory. The second argument names
 # the commit for the failure messages.
@@ -157,38 +139,84 @@ replace() {
 	rm -rf "$target.previous"
 }
 
-download "${JA4PLUS_CORPUS_URL:-https://codeload.github.com/FoxIO-LLC/ja4/tar.gz/$commit}" "$commit" "$stage/archive"
 
-for index in "${!sources[@]}"; do
-	if [ ! -d "$stage/archive/${sources[$index]}" ]; then
-		fail "the archive at $commit holds no ${sources[$index]}. The script leaves the corpus in place."
+# fetch_corpus fetches the corpus of one pin into one directory. It runs in a subshell, so
+# the cleanup trap belongs to one corpus and never to the next.
+fetch_corpus() (
+	local pin_path="$1" corpus_dir="$2"
+	local sources=("${full_sources[@]}") targets=("${full_targets[@]}") cited=("${full_cited[@]}")
+
+	# FoxIO deleted `python/` and `rust/` before `aaf2113031b76e98642355b69bf83799c3e6b9af`,
+	# so the second corpus holds no per-stream vectors and cites no Rust file. #875 measured
+	# the archive on 2026-11-30 UTC.
+	if [ "$pin_path" = "$next_pin_file" ]; then
+		sources=(pcap wireshark/test/testdata)
+		targets=(pcap wireshark)
+		cited=(technical_details wireshark/source/packet-ja4.c wireshark/test/test_tshark_output.py zeek)
 	fi
-done
+	local fetched_file="$corpus_dir/.fetched"
+	local commit
+	commit="$(read_pin "$pin_path")"
 
-for path in "${cited[@]}"; do
-	if [ ! -e "$stage/archive/$path" ]; then
-		fail "the archive at $commit holds no $path. The script leaves the corpus in place."
+	if corpus_is_complete; then
+		echo "fetch-corpus: the corpus is present at $commit. The script downloads nothing."
+		exit 0
 	fi
-done
 
-# The fetched file goes first, because an interrupted replace must not leave a file that
-# names the previous commit beside a corpus that holds two commits.
-rm -f "$fetched_file" "$corpus_dir/.fetched-reading"
+	mkdir -p "$corpus_dir"
 
-# The script replaces the corpus only after every path arrives, so a failed run keeps the
-# previous corpus complete. Each source directory moves out of the archive first, so the
-# reference tree holds no capture and no vector a second time.
-for index in "${!sources[@]}"; do
-	replace "$stage/archive/${sources[$index]}" "${corpus_dir:?}/${targets[$index]}"
-done
-replace "$stage/archive" "${corpus_dir:?}/reference"
+	# A run that a `SIGKILL` stops never reaches the trap, so it leaves a staging directory.
+	# This sweep removes the leftovers of such a run.
+	rm -rf "${corpus_dir:?}"/.stage.* "${corpus_dir:?}"/*.previous
 
-# The fetched file is the last write, so it names a complete corpus and never a partial one.
-echo "$commit" >"$fetched_file"
+	# The staging directory sits below the ignored corpus directory, so an interrupted run
+	# leaves nothing that git reports.
+	stage="$(mktemp -d "$corpus_dir/.stage.XXXXXX")"
 
-echo "fetch-corpus: the corpus is at $commit."
+	# `rmdir` removes the corpus directory only when this run created it and left it empty. An
+	# empty directory would tell the conformance suite that a corpus is present.
+	cleanup() {
+		rm -rf "$stage"
+		rmdir "$corpus_dir" 2>/dev/null || true
+	}
+	trap cleanup EXIT
 
-echo "fetch-corpus: $(find "$corpus_dir/pcap" -type f | wc -l | tr -d ' ') captures, \
-$(find "$corpus_dir/python" -type f | wc -l | tr -d ' ') per-stream vectors, \
+	download "${JA4PLUS_CORPUS_URL:-https://codeload.github.com/FoxIO-LLC/ja4/tar.gz/$commit}" "$commit" "$stage/archive"
+
+	for index in "${!sources[@]}"; do
+		if [ ! -d "$stage/archive/${sources[$index]}" ]; then
+			fail "the archive at $commit holds no ${sources[$index]}. The script leaves the corpus in place."
+		fi
+	done
+
+	for path in "${cited[@]}"; do
+		if [ ! -e "$stage/archive/$path" ]; then
+			fail "the archive at $commit holds no $path. The script leaves the corpus in place."
+		fi
+	done
+
+	# The fetched file goes first, because an interrupted replace must not leave a file that
+	# names the previous commit beside a corpus that holds two commits.
+	rm -f "$fetched_file" "$corpus_dir/.fetched-reading"
+
+	# The script replaces the corpus only after every path arrives, so a failed run keeps the
+	# previous corpus complete. Each source directory moves out of the archive first, so the
+	# reference tree holds no capture and no vector a second time.
+	for index in "${!sources[@]}"; do
+		replace "$stage/archive/${sources[$index]}" "${corpus_dir:?}/${targets[$index]}"
+	done
+	replace "$stage/archive" "${corpus_dir:?}/reference"
+
+	# The fetched file is the last write, so it names a complete corpus and never a partial one.
+	echo "$commit" >"$fetched_file"
+
+	echo "fetch-corpus: the corpus is at $commit."
+
+	echo "fetch-corpus: $(find "$corpus_dir/pcap" -type f | wc -l | tr -d ' ') captures, \
+$(find "$corpus_dir/python" -type f 2>/dev/null | wc -l | tr -d ' ') per-stream vectors, \
 $(find "$corpus_dir/wireshark" -type f | wc -l | tr -d ' ') per-packet vectors, \
 $(find "$corpus_dir/reference" -type f | wc -l | tr -d ' ') reference files."
+)
+
+fetch_corpus "$pin_file" "$root/testdata/foxio"
+fetch_corpus "$next_pin_file" "$root/testdata/foxio-next"
