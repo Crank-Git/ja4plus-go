@@ -9,7 +9,7 @@ seven files, and it reproduces each one without a change.
 it is dated 2024-02-22.
 
 **The commit above is not the pin.** `testdata/foxio.pin` holds the pin,
-`16b96d95c220762cf658f67d678cda2aac95c81e`. The two commits differ on purpose. Five of the
+`aaf2113031b76e98642355b69bf83799c3e6b9af`. The two commits differ on purpose. Five of the
 seven files exist at no commit after `b6f3ff4`, so the pin cannot supply them.
 
 Two files carry the same name at the pin, and the content differs from the recovered

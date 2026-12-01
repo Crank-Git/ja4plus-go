@@ -138,8 +138,10 @@ func GetTCPPayload(packet gopacket.Packet) []byte {
 // GetIPInfo extracts source/destination IP addresses and TTL from a packet.
 // Supports both IPv4 and IPv6. For IPv6, ttl is the HopLimit field.
 //
-// It reads the outermost address layer, which is the layer a `FingerprintResult` reports
-// and the layer the time-to-live comes from. Use GetGroupingIPInfo for the address pair
+// It reads the outermost address layer, which is the layer a `FingerprintResult` reports.
+// No method reads the ttl it returns now. Issue #873 moved the JA4L and JA4LS time-to-live
+// to the innermost layer, and GetInnermostTTL reads it. The signature stays, because the
+// `v1` series freezes it. Use GetGroupingIPInfo for the address pair
 // that collects packets into one connection. `docs/specs/spec.md` `## Changelog` records
 // the ruling of 2026-08-11 that separates the two.
 func GetIPInfo(packet gopacket.Packet) (srcIP, dstIP string, ttl uint8, ok bool) {
@@ -167,8 +169,7 @@ func GetIPInfo(packet gopacket.Packet) (srcIP, dstIP string, ttl uint8, ok bool)
 // session from one outer address pair. The outer pair separates no direction there, and
 // one connection then holds two measurement points that belong to two endpoints.
 //
-// It returns no time-to-live, because the time-to-live reads the outer layer that
-// GetIPInfo returns.
+// It returns no time-to-live. GetInnermostTTL returns the time-to-live of the inner layer.
 func GetGroupingIPInfo(packet gopacket.Packet) (srcIP, dstIP string, ok bool) {
 	for _, layer := range innerLayers(packet) {
 		switch ip := layer.(type) {
@@ -180,6 +181,27 @@ func GetGroupingIPInfo(packet gopacket.Packet) (srcIP, dstIP string, ok bool) {
 	}
 
 	return "", "", false
+}
+
+// GetInnermostTTL returns the time-to-live of the innermost IP layer, and the hop limit
+// for IPv6. It reads the layer after the innermost tunnel layer, so a packet without a
+// tunnel returns the one layer it holds. ok is false when no such layer exists.
+//
+// JA4L and JA4LS read this value and not the outer one. Issue #873 holds the ruling of
+// 2026-11-30 UTC, which follows the Zeek baseline `tests.ja4-conn-geneve`.
+// Crank-Git/ja4plus#813 holds the other half. GetIPInfo reports the outer layer, and no
+// method reads its ttl.
+func GetInnermostTTL(packet gopacket.Packet) (ttl uint8, ok bool) {
+	for _, layer := range innerLayers(packet) {
+		switch ip := layer.(type) {
+		case *layers.IPv4:
+			return ip.TTL, true
+		case *layers.IPv6:
+			return ip.HopLimit, true
+		}
+	}
+
+	return 0, false
 }
 
 // GetPacketTimestamp returns the packet's capture timestamp.

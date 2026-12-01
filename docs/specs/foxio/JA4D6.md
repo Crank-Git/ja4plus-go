@@ -10,14 +10,14 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | <https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4D6.png> |
-| Pinned commit | `16b96d95c220762cf658f67d678cda2aac95c81e` |
+| Image | <https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4D6.png> |
+| Pinned commit | `aaf2113031b76e98642355b69bf83799c3e6b9af` |
 | Retrieval date | 2026-08-11 |
 
 **This page reproduces no image.** The link above reaches it.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `wireshark/source/packet-ja4.c:1537` as line 1537 of
+`testdata/foxio/reference/`.** Read `wireshark/source/packet-ja4.c:1566` as line 1566 of
 `testdata/foxio/reference/wireshark/source/packet-ja4.c`. `docs/specs/foxio/README.md`
 states the rule, and it names each path that the rule does not cover.
 
@@ -46,17 +46,17 @@ of them produces the value.
 - **R4** — A value holds three parts, which the image labels `a`, `b` and `c`. The image
   alone states this rule.
 - **R5** — An underscore separates one part from the next part. Wireshark writes the format
-  `"%s%s%c%c_%s_%s"` at `wireshark/source/packet-ja4.c:713`.
+  `"%s%s%c%c_%s_%s"` at `wireshark/source/packet-ja4.c:736`.
 
 ### Part a — the four concatenated fields
 
 - **R6** — Part a holds four fields, and no delimiter separates one field from the next
-  field. Wireshark writes `"%s%s%c%c"` at `wireshark/source/packet-ja4.c:713`.
+  field. Wireshark writes `"%s%s%c%c"` at `wireshark/source/packet-ja4.c:736`.
 - **R7** — The first field of part a holds the DHCPv6 message type, which the image labels
   `DHCPv6 Message Type`. Wireshark reads `dhcpv6.msgtype` at
-  `wireshark/source/packet-ja4.c:1537`.
+  `wireshark/source/packet-ja4.c:1566`.
 - **R8** — The message type is a five-character code. Wireshark holds the code table at
-  `wireshark/source/packet-ja4.c:835`.
+  `wireshark/source/packet-ja4.c:858`.
 
   | Type | Code | Type | Code | Type | Code |
   |---|---|---|---|---|---|
@@ -75,64 +75,64 @@ of them produces the value.
   | 13 | `rlayr` | 26 | `poreq` | | |
 
 - **R9** — A message type that the table does not name reaches five decimal digits.
-  Wireshark writes `"%05u"` at `wireshark/source/packet-ja4.c:1544`.
+  Wireshark writes `"%05u"` at `wireshark/source/packet-ja4.c:1573`.
 - **R10** — An absent message type reaches `00000`. Wireshark writes `"00000"` at
-  `wireshark/source/packet-ja4.c:705`.
+  `wireshark/source/packet-ja4.c:728`.
 - **R11** — The second field of part a holds the client DUID length, which the image labels
   `Client DUID Length`. **JA4D holds the maximum message size in this position, and JA4D6
   holds a length.** Wireshark reads the length of the field `dhcpv6.duid.bytes` at
-  `wireshark/source/packet-ja4.c:1547`.
+  `wireshark/source/packet-ja4.c:1576`.
 - **R12** — Wireshark reads the client DUID only when the message carries DHCPv6 option 1.
   Wireshark sets `dhcpv6_option_type_1_exists` at
-  `wireshark/source/packet-ja4.c:1569` and tests it at
-  `wireshark/source/packet-ja4.c:1549`.
+  `wireshark/source/packet-ja4.c:1598` and tests it at
+  `wireshark/source/packet-ja4.c:1578`.
 - **R13** — Wireshark reads the first client DUID of the message and ignores a later one.
   Wireshark tests `wmem_strbuf_get_len(ja4d_data.size) == 0` at
-  `wireshark/source/packet-ja4.c:1548`.
+  `wireshark/source/packet-ja4.c:1577`.
 - **R14** — The client DUID length holds four decimal digits. Wireshark writes `"%04d"` at
-  `wireshark/source/packet-ja4.c:1552`.
+  `wireshark/source/packet-ja4.c:1581`.
 - **R15** — A client DUID length above 9999 reaches `9999`. Wireshark writes `"9999"` at
-  `wireshark/source/packet-ja4.c:1556`.
+  `wireshark/source/packet-ja4.c:1585`.
 - **R16** — An absent client DUID length reaches `0000`. Wireshark writes `"0000"` at
-  `wireshark/source/packet-ja4.c:707`.
+  `wireshark/source/packet-ja4.c:730`.
 - **R17** — The third field of part a holds `i` when the message requests one specific
   address, and `n` when it requests a new address. The image labels the field
   `Requesting specific IP (i) or New IP (n)`. Wireshark tests `dhcpv6.iata` at
-  `wireshark/source/packet-ja4.c:1560`.
+  `wireshark/source/packet-ja4.c:1589`.
 - **R18** — The fourth field of part a holds `d` when the message carries a domain name,
   and `n` when it carries none. The image labels the field
   `Has a Domain name (d) or No domain (n)`. Wireshark tests `dhcpv6.client_domain` at
-  `wireshark/source/packet-ja4.c:1563`.
+  `wireshark/source/packet-ja4.c:1592`.
 
 ### Part b — the option list
 
 - **R19** — Part b holds the DHCPv6 option list, which the image labels
   `DHCPv6 Options List`. Wireshark reads `dhcpv6.option.type` at
-  `wireshark/source/packet-ja4.c:1566`.
+  `wireshark/source/packet-ja4.c:1595`.
 - **R20** — Part b skips no option. **JA4D names four options to ignore, and JA4D6 names
-  none.** Wireshark writes every option type at `wireshark/source/packet-ja4.c:1570`, and
-  the JA4D branch skips four values at `wireshark/source/packet-ja4.c:1526`.
+  none.** Wireshark writes every option type at `wireshark/source/packet-ja4.c:1599`, and
+  the JA4D branch skips four values at `wireshark/source/packet-ja4.c:1555`.
 - **R21** — A hyphen separates one option from the next option. Wireshark appends `"%d-"`
-  at `wireshark/source/packet-ja4.c:1571`.
+  at `wireshark/source/packet-ja4.c:1600`.
 - **R22** — An empty option list reaches `00`. Wireshark writes `"00"` at
-  `wireshark/source/packet-ja4.c:709`.
+  `wireshark/source/packet-ja4.c:732`.
 
 ### Part c — the option request list
 
 - **R23** — Part c holds the DHCPv6 option request list, which the image labels
   `DHCPv6 Option Request List`. Wireshark reads `dhcpv6.requested_option_code` at
-  `wireshark/source/packet-ja4.c:1574`.
+  `wireshark/source/packet-ja4.c:1603`.
 - **R24** — A hyphen separates one requested option from the next requested option.
-  Wireshark appends `"%d-"` at `wireshark/source/packet-ja4.c:1576`.
+  Wireshark appends `"%d-"` at `wireshark/source/packet-ja4.c:1605`.
 - **R25** — An empty option request list reaches `00`. Wireshark writes `"00"` at
-  `wireshark/source/packet-ja4.c:711`.
+  `wireshark/source/packet-ja4.c:734`.
 
 ### What the implementation adds
 
 - **R26** — Wireshark publishes the JA4D6 value under the field name `ja4.ja4d`, and it
   registers no field named `ja4.ja4d6`. Wireshark registers `ja4.ja4d` at
-  `wireshark/source/packet-ja4.c:1741` and writes the value at
-  `wireshark/source/packet-ja4.c:1671`.
+  `wireshark/source/packet-ja4.c:1770` and writes the value at
+  `wireshark/source/packet-ja4.c:1700`.
 - **R27** — Wireshark tags the JA4D6 value with the protocol name `dhcpv6`, which
   separates it from a JA4D value. Wireshark selects the tag at
-  `wireshark/source/packet-ja4.c:1667`.
+  `wireshark/source/packet-ja4.c:1696`.

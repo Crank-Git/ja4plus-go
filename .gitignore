@@ -69,3 +69,7 @@ Thumbs.db
 *.swp
 *.swo
 testdata/foxio/
+testdata/foxio-record/
+# A checkout that fetched the corpus under #875 still holds this directory, and a
+# `git add -A` would commit FoxIO captures. #874 removed the second pin that wrote it.
+testdata/foxio-next/

@@ -10,7 +10,7 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | [`technical_details/JA4S.png`](https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4S.png) |
+| Image | [`technical_details/JA4S.png`](https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4S.png) |
 | SHA-256 | `a4d303c3c51c2862d86abd69d6dfe6d28a43e86556a91d2c1c8261fa4de15458` |
 | Image title | `JA4S: TLS Server Response Fingerprint` |
 | License mark on the image | `Patent Pending` and `FoxIO License 1.1` |
@@ -19,8 +19,8 @@ states how to read a citation.
 **This page reproduces no image.** Follow the link above to read it.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `python/ja4.py:199` as line 199 of
-`testdata/foxio/reference/python/ja4.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio/reference/`, except a `python/` or `rust/` path.** Such a citation on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. Read `python/ja4.py:199` as line 199 of
+`testdata/foxio-record/reference/python/ja4.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **FoxIO publishes no text specification for JA4S at the pinned commit.** The image is the
@@ -84,7 +84,7 @@ The image labels the three parts `JA4S_a`, `JA4S_b` and `JA4S_c`.
   - `python/ja4.py:194` keeps a GREASE value, because `to_ja4s` applies no GREASE filter.
   - `rust/ja4/src/tls.rs:624` keeps a GREASE value, and its client function
     `rust/ja4/src/tls.rs:605` removes one.
-  - `wireshark/source/packet-ja4.c:757` removes a GREASE value.
+  - `wireshark/source/packet-ja4.c:780` removes a GREASE value.
   - `zeek/scripts/fingerprints/ja4s/helpers.zeek:39` removes a GREASE value. Its comment at
     `zeek/scripts/fingerprints/ja4s/helpers.zeek:36` states
     `For each extension, ignoring GREASE, build up an array of codes in the order they appear`.
@@ -103,8 +103,8 @@ The image labels the three parts `JA4S_a`, `JA4S_b` and `JA4S_c`.
   split the references exactly as they split them for JA4. `docs/specs/foxio/JA4.md`
   R18 and R19 state each value, and the same code serves both methods:
   `python/ja4.py:149-158`, `rust/ja4/src/tls.rs:635` and
-  `wireshark/source/packet-ja4.c:1027`. **The maintainer ruling of 2026-10-01 UTC in issue
-  #801 covers JA4S as well as JA4**, and `Crank-Git/ja4plus#789` holds the port half.
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1027`. **The maintainer ruling of 2026-10-01 UTC in issue
+  #801 covers JA4S as well as JA4**, and `Crank-Git/ja4plus#789` holds the port half. **The maintainer reversed that ruling on 2026-11-30 UTC**, and issue #871 holds the new ruling. `docs/specs/foxio/JA4.md` R19 states it, and `set_ja4s_alpn` of `wireshark/source/packet-ja4.c` at `aaf21130` serves JA4S and JA4 alike.
 
 - **R15** — Part b is the one cipher suite the server chose. The image states `Cipher
   Suite Chosen`. `python/ja4.py:202` corroborates, and `zeek/src/ja4s.cc:89`
@@ -135,15 +135,15 @@ The image labels the three parts `JA4S_a`, `JA4S_b` and `JA4S_c`.
 
 - **R21** — Each list entry is a 4-character lower-case hexadecimal value, and a comma
   separates each pair. `rust/ja4/src/tls.rs:481` corroborates, and
-  `wireshark/source/packet-ja4.c:761` corroborates.
+  `wireshark/source/packet-ja4.c:784` corroborates.
 
 - **R22** — Part c holds the first 12 characters of the SHA-256 hash. The image states
   `Truncated`, and it states no length. `python/common.py:127` corroborates, and
-  `wireshark/source/packet-ja4.c:566` corroborates with the format `%12.12s`.
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:566` corroborates with the format `%12.12s`.
 
 - **R23** — An empty server extension list produces the zero sentinel `000000000000`.
   **The image alone states no such rule.** `python/ja4.py:199` corroborates,
-  `rust/ja4/src/lib.rs:184` corroborates, and `wireshark/source/packet-ja4.c:573`
+  `rust/ja4/src/lib.rs:184` corroborates, and `wireshark/source/packet-ja4.c:596`
   corroborates.
 
 ## Readings this page records

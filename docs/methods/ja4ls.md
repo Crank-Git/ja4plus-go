@@ -67,15 +67,21 @@ it states no rule about a fingerprint value.
 ## Where the register records a difference
 
 **The register keys the two vector sets differently, so JA4LS reaches two key forms.** The
-per-stream form is `JA4L-S`, and the per-packet form is `JA4LS.1`. The counts below were
-measured on this branch.
+per-stream form is `JA4L-S`, and the per-packet form is `JA4LS.1`. `testdata/deviations.json`
+holds the entries, and this page states no count of them.
 
-| Key | Ruling | Entries |
-|---|---|---|
-| `JA4L-S` | `#197` | 6 |
-| `JA4L-S` | `#361` | 4 |
-| `JA4LS.1` | `#196` | 3 |
-| `JA4LS.1` | `#126` | 2 |
+| Key | Rulings |
+|---|---|
+| `JA4L-S` | `#197`, `#249`, `#361`, `#675`, `#686`, `#873` |
+| `JA4LS.1` | `#126`, `#127`, `#196`, `#449`, `#888` |
+
+**Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4LS reads the time-to-live of the
+innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
+#873 is the reversal path.
+
+**Ruling `#888` is provisional, and the maintainer ruled it on 2026-12-01 UTC.** The
+dissector writes a third field on one frame of a connection, and this library writes the
+two-field value on the frames before it. Each entry leaves the register when #888 lands.
 
 **Ruling `#126` reached this table on 2026-08-14.** The maintainer ruled that the SYN
 selection rule of that ruling covers JA4L and JA4LS, and not JA4T alone.

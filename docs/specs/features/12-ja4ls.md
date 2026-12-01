@@ -89,7 +89,8 @@ Neither amendment changes code, and `ja4ls_test.go` holds each one as a test.
 - **FR-ja4ls-6** — A retransmitted SYN-ACK produces no second JA4LS value, under
   FR-parity-18.
 - **FR-ja4ls-7** — The second part of the value holds the time-to-live that the server
-  SYN-ACK carries. The value writes that number unchanged.
+  SYN-ACK carries. The value writes that number unchanged. On a tunneled connection, the
+  number is the TTL of the innermost IP layer, under issue #873 and `docs/specs/foxio/JA4L.md` R37.
 - **FR-ja4ls-8** — The first part is half of the interval between the two measurement
   points. No propagation factor reaches the value.
 - **FR-ja4ls-9** — A connection that reaches no server measurement point produces no JA4LS
@@ -159,7 +160,7 @@ and never a ruling.** It writes no register entry, and it states no rule about a
 value, so it reaches nothing that `.claude/rules/rulings.md` reserves to the maintainer.
 
 **A reading explains the per-stream set, and no reading explains the per-packet set.**
-`python/ja4.py:331` at the pin holds `delete_keys(['JA4L-S', 'JA4L-C'], final)`, under the
+`testdata/foxio-record/reference/python/ja4.py:331` at the pin holds `delete_keys(['JA4L-S', 'JA4L-C'], final)`, under the
 guard `if 'ja4l' not in output_types:` at :339. That pair states why a per-stream reference
 file publishes no JA4L key. Ruling #361 registered 24 such uncovered values on 2026-08-13,
 and each entry names #361. **No reading covers the Wireshark generator.**

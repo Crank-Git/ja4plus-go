@@ -21,7 +21,7 @@ const maxJA4TSDelays = 10
 
 // ja4tsSynAckTimeout drops a connection that receives no SYN-ACK for two minutes.
 // The same deleted FoxIO sentence states it, `docs/specs/foxio/JA4T.md` R22 records the
-// Zeek test at `zeek/scripts/fingerprints/ja4t/main.zeek:96`, and the port holds `SYN_ACK_TIMEOUT_SECONDS` at
+// Zeek test at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:96`, and the port holds `SYN_ACK_TIMEOUT_SECONDS` at
 // `ja4plus/fingerprinters/ja4ts.py:25` of tag `v1.1.0`.
 const ja4tsSynAckTimeout = 120 * time.Second
 
@@ -93,7 +93,7 @@ func (f *JA4TSFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprin
 	now := parser.GetPacketTimestamp(packet)
 
 	// The RST branch comes first, because a RST packet ends the connection and
-	// `zeek/scripts/fingerprints/ja4t/main.zeek:101` reads the RST bit before it reads the SYN-ACK flags.
+	// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:101` reads the RST bit before it reads the SYN-ACK flags.
 	if tcp.RST {
 		return f.resetResults(packet, tcp, now), nil
 	}
@@ -142,8 +142,8 @@ func ja4tsConnKey(srcIP string, srcPort uint16, dstIP string, dstPort uint16) st
 //
 // It rounds to the nearest second, half away from zero, which is the Wireshark reading of
 // the reference split that `docs/specs/foxio/JA4T.md` R24 records. Wireshark calls the C
-// `round` at `wireshark/source/packet-ja4.c:277`, and Zeek truncates at
-// `zeek/scripts/fingerprints/ja4t/main.zeek:114`. R24 names issue #18, which recorded the split. **Issue #56
+// `round` at `wireshark/source/packet-ja4.c:280`, and Zeek truncates at
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:114`. R24 names issue #18, which recorded the split. **Issue #56
 // holds the reading this library follows**, and the maintainer read the port's shipped
 // rule on 2026-08-13. The port holds `_delay_seconds` at
 // `ja4plus/fingerprinters/ja4ts.py:43` of tag `v1.1.0`.
@@ -205,10 +205,10 @@ func (f *JA4TSFingerprinter) recordSynAck(key string, now time.Time, prefix stri
 	// behavior. The port reads the eleventh timestamp too, under the port's issue #246.
 	//
 	// Three implementations hold three readings. Wireshark stores no time after the tenth
-	// at `wireshark/source/packet-ja4.c:1290-1291`, and it reads the frozen tenth time at
-	// `wireshark/source/packet-ja4.c:694`. This library reads the eleventh time instead.
-	// Zeek assigns `last_ts` on every SYN-ACK at `zeek/scripts/fingerprints/ja4t/main.zeek:117`. Zeek stops
-	// setting the next packet threshold at `zeek/scripts/fingerprints/ja4t/main.zeek:119-124`, so it observes
+	// at `wireshark/source/packet-ja4.c:1311-1312`, and it reads the frozen tenth time at
+	// `wireshark/source/packet-ja4.c:717`. This library reads the eleventh time instead.
+	// Zeek assigns `last_ts` on every SYN-ACK at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:117`. Zeek stops
+	// setting the next packet threshold at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:119-124`, so it observes
 	// no RST of such a connection and writes no reset value.
 	//
 	// No capture of the FoxIO corpus reaches an eleventh SYN-ACK, so
@@ -225,20 +225,20 @@ func (f *JA4TSFingerprinter) recordSynAck(key string, now time.Time, prefix stri
 // It returns no result when the fingerprinter holds no state for the connection.
 //
 // Both FoxIO implementations write the reset letter inside the delay branch.
-// `wireshark/source/packet-ja4.c:684` opens that branch on `syn_ack_count > 1`, and
-// `wireshark/source/packet-ja4.c:693` reads `rst_time` inside it.
-// `zeek/scripts/fingerprints/ja4t/main.zeek:165` opens that branch on a delay list that holds a value, and
-// `zeek/scripts/fingerprints/ja4t/main.zeek:168` reads `rst_ts` inside it.
+// `wireshark/source/packet-ja4.c:707` opens that branch on `syn_ack_count > 1`, and
+// `wireshark/source/packet-ja4.c:716` reads `rst_time` inside it.
+// `zeek/scripts/fingerprints/ja4t/main.zeek:254` opens that branch on a delay list that holds a value, and
+// `zeek/scripts/fingerprints/ja4t/main.zeek:257` reads `rst_ts` inside it.
 //
 // Neither branch reaches the four-part value, and each implementation writes that value
 // above the branch. So a connection with one SYN-ACK still reaches a JA4TS value.
 // The maintainer ruled that question on 2026-08-14, at #484, and #484 is the reversal
-// path. `wireshark/source/packet-ja4.c:1599-1608` writes the four-part value for the RST
+// path. `wireshark/source/packet-ja4.c:1628-1637` writes the four-part value for the RST
 // packet, and `TestJA4TS_PublishesTheStoredFourPartValueOnAResetOfAOneSynAckConnection`
 // holds the rule. The port half is `Crank-Git/ja4plus#609`.
 //
 // A RST packet carries no window size and no option, so part a through part d read the
-// stored prefix of the first SYN-ACK. `wireshark/source/packet-ja4.c:1604-1606` appends
+// stored prefix of the first SYN-ACK. `wireshark/source/packet-ja4.c:1633-1635` appends
 // the stored option list to the option list of the RST packet, so the dissector reads
 // both lists. This library reads the stored prefix alone, which FR-parity-41 states, and
 // the port reads the stored prefix alone at `ja4plus/fingerprinters/ja4ts.py:157` of tag
@@ -255,7 +255,7 @@ func (f *JA4TSFingerprinter) resetResults(packet gopacket.Packet, tcp *layers.TC
 	}
 
 	// A connection the server answered once holds no delay, so the value stops at part d.
-	// `wireshark/source/packet-ja4.c:684` guards the delay list and the reset letter alone.
+	// `wireshark/source/packet-ja4.c:707` guards the delay list and the reset letter alone.
 	fingerprint := conn.prefix
 	if len(conn.times) >= 2 {
 		fingerprint = fmt.Sprintf("%s_%s-R%d", conn.prefix, ja4tsJoinDelays(ja4tsDelayList(conn.times)),

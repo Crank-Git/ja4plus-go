@@ -13,10 +13,11 @@ maintainer.
 ## What panics at v1.6.1
 
 **`go.mod` pinned `github.com/gopacket/gopacket v1.6.1` when #510 wrote this record, and it
-pins `v1.7.7` today.** #721 moved the pin to `v1.7.1` on 2026-08-15, and
+pins `v1.8.0` today.** #721 moved the pin to `v1.7.1` on 2026-08-15, and
 `## The repair at v1.7.1` below holds the second reading. #791 moved it to `v1.7.2` on
 2026-09-30 UTC, and `## The re-read at v1.7.2` below holds the third. The move to `v1.7.7`
-landed on 2026-11-15 UTC, and `## The re-read at v1.7.7` below holds the fourth. **This section reads v1.6.1, and it reads no later version.**
+landed on 2026-11-15 UTC, and `## The re-read at v1.7.7` below holds the fourth. The move to
+`v1.8.0` landed on 2026-11-30 UTC, and `## The re-read at v1.8.0` below holds the fifth. **This section reads v1.6.1, and it reads no later version.**
 
 At v1.6.1, `layers.TCP.DecodeFromBytes` reads two bytes of a Multipath TCP option without a
 length guard, at `layers/tcp.go:347-353`:
@@ -230,6 +231,26 @@ removes the length prefix of DNS over TCP. No production file reads `layers.TLS`
 
 **The bump moves no fingerprint value.** The conformance suite reports 1838 matches before
 the bump and 1838 after it, measured on 2026-11-15 UTC.
+
+## The re-read at v1.8.0
+
+**No file that `v1.7.7` holds differs at `v1.8.0`**, read with `diff -rq` of the two module
+directories on 2026-11-30 UTC. Pull request #868 proposed the move. Every difference is a
+file that `v1.8.0` adds. So `layers/tcp.go` is byte-identical at the two versions, and the
+reading of `## The re-read at v1.7.7` holds at `v1.8.0`, with each line number.
+
+The `v1.8.0` release notes state the scope:
+
+> Nothing changes for existing callers. No existing function signature, interface or constant changed.
+
+> Without the call no port or EtherType maps to a new decoder, so packets that decoded to a payload layer before still do.
+
+Verified against: <https://github.com/gopacket/gopacket/releases/tag/v1.8.0>, retrieved
+2026-11-30.
+
+**No production file calls `layers.RegisterOTDecoders`**, so no new decoder reaches a packet
+of this library. **The bump moves no fingerprint value.** The conformance suite reports 1838
+matches before the bump and 1838 after it, measured on 2026-11-30 UTC.
 
 ## The library crashes on no packet today
 

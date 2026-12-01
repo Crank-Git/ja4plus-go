@@ -78,23 +78,25 @@ that byte is alphanumeric, so `\x20\x61` reads ` a` in each one. Parity rule 1 g
 behavior to FoxIO, so the requirement was wrong and the code was right. #50 records the
 measurement, and `Crank-Git/ja4plus#601` closes the same wording on the port side.
 
-**The maintainer amended FR-parity-8, FR-parity-9 and FR-parity-10 on 2026-10-01 UTC.**
-Issue #801 holds the ruling and is the reversal path, and `Crank-Git/ja4plus#789` holds
-the port half. The ruling follows FoxIO Python and Rust at `16b96d95`, which each write `9`
-for a non-ASCII end. `ja4_test.go` holds each separating packet. **The
-maintainer confirmed the control-byte case on 2026-10-01 UTC**, also under #801: an end
-byte below `0x20`, or the byte `0x7F`, writes `99`.
+**The maintainer amended FR-parity-8, FR-parity-9 and FR-parity-10 on 2026-10-01 UTC, and
+reversed that amendment on 2026-11-30 UTC.** Issue #801 held the first ruling, and it
+followed FoxIO Python and Rust at `16b96d95`, which each write `9` for a non-ASCII end.
+**Issue #871 reversed it, and the maintainer ruled it on 2026-11-30 UTC.** `ALPNValue`
+follows `technical_details/JA4.md:95-101`: an end byte that is not ASCII alphanumeric
+makes the field write the high hex digit of the first byte and the low hex digit of the
+last byte, in lower case. Issue #871 is the reversal path, and `Crank-Git/ja4plus#811`
+holds the port half. `ja4_test.go` holds each separating packet.
 
-- **FR-parity-8** — When the first byte of the first ALPN value is `0x80` or higher, the
-  first ALPN character is `9`. When the first byte is a control byte below `0x20` or the
-  byte `0x7F`, the ALPN field writes `99`.
-- **FR-parity-9** — When the last byte of the first ALPN value is `0x80` or higher, the
-  last ALPN character is `9`. When the last byte is a control byte below `0x20` or the
-  byte `0x7F`, the ALPN field writes `99`. **The last byte is the one position other than
-  the first that the field reads.** A byte outside the range in a middle position writes no
-  character. The first ALPN value `\x30\xab\xcd\x31` writes `01`.
-- **FR-parity-10** — When the first ALPN value holds one byte, the ALPN field writes the
-  character of that byte twice. `h` writes `hh`, `-` writes `--`, and `\xab` writes `99`. A one-byte control value writes `99`.
+- **FR-parity-8** — When the first byte of the first ALPN value is not ASCII alphanumeric,
+  the ALPN field writes the high hex digit of the first byte and the low hex digit of the
+  last byte. The value `\xff\x68` writes `f8`, and the value `\x20\x61` writes `21`.
+- **FR-parity-9** — When the last byte of the first ALPN value is not ASCII alphanumeric,
+  the ALPN field writes the same two digits. The value `\x68\xff` writes `6f`. **The last
+  byte is the one position other than the first that the field reads.** A byte in a middle
+  position writes no character. The first ALPN value `\x30\xab\xcd\x31` writes `01`.
+- **FR-parity-10** — When the first ALPN value holds one byte, that byte is both ends. An
+  alphanumeric byte writes itself twice, so `h` writes `hh`. Any other byte writes its two
+  hex digits, so `-` writes `2d` and `\xab` writes `ab`.
 - **FR-parity-11** — A test builds one packet for each of FR-parity-8, FR-parity-9 and
   FR-parity-10, and asserts the value.
 - **FR-parity-12** — `docs/specs/foxio/JA4.md` records that FoxIO Python writes `U+FFFD`
@@ -182,8 +184,8 @@ reversal path.** The requirement read
 `A RST on a connection that holds no delay produces no value.` The maintainer ruled split T2
 on that date, and the ruling contradicts that sentence. A connection that holds one SYN-ACK
 holds no delay, and the library now publishes the stored four-part value for a reset of it.
-`wireshark/source/packet-ja4.c:1599-1608` writes the four-part value above the delay guard
-of `wireshark/source/packet-ja4.c:684`. `docs/audit/ja4t-ja4ssh-ja4s-deviation-cluster.md`
+`wireshark/source/packet-ja4.c:1628-1637` writes the four-part value above the delay guard
+of `wireshark/source/packet-ja4.c:707`. `docs/audit/ja4t-ja4ssh-ja4s-deviation-cluster.md`
 `## Cause 2 — the library returns no JA4TS value on a reset of a connection that holds one SYN-ACK`
 holds the reading, #495 built the change, and
 `TestJA4TS_PublishesTheStoredFourPartValueOnAResetOfAOneSynAckConnection` of

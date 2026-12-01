@@ -166,7 +166,7 @@ func TestTheServerValueHalvesTheIntervalBetweenTheMeasurementPoints(t *testing.T
 }
 
 // The reference emits the QUIC server value on the frame that fills point D.
-// `wireshark/source/packet-ja4.c:1432-1451` writes `hf_ja4ls` and `hf_ja4l` inside the
+// `wireshark/source/packet-ja4.c:1459-1480` writes `hf_ja4ls` and `hf_ja4l` inside the
 // branch that fills `timestamp_D`, so one frame carries both values. The library emitted
 // the server value on the frame that fills point B, and the per-packet vector then held
 // the same value at another frame. Issue #447 holds the measurement.
@@ -219,7 +219,7 @@ func TestJA4LSReachesTheClientHandshakeFrameOfAQUICConnection(t *testing.T) {
 	}
 
 	// The reference writes the server value first.
-	// `wireshark/source/packet-ja4.c:1443` updates `hf_ja4ls`, and `:1449` updates `hf_ja4l`.
+	// `wireshark/source/packet-ja4.c:1471` updates `hf_ja4ls`, and `:1449` updates `hf_ja4l`.
 	if !strings.HasPrefix(dResults[0].Fingerprint, "JA4L-S=") {
 		t.Errorf("point D reports %q first, and the reference reports the server value first",
 			dResults[0].Fingerprint)
@@ -242,7 +242,7 @@ func TestJA4LSReachesTheClientHandshakeFrameOfAQUICConnection(t *testing.T) {
 }
 
 // TestJA4LSReachesNoFrameWhenAQUICConnectionFillsNoPointD holds the second half of the
-// rule. `wireshark/source/packet-ja4.c:1432-1451` reaches the emission only inside the
+// rule. `wireshark/source/packet-ja4.c:1459-1480` reaches the emission only inside the
 // branch that fills `timestamp_D`, so a connection that fills no point D publishes no
 // server value.
 func TestJA4LSReachesNoFrameWhenAQUICConnectionFillsNoPointD(t *testing.T) {
@@ -273,7 +273,7 @@ func TestJA4LSReachesNoFrameWhenAQUICConnectionFillsNoPointD(t *testing.T) {
 // TestJA4LSStaysAtTheSynAckFrameOfATCPConnection bounds the change of issue #447 to a QUIC
 // connection. The library emits the TCP server value on the SYN-ACK frame, and issue #447
 // moves that frame nowhere. The TCP emission frame of the reference is a separate
-// question, because `wireshark/source/packet-ja4.c:1339-1350` emits the TCP server value
+// question, because `wireshark/source/packet-ja4.c:1361-1373` emits the TCP server value
 // on the first server application packet after point D.
 func TestJA4LSStaysAtTheSynAckFrameOfATCPConnection(t *testing.T) {
 	fp := NewJA4L()

@@ -10,7 +10,7 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | [`technical_details/JA4X.png`](https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4X.png) |
+| Image | [`technical_details/JA4X.png`](https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4X.png) |
 | SHA-256 | `71f3bd839ca7e228da8ee69dce69de870d5ee69f3e91534356bae1a48d7f322a` |
 | Image title | `JA4X: X509 Fingerprint` |
 | Image subtitle | `(fingerprints how a cert is created)` |
@@ -20,8 +20,8 @@ states how to read a citation.
 **This page reproduces no image.** Follow the link above to read it.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `python/ja4x.py:95` as line 95 of
-`testdata/foxio/reference/python/ja4x.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio/reference/`, except a `python/` or `rust/` path.** Such a citation on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. Read `python/ja4x.py:95` as line 95 of
+`testdata/foxio-record/reference/python/ja4x.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **FoxIO publishes no text specification for JA4X at the pinned commit.** The image is the
@@ -71,7 +71,7 @@ like Issuer Org to eliminate FPs`.
 
 - **R3** — One certificate produces one JA4X value. **The image alone states no such
   rule.** `python/ja4x.py:96` corroborates by writing one value per certificate of the
-  packet, and `wireshark/source/packet-ja4.c:1629` corroborates.
+  packet, and `wireshark/source/packet-ja4.c:1658` corroborates.
 
 - **R4** — Part a is a hash of the issuer relative distinguished names. The image states
   `Hash of Issuer RDNs, in order`. `python/ja4x.py:113` corroborates, and
@@ -110,7 +110,7 @@ like Issuer Org to eliminate FPs`.
 
 - **R12** — **Reference split.** An empty list produces two different values.
   - `rust/ja4x/src/lib.rs:169` writes the zero sentinel `000000000000`, and
-    `wireshark/source/packet-ja4.c:590` writes the same value.
+    `wireshark/source/packet-ja4.c:613` writes the same value.
   - `python/ja4x.py:95` hashes the empty string, which produces `e3b0c44298fc`.
 
   **The image carries a value for each half of the split.** The two `Sliver, Havoc C2`

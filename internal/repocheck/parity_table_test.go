@@ -355,7 +355,7 @@ func readExportedPackageNames(t *testing.T) map[string]bool {
 
 // portRunPatterns match a test that runs the port. A Go test reaches the port through an
 // interpreter or through a Python tool. Each pattern therefore reads the call, and not the
-// word "python" alone. Many tests name a vector path under `testdata/foxio/python/`, so the
+// word "python" alone. Many tests name a vector path under `testdata/foxio-record/python/`, so the
 // bare word reports no defect.
 //
 // The check reads literal text, and indirection defeats it. A call that holds the

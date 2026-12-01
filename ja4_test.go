@@ -99,18 +99,16 @@ func TestJA4_EmptyCiphers(t *testing.T) {
 	}
 }
 
-// TestJA4WritesTheMeasuredValueForEachPR277Example holds the eight example inputs of FoxIO
-// PR #277 at the unit level, and it asserts the measured value of each one.
+// TestJA4WritesTheFoxIOValueForEachRowOfPortIssue811 holds the eleven measured inputs of
+// `Crank-Git/ja4plus#811` at the unit level, and it asserts the FoxIO value of each one.
 //
-// The prose of the pull request states the first and last character of the hexadecimal
-// form of the whole first ALPN value. Issue #50 withdrew that rule, because no FoxIO
-// implementation produces it and the FoxIO vector `tls-non-ascii-alpn.pcapng` contradicts
-// it. `internal/parser/tls.go` states the rule the library follows, and
-// `docs/specs/foxio/JA4.md` R18, R19 and Reading 5 record the evidence.
+// The rule is the FoxIO text at `technical_details/JA4.md:95-101`. When an end byte is not
+// ASCII alphanumeric, the value writes the high hex digit of the first byte and the low hex
+// digit of the last byte. The maintainer ruled it on 2026-11-30 UTC, and issue #871 holds
+// the ruling. It reverses the ruling of #801.
 //
-// `ja4_test.go` holds FR-parity-8, FR-parity-9 and FR-parity-10 at the packet
-// level. This test reads `ALPNValue` directly, so it separates the rule from the parser.
-func TestJA4WritesTheMeasuredValueForEachPR277Example(t *testing.T) {
+// This test reads `ALPNValue` directly, so it separates the rule from the parser.
+func TestJA4WritesTheFoxIOValueForEachRowOfPortIssue811(t *testing.T) {
 	tests := []struct {
 		name string
 		in   []string
@@ -123,17 +121,20 @@ func TestJA4WritesTheMeasuredValueForEachPR277Example(t *testing.T) {
 		{"two-alnum-bytes", []string{"h2"}, "h2"},
 		{"http/1.1-alnum-ends", []string{"http/1.1"}, "h1"},
 
-		// The eight FoxIO PR #277 examples. The prose value of the pull request follows each
-		// row in a comment. The ruling of #801 on 2026-10-01 UTC moved three rows: `0x20`,
-		// `0x30 0xAB` and `0x30 0x31 0xAB 0xCD`. The other rows hold the value the port measured.
-		{"0xAB", []string{"\xab"}, "99"},                            // the prose states `ab`
-		{"0x20", []string{"\x20"}, "\x20\x20"},                      // the prose states `20`
-		{"0xAB 0xCD", []string{"\xab\xcd"}, "99"},                   // the prose states `ad`
-		{"0x20 0x61", []string{"\x20\x61"}, "\x20a"},                // the prose states `21`
-		{"0x30 0xAB", []string{"\x30\xab"}, "09"},                   // the prose states `3b`
-		{"0x61 0x20", []string{"\x61\x20"}, "a\x20"},                // the prose states `60`
-		{"0x30 0x31 0xAB 0xCD", []string{"\x30\x31\xab\xcd"}, "09"}, // the prose states `3d`
+		// The eleven rows of the table in `Crank-Git/ja4plus#811`. The FoxIO column of that
+		// table is the value of `test_ja4s_alpn_encoding` at FoxIO `aaf21130`. The ruling of
+		// 2026-11-30 UTC reverses #801, and issue #871 holds the ruling.
+		{"0x32 0x30", []string{"\x32\x30"}, "20"},
+		{"0xAB", []string{"\xab"}, "ab"},
+		{"0x61 0x20", []string{"\x61\x20"}, "60"},
+		{"0x20 0x61", []string{"\x20\x61"}, "21"},
+		{"0x30 0xAB", []string{"\x30\xab"}, "3b"},
 		{"0x30 0xAB 0xCD 0x31", []string{"\x30\xab\xcd\x31"}, "01"},
+		{"0x68 0x00 0x7A", []string{"\x68\x00\x7a"}, "hz"},
+		{"0x00 0x68", []string{"\x00\x68"}, "08"},
+		{"0x68 0x00", []string{"\x68\x00"}, "60"},
+		{"0xAB 0xCD", []string{"\xab\xcd"}, "ad"},
+		{"0x30 0x31 0xAB 0xCD", []string{"\x30\x31\xab\xcd"}, "3d"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -482,32 +483,6 @@ func TestJA4_RawOriginalOrder(t *testing.T) {
 	}
 }
 
-// These tests hold FR-parity-8, FR-parity-9 and FR-parity-10 of
-// `docs/specs/features/08-python-parity.md`. Issue #50 builds them.
-//
-// The port rules this value, and `Crank-Git/ja4plus#127`, `Crank-Git/ja4plus#141` and
-// `Crank-Git/ja4plus#162` hold the three halves of that ruling. A reader who reverses a
-// value below reverses it in `Crank-Git/ja4plus` as well.
-//
-//   - `Crank-Git/ja4plus#127` settled the value from the FoxIO vector. The vector
-//     `python/test/testdata/tls-non-ascii-alpn.pcapng.json` holds the first ALPN value
-//     `0xba 0xad` and the ALPN characters `99`.
-//   - `Crank-Git/ja4plus#141` settled the condition by measurement. It ran both FoxIO
-//     implementations at the commit `27f0cbf9fd3000c072f82a0f7d0361dc99acf6c8`, which was
-//     the FoxIO pin of this repository until #797. The measurement shows that both
-//     implementations pass a printable ASCII byte through, so the condition is the range
-//     `0x20-0x7E` and not the alphanumeric test the FoxIO prose states.
-//   - `Crank-Git/ja4plus#162` records the maintainer ruling of 2026-08-07. Every value
-//     that the two FoxIO implementations dispute stays as the port wrote it.
-//
-// The maintainer ruling of 2026-10-01 UTC reverses part of those rulings. Issue #801 holds
-// it, and `Crank-Git/ja4plus#789` holds the port half. A non-ASCII end byte writes `9`, and
-// a one-byte printable value writes its byte twice. `ja4_test.go` holds the
-// separating packets of that ruling, and the cases below follow it.
-//
-// `docs/specs/foxio/JA4.md` R18 and R19 record the reference split, and Reading 5 records
-// the tshark text form that causes it.
-
 // alpnParityJA4PartA returns part a of the JA4 fingerprint of a ClientHello that carries
 // one ALPN value. It builds the packet, so each case below reads a value the library
 // produces from bytes on the wire.
@@ -561,213 +536,52 @@ func alpnParityCharacters(t *testing.T, partA string) string {
 	return partA[len(partA)-2:]
 }
 
-func TestTheALPNFieldWrites99WhenTheFirstByteFallsOutsideThePrintableASCIIRange(t *testing.T) {
-	// FR-parity-8. `0xba 0xad` is the first ALPN value of the FoxIO vector
-	// `tls-non-ascii-alpn.pcapng`, and the vector holds `99`. Three FoxIO sources agree on
-	// that input, and each one reaches `99` by its own rule.
-	//
-	//   - `python/ja4.py:156-157` writes `9` for each of the two non-ASCII characters.
-	//   - `wireshark/source/packet-ja4.c:1027-1028` writes `99`, because the first byte is
-	//     not alphanumeric.
-	//   - `rust/ja4/src/tls.rs:636-645` writes `9` for each of the two non-ASCII characters.
-	//
-	// The control byte `0x00` keeps the `99` of `Crank-Git/ja4plus#162`. The maintainer
-	// confirmed that case on 2026-10-01 UTC, under #801.
-	cases := []struct {
-		name string
-		alpn string
-	}{
-		{"the FoxIO vector value 0xba 0xad", "\xba\xad"},
-		{"0xab 0xcd", "\xab\xcd"},
-		{"a control byte before two alphanumeric bytes", "\x00h2"},
-	}
-
-	for _, testCase := range cases {
-		t.Run(testCase.name, func(t *testing.T) {
-			got := alpnParityCharacters(t, alpnParityJA4PartA(t, testCase.alpn))
-			if got != "99" {
-				t.Errorf("the ALPN characters of %q are %q, and FR-parity-8 states %q",
-					testCase.alpn, got, "99")
-			}
-		})
-	}
-}
-
-func TestTheALPNFieldWrites9ForALastByteOf0x80OrHigher(t *testing.T) {
-	// FR-parity-9, as the ruling of #801 on 2026-10-01 UTC amends it. `python/ja4.py:157`
-	// and `rust/ja4/src/tls.rs:636-645` each write `9` for a non-ASCII last character, so
-	// both write `09` for `0x30 0xab`. `Crank-Git/ja4plus#162` held `99` for the case until
-	// that ruling, and `Crank-Git/ja4plus#789` carries the port half.
-	cases := []struct {
-		name string
-		alpn string
-	}{
-		{"a non-ASCII last byte", "\x30\xab"},
-		{"two non-ASCII bytes at the end", "\x30\x31\xab\xcd"},
-	}
-
-	for _, testCase := range cases {
-		t.Run(testCase.name, func(t *testing.T) {
-			got := alpnParityCharacters(t, alpnParityJA4PartA(t, testCase.alpn))
-			if got != "09" {
-				t.Errorf("the ALPN characters of %q are %q, and the ruling of #801 states %q",
-					testCase.alpn, got, "09")
-			}
-		})
-	}
-}
-
-func TestTheALPNFieldReadsNoByteBetweenTheFirstByteAndTheLastByte(t *testing.T) {
-	// FR-parity-9 states the position rule, and this test states its limit. The rule reads
-	// the first byte and the last byte alone, so a byte outside `0x20-0x7E` in a middle
-	// position reaches no character of the field.
-	//
-	// The FoxIO measurement of `Crank-Git/ja4plus#141` records `01` for this input, in both
-	// FoxIO implementations. FR-parity-9 reads as `99` for it, and issue #50 asks the
-	// maintainer to reword the requirement.
-	const alpn = "\x30\xab\xcd\x31"
-
-	got := alpnParityCharacters(t, alpnParityJA4PartA(t, alpn))
-	if got != "01" {
-		t.Errorf("the ALPN characters of %q are %q, and the port measurement states %q",
-			alpn, got, "01")
-	}
-}
-
-func TestTheALPNFieldRepeatsTheByteWhenTheFirstALPNValueHoldsOneAlphanumericByte(t *testing.T) {
-	// FR-parity-10. `docs/specs/foxio/JA4.md` R18 records the reference split. Four FoxIO
-	// sources repeat the byte. `technical_details/JA4.md:93` states that the one character
-	// serves as both characters, and `python/ja4.py:149-158` and `zeek/src/ja4.cc:76-81`
-	// each produce the same two characters. `wireshark/source/packet-ja4.c:552-554` repeats
-	// the byte as well, and that code renders JA4S through the shared ALPN store.
-	// `rust/ja4/src/tls.rs:352-353` writes `0` for the absent last character.
-	cases := []struct {
-		name string
-		alpn string
-		want string
-	}{
-		{"the letter h", "h", "hh"},
-		{"the digit 3", "3", "33"},
-	}
-
-	for _, testCase := range cases {
-		t.Run(testCase.name, func(t *testing.T) {
-			got := alpnParityCharacters(t, alpnParityJA4PartA(t, testCase.alpn))
-			if got != testCase.want {
-				t.Errorf("the ALPN characters of %q are %q, and FR-parity-10 states %q",
-					testCase.alpn, got, testCase.want)
-			}
-		})
-	}
-}
-
-func TestTheALPNFieldWritesAOneByteValueByTheRulingOf801(t *testing.T) {
-	// FR-parity-10 repeats an alphanumeric byte, and this test states what a one-byte value
-	// outside the alphanumeric ranges writes. The ruling of #801 on 2026-10-01 UTC settles
-	// it, and `Crank-Git/ja4plus#789` carries the port half.
-	//
-	//   - A printable byte writes itself twice. `python/ja4.py:149-158` and
-	//     `zeek/src/ja4.cc:76-81` each write `\x20\x20`, and `rust/ja4/src/tls.rs:352-353`
-	//     writes ` 0`.
-	//   - A byte of 0x80 or higher writes `9` for each end, so it writes `99`.
-	cases := []struct {
-		name string
-		alpn string
-		want string
-	}{
-		{"one byte that is printable and not alphanumeric", "\x20", "\x20\x20"},
-		{"one byte of 0x80 or higher", "\xab", "99"},
-	}
-
-	for _, testCase := range cases {
-		t.Run(testCase.name, func(t *testing.T) {
-			got := alpnParityCharacters(t, alpnParityJA4PartA(t, testCase.alpn))
-			if got != testCase.want {
-				t.Errorf("the ALPN characters of %q are %q, and the ruling of #801 states %q",
-					testCase.alpn, got, testCase.want)
-			}
-		})
-	}
-}
-
-func TestTheALPNFieldPassesAPrintableByteThroughWithoutAChange(t *testing.T) {
-	// The measurement of `Crank-Git/ja4plus#141` settles the condition, and this test
-	// holds it. Both FoxIO implementations pass a printable ASCII byte through, so a
-	// printable byte that is not alphanumeric reaches the field without a change. The port
-	// measured `h\x20` as `h ` and `\x20h` as ` h` in both implementations.
-	//
-	// FR-parity-8 states the alphanumeric test that the FoxIO prose states, and this
-	// measurement contradicts that test. Issue #50 asks the maintainer to reword the
-	// requirement, and this test holds the measured rule until the maintainer answers.
-	cases := []struct {
-		name string
-		alpn string
-		want string
-	}{
-		{"a leading space and one letter", "\x20\x61", "\x20a"},
-		{"one letter and a trailing space", "\x61\x20", "a\x20"},
-		{"the two alphanumeric ends of http/1.1", "http/1.1", "h1"},
-		{"the two bytes of h2", "h2", "h2"},
-	}
-
-	for _, testCase := range cases {
-		t.Run(testCase.name, func(t *testing.T) {
-			got := alpnParityCharacters(t, alpnParityJA4PartA(t, testCase.alpn))
-			if got != testCase.want {
-				t.Errorf("the ALPN characters of %q are %q, and the port measurement states %q",
-					testCase.alpn, got, testCase.want)
-			}
-		})
-	}
-}
-
-// These tests hold the maintainer ruling of 2026-10-01 UTC on the ALPN characters of JA4
-// part a and JA4S part a. Issue #801 holds the ruling and is the reversal path, and
-// `Crank-Git/ja4plus#789` holds the port half. A reader who reverses a value below reverses
-// it in `Crank-Git/ja4plus` as well.
-//
-// The ruling follows FoxIO Python and Rust at `16b96d95`. `python/ja4.py:156-157` and
-// `rust/ja4/src/tls.rs:635-647` each write `9` for a non-ASCII end. `python/ja4.py:149-158`
-// and `zeek/src/ja4.cc:76-81` each write a one-character value twice. The ruling departs
-// from Wireshark, which writes `99` at `wireshark/source/packet-ja4.c:1027-1028`, from Zeek,
-// which writes the raw byte of a non-ASCII end, and from Rust, which writes `0` for an
-// absent last character at `rust/ja4/src/tls.rs:352-353`.
-
-// alpnRulingCases holds one case for each row of the phase 1 table of #801, the empty
-// value, and the control-byte cases. The same cases reach JA4 and JA4S, because the ruling
-// names both.
+// alpnRulingCases holds the inputs that the packet-level tests below send through JA4 and
+// JA4S. The maintainer ruled on 2026-11-30 UTC to follow the FoxIO text at
+// `technical_details/JA4.md:95-101`, and issue #871 holds the ruling. It reverses the ruling
+// of #801 on 2026-10-01 UTC. `Crank-Git/ja4plus#811` holds the port half and the eleven
+// measured inputs. An end byte that is not ASCII alphanumeric makes the field write the high
+// hex digit of the first byte and the low hex digit of the last byte.
 var alpnRulingCases = []struct {
 	name string
 	alpn string
 	want string
 }{
 	{"one alphanumeric byte 68", "\x68", "hh"},
-	{"one printable byte 2d that is not alphanumeric", "\x2d", "--"},
-	{"a last byte ff of 0x80 or higher", "\x68\xff", "h9"},
-	{"a first byte ff of 0x80 or higher", "\xff\x68", "9h"},
-	{"the FoxIO vector value ba ad", "\xba\xad", "99"},
+	{"one printable byte 2d that is not alphanumeric", "\x2d", "2d"},
+	{"one byte 20", "\x20", "20"},
+	{"one byte ab", "\xab", "ab"},
+	{"a last byte ff of 0x80 or higher", "\x68\xff", "6f"},
+	{"a first byte ff of 0x80 or higher", "\xff\x68", "f8"},
+	{"the FoxIO vector value ba ad", "\xba\xad", "bd"},
 	{"an empty first ALPN value", "", "00"},
-	// The maintainer confirmed the control-byte case on 2026-10-01 UTC, under #801. An end
-	// byte below 0x20, or the byte 0x7F, makes the whole field `99`.
-	{"a first byte 01 below 0x20", "\x01\x68", "99"},
-	{"a last byte 1f below 0x20", "\x68\x1f", "99"},
-	{"a last byte 7f", "\x68\x7f", "99"},
-	{"one control byte 00", "\x00", "99"},
+	{"a first byte 01 below 0x20", "\x01\x68", "08"},
+	{"a last byte 1f below 0x20", "\x68\x1f", "6f"},
+	{"a last byte 7f", "\x68\x7f", "6f"},
+	{"one control byte 00", "\x00", "00"},
+	{"a printable last byte", "\x61\x20", "60"},
+	{"a printable first byte", "\x20\x61", "21"},
+	{"a non-ASCII last byte", "\x30\xab", "3b"},
+	{"two non-ASCII bytes at the end", "\x30\x31\xab\xcd", "3d"},
+	{"a middle byte that no character reads", "\x30\xab\xcd\x31", "01"},
+	{"a control byte between two alphanumeric bytes", "\x68\x00\x7a", "hz"},
+	{"the two alphanumeric ends of http/1.1", "http/1.1", "h1"},
+	{"two alphanumeric bytes h2", "h2", "h2"},
 }
 
-func TestTheJA4ALPNCharactersFollowTheRulingOf801(t *testing.T) {
+func TestTheJA4ALPNCharactersFollowTheFoxIORule(t *testing.T) {
 	for _, testCase := range alpnRulingCases {
 		t.Run(testCase.name, func(t *testing.T) {
 			got := alpnParityCharacters(t, alpnParityJA4PartA(t, testCase.alpn))
 			if got != testCase.want {
-				t.Errorf("the JA4 ALPN characters of %q are %q, and the ruling of #801 states %q",
+				t.Errorf("the JA4 ALPN characters of %q are %q, and the FoxIO rule states %q",
 					testCase.alpn, got, testCase.want)
 			}
 		})
 	}
 }
 
-func TestTheJA4SALPNCharactersFollowTheRulingOf801(t *testing.T) {
+func TestTheJA4SALPNCharactersFollowTheFoxIORule(t *testing.T) {
 	for _, testCase := range alpnRulingCases {
 		t.Run(testCase.name, func(t *testing.T) {
 			extensions := []parser.TLSExtension{
@@ -787,7 +601,7 @@ func TestTheJA4SALPNCharactersFollowTheRulingOf801(t *testing.T) {
 
 			got := alpnParityCharacters(t, partA)
 			if got != testCase.want {
-				t.Errorf("the JA4S ALPN characters of %q are %q, and the ruling of #801 states %q",
+				t.Errorf("the JA4S ALPN characters of %q are %q, and the FoxIO rule states %q",
 					testCase.alpn, got, testCase.want)
 			}
 		})
@@ -838,11 +652,11 @@ func ja4OriginalOrderPacket(t *testing.T) gopacket.Packet {
 // TestJA4OriginalOrderHoldsTheHashedWireOrderForm asserts the `JA4_o` value of one client
 // hello.
 //
-// `testdata/foxio/reference/python/ja4.py:282` builds `JA4_o` from the same part a as
+// `testdata/foxio-record/reference/python/ja4.py:282` builds `JA4_o` from the same part a as
 // `JA4`, from a hash of the wire-order cipher list, and from a hash of the wire-order
-// extension list. `testdata/foxio/reference/python/common.py:144` keeps SNI and ALPN in
+// extension list. `testdata/foxio-record/reference/python/common.py:144` keeps SNI and ALPN in
 // that list, because it removes the two only when it sorts.
-// `testdata/foxio/reference/python/ja4.py:248` appends the signature algorithms to the
+// `testdata/foxio-record/reference/python/ja4.py:248` appends the signature algorithms to the
 // hashed string. Issue #277 records the field that carries the value.
 func TestJA4OriginalOrderHoldsTheHashedWireOrderForm(t *testing.T) {
 	results, err := NewJA4().ProcessPacket(ja4OriginalOrderPacket(t))
@@ -866,8 +680,8 @@ func TestJA4OriginalOrderHoldsTheHashedWireOrderForm(t *testing.T) {
 // TestJA4OriginalOrderHashesEachPartOfTheRawWireOrderForm proves that the hashed form and
 // the raw form read one input.
 //
-// `testdata/foxio/reference/python/ja4.py:282` and
-// `testdata/foxio/reference/python/ja4.py:284` build `JA4_o` and `JA4_ro` from the same two
+// `testdata/foxio-record/reference/python/ja4.py:282` and
+// `testdata/foxio-record/reference/python/ja4.py:284` build `JA4_o` and `JA4_ro` from the same two
 // strings, so the part count of the two values differs. `JA4_ro` carries the signature
 // algorithms as a fourth part, and `JA4_o` hashes them into the third part.
 func TestJA4OriginalOrderHashesEachPartOfTheRawWireOrderForm(t *testing.T) {
@@ -925,7 +739,7 @@ func TestJA4OriginalOrderDiffersFromTheSortedFingerprint(t *testing.T) {
 // the new field.
 //
 // FoxIO publishes `JA4_o` and publishes no `JA4S_o`.
-// `testdata/foxio/reference/python/ja4.py:282` writes the one key, and `conformance_test.go`
+// `testdata/foxio-record/reference/python/ja4.py:282` writes the one key, and `conformance_test.go`
 // builds the key from the method name, so a value in this field emits a key the vector
 // never holds. Issue #277 records the rule.
 func TestTheJA4SResultLeavesTheOriginalOrderEmpty(t *testing.T) {
@@ -1122,7 +936,7 @@ func TestTheLibraryHoldsNoPlausibilityGuardOnTheClientHelloBody(t *testing.T) {
 // Crank-Git/ja4plus#784 holds the repair and the four bounds.
 
 // The FoxIO values of `sigalg-grease.pcapng`, verbatim from
-// `testdata/foxio/python/sigalg-grease.pcapng.json` at FoxIO commit `16b96d95`.
+// `testdata/foxio-record/python/sigalg-grease.pcapng.json` at FoxIO commit `16b96d95`.
 const (
 	sigalgGreaseJA4   = "t13d1517h2_8daaf6152771_cb7bf5808d99"
 	sigalgGreaseJA4o  = "t13d1517h2_acb858a92679_88bf22a3e888"
@@ -1893,7 +1707,7 @@ func FuzzJA4ReadsAnySequenceOfTCPSegments(f *testing.F) {
 //
 // The extension list holds SNI alone, and the client hello carries no signature algorithm.
 // The sorted form removes SNI, so the sorted extension string is empty and the wire-order
-// extension string is `0000`. `testdata/foxio/python/https3-301-get.pcap.json` holds that
+// extension string is `0000`. `testdata/foxio-record/python/https3-301-get.pcap.json` holds that
 // shape, and issue #287 records the split it reaches.
 func ja4EmptySortedExtensionPacket(t *testing.T) gopacket.Packet {
 	t.Helper()
@@ -1945,10 +1759,10 @@ func ja4EmptySortedExtensionResult(t *testing.T) FingerprintResult {
 // TestJA4OriginalOrderWritesTheZeroSentinelWhenTheSortedExtensionListIsEmpty holds the
 // maintainer's ruling of 2026-08-12 on issue #287.
 //
-// The ruling follows the Python reference. `testdata/foxio/reference/python/ja4.py:250`
-// tests the sorted extension string, and `testdata/foxio/reference/python/ja4.py:255`
+// The ruling follows the Python reference. `testdata/foxio-record/reference/python/ja4.py:250`
+// tests the sorted extension string, and `testdata/foxio-record/reference/python/ja4.py:255`
 // writes `000000000000` into the wire-order part from that test. The Rust reference hashes
-// the wire-order string on its own at `testdata/foxio/reference/rust/ja4/src/tls.rs:382`.
+// the wire-order string on its own at `testdata/foxio-record/reference/rust/ja4/src/tls.rs:382`.
 // The Wireshark dissector emits no `JA4_o` key and the Zeek scripts emit none, so the
 // split reaches the two references alone.
 //

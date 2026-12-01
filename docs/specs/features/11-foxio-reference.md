@@ -108,7 +108,7 @@ the port's material. **A reader cites the port at the tag instead**, under
 
 ### The citation base
 
-`docs/specs/foxio/README.md` `## How to read a citation` declares seven bases. #254 wrote
+`docs/specs/foxio/README.md` `## How to read a citation` declares eight bases. #254 wrote
 that rule and repaired every citation against it. #335 holds the repair with a test,
 because a citation that resolves under no base fails silently. A writer joins
 `python/ja4.py` to `testdata/foxio/`. That directory exists, and the file does not.
@@ -290,8 +290,8 @@ This feature set changes no screen.
 | Interface | Version | Documentation |
 |---|---|---|
 | FoxIO `technical_details/` | The commit in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/technical_details> |
-| FoxIO Python reference | The same commit | <https://github.com/FoxIO-LLC/ja4/tree/main/python> |
-| FoxIO Rust reference | The same commit | <https://github.com/FoxIO-LLC/ja4/tree/main/rust> |
+| FoxIO Python reference | The frozen record, the commit in `testdata/foxio-record.pin`. FoxIO deleted it before the commit in `testdata/foxio.pin`. | <https://github.com/FoxIO-LLC/ja4/tree/16b96d95c220762cf658f67d678cda2aac95c81e/python> |
+| FoxIO Rust reference | The frozen record, the commit in `testdata/foxio-record.pin`. FoxIO deleted it before the commit in `testdata/foxio.pin`. | <https://github.com/FoxIO-LLC/ja4/tree/16b96d95c220762cf658f67d678cda2aac95c81e/rust> |
 | FoxIO Wireshark dissector | The same commit | <https://github.com/FoxIO-LLC/ja4/tree/main/wireshark> |
 | FoxIO Zeek package | The same commit | <https://github.com/FoxIO-LLC/ja4/tree/main/zeek> |
 | The port's register | `v1.1.0`, read 2026-08-11 | <https://github.com/Crank-Git/ja4plus/blob/dev/docs/specs/spec.md> |

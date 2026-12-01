@@ -97,11 +97,18 @@ sorted extension string is empty, this library follows the reference Python.
 
 ## Where the register records a difference
 
-`testdata/deviations.json` holds 48 entries under each of the keys `JA4`, `JA4_r`, `JA4_o`
-and `JA4_ro`, measured on this branch. **Every one of the 192 sits under ruling `#42`**, and
-each one records one reason:
+`testdata/deviations.json` holds the entries under the keys `JA4`, `JA4_r`, `JA4_o` and
+`JA4_ro`. Count them with the ruling field of that file, because this page states no count.
+Two rulings reach those keys.
+
+**Ruling `#42` covers the QUIC streams.** Each entry records one reason:
 
 > The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream.
 
-**So the difference describes the reference vector set, and it describes no defect of this
+**So that difference describes the reference vector set, and it describes no defect of this
 library.**
+
+**Ruling `#871` covers the ALPN value of `tls-non-ascii-alpn.pcapng`.** The maintainer ruled
+on 2026-11-30 UTC that `ALPNValue` follows `technical_details/JA4.md:95-101`. The vector at
+the pin holds `99`, and this library writes `bd`. Issue #874 moved the pin, and the entries stay in the register as a
+record of the vector of `16b96d95`.

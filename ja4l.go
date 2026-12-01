@@ -129,7 +129,15 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 		return nil, nil
 	}
 
-	srcIP, dstIP, ttl, ok := parser.GetIPInfo(packet)
+	srcIP, dstIP, _, ok := parser.GetIPInfo(packet)
+	if !ok {
+		return nil, nil
+	}
+
+	// The time-to-live reads the innermost IP layer, and the reported pair reads the
+	// outer layer. Issue #873 holds the ruling of 2026-11-30 UTC, and
+	// Crank-Git/ja4plus#813 holds the other half.
+	ttl, ok := parser.GetInnermostTTL(packet)
 	if !ok {
 		return nil, nil
 	}
@@ -162,7 +170,7 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 	// `gre-erspan-vxlan.pcap` stream 0 would reach no client value.
 	source := tcpEndpoint(groupSrcIP, srcPort)
 
-	// Point A and point B never move. `python/common.py:101` names `A` and `B` among the
+	// Point A and point B never move. `testdata/foxio-record/reference/python/common.py:101` names `A` and `B` among the
 	// fields that the reference declines to update, so a repeated SYN or a repeated SYN-ACK
 	// keeps the first timestamp and the first TTL. A second server value would repeat the
 	// first, and the reference publishes one server value for one connection.
@@ -231,7 +239,7 @@ func tcpEndpoint(ip string, port uint16) string {
 //
 // It returns false when the capture holds no SYN for one of the two endpoints, because a
 // relative number counts from the initial sequence number that the SYN carries.
-// `python/ja4.py:561` reads the two numbers that the dissector counts. A sequence number
+// `testdata/foxio-record/reference/python/ja4.py:561` reads the two numbers that the dissector counts. A sequence number
 // wraps at 32 bits, and unsigned subtraction wraps the same way.
 func (c *connState) relativeNumbers(source, target string, seq, acknowledgment uint32) (uint32, uint32, bool) {
 	sourceISN, held := c.isns[source]
@@ -284,7 +292,7 @@ func (c *connState) restart() {
 // header block.
 //
 // The reference keeps the timestamps of a packet under the protocol that its dissector
-// reports, and `python/common.py:77-83` gives a packet of the `http` protocol a separate
+// reports, and `testdata/foxio-record/reference/python/common.py:77-83` gives a packet of the `http` protocol a separate
 // cache. That cache holds no measurement point of the connection, so a packet that carries a
 // whole request moves the client point of no connection. A packet that carries the first part
 // of a request reaches the same cache as any other TCP packet, and it does move the point.
@@ -292,8 +300,8 @@ func (c *connState) restart() {
 // `latest.pcapng` stream 6 and `http-empty-useragent.pcap` prove the two halves.
 //
 // **The deciding source is the dissector of the reference, and never a terminator this
-// library chooses.** `python/common.py:78` routes a packet whose `hl` is `http` to a cache
-// that holds no measurement point. `python/ja4.py:389` sets `hl` from the layer name that
+// library chooses.** `testdata/foxio-record/reference/python/common.py:78` routes a packet whose `hl` is `http` to a cache
+// that holds no measurement point. `testdata/foxio-record/reference/python/ja4.py:389` sets `hl` from the layer name that
 // tshark reports. So the question is whether the Wireshark HTTP dissector reads the header
 // block as complete in this one segment.
 //
@@ -322,13 +330,13 @@ func holdsACompleteHTTPRequest(payload []byte) bool {
 // The reference records the point on every packet that carries `ACK`, carries no `SYN`, and
 // holds the relative sequence number `1` and the relative acknowledgment number `1`. That is
 // the bare ACK of the handshake first, and then the first packet of the application
-// handshake. `python/ja4.py:561` states the rule.
+// handshake. `testdata/foxio-record/reference/python/ja4.py:561` states the rule.
 //
-// The point moves. `python/common.py:101` omits `C` from the fields
+// The point moves. `testdata/foxio-record/reference/python/common.py:101` omits `C` from the fields
 // that it declines to update, so a later packet replaces the point and the value.
 //
 // The point moves in either direction, and the value reads the client TTL for a packet of
-// either direction. `python/ja4.py:170` reads `client_ttl`.
+// either direction. `testdata/foxio-record/reference/python/ja4.py:170` reads `client_ttl`.
 //
 // Issue #196 holds the reading.
 func (f *JA4LFingerprinter) clientPoint(
@@ -375,7 +383,15 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 		return nil, nil
 	}
 
-	srcIP, dstIP, ttl, ok := parser.GetIPInfo(packet)
+	srcIP, dstIP, _, ok := parser.GetIPInfo(packet)
+	if !ok {
+		return nil, nil
+	}
+
+	// The time-to-live reads the innermost IP layer, and the reported pair reads the
+	// outer layer. Issue #873 holds the ruling of 2026-11-30 UTC, and
+	// Crank-Git/ja4plus#813 holds the other half.
+	ttl, ok := parser.GetInnermostTTL(packet)
 	if !ok {
 		return nil, nil
 	}
@@ -419,7 +435,7 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 	}
 
 	// Point B fills here, and the server value reaches the caller at point D below.
-	// `wireshark/source/packet-ja4.c:1432-1451` writes `hf_ja4ls` and `hf_ja4l` inside the
+	// `wireshark/source/packet-ja4.c:1459-1480` writes `hf_ja4ls` and `hf_ja4l` inside the
 	// branch that fills `timestamp_D`, so one frame carries both values. Issue #447 holds
 	// the measurement, and `ja4ls_test.go` holds the frame.
 	if _, ok := conn.timestamps["A"]; ok {
@@ -451,8 +467,8 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 			conn.timestamps["D"] = ts
 
 			// The reference writes the server value before the client value on this frame.
-			// `wireshark/source/packet-ja4.c:1443` updates `hf_ja4ls`, and
-			// `wireshark/source/packet-ja4.c:1449` updates `hf_ja4l` after it.
+			// `wireshark/source/packet-ja4.c:1471` updates `hf_ja4ls`, and
+			// `wireshark/source/packet-ja4.c:1478` updates `hf_ja4l` after it.
 			serverDelay := conn.timestamps["B"].Sub(conn.timestamps["A"])
 			results := f.emitResult("JA4L-S", serverDelay, conn.ttls["server"], conn, ts)
 			clientTTL := conn.ttls["client"]

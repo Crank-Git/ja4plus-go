@@ -42,8 +42,11 @@ const (
 	conformanceCorpusDir = "testdata/foxio"
 	// conformanceCaptureDir holds one capture for each test case FoxIO publishes.
 	conformanceCaptureDir = conformanceCorpusDir + "/pcap"
-	// conformanceStreamVectorDir holds the per-stream vectors.
-	conformanceStreamVectorDir = conformanceCorpusDir + "/python"
+	// conformanceRecordCorpusDir holds the frozen record at `testdata/foxio-record.pin`.
+	conformanceRecordCorpusDir = "testdata/foxio-record"
+	// conformanceStreamVectorDir holds the per-stream vectors. FoxIO deleted them, and the
+	// maintainer ruled on 2026-12-01 UTC, in #874, to keep them as a frozen record.
+	conformanceStreamVectorDir = conformanceRecordCorpusDir + "/python"
 	// conformancePacketVectorDir holds the per-packet vectors.
 	conformancePacketVectorDir = conformanceCorpusDir + "/wireshark"
 	// conformanceFetchedFile records the commit that `make corpus` fetched.
@@ -98,9 +101,13 @@ type conformancePacketRecord struct {
 // stream match that FR-conformance-22 states.
 type conformanceStreamEntry map[string]json.RawMessage
 
-// conformanceCorpusIsAbsent reports whether the corpus directory is absent.
+// conformanceCorpusIsAbsent reports whether the main corpus or the record corpus is absent.
 func conformanceCorpusIsAbsent() bool {
-	_, err := os.Stat(conformanceCorpusDir)
+	if _, err := os.Stat(conformanceCorpusDir); err != nil {
+		return true
+	}
+
+	_, err := os.Stat(conformanceRecordCorpusDir)
 
 	return err != nil
 }
@@ -1003,10 +1010,12 @@ func TestTheSuiteReadsEveryCaptureOfTheCorpus(t *testing.T) {
 
 	// The acceptance criteria of `docs/specs/features/04-conformance-harness.md` name 38
 	// captures, 37 per-stream vectors and 37 per-packet vectors at commit `27f0cbf`. The pin
-	// move of #797 to `16b96d95` adds `sigalg-grease.pcapng` and its two vectors.
+	// move of #797 to `16b96d95` adds `sigalg-grease.pcapng` and its two vectors. The pin move
+	// of #874 to `aaf21130` adds three captures and three per-packet vectors, and the frozen
+	// record at `16b96d95` still holds the 38 per-stream vectors.
 	captures := conformanceCaptureNames(t)
-	if len(captures) != 39 {
-		t.Errorf("the corpus holds %d captures, and the pinned commit publishes 39", len(captures))
+	if len(captures) != 42 {
+		t.Errorf("the corpus holds %d captures, and the pinned commit publishes 42", len(captures))
 	}
 
 	streams, packetVectors := 0, 0
@@ -1022,11 +1031,11 @@ func TestTheSuiteReadsEveryCaptureOfTheCorpus(t *testing.T) {
 	}
 
 	if streams != 38 {
-		t.Errorf("the corpus holds %d per-stream vectors, and the pinned commit publishes 38", streams)
+		t.Errorf("the corpus holds %d per-stream vectors, and the record commit publishes 38", streams)
 	}
 
-	if packetVectors != 38 {
-		t.Errorf("the corpus holds %d per-packet vectors, and the pinned commit publishes 38", packetVectors)
+	if packetVectors != 41 {
+		t.Errorf("the corpus holds %d per-packet vectors, and the pinned commit publishes 41", packetVectors)
 	}
 }
 
@@ -1047,7 +1056,7 @@ func TestTheSuiteReadsEveryCaptureOfTheCorpus(t *testing.T) {
 // conformanceStreamNonMethodKeys names every per-stream vector key that holds no
 // fingerprint.
 //
-// A count over `testdata/foxio/python/` at the commit in `testdata/foxio.pin` reports these
+// A count over `testdata/foxio-record/python/` at the commit in `testdata/foxio.pin` reports these
 // nine keys and no other. `stream`, `src`, `dst`, `srcport` and `dstport` name the
 // connection. `domain`, `client_ttl`, `server_ttl` and `ssh_extras` hold an input of a
 // fingerprint, and never a fingerprint.
@@ -1123,7 +1132,7 @@ var conformanceLastEmissionMethods = map[string]bool{
 // `frame.number` names the frame. `ja4.ja4l_delta` and `ja4.ja4ls_delta` each hold a ratio
 // of two durations. `docs/specs/foxio/JA4L.md` R23 records that no FoxIO image states the
 // ratio, and R24 records the formula that Wireshark writes at
-// `wireshark/source/packet-ja4.c:1389`. `docs/specs/foxio/zeek.md:95` records that this
+// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1389`. `docs/specs/foxio/zeek.md:95` records that this
 // project declines both as a reference value for any method.
 //
 // FR-conformance-26 forbids a skipped key, so the adapter recognizes each one here.
@@ -2688,7 +2697,7 @@ const conformancePublishedJA4LSStreamValues = 59
 // the per-packet set at the pin of `testdata/foxio.pin`.
 //
 // A pin move changes this count. Re-measure the corpus. Write the new count here.
-const conformancePublishedJA4LSPacketValues = 45
+const conformancePublishedJA4LSPacketValues = 50
 
 // conformanceKeyNamesMethod reports whether the comparison key names the method.
 // The key of a method carries an occurrence number, so the test reads the stem.
@@ -3917,4 +3926,87 @@ func conformanceWriteReport(report *conformanceReport) error {
 	}
 
 	return nil
+}
+
+// TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector reads the eight requests of
+// `pcap/http-accept-language.pcap` at FoxIO aaf2113 and compares the base JA4H value of
+// each one with `wireshark/http-accept-language.pcap.json`.
+//
+// The maintainer ruled on 2026-11-30 UTC, in #872, that the dissector decides the language
+// code, and Crank-Git/ja4plus#812 holds the port half of the ruling. The test compares the
+// base value alone. The raw forms end in `__` at that commit, and #874 owns that ending.
+func TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector(t *testing.T) {
+	conformanceSkipWithoutCorpus(t)
+
+	const capture = "http-accept-language.pcap"
+
+	packets := loadPCAP(t, filepath.Join(conformanceCorpusDir, "pcap", capture))
+	records := conformanceReadPacketVector(t, filepath.Join(conformanceCorpusDir, "wireshark", capture+".json"))
+	expected := conformanceExpectedFromPacketVector(t, capture, records)
+	produced := conformanceProducedByFrame(t, capture, packets)
+
+	compared := 0
+
+	for key, want := range expected {
+		if key.Method != "JA4H.1" {
+			continue
+		}
+
+		compared++
+
+		if got := produced[key]; got != want {
+			t.Errorf("frame %s: got %q, want %q", key.Stream, got, want)
+		}
+	}
+
+	if compared != 8 {
+		t.Errorf("the vector holds %d JA4H values, and the capture holds 8 requests", compared)
+	}
+}
+
+// TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest reads
+// `wireshark/ja4s-alpn.pcap` at FoxIO `aaf21130` and expects the values of
+// `test_ja4s_alpn_encoding` in `wireshark/test/test_tshark_output.py`.
+//
+// The maintainer ruled on 2026-11-30 UTC, in #871, to follow the FoxIO text at
+// `technical_details/JA4.md:95-101`. `Crank-Git/ja4plus#811` holds the port half and the table
+// of the eleven inputs. The capture holds 17 TLS ServerHello messages and one DTLS 1.2
+// ServerHello on UDP port 4433. The library reads no DTLS, so it writes no JA4S for the
+// last one, and #871 records that gap as out of scope.
+func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) {
+	conformanceSkipWithoutCorpus(t)
+
+	codes := []string{
+		"00", "00", "hh", "h1", "20", "ab", "60", "21", "3b", "01", "hz", "08", "60", "ab", "ad", "3d",
+	}
+	want := []string{"t120000_002f_000000000000"}
+	wantRaw := []string{"t120000_002f_"}
+
+	for _, code := range codes {
+		want = append(want, "t1201"+code+"_002f_0b08e3dcc50f")
+		wantRaw = append(wantRaw, "t1201"+code+"_002f_0010")
+	}
+
+	packets := loadPCAP(t, filepath.Join(conformanceCorpusDir, "wireshark", "ja4s-alpn.pcap"))
+	processor := NewProcessor()
+
+	var got, gotRaw []string
+
+	for _, packet := range packets {
+		results, _ := processor.ProcessPacket(packet)
+		for _, result := range results {
+			if method, fingerprint, held := conformanceMethodOfResultType(result); held && method == "JA4S" {
+				got = append(got, fingerprint)
+				gotRaw = append(gotRaw, result.Raw)
+			}
+		}
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("JA4S values = %q, want %q", got, want)
+	}
+
+	if !slices.Equal(gotRaw, wantRaw) {
+		t.Errorf("JA4S_r values = %q, want %q", gotRaw, wantRaw)
+	}
 }

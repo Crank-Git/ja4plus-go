@@ -71,7 +71,7 @@ reference name three different sets, at commit
 |---|---|
 | `License FAQ.md:5` | Twelve. |
 | `LICENSE:3` | Thirteen, and it spells the scanner `JA4SScan`. |
-| `README.md:299` | Fifteen. |
+| `README.md:252` | Fifteen. |
 
 **So the sentence "the methods FoxIO names" resolves to three different lists.** Every page
 of this section therefore names what this library implements, and it cites the pinned

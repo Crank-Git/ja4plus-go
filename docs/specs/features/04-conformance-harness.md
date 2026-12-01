@@ -15,8 +15,10 @@ expected-output file, `testdata/http1-with-cookies.expected.json`. It held the v
 two methods on one capture. #35 removed the file, and the `Data touched` table records
 the removal.
 
-FoxIO publishes a corpus. It holds 38 captures, 37 per-stream vectors under
-`python/test/testdata/`, and 37 per-packet vectors under `wireshark/test/testdata/`. The
+FoxIO publishes a corpus. It holds the captures, the per-stream vectors under
+`python/test/testdata/` (fetched into `testdata/foxio-record/python/` since #874), and the
+per-packet vectors under `wireshark/test/testdata/`. `TestTheSuiteReadsEveryCaptureOfTheCorpus`
+states the count of each one, and this page states none. The
 two vector sets cover different methods, so the harness needs both.
 
 This feature set fetches the corpus and tests every method against it. It produces the
@@ -39,12 +41,16 @@ deviation list that Epic 5 closes.
 
 - **FR-conformance-1** — `testdata/foxio.pin` names one full FoxIO commit hash. It names
   the commit of the captures, the vectors and the reference tree that every reading cites.
-  #797 added a second pin on 2026-10-01 UTC, and #801 removed it.
+  #797 added a second pin on 2026-10-01 UTC, and #801 removed it. #875 added a second pin
+  on 2026-11-30 UTC, and #874 moved `testdata/foxio.pin` to the commit `aaf21130` on
+  2026-12-01 UTC and removed that second pin. **`testdata/foxio-record.pin` names `16b96d95`**,
+  the frozen record that the maintainer ruled on 2026-12-01 UTC.
 - **FR-conformance-2** — `scripts/fetch-corpus.sh` fetches the captures, the vectors and
-  the reference tree from one archive, at the commit in `testdata/foxio.pin`.
+  the reference tree from one archive, at the commit in `testdata/foxio.pin`. It fetches a
+  second archive at the commit in `testdata/foxio-record.pin`, into `testdata/foxio-record/`.
 - **FR-conformance-3** — The script writes the captures to `testdata/foxio/pcap/`.
 - **FR-conformance-4** — The script writes the per-stream vectors to
-  `testdata/foxio/python/`.
+  `testdata/foxio-record/python/`, from the archive of the record pin.
 - **FR-conformance-5** — The script writes the per-packet vectors to
   `testdata/foxio/wireshark/`.
 - **FR-conformance-6** — The script downloads nothing when the corpus is present and the
@@ -57,7 +63,7 @@ deviation list that Epic 5 closes.
 - **FR-conformance-38** — The script writes the reference to `testdata/foxio/reference/`,
   under the path names that the FoxIO repository uses.
 - **FR-conformance-39** — The reference holds no capture and no vector, because
-  `testdata/foxio/pcap/`, `testdata/foxio/python/` and `testdata/foxio/wireshark/` hold
+  `testdata/foxio/pcap/`, `testdata/foxio-record/python/` and `testdata/foxio/wireshark/` hold
   them.
 - **FR-conformance-40** — The script downloads again when `testdata/foxio/.fetched` names
   the pinned commit and a corpus directory is absent.
@@ -158,9 +164,10 @@ deviation list that Epic 5 closes.
   pull request.
 - **FR-conformance-35** — The CI job fails when the suite reports any deviation.
 - **FR-conformance-36** — The CI job fails when the suite skips.
-- **FR-conformance-37** — The CI job caches the corpus by the pinned commit and by the
-  hash of `scripts/fetch-corpus.sh`. That script decides which directories a complete
-  corpus holds, so a layout change misses the cache.
+- **FR-conformance-37** — The CI job caches the corpus by the pinned commit, by the commit
+  of `testdata/foxio-record.pin` and by the hash of `scripts/fetch-corpus.sh`. That script
+  decides which directories a complete corpus holds, so a layout change misses the cache.
+  A move of the record pin misses it too.
 
 ## User flows
 
@@ -173,8 +180,8 @@ deviation list that Epic 5 closes.
 
 ### CI gates a pull request
 
-1. The workflow restores the corpus from the cache, keyed by the pinned commit and by the
-   hash of `scripts/fetch-corpus.sh`.
+1. The workflow restores the corpus from the cache, keyed by the pinned commit, by the
+   second pinned commit and by the hash of `scripts/fetch-corpus.sh`.
 2. The workflow runs `make corpus` when the cache misses.
 3. The workflow runs `make conformance`.
 4. The job fails when the suite reports a deviation.
@@ -245,7 +252,7 @@ No entity changes. The following files change.
 | Interface | Version | Documentation |
 |---|---|---|
 | FoxIO reference repository | Pinned in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4> |
-| FoxIO per-stream vectors | Pinned in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/python/test/testdata> |
+| FoxIO per-stream vectors | The frozen record, pinned in `testdata/foxio-record.pin` | <https://github.com/FoxIO-LLC/ja4/tree/16b96d95c220762cf658f67d678cda2aac95c81e/python/test/testdata> |
 | FoxIO per-packet vectors | Pinned in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/wireshark/test/testdata> |
 | `actions/cache` | v4 | <https://github.com/actions/cache> |
 
