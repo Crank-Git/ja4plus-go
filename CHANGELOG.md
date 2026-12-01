@@ -1223,6 +1223,14 @@ that the interface declares.
     `v1.7.4` through `v1.7.7` are security releases. A bad TCP option length now stops the
     option loop in place of a decode error, and
     `docs/audit/gopacket-tcp-option-panic.md` `## The re-read at v1.7.7` holds the reading.
+- **One more change to `go.mod` landed on 2026-11-30 UTC.** No fingerprint value moved:
+  `make conformance` reports 1838 matches before and after the bump, measured on 2026-11-30
+  UTC.
+  - `github.com/gopacket/gopacket` to v1.8.0. Pull request #868 proposed the move. The
+    release adds opt-in decoders for industrial protocols, and it changes no file that
+    `v1.7.7` holds. `docs/audit/gopacket-tcp-option-panic.md` `## The re-read at v1.8.0`
+    holds the reading. **The release holds no repair for #862.**
+  - `golang.org/x/net` to v0.63.0. Pull request #867 proposed the move.
 
 ## [v1.3.4]
 
