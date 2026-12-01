@@ -192,6 +192,17 @@ Issue #290 records this measurement.
 An entry counts an interface as one exported name. It counts no second name for the method
 that the interface declares.
 
+- **JA4 and JA4S read a DTLS handshake, and part a opens with `d`.** #897 added it on
+  2026-12-01 UTC, and it changes no exported name. The maintainer ruled the character, and
+  `technical_details/JA4.md:54` and `wireshark/source/packet-ja4.c:754` state it. A DTLS
+  ClientHello and a DTLS ServerHello that one UDP datagram holds whole now give a value.
+  The version characters read the record version, as `wireshark/source/packet-ja4.c:1014`
+  does. A fragmented DTLS hello gives no value, because the library keeps no fragment table
+  for DTLS. The Zeek baseline of `tests.ja4-dtls` writes `t` for the same capture, and this
+  library declines that character. The register holds no entry for it, because FoxIO marks
+  the capture `notest` and the vectors hold no value for it. `TestTheDTLSCaptureWritesTheProtocolCharacterD`
+  holds the ruling.
+
 - **The JA4TScan active scanner, in the new package `scan`, and the `ja4plus scan`
   subcommand.** #796 added it on 2026-10-01 UTC, and it is a minor-version addition: it
   changes no frozen name of `v1`. The package exports 16 names, and `docs/api/v1.md` records

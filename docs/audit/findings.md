@@ -140,9 +140,10 @@ Issue #162 states this classification, and the project manager decided it on iss
 | `internal/capture/route_darwin.go` | #796 |
 | `internal/capture/route_other.go` | #796 |
 | `cmd/ja4plus/scan.go` | #796 |
+| `internal/parser/dtls.go` | #897 |
 <!-- added-files:end -->
 
-**The table holds 30 rows, and no audit reads any of the 30 files.** Each row names the
+**The table holds 31 rows, and no audit reads any of the 31 files.** Each row names the
 issue that added the file after the audit of Epic 2.
 
 - Issue #200 added `internal/parser/ssh_tracker.go`.
@@ -167,6 +168,7 @@ issue that added the file after the audit of Epic 2.
   route lookup: `link.go`, `link_deadline.go`, `link_linux.go`, `link_libpcap.go`, `link_unsupported.go`,
   `route.go`, `route_linux.go`, `route_darwin.go` and `route_other.go`. It also added
   `cmd/ja4plus/scan.go`, which holds the `scan` subcommand.
+- Issue #897 added `internal/parser/dtls.go`.
 
 **Issue #611 wrote the eight rows that name a file of `internal/capture/`.** The directory
 held eight files that ship and seven test files, measured on 2026-08-15 with

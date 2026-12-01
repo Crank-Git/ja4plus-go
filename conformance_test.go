@@ -3971,8 +3971,8 @@ func TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector(t *testing.T) {
 // The maintainer ruled on 2026-11-30 UTC, in #871, to follow the FoxIO text at
 // `technical_details/JA4.md:95-101`. `Crank-Git/ja4plus#811` holds the port half and the table
 // of the eleven inputs. The capture holds 17 TLS ServerHello messages and one DTLS 1.2
-// ServerHello on UDP port 4433. The library reads no DTLS, so it writes no JA4S for the
-// last one, and #871 records that gap as out of scope.
+// ServerHello on UDP port 4433. #897 made the library read DTLS, so the last value is the
+// DTLS one, and `test_ja4s_alpn_encoding` of FoxIO expects it.
 func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) {
 	conformanceSkipWithoutCorpus(t)
 
@@ -3986,6 +3986,9 @@ func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) 
 		want = append(want, "t1201"+code+"_002f_0b08e3dcc50f")
 		wantRaw = append(wantRaw, "t1201"+code+"_002f_0010")
 	}
+
+	want = append(want, "dd201ad_002f_0b08e3dcc50f")
+	wantRaw = append(wantRaw, "dd201ad_002f_0010")
 
 	packets := loadPCAP(t, filepath.Join(conformanceCorpusDir, "wireshark", "ja4s-alpn.pcap"))
 	processor := NewProcessor()
@@ -4008,5 +4011,40 @@ func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) 
 
 	if !slices.Equal(gotRaw, wantRaw) {
 		t.Errorf("JA4S_r values = %q, want %q", gotRaw, wantRaw)
+	}
+}
+
+// TestTheDTLSCaptureWritesTheProtocolCharacterD is the test that holds the ruling of #897.
+//
+// FoxIO marks `dtls-udp.notest.cap` `notest`, and the per-stream vectors hold no value for
+// it, so no register entry reaches it. The Zeek baseline of `tests.ja4-dtls`
+// at `zeek/testing/Baseline/tests.ja4-dtls/output` holds `td1i440200_49bcda3e7ebf_18d1e47e0978`
+// and `td10300_0035_cef8820c8f19`. Only the first character differs. The test fails when
+// the ruling is reversed. `Crank-Git/ja4plus#828` holds the port half.
+func TestTheDTLSCaptureWritesTheProtocolCharacterD(t *testing.T) {
+	conformanceSkipWithoutCorpus(t)
+
+	packets := loadPCAP(t, filepath.Join(conformanceCaptureDir, "dtls-udp.notest.cap"))
+	ja4 := NewJA4()
+	ja4s := NewJA4S()
+
+	var gotJA4, gotJA4S []string
+
+	for _, packet := range packets {
+		if results, _ := ja4.ProcessPacket(packet); len(results) > 0 {
+			gotJA4 = append(gotJA4, results[0].Fingerprint)
+		}
+
+		if results, _ := ja4s.ProcessPacket(packet); len(results) > 0 {
+			gotJA4S = append(gotJA4S, results[0].Fingerprint)
+		}
+	}
+
+	if want := []string{"dd1i440200_49bcda3e7ebf_18d1e47e0978"}; !slices.Equal(gotJA4, want) {
+		t.Errorf("JA4 values = %q, want %q", gotJA4, want)
+	}
+
+	if want := []string{"dd10300_0035_cef8820c8f19"}; !slices.Equal(gotJA4S, want) {
+		t.Errorf("JA4S values = %q, want %q", gotJA4S, want)
 	}
 }
