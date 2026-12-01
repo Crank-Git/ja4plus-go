@@ -992,6 +992,14 @@ that the interface declares.
 
 ### Changed
 
+- **QUIC JA4L point C stays the last server Handshake packet, and no fingerprint value
+  moves.** The maintainer ruled on 2026-12-01 UTC in #918 that ruling #528 stands for both
+  repositories. Zeek holds the last server Handshake packet before the client Handshake
+  packet (`zeek/scripts/fingerprints/ja4l/main.zeek:239,255`), and the dissector holds the
+  first (`wireshark/source/packet-ja4.c:1454-1458`). `docs/specs/foxio/JA4L.md` R8 and the
+  comment of `ja4l.go` record the ruling, and
+  `TestJA4LMovesTheQUICClientPointToTheLastServerPacket` holds it.
+
 - **JA4L and JA4LS follow the dissector: the value carries a third part, and it lands on a
   payload frame.** The maintainer ruled on 2026-12-01 UTC in #888 that a TCP connection
   writes both values on the frame that `wireshark/source/packet-ja4.c:1338-1417` writes
