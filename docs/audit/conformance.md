@@ -11,12 +11,12 @@ The corpus holds the FoxIO commit `aaf2113031b76e98642355b69bf83799c3e6b9af`.
 | Measure | Count |
 |---|---|
 | Captures | 42 |
-| Matches | 1862 |
+| Matches | 1872 |
 | Deviations | 0 |
-| Accepted deviations | 838 |
-| Unaccepted uncovered values | 192 |
+| Accepted deviations | 830 |
+| Unaccepted uncovered values | 196 |
 | Accepted uncovered values | 26 |
-| Accepted comparisons | 864 |
+| Accepted comparisons | 856 |
 | Stale register entries | 0 |
 | Orphan register entries | 0 |
 | Captures the suite compared | 39 |
@@ -26,8 +26,8 @@ The two vector sets cover different methods, so the report counts each one on it
 
 | Vector set | Matches | Deviations | Accepted deviations | Unaccepted uncovered values | Accepted uncovered values |
 |---|---|---|---|---|---|
-| per-stream | 1153 | 0 | 296 | 166 | 14 |
-| per-packet | 709 | 0 | 542 | 26 | 12 |
+| per-stream | 1155 | 0 | 296 | 170 | 14 |
+| per-packet | 717 | 0 | 534 | 26 | 12 |
 
 An accepted deviation is an entry of `testdata/deviations.json`, which records a ruling.
 An accepted uncovered value is an entry of that file too, and `## Uncovered values` below states what an uncovered value is.
@@ -35,7 +35,7 @@ The register holds one entry for each accepted comparison, so the accepted compa
 
 ## Deviations
 
-The run reports 838 deviations in 88 groups. One group is one capture, one method and one vector set.
+The run reports 830 deviations in 87 groups. One group is one capture, one method and one vector set.
 
 This file is tracked in git, so the table holds at most 3 deviations of each group. The `Deviations` column counts the whole group.
 `conformance.log` holds every deviation, `make conformance` writes it in CI, and the conformance job uploads it as an artifact.
@@ -68,9 +68,6 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-packet | JA4L | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/4/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `149_64` |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-packet | JA4LS | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/10/JA4LS.1` | the vector holds a value the library does not produce (accepted) | `5749_56_15994` | (none) |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-packet | JA4LS | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/2/JA4LS.1` | the library produces a value the vector does not hold (accepted) | (none) | `5749_56` |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | per-packet | JA4X | 8 | `chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.1` | the vector holds a value the library does not produce (accepted) | `a373a9f83c6b_2bab15409345_7bf9a7bf7029` | (none) |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | per-packet | JA4X | 8 | `chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.2` | the vector holds a value the library does not produce (accepted) | `7d5dbb3783b4_a373a9f83c6b_44440d41940c` | (none) |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | per-packet | JA4X | 8 | `chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X_r.1` | the vector holds a value the library does not produce (accepted) | `550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | (none) |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4 | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_55b375c5d22e_cd85d2d88918` |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4 | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4_o` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_55b375c5d22e_045e0fa1773b` |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4 | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4_r` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_1301,1302,1303_000a,000d,001b,002b,002d,0033,0039,4469_0403,0804,0401,0503,0805,0501,0806,0601,0201` |
@@ -78,8 +75,8 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4LS | 1 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4L-S` | the two values differ (accepted) | `10990_56` | `9285_56_quic` |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4S | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4S` | the library produces a value the vector does not hold (accepted) | (none) | `q130200_1301_234ea6891581` |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4S | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4S_r` | the library produces a value the vector does not hold (accepted) | (none) | `q130200_1301_0033,002b` |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4X.1` | the vector holds a value the library does not produce (accepted) | `a373a9f83c6b_2bab15409345_7bf9a7bf7029` | (none) |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4X.2` | the vector holds a value the library does not produce (accepted) | `7d5dbb3783b4_a373a9f83c6b_44440d41940c` | (none) |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X` | the library produces a value the vector does not hold (accepted) | (none) | `a373a9f83c6b_2bab15409345_7bf9a7bf7029` |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 2 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X.2` | the library produces a value the vector does not hold (accepted) | (none) | `7d5dbb3783b4_a373a9f83c6b_44440d41940c` |
 | `gre-erspan-vxlan.pcap` | per-packet | JA4H | 2 | `gre-erspan-vxlan.pcap/4/JA4H_r.1` | the two values differ (accepted) | `ge10nn000000___` | `ge10nn000000__` |
 | `gre-erspan-vxlan.pcap` | per-packet | JA4H | 2 | `gre-erspan-vxlan.pcap/4/JA4H_ro.1` | the two values differ (accepted) | `ge10nn000000___` | `ge10nn000000__` |
 | `gre-sample.pcap` | per-packet | JA4L | 3 | `gre-sample.pcap/13/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `36_64` |
@@ -268,7 +265,7 @@ The library produces a value, and the vector file of the capture publishes no ke
 
 The count below holds the accepted values and the unaccepted ones. The summary above counts the two apart.
 
-The run reports 218 uncovered values in 55 groups, and the register accepts 26 of them. One group is one capture, one method and one vector set.
+The run reports 222 uncovered values in 56 groups, and the register accepts 26 of them. One group is one capture, one method and one vector set.
 
 This file is tracked in git, so the table holds at most 3 uncovered values of each group. The `Uncovered` column counts the whole group.
 
@@ -296,6 +293,9 @@ This file is tracked in git, so the table holds at most 3 uncovered values of ea
 | `browsers-x509.pcapng` | per-stream | JA4X | 7 | `browsers-x509.pcapng/0/JA4X_r.2` | `550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20,2b0601040182371501` | no |
 | `browsers-x509.pcapng` | per-stream | JA4X | 7 | `browsers-x509.pcapng/1/JA4X_r` | `550406,55040a,55040b,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4H | 1 | `chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4H_r` | `ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language_` | no |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X_r.2` | `550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20` | no |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | per-stream | JA4X | 4 | `chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
 | `geneve.pcap` | per-packet | JA4L | 2 | `geneve.pcap/3/JA4L.1` | `62500_50` | no |
 | `geneve.pcap` | per-packet | JA4L | 2 | `geneve.pcap/6/JA4L.1` | `62500_50` | no |
 | `geneve.pcap` | per-packet | JA4LS | 4 | `geneve.pcap/13/JA4LS.1` | `125000_60` | no |
@@ -447,7 +447,7 @@ The table holds one row for each capture and each method. A row records `not app
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4 | per-stream | deviation | 4 | 4 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4S | per-packet and per-stream | deviation | 6 | 2 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4H | per-packet and per-stream | deviation | 3 | 2 | — |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | JA4X | per-packet and per-stream | deviation | 0 | 10 | — |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | JA4X | per-packet and per-stream | deviation | 10 | 2 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4SSH | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4L | per-packet and per-stream | deviation | 1 | 5 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4LS | per-packet and per-stream | deviation | 2 | 3 | — |
