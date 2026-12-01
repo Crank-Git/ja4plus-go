@@ -124,6 +124,22 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   - `wireshark/source/packet-ja4.c:488` writes the two hexadecimal characters of the byte,
     and it counts them as two of the four characters.
   - `python/ja4h.py:13` keeps the character, and it removes only a hyphen and a semicolon.
+  - **The maintainer ruled this split on 2026-11-30 UTC, in #872, and the dissector
+    decides.** The ruling reads `decode_http_lang` at `wireshark/source/packet-ja4.c:487-518`
+    at FoxIO `aaf2113031b76e98642355b69bf83799c3e6b9af`, which is the second pin. A reader
+    finds that file at `testdata/foxio-next/reference/wireshark/source/packet-ja4.c`.
+    Crank-Git/ja4plus#812 holds the port half, and #872 is the reversal path.
+  - **The rule at `aaf2113`.** The function reads one byte at a time. It stops at the end
+    of the value, at `,`, at `;`, or after four output characters (line 492). It skips
+    whitespace and `-` (line 493). It writes a letter in lower case (lines 496-498). It
+    writes every other byte, a digit included, as two lower-case hex digits that count as
+    two characters (lines 499-506). It pads with `0` to four characters (lines 510-512) and
+    truncates to four (line 513). So `  en - US` gives `enus`, `*` gives `2a00`, and `1a`
+    gives `31a0`.
+  - **The vector.** `pcap/http-accept-language.pcap` at `aaf2113` holds eight requests, and
+    `wireshark/http-accept-language.pcap.json` holds one value for each.
+    `TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector` compares the base value of
+    each one. `ja4hLanguageCode` in `ja4h.go` implements the rule.
 
 - **R18** — Part b is a SHA-256 hash of the header names. The image states `Truncated
   SHA256 hash of Headers, in the order they appear`. `python/ja4h.py:76` corroborates.
