@@ -59,7 +59,19 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
   `wireshark/source/packet-ja4.c:754` corroborates. **The maintainer ruled on 2026-12-01
   UTC, in #897, that this library reads a DTLS handshake and writes `d`.** The dissector
   reads the DTLS version from `dtls.record.version` at `wireshark/source/packet-ja4.c:1014`,
-  so the version characters follow the record version. The Zeek baseline writes `t` for the
+  and the record version can differ from the version of the hello. **The maintainer ruled on
+  2026-12-01 UTC, in #903, that a DTLS hello without `supported_versions` writes the Protocol
+  Version of the hello, and never the record version.** `technical_details/JA4.md`
+  `### TLS and DTLS Version` states the rule, and the text ranks above the dissector. When the hello carries `supported_versions`, the version is the highest non-GREASE value of
+  the extension, and the hello version plays no part. `technical_details/JA4.md`
+  `### TLS and DTLS Version` states: "If extension 0x002b exists (supported_versions), then
+  the version is the highest value in the extension." `wireshark/source/packet-ja4.c:31`
+  (`#define MAX_SSL_VERSION(a, b) ((a) > (b) ? (a) : (b))`) and
+  `zeek/scripts/fingerprints/ja4/helpers.zeek:106` compare the values as numbers, so the
+  inverted DTLS wire values keep the numeric order. The dissector also starts the maximum at
+  the record version, and Zeek starts it at zero; this library follows the text and Zeek. So
+  the version characters follow the hello version, and this library differs from the dissector
+  where the two fields differ. Issue #903 is the reversal path. The Zeek baseline writes `t` for the
   same capture, and `docs/specs/foxio/zeek.md` records that difference. Issue #897 is the
   reversal path.
 
