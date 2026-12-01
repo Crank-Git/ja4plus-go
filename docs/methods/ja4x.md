@@ -83,4 +83,4 @@ records the measurement, and `ja4x.go` falls back to `parser.ReadX509Identifiers
 this branch. **Every one of the 12 sits under ruling `#375`**, and each one records this
 reason:
 
-> testdata/foxio/python/socks4-https.pcap.json and testdata/foxio/wireshark/socks4-https.pcap.json publish no JA4X key, and the port ruled at Crank-Git/ja4plus#138 that the three JA4X values on the SOCKS4 tunnel stay.
+> testdata/foxio-record/python/socks4-https.pcap.json and testdata/foxio/wireshark/socks4-https.pcap.json publish no JA4X key, and the port ruled at Crank-Git/ja4plus#138 that the three JA4X values on the SOCKS4 tunnel stay.

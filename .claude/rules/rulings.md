@@ -25,7 +25,7 @@ maintainer widened it on 2026-08-13. The table holds for every other question.
 ## A reading cites a file and a line
 
 A claim about a source is worthless without the location. Write
-`wireshark/source/packet-ja4.c:1595`, not "the Wireshark dissector".
+`wireshark/source/packet-ja4.c:1624`, not "the Wireshark dissector".
 
 **Read the source at the pinned commit.** `testdata/foxio.pin` holds it. A reading of a
 moving branch is a reading of something the next person cannot see.
@@ -104,13 +104,29 @@ Reproduce it exactly, in a code span or a block quote, and cite the location.
 
 ## The source ranking
 
-1. **A FoxIO image under `technical_details/`.** It decides schema: the part count, the
-   field widths, the character counts.
-2. **A FoxIO reference implementation.** It decides behavior where the image is silent.
-3. **A deleted FoxIO text specification.** It corroborates, and **it never outranks an
+**The maintainer ruled the order of authority on 2026-11-30 UTC, and #874 holds the ruling
+for both repositories.** FoxIO deleted its Python and Rust reference implementations in its
+commit `a9fcfd21` of 2026-11-17, so two implementations remain at the pin.
+
+1. **The FoxIO specification text under `technical_details/`.** A FoxIO image decides
+   schema: the part count, the field widths, the character counts. A FoxIO text file
+   decides the same way where one exists.
+2. **The Wireshark dissector.** `wireshark/source/packet-ja4.c` decides behavior where the
+   text is silent. Its expected files, the JSON files of `wireshark/test/testdata/`, are the
+   expected output of the conformance suite.
+3. **The Zeek package.** It is the second reading. It decides where the dissector reports
+   no value, for example JA4L in a tunnel. `docs/specs/foxio/zeek.md` names each exception.
+4. **A deleted FoxIO text specification.** It corroborates, and **it never outranks an
    image**. `docs/specs/foxio/deleted-text-specifications.md` holds the seven of them.
-4. **A Zeek baseline.** It is not a reference value for every method.
-   `docs/specs/foxio/zeek.md` names each exception.
+
+**Where the dissector and the Zeek package disagree, a reading records both and asks the
+maintainer.** That disagreement is a reference split, and the stop conditions below apply.
+
+**The frozen record ranks below all four, and it decides no value.** The maintainer ruled
+on 2026-12-01 UTC, in #874, to keep the per-stream vector set and the deleted `python/` and
+`rust/` sources as a record at `testdata/foxio-record.pin`, which names `16b96d95`. The
+suite still compares against the per-stream vectors, and the register records an accepted
+difference wherever a per-stream value disagrees with the order above.
 
 **Three methods reach no image of their own name: JA4LS, JA4TS and JA4TScan.** `JA4T.png`
 titles itself `JA4T/S: TCP Fingerprint`, so it specifies the schema of JA4TS. The image
@@ -330,8 +346,9 @@ questions, and no one of the three is one of the four.
 FoxIO value contradicts a rule that every implementation enforces.
 `docs/specs/foxio/JA4SSH.md` R13 is a rank 1 rule, and it states that the mode is `0` when
 the side sent no SSH packet. `zeek/src/ja4ssh.cc:32`,
-`wireshark/source/packet-ja4.c:400`, `rust/ja4/src/ssh.rs:284` and `python/ja4ssh.py:51`
-each enforce R13. `testdata/foxio/python/ssh-scp-1050.pcap.json` holds
+`wireshark/source/packet-ja4.c:415`, `testdata/foxio-record/reference/rust/ja4/src/ssh.rs:284` and
+`testdata/foxio-record/reference/python/ja4ssh.py:51`
+each enforce R13. `testdata/foxio-record/python/ssh-scp-1050.pcap.json` holds
 `c112s1460_c0s200_c36s0`, which pairs a client mode of `112` with a client packet count of
 `0`. The five narrow conditions each hold, and one answer is right.
 

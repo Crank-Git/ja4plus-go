@@ -253,7 +253,7 @@ func tunnelSkipWithoutCapture(t *testing.T, capture string) {
 //
 // The capture is `gre-erspan-vxlan.pcap` and the method is JA4L. The capture mirrors one
 // session, so every packet travels from `100.20.9.2` to `100.20.9.1` and the outer pair
-// names no direction. `testdata/foxio/python/gre-erspan-vxlan.pcap.json` holds
+// names no direction. `testdata/foxio-record/python/gre-erspan-vxlan.pcap.json` holds
 // `"src": "100.20.9.2"`, `"dst": "100.20.9.1"`, `"srcport": "65174"` and
 // `"dstport": "80"`.
 //
@@ -333,7 +333,7 @@ func TestGetShardKeyReadsTheInnerAddressPairOnTheERSPANAndVXLANCapture(t *testin
 //
 // The capture is `tcpdump-geneve.pcap` and the method is JA4L. The outer transport is UDP
 // on port 6081, and a result that read it would name the tunnel and not the connection.
-// `testdata/foxio/python/tcpdump-geneve.pcap.json` holds `"src": "20.0.0.2"`,
+// `testdata/foxio-record/python/tcpdump-geneve.pcap.json` holds `"src": "20.0.0.2"`,
 // `"srcport": "51225"` and `"dstport": "22"`.
 func TestJA4LReadsTheInnerTransportLayerOnTheGeneveCapture(t *testing.T) {
 	tunnelSkipWithoutCapture(t, "tcpdump-geneve.pcap")
@@ -382,7 +382,7 @@ func TestJA4LReadsTheInnerTransportLayerOnTheGeneveCapture(t *testing.T) {
 // The capture is `gre-sample.pcap` and the method is JA4L. The capture separates the two
 // address layers and the two time-to-live values: the outer layer carries `172.27.1.66`
 // with a time-to-live of 255, and the inner layer carries `66.59.111.190` with a
-// time-to-live of 64. `testdata/foxio/python/gre-sample.pcap.json` holds
+// time-to-live of 64. `testdata/foxio-record/python/gre-sample.pcap.json` holds
 // `"src": "172.27.1.66"`, `"client_ttl": "255"` and `"JA4L-C": "26150_255"`.
 func TestJA4LReadsTheInnerTimeToLiveOnTheGRECapture(t *testing.T) {
 	tunnelSkipWithoutCapture(t, "gre-sample.pcap")

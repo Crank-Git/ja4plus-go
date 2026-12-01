@@ -10,7 +10,7 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | [`technical_details/JA4H.png`](https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4H.png) |
+| Image | [`technical_details/JA4H.png`](https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4H.png) |
 | SHA-256 | `08592925d1371d64bf42eeed90506dddf30e4451ba062485ae437abe6c556b80` |
 | Image title | `JA4H: HTTP Client Fingerprint` |
 | License mark on the image | `Patent Pending` and `FoxIO License 1.1` |
@@ -20,7 +20,7 @@ states how to read a citation.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
 `testdata/foxio/reference/`.** Read `python/ja4h.py:13` as line 13 of
-`testdata/foxio/reference/python/ja4h.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio-record/reference/python/ja4h.py`. A citation of `python/` or `rust/` on this page resolves under base 8 of that page, the frozen record `testdata/foxio-record/reference/` at `16b96d95`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **`technical_details/JA4H.md` builds no fingerprint.** It holds one section, and that
@@ -63,11 +63,11 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   ways, and the three disagree on a method the image does not name.
   - `python/ja4h.py:10` takes the first two characters of the method and lowers their
     case, for every method. `PROPFIND` produces `pr`.
-  - `wireshark/source/packet-ja4.c:1087` holds a table of 43 methods whose codes are not
+  - `wireshark/source/packet-ja4.c:1106` holds a table of 43 methods whose codes are not
     always the first two characters. `PROPFIND` produces `pf`, and
-    `wireshark/source/packet-ja4.c:1104` gives `MKCOL` the code `ml`.
+    `wireshark/source/packet-ja4.c:1123` gives `MKCOL` the code `ml`.
   - `zeek/scripts/fingerprints/ja4h/main.zeek:111` holds a table of 9 methods.
-  - An unknown method also splits them. `wireshark/source/packet-ja4.c:1138` writes `00`,
+  - An unknown method also splits them. `wireshark/source/packet-ja4.c:1157` writes `00`,
     `zeek/scripts/fingerprints/ja4h/main.zeek:130` writes nothing, and `python/ja4h.py:10` writes the first two
     characters.
 
@@ -94,7 +94,7 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
 
 - **R10** — The header count holds no Cookie header and no Referer header. The image
   states it, `python/ja4h.py:49` corroborates, and
-  `wireshark/source/packet-ja4.c:1204` corroborates.
+  `wireshark/source/packet-ja4.c:1223` corroborates.
 
 - **R11** — The header count holds no HTTP/2 pseudo-header. **The image alone states no
   such rule.** `python/ja4h.py:49` corroborates by removing a name that opens with a
@@ -114,20 +114,20 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
 
 - **R15** — An Accept-Language value shorter than four characters gains trailing `0`
   characters. **The image alone states no such rule.** `python/ja4h.py:15` corroborates,
-  and `wireshark/source/packet-ja4.c:498` corroborates.
+  and `wireshark/source/packet-ja4.c:510` corroborates.
 
 - **R16** — No Accept-Language header produces `0000`. The image states it, and
   `python/ja4h.py:75` corroborates.
 
 - **R17** — **Reference split.** A non-alphabetic character inside the Accept-Language
   value produces two different results.
-  - `wireshark/source/packet-ja4.c:488` writes the two hexadecimal characters of the byte,
+  - `wireshark/source/packet-ja4.c:500` writes the two hexadecimal characters of the byte,
     and it counts them as two of the four characters.
   - `python/ja4h.py:13` keeps the character, and it removes only a hyphen and a semicolon.
   - **The maintainer ruled this split on 2026-11-30 UTC, in #872, and the dissector
     decides.** The ruling reads `decode_http_lang` at `wireshark/source/packet-ja4.c:487-518`
     at FoxIO `aaf2113031b76e98642355b69bf83799c3e6b9af`, which is the second pin. A reader
-    finds that file at `testdata/foxio-next/reference/wireshark/source/packet-ja4.c`.
+    finds that file at `testdata/foxio/reference/wireshark/source/packet-ja4.c`.
     Crank-Git/ja4plus#812 holds the port half, and #872 is the reversal path.
   - **The rule at `aaf2113`.** The function reads one byte at a time. It stops at the end
     of the value, at `,`, at `;`, or after four output characters (line 492). It skips
@@ -136,8 +136,8 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
     two characters (lines 499-506). It pads with `0` to four characters (lines 510-512) and
     truncates to four (line 513). So `  en - US` gives `enus`, `*` gives `2a00`, and `1a`
     gives `31a0`.
-  - **The vector.** `testdata/foxio-next/pcap/http-accept-language.pcap` holds eight requests, and
-    `testdata/foxio-next/wireshark/http-accept-language.pcap.json` holds one value for each.
+  - **The vector.** `testdata/foxio/pcap/http-accept-language.pcap` holds eight requests, and
+    `testdata/foxio/wireshark/http-accept-language.pcap.json` holds one value for each.
     `TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector` compares the base value of
     each one. `ja4hLanguageCode` in `ja4h.go` implements the rule.
 
@@ -146,7 +146,7 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
 
 - **R19** — The header name list keeps the order of the request, and no sort applies to
   it. The image states `in the order they appear`, and
-  `wireshark/source/packet-ja4.c:1208` corroborates by appending in dissection order.
+  `wireshark/source/packet-ja4.c:1227` corroborates by appending in dissection order.
 
 - **R20** — The header name list holds no header value. `python/ja4h.py:47` corroborates
   by keeping the text before the first colon.
@@ -162,27 +162,27 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   `python/ja4h.py:73` corroborates.
 
 - **R24** — Each entry of the part d list holds the field name, then `=`, then the value.
-  **The image alone states no such rule.** `wireshark/source/packet-ja4.c:531`
+  **The image alone states no such rule.** `wireshark/source/packet-ja4.c:543`
   corroborates, and `zeek/scripts/fingerprints/ja4h/main.zeek:85` corroborates.
 
 - **R25** — A comma separates each pair of entries in every JA4H list.
-  `python/common.py:127` corroborates, and `wireshark/source/packet-ja4.c:530`
+  `python/common.py:127` corroborates, and `wireshark/source/packet-ja4.c:542`
   corroborates.
 
 - **R26** — A hash part holds the first 12 characters of the SHA-256 hash. The image
   states `Truncated`, and it states no length. `python/common.py:127` corroborates, and
-  `wireshark/source/packet-ja4.c:639` corroborates with the format `%12.12s`.
+  `wireshark/source/packet-ja4.c:662` corroborates with the format `%12.12s`.
 
 - **R27** — A request that carries no cookie produces the zero sentinel `000000000000` in
   part c and in part d. **The image alone states no such rule.** `python/ja4h.py:72`
   corroborates, `python/ja4h.py:73` corroborates, and
-  `wireshark/source/packet-ja4.c:637` corroborates.
+  `wireshark/source/packet-ja4.c:660` corroborates.
 
 - **R28** — An empty header list reaches part b as a hash, and never as the zero sentinel.
   **R18 names no sentinel, and R27 confines the sentinel to part c and to part d.** The
   hash of the empty string is `e3b0c44298fc`. **The implementations split two against
-  two.** `python/ja4h.py:76` and `wireshark/source/packet-ja4.c:629-630` hash the empty
-  string, and `wireshark/source/packet-ja4.c:641` writes that hash into the value.
+  two.** `python/ja4h.py:76` and `wireshark/source/packet-ja4.c:652-653` hash the empty
+  string, and `wireshark/source/packet-ja4.c:664` writes that hash into the value.
   `rust/ja4/src/lib.rs:183` and `zeek/scripts/fingerprints/utils/common.zeek:64` return the sentinel. **The
   maintainer ruled the split on 2026-08-14**, and a rank 1 image rule outranks an
   implementation. **Issue #527 is the reversal path**, and the port half is
@@ -193,8 +193,8 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
 A reading is a conclusion about a source. None of these carries a rule.
 
 - **Reading 1** — **The Wireshark dissector carries a preference that removes the two zero
-  sentinels of R27.** `wireshark/source/packet-ja4.c:74` declares
-  `pref_omit_ja4h_zero_sections`, and `wireshark/source/packet-ja4.c:637` writes an empty
+  sentinels of R27.** `wireshark/source/packet-ja4.c:76` declares
+  `pref_omit_ja4h_zero_sections`, and `wireshark/source/packet-ja4.c:660` writes an empty
   string instead of `000000000000` when an operator sets it. The default is `false`, so
   the default output holds the zero sentinel and matches R27.
 

@@ -132,7 +132,7 @@ func TestQuotedTCPHeaderReadsTheSYNOfAnICMPDestinationUnreachableMessage(t *test
 }
 
 // TestQuotedTCPHeaderReadsEachICMPTypeThatQuotesAPacket names the five ICMP types that
-// carry a quoted header. `wireshark/source/packet-ja4.c:1261` matches `tcp.flags` anywhere
+// carry a quoted header. `wireshark/source/packet-ja4.c:1281` matches `tcp.flags` anywhere
 // in the protocol tree, and the dissector decodes a quoted packet for an error message
 // alone.
 func TestQuotedTCPHeaderReadsEachICMPTypeThatQuotesAPacket(t *testing.T) {

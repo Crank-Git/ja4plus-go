@@ -28,7 +28,7 @@ const (
 
 // foxioPinnedCommit is the FoxIO commit at which this project read the license.
 // `testdata/foxio.pin` holds the same value.
-const foxioPinnedCommit = "16b96d95c220762cf658f67d678cda2aac95c81e"
+const foxioPinnedCommit = "aaf2113031b76e98642355b69bf83799c3e6b9af"
 
 // noticeMethods holds the methods this library implements under FoxIO License 1.1.
 // FR-licensing-5 names them, and the list holds eleven of the twelve methods this library
@@ -152,7 +152,7 @@ func TestNoticeAssertsNoEqualityWithTheFoxIOList(t *testing.T) {
 		"asserts no equality",
 		"License FAQ.md:5",
 		"twelve",
-		"README.md:299",
+		"README.md:252",
 		"fifteen",
 		"LICENSE:3",
 		"thirteen",

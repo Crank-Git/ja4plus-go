@@ -15,9 +15,9 @@ entries into `testdata/deviations.json`, and the register held no entry before t
 put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issue #285 put
 159 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
-issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 2 more,
+issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #492 put 2 more, issue #873 put 2 more, and issue #871 put 4 more.
+more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, and issue #874 put 34 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -122,11 +122,11 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1832 matches, 0
-deviations, 791 accepted deviations and 823 register keys. The run also reports 194 unaccepted
-uncovered values and 32 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 791 and
-32 add up to the 823 register keys. A count that an entry below states therefore differs from
+reports 1862 matches, 0
+deviations, 838 accepted deviations and 864 register keys. The run also reports 192 unaccepted
+uncovered values and 26 accepted uncovered values, and #361 states what an uncovered value is.
+An accepted deviation and an accepted uncovered value each name one register entry, so 838 and
+26 add up to the 864 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register now holds every deviation the run reports, so the run exits 0.**
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
@@ -211,7 +211,7 @@ that the interface declares.
   of twelve. Issue #62 holds the measurement, and no fingerprint value moved.
 - No exported name, and twelve register entries that close FR-parity-50. The SOCKS4 tunnel
   of `socks4-https.pcap` produces three JA4X values, and no vector file of the corpus
-  publishes a JA4X key for that capture. `testdata/foxio/python/socks4-https.pcap.json` and
+  publishes a JA4X key for that capture. `testdata/foxio-record/python/socks4-https.pcap.json` and
   `testdata/foxio/wireshark/socks4-https.pcap.json` each publish none, so the run reports
   each value as an uncovered value. **The port ruled at `Crank-Git/ja4plus#138` on
   2026-08-07 that the three values stay.** The maintainer ruled on 2026-08-13 that a ruling
@@ -348,7 +348,7 @@ that the interface declares.
   `scripts/fetch-corpus.sh:167` then writes the rest to `testdata/foxio/reference/`. Four
   citations of the nine method pages name
   `python/test/testdata/browsers-x509.pcapng.json`, which `make corpus` writes under
-  `testdata/foxio/python/`, so a blanket prefix breaks each one. **The short citation
+  `testdata/foxio-record/python/`, so a blanket prefix breaks each one. **The short citation
   form is also a repository-wide convention, and a Go change alone moves it.**
   `.claude/rules/rulings.md` states the form, and `ja4l.go:141`, `ja4t.go:132`,
   `ja4ssh.go:158` and `ja4x_raw_test.go:101` carry it. Five assertions of
@@ -503,7 +503,7 @@ that the interface declares.
 - One exported name, which carries the FoxIO `JA4_o` value: the `OriginalOrder` field of
   `FingerprintResult`. `JA4_o` hashes each list of the wire-order raw form, and
   `RawOriginalOrder` holds the same two lists unhashed, so one function builds the two.
-  `testdata/foxio/reference/python/ja4.py:291` states the form. The FoxIO key suffix names
+  `testdata/foxio-record/reference/python/ja4.py:291` states the form. The FoxIO key suffix names
   each of the four value fields, so `Raw` carries `_r`, `OriginalOrder` carries `_o` and
   `RawOriginalOrder` carries `_ro`. This project rejects the names
   `FingerprintOriginalOrder`, `HashedOriginalOrder` and `JA4O`. Epic 10 freezes the exported surface
@@ -713,7 +713,7 @@ that the interface declares.
   SHA-256 of the empty string, and `internal/parser/hash.go:8` writes `000000000000` for
   an empty list, **so the library reaches neither value**. The value also contradicts
   itself, because part a carries the cookie flag `c` and a cookie list that is not empty
-  hashes to no empty value. `testdata/foxio/python/http1-with-cookies.pcapng.json`
+  hashes to no empty value. `testdata/foxio-record/python/http1-with-cookies.pcapng.json`
   supplied the repair, and the line now writes
   `ge11cr04da00_8ddaef5d77af_280f366eaa04_c2fb0fe53442`. **A mockup value that a person
   composed by hand never matched the library**, so a later member checks a mockup value
@@ -746,10 +746,10 @@ that the interface declares.
   two sets differ. The form is
   `<part a>_<header names>_<sorted cookie names>_<sorted cookie pairs>`.
   `testdata/foxio/reference/wireshark/source/packet-ja4.c:603` writes the four fields, and
-  `testdata/foxio/reference/python/ja4h.py:82` writes the same four. Both references sort the
+  `testdata/foxio-record/reference/python/ja4h.py:82` writes the same four. Both references sort the
   cookie by the cookie name alone:
   `testdata/foxio/reference/wireshark/source/packet-ja4.c:525` writes the pair list in the name
-  order, and `testdata/foxio/reference/python/ja4h.py:68` sorts the pair list by the name. The
+  order, and `testdata/foxio-record/reference/python/ja4h.py:68` sorts the pair list by the name. The
   base value hashes the same two strings, so `ja4hSortedCookieStrings` builds them once for both
   forms and the base value cannot drift from the raw form. The two references disagree on the
   request that holds no cookie, where Wireshark writes four fields and the FoxIO Python
@@ -922,6 +922,21 @@ that the interface declares.
 
 ### Changed
 
+- **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
+  record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the
+  specification text decides first, the Wireshark dissector second, and the Zeek package
+  third. The maintainer ruled the order on 2026-11-30 UTC and the record on 2026-12-01 UTC,
+  and issue #874 holds both. `testdata/foxio-record.pin` names the record, and the second
+  pin of #875 is gone. `make corpus` writes the captures and the per-packet vectors of the
+  new pin to `testdata/foxio/`, and it writes the per-stream vectors and the reference tree of
+  the record to `testdata/foxio-record/`. The corpus gains `accecn_handshake.pcap`,
+  `geneve.pcap` and `http-accept-language.pcap`, and `make conformance` reports 1832
+  matches, 0 deviations and 791 accepted deviations before, and 1862, 0 and 838 after. The
+  register holds 823 keys before and 864 after. **No library behavior changed.** The 42 new
+  entries record the raw JA4H value that ends in a double underscore, the three-field JA4L
+  and JA4LS values of the dissector, and the JA4X values of a QUIC capture. The 4 entries
+  of #871 and the 2 entries of #873 stay, because the frozen record still holds the old
+  values.
 - **JA4L reads the time-to-live of the innermost IP layer of a tunnel.** FoxIO Zeek
   baseline `tests.ja4-conn-geneve` at `aaf21130` expects `125000_60` and `62500_50` on
   `geneve.pcap`, and the library wrote the outer value `200`. Issue #873 holds the
@@ -997,7 +1012,7 @@ that the interface declares.
   `docs/specs/foxio/JA4SSH.md` R13 states that the mode is `0` when the side sent no SSH packet.
   Four implementations enforce R13: `zeek/ja4ssh/main.zeek:63`,
   `wireshark/source/packet-ja4.c:400`, `rust/ja4/src/ssh.rs:284` and `python/ja4ssh.py:51`.
-  `testdata/foxio/python/ssh-scp-1050.pcap.json` holds `c112s1460_c0s200_c36s0` and
+  `testdata/foxio-record/python/ssh-scp-1050.pcap.json` holds `c112s1460_c0s200_c36s0` and
   `c112s1460_c0s200_c23s0`, and each value pairs a client mode of `112` with a client packet
   count of `0`. **A shallow copy causes the defect.** `python/ja4ssh.py:8` opens the
   module-level template, and `python/ja4ssh.py:9` and `python/ja4ssh.py:10` hold two mutable

@@ -965,7 +965,7 @@
     "ours": "t13d1516bd_8daaf6152771_e5627efa2ab1",
     "theirs": "t13d151699_8daaf6152771_e5627efa2ab1",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-non-ascii-alpn.pcapng/0/JA4_r.1",
@@ -973,7 +973,7 @@
     "ours": "t13d1516bd_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0015,0017,001b,0023,002b,002d,0033,4469,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
     "theirs": "t13d151699_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0015,0017,001b,0023,002b,002d,0033,4469,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-non-ascii-alpn.pcapng/0/JA4_o.1",
@@ -981,7 +981,7 @@
     "ours": "t13d1516bd_acb858a92679_8fc3c02244b2",
     "theirs": "t13d151699_acb858a92679_8fc3c02244b2",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-non-ascii-alpn.pcapng/0/JA4_ro.1",
@@ -989,7 +989,7 @@
     "ours": "t13d1516bd_1301,1302,1303,c02b,c02f,c02c,c030,cca9,cca8,c013,c014,009c,009d,002f,0035_ff01,0033,002d,0005,4469,000d,0010,0023,001b,002b,0000,0012,000a,0017,000b,0015_0403,0804,0401,0503,0805,0501,0806,0601",
     "theirs": "t13d151699_1301,1302,1303,c02b,c02f,c02c,c030,cca9,cca8,c013,c014,009c,009d,002f,0035_ff01,0033,002d,0005,4469,000d,0010,0023,001b,002b,0000,0012,000a,0017,000b,0015_0403,0804,0401,0503,0805,0501,0806,0601",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-sni.pcapng/142.251.111.101:443-192.168.1.168:60486/JA4",
@@ -2117,7 +2117,7 @@
     "ours": "",
     "theirs": "2948_229_14055",
     "ruling": "#127",
-    "reason": "Ruling #127 declines part c on a TCP connection, so the library writes its value on frame 121 and no value on this frame, and part c of the vector also discards a whole second because wireshark/source/packet-ja4.c:1373 reads the nsecs field of a 1028110000 nanosecond interval, which issue #652 measured on 2026-08-15."
+    "reason": "Ruling #127 declines part c on a TCP connection, so the library writes its value on frame 121 and no value on this frame, and part c of the vector also discards a whole second because testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1373 reads the nsecs field of a 1028110000 nanosecond interval, which issue #652 measured on 2026-08-15."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/4/JA4L.1",
@@ -2126,14 +2126,6 @@
     "theirs": "",
     "ruling": "#196",
     "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/52/JA4LS.1",
-    "capability": false,
-    "ours": "9285_56_quic",
-    "theirs": "9285_0_quic",
-    "ruling": "#229",
-    "reason": "The maintainer ruled in issue #229 on 2026-08-15 that this library writes the observed time-to-live, because the vector time-to-live `0` on a second QUIC connection over one four-tuple describes the capture rather than the connection."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/52/JA4L.1",
@@ -2149,7 +2141,7 @@
     "ours": "2219_255",
     "theirs": "",
     "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
+    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
   },
   {
     "key": "CVE-2018-6794.pcap/3/JA4L.1",
@@ -2157,7 +2149,7 @@
     "ours": "0_128",
     "theirs": "",
     "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
+    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
   },
   {
     "key": "CVE-2018-6794.pcap/11/JA4LS.1",
@@ -2165,7 +2157,7 @@
     "ours": "1513_255",
     "theirs": "",
     "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
+    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
   },
   {
     "key": "CVE-2018-6794.pcap/12/JA4L.1",
@@ -2173,7 +2165,7 @@
     "ours": "0_128",
     "theirs": "",
     "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
+    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
   },
   {
     "key": "CVE-2018-6794.pcap/20/JA4LS.1",
@@ -2181,7 +2173,7 @@
     "ours": "1948_255",
     "theirs": "",
     "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
+    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
   },
   {
     "key": "CVE-2018-6794.pcap/21/JA4L.1",
@@ -2189,7 +2181,7 @@
     "ours": "0_128",
     "theirs": "",
     "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
+    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
   },
   {
     "key": "http2-with-cookies.pcapng/4/JA4L.1",
@@ -3917,7 +3909,7 @@
     "ours": "14f85a9f494d_3f8190b6b671_80ea7ef3b044",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/0/JA4X.2",
@@ -3925,7 +3917,7 @@
     "ours": "14f85a9f494d_14f85a9f494d_be007da94c85",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/0/JA4X.3",
@@ -3933,7 +3925,7 @@
     "ours": "e7bc7ebc3d9e_14f85a9f494d_9c8ed4a87d4b",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/0/JA4X_r",
@@ -3941,7 +3933,7 @@
     "ours": "550406,55040a,55040b,55040b,550403_2b0601040182373c020103,2b0601040182373c020102,55040f,550405,550406,550411,550408,550407,550409,55040a,55040b,550403_551d13,551d20,551d1f,551d25,551d0f,551d11,551d0e,2b06010505070101,551d23",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/0/JA4X_r.2",
@@ -3949,7 +3941,7 @@
     "ours": "550406,55040a,55040b,55040b,550403_550406,55040a,55040b,55040b,550403_551d0e,551d13,551d20,551d1f,551d25,551d0f,6086480186f8420101,2b0601050507010c,551d11,2b06010505070101,551d23",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/0/JA4X_r.3",
@@ -3957,7 +3949,7 @@
     "ours": "550406,55040a,55040b_550406,55040a,55040b,55040b,550403_551d13,551d1f,551d0f,551d20,551d0e,551d25,2b0601050507010c,2b06010505070101",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/16/JA4X.1",
@@ -3965,7 +3957,7 @@
     "ours": "14f85a9f494d_3f8190b6b671_80ea7ef3b044",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/16/JA4X.2",
@@ -3973,7 +3965,7 @@
     "ours": "14f85a9f494d_14f85a9f494d_be007da94c85",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/16/JA4X.3",
@@ -3981,7 +3973,7 @@
     "ours": "e7bc7ebc3d9e_14f85a9f494d_9c8ed4a87d4b",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/16/JA4X_r.1",
@@ -3989,7 +3981,7 @@
     "ours": "550406,55040a,55040b,55040b,550403_2b0601040182373c020103,2b0601040182373c020102,55040f,550405,550406,550411,550408,550407,550409,55040a,55040b,550403_551d13,551d20,551d1f,551d25,551d0f,551d11,551d0e,2b06010505070101,551d23",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/16/JA4X_r.2",
@@ -3997,7 +3989,7 @@
     "ours": "550406,55040a,55040b,55040b,550403_550406,55040a,55040b,55040b,550403_551d0e,551d13,551d20,551d1f,551d25,551d0f,6086480186f8420101,2b0601050507010c,551d11,2b06010505070101,551d23",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "socks4-https.pcap/16/JA4X_r.3",
@@ -4005,7 +3997,7 @@
     "ours": "550406,55040a,55040b_550406,55040a,55040b,55040b,550403_551d13,551d1f,551d0f,551d20,551d0e,551d25,2b0601050507010c,2b06010505070101",
     "theirs": "",
     "ruling": "#375",
-    "reason": "`testdata/foxio/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
+    "reason": "`testdata/foxio-record/python/socks4-https.pcap.json` and `testdata/foxio/wireshark/socks4-https.pcap.json` publish no JA4X key, and the port ruled at `Crank-Git/ja4plus#138` that the three JA4X values on the SOCKS4 tunnel stay."
   },
   {
     "key": "tls-handshake.pcapng/38/JA4S_r.2",
@@ -4093,7 +4085,7 @@
     "ours": "",
     "theirs": "ms11nn040000_a3c882e23515_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/172/JA4H_r.1",
@@ -4101,7 +4093,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/172/JA4H_ro.1",
@@ -4109,7 +4101,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/5/JA4H.1",
@@ -4117,7 +4109,7 @@
     "ours": "",
     "theirs": "ms11nn040000_a3c882e23515_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/5/JA4H_r.1",
@@ -4125,7 +4117,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/5/JA4H_ro.1",
@@ -4133,7 +4125,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/65/JA4H.1",
@@ -4141,7 +4133,7 @@
     "ours": "",
     "theirs": "ms11nn040000_a3c882e23515_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/65/JA4H_r.1",
@@ -4149,7 +4141,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "latest.pcapng/65/JA4H_ro.1",
@@ -4157,7 +4149,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1025/JA4H.1",
@@ -4165,7 +4157,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1025/JA4H_r.1",
@@ -4173,7 +4165,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1025/JA4H_ro.1",
@@ -4181,7 +4173,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1026/JA4H.1",
@@ -4189,7 +4181,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1026/JA4H_r.1",
@@ -4197,7 +4189,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1026/JA4H_ro.1",
@@ -4205,7 +4197,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1068/JA4H.1",
@@ -4213,7 +4205,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1068/JA4H_r.1",
@@ -4221,7 +4213,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1068/JA4H_ro.1",
@@ -4229,7 +4221,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1069/JA4H.1",
@@ -4237,7 +4229,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1069/JA4H_r.1",
@@ -4245,7 +4237,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1069/JA4H_ro.1",
@@ -4253,7 +4245,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/108/JA4H.1",
@@ -4261,7 +4253,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/108/JA4H_r.1",
@@ -4269,7 +4261,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/108/JA4H_ro.1",
@@ -4277,7 +4269,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1081/JA4H.1",
@@ -4285,7 +4277,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1081/JA4H_r.1",
@@ -4293,7 +4285,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1081/JA4H_ro.1",
@@ -4301,7 +4293,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1082/JA4H.1",
@@ -4309,7 +4301,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1082/JA4H_r.1",
@@ -4317,7 +4309,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1082/JA4H_ro.1",
@@ -4325,7 +4317,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1112/JA4H.1",
@@ -4333,7 +4325,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1112/JA4H_r.1",
@@ -4341,7 +4333,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1112/JA4H_ro.1",
@@ -4349,7 +4341,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1114/JA4H.1",
@@ -4357,7 +4349,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1114/JA4H_r.1",
@@ -4365,7 +4357,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/1114/JA4H_ro.1",
@@ -4373,7 +4365,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/117/JA4H.1",
@@ -4381,7 +4373,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/117/JA4H_r.1",
@@ -4389,7 +4381,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/117/JA4H_ro.1",
@@ -4397,7 +4389,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/15/JA4H.1",
@@ -4405,7 +4397,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/15/JA4H_r.1",
@@ -4413,7 +4405,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/15/JA4H_ro.1",
@@ -4421,7 +4413,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/17/JA4H.1",
@@ -4429,7 +4421,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/17/JA4H_r.1",
@@ -4437,7 +4429,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/17/JA4H_ro.1",
@@ -4445,7 +4437,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/32/JA4H.1",
@@ -4453,7 +4445,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/32/JA4H_r.1",
@@ -4461,7 +4453,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/32/JA4H_ro.1",
@@ -4469,7 +4461,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/416/JA4H.1",
@@ -4477,7 +4469,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/416/JA4H_r.1",
@@ -4485,7 +4477,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/416/JA4H_ro.1",
@@ -4493,7 +4485,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/422/JA4H.1",
@@ -4501,7 +4493,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/422/JA4H_r.1",
@@ -4509,7 +4501,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/422/JA4H_ro.1",
@@ -4517,7 +4509,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/43/JA4H.1",
@@ -4525,7 +4517,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/43/JA4H_r.1",
@@ -4533,7 +4525,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/43/JA4H_ro.1",
@@ -4541,7 +4533,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/445/JA4H.1",
@@ -4549,7 +4541,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/445/JA4H_r.1",
@@ -4557,7 +4549,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/445/JA4H_ro.1",
@@ -4565,7 +4557,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/451/JA4H.1",
@@ -4573,7 +4565,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/451/JA4H_r.1",
@@ -4581,7 +4573,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/451/JA4H_ro.1",
@@ -4589,7 +4581,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/464/JA4H.1",
@@ -4597,7 +4589,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/464/JA4H_r.1",
@@ -4605,7 +4597,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/464/JA4H_ro.1",
@@ -4613,7 +4605,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/478/JA4H.1",
@@ -4621,7 +4613,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/478/JA4H_r.1",
@@ -4629,7 +4621,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/478/JA4H_ro.1",
@@ -4637,7 +4629,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/499/JA4H.1",
@@ -4645,7 +4637,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/499/JA4H_r.1",
@@ -4653,7 +4645,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/499/JA4H_ro.1",
@@ -4661,7 +4653,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/510/JA4H.1",
@@ -4669,7 +4661,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/510/JA4H_r.1",
@@ -4677,7 +4669,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/510/JA4H_ro.1",
@@ -4685,7 +4677,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/525/JA4H.1",
@@ -4693,7 +4685,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/525/JA4H_r.1",
@@ -4701,7 +4693,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/525/JA4H_ro.1",
@@ -4709,7 +4701,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/537/JA4H.1",
@@ -4717,7 +4709,7 @@
     "ours": "",
     "theirs": "ms11nn040000_a3c882e23515_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/537/JA4H_r.1",
@@ -4725,7 +4717,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/537/JA4H_ro.1",
@@ -4733,7 +4725,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/540/JA4H.1",
@@ -4741,7 +4733,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/540/JA4H_r.1",
@@ -4749,7 +4741,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/540/JA4H_ro.1",
@@ -4757,7 +4749,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/555/JA4H.1",
@@ -4765,7 +4757,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/555/JA4H_r.1",
@@ -4773,7 +4765,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/555/JA4H_ro.1",
@@ -4781,7 +4773,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/583/JA4H.1",
@@ -4789,7 +4781,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/583/JA4H_r.1",
@@ -4797,7 +4789,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/583/JA4H_ro.1",
@@ -4805,7 +4797,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/79/JA4H.1",
@@ -4813,7 +4805,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/79/JA4H_r.1",
@@ -4821,7 +4813,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/79/JA4H_ro.1",
@@ -4829,7 +4821,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/80/JA4H.1",
@@ -4837,7 +4829,7 @@
     "ours": "",
     "theirs": "ms11nn050000_2ba00a982a15_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/80/JA4H_r.1",
@@ -4845,7 +4837,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "ssh2.pcapng/80/JA4H_ro.1",
@@ -4853,7 +4845,7 @@
     "ours": "",
     "theirs": "ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/47/JA4H.1",
@@ -4861,7 +4853,7 @@
     "ours": "",
     "theirs": "ms11nn050000_1ae2aaf984bf_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/47/JA4H_r.1",
@@ -4869,7 +4861,7 @@
     "ours": "",
     "theirs": "ms11nn050000_Host,Content-Length,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/47/JA4H_ro.1",
@@ -4877,7 +4869,7 @@
     "ours": "",
     "theirs": "ms11nn050000_Host,Content-Length,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/48/JA4H.1",
@@ -4885,7 +4877,7 @@
     "ours": "",
     "theirs": "ms11nn050000_1ae2aaf984bf_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/48/JA4H_r.1",
@@ -4893,7 +4885,7 @@
     "ours": "",
     "theirs": "ms11nn050000_Host,Content-Length,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/48/JA4H_ro.1",
@@ -4901,7 +4893,7 @@
     "ours": "",
     "theirs": "ms11nn050000_Host,Content-Length,MAN,MX,ST__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/49/JA4H.1",
@@ -4909,7 +4901,7 @@
     "ours": "",
     "theirs": "ms11nn040000_39fc906f0f96_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/49/JA4H_r.1",
@@ -4917,7 +4909,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,ST,MX__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/49/JA4H_ro.1",
@@ -4925,7 +4917,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,ST,MX__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/50/JA4H.1",
@@ -4933,7 +4925,7 @@
     "ours": "",
     "theirs": "ms11nn040000_39fc906f0f96_000000000000_000000000000",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/50/JA4H_r.1",
@@ -4941,7 +4933,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,ST,MX__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "tls3.pcapng/50/JA4H_ro.1",
@@ -4949,7 +4941,7 @@
     "ours": "",
     "theirs": "ms11nn040000_HOST,MAN,ST,MX__",
     "ruling": "#441",
-    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
+    "reason": "#467 records ruling #441, and the library reads TCP alone as `testdata/foxio-record/reference/python/ja4.py:505` does, so this SSDP request over UDP produces no value."
   },
   {
     "key": "gre-sample.pcap/31/JA4SSH.1",
@@ -5085,7 +5077,7 @@
     "ours": "64240_2-1-3-4-0-0_1460_2",
     "theirs": "",
     "ruling": "#503",
-    "reason": "FR-parity-42 makes this library read the reset bit alone, and `wireshark/source/packet-ja4.c:1296` tests the flag byte of frame 119 for equality."
+    "reason": "FR-parity-42 makes this library read the reset bit alone, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1296` tests the flag byte of frame 119 for equality."
   },
   {
     "key": "https3-301-get.pcap/20/JA4TS.1",
@@ -5093,7 +5085,7 @@
     "ours": "",
     "theirs": "14240_2-4-8-1-3_1436_10",
     "ruling": "#502",
-    "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
+    "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
   },
   {
     "key": "https3-301-get.pcap/21/JA4TS.1",
@@ -5101,7 +5093,7 @@
     "ours": "",
     "theirs": "14240_2-4-8-1-3_1436_10",
     "ruling": "#502",
-    "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
+    "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
   },
   {
     "key": "https3-301-get.pcap/23/JA4TS.1",
@@ -5109,7 +5101,7 @@
     "ours": "",
     "theirs": "14240_2-4-8-1-3_1436_10",
     "ruling": "#502",
-    "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
+    "reason": "Ruling #502 of 2026-08-14 declines a client RST, because `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint."
   },
   {
     "key": "gre-sample.pcap/0/JA4L-C",
@@ -5117,7 +5109,7 @@
     "ours": "26150_64",
     "theirs": "26150_255",
     "ruling": "#873",
-    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the vector holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
   },
   {
     "key": "gre-sample.pcap/0/JA4L-S",
@@ -5125,7 +5117,7 @@
     "ours": "22952_63",
     "theirs": "22952_236",
     "ruling": "#873",
-    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the vector holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes."
   },
   {
     "key": "gre-sample.pcap/12/JA4LS.1",
@@ -5133,7 +5125,7 @@
     "ours": "22952_63",
     "theirs": "",
     "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
+    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
   },
   {
     "key": "gre-sample.pcap/13/JA4L.1",
@@ -5141,7 +5133,7 @@
     "ours": "36_64",
     "theirs": "",
     "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
+    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
   },
   {
     "key": "gre-sample.pcap/14/JA4L.1",
@@ -5149,7 +5141,7 @@
     "ours": "26150_64",
     "theirs": "",
     "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
+    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
   },
   {
     "key": "macos_tcp_flags.pcap/2/JA4LS.1",
@@ -5157,7 +5149,7 @@
     "ours": "17255_63",
     "theirs": "",
     "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
+    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
   },
   {
     "key": "macos_tcp_flags.pcap/3/JA4L.1",
@@ -5165,7 +5157,7 @@
     "ours": "62_64",
     "theirs": "",
     "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
+    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
   },
   {
     "key": "macos_tcp_flags.pcap/4/JA4L.1",
@@ -5173,7 +5165,7 @@
     "ours": "393_64",
     "theirs": "",
     "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
+    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
   },
   {
     "key": "ssh2.pcapng/1046/JA4L.1",
@@ -5181,7 +5173,7 @@
     "ours": "",
     "theirs": "279_128_quic",
     "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `wireshark/source/packet-ja4.c:1408` reads every packet."
+    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
   },
   {
     "key": "ssh2.pcapng/1046/JA4LS.1",
@@ -5189,7 +5181,7 @@
     "ours": "",
     "theirs": "16192_57_quic",
     "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `wireshark/source/packet-ja4.c:1408` reads every packet."
+    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
   },
   {
     "key": "tls3.pcapng/297/JA4L.1",
@@ -5197,7 +5189,7 @@
     "ours": "",
     "theirs": "271_128_quic",
     "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `wireshark/source/packet-ja4.c:1408` reads every packet."
+    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
   },
   {
     "key": "tls3.pcapng/297/JA4LS.1",
@@ -5205,7 +5197,7 @@
     "ours": "",
     "theirs": "3051_57_quic",
     "ruling": "#449",
-    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `wireshark/source/packet-ja4.c:1408` reads every packet."
+    "reason": "The maintainer ruled in issue #449 on 2026-08-15 that the library reads the first QUIC packet of a coalesced datagram, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` reads every packet."
   },
   {
     "key": "tls3.pcapng/153/JA4L.1",
@@ -5221,7 +5213,7 @@
     "ours": "59_128_quic",
     "theirs": "90_128_quic",
     "ruling": "#528",
-    "reason": "The maintainer ruled in issue #528 on 2026-08-14 that JA4L point C is the last QUIC server handshake packet, and `wireshark/source/packet-ja4.c:1426-1430` pins the first one."
+    "reason": "The maintainer ruled in issue #528 on 2026-08-14 that JA4L point C is the last QUIC server handshake packet, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430` pins the first one."
   },
   {
     "key": "tls3.pcapng/167/JA4L.1",
@@ -5229,7 +5221,7 @@
     "ours": "59_128_quic",
     "theirs": "81_128_quic",
     "ruling": "#528",
-    "reason": "The maintainer ruled in issue #528 on 2026-08-14 that JA4L point C is the last QUIC server handshake packet, and `wireshark/source/packet-ja4.c:1426-1430` pins the first one."
+    "reason": "The maintainer ruled in issue #528 on 2026-08-14 that JA4L point C is the last QUIC server handshake packet, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430` pins the first one."
   },
   {
     "key": "tls3.pcapng/312/JA4L.1",
@@ -5237,7 +5229,7 @@
     "ours": "45_128_quic",
     "theirs": "83_128_quic",
     "ruling": "#528",
-    "reason": "The maintainer ruled in issue #528 on 2026-08-14 that JA4L point C is the last QUIC server handshake packet, and `wireshark/source/packet-ja4.c:1426-1430` pins the first one."
+    "reason": "The maintainer ruled in issue #528 on 2026-08-14 that JA4L point C is the last QUIC server handshake packet, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430` pins the first one."
   },
   {
     "key": "browsers-x509.pcapng/8/JA4S.1",
@@ -5341,7 +5333,7 @@
     "ours": "781_238",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "badcurveball.pcap/3/JA4L.1",
@@ -5349,7 +5341,7 @@
     "ours": "2177_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "badcurveball.pcap/9/JA4L.1",
@@ -5357,7 +5349,7 @@
     "ours": "",
     "theirs": "2177_64_114797",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "badcurveball.pcap/9/JA4LS.1",
@@ -5365,7 +5357,7 @@
     "ours": "",
     "theirs": "781_238_9042",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "browsers-x509.pcapng/10/JA4L.1",
@@ -5373,7 +5365,7 @@
     "ours": "",
     "theirs": "56_128_3758",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "browsers-x509.pcapng/10/JA4LS.1",
@@ -5381,7 +5373,7 @@
     "ours": "",
     "theirs": "1907_112_343076",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "browsers-x509.pcapng/121/JA4LS.1",
@@ -5389,7 +5381,7 @@
     "ours": "2948_229",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "browsers-x509.pcapng/122/JA4L.1",
@@ -5397,7 +5389,7 @@
     "ours": "78_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "browsers-x509.pcapng/128/JA4L.1",
@@ -5405,7 +5397,7 @@
     "ours": "",
     "theirs": "78_128_150466",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "browsers-x509.pcapng/2/JA4LS.1",
@@ -5413,7 +5405,7 @@
     "ours": "1907_112",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "browsers-x509.pcapng/3/JA4L.1",
@@ -5421,7 +5413,7 @@
     "ours": "56_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "browsers-x509.pcapng/31/JA4LS.1",
@@ -5429,7 +5421,7 @@
     "ours": "7166_41",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "browsers-x509.pcapng/32/JA4L.1",
@@ -5437,7 +5429,7 @@
     "ours": "73_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "browsers-x509.pcapng/46/JA4L.1",
@@ -5445,7 +5437,7 @@
     "ours": "",
     "theirs": "73_128_4054",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "browsers-x509.pcapng/46/JA4LS.1",
@@ -5453,7 +5445,7 @@
     "ours": "",
     "theirs": "7166_41_384963",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/2/JA4LS.1",
@@ -5461,7 +5453,7 @@
     "ours": "5749_56",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/3/JA4L.1",
@@ -5469,7 +5461,7 @@
     "ours": "30_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "http2-with-cookies.pcapng/12/JA4L.1",
@@ -5477,7 +5469,7 @@
     "ours": "",
     "theirs": "47_128_455044",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "http2-with-cookies.pcapng/12/JA4LS.1",
@@ -5485,7 +5477,7 @@
     "ours": "",
     "theirs": "44840_117_48774",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "http2-with-cookies.pcapng/2/JA4LS.1",
@@ -5493,7 +5485,7 @@
     "ours": "44840_117",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "http2-with-cookies.pcapng/3/JA4L.1",
@@ -5501,7 +5493,7 @@
     "ours": "47_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "https-connect.pcap/2/JA4LS.1",
@@ -5509,7 +5501,7 @@
     "ours": "13532_57",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "https-connect.pcap/3/JA4L.1",
@@ -5517,7 +5509,7 @@
     "ours": "45_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "https-connect.pcap/8/JA4L.1",
@@ -5525,7 +5517,7 @@
     "ours": "",
     "theirs": "45_64_66",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "https-connect.pcap/8/JA4LS.1",
@@ -5533,7 +5525,7 @@
     "ours": "",
     "theirs": "13532_57_31654",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "https3-301-get.pcap/10/JA4L.1",
@@ -5541,7 +5533,7 @@
     "ours": "",
     "theirs": "33_64_20332",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "https3-301-get.pcap/10/JA4LS.1",
@@ -5549,7 +5541,7 @@
     "ours": "",
     "theirs": "17805_50_18217",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "https3-301-get.pcap/2/JA4LS.1",
@@ -5557,7 +5549,7 @@
     "ours": "17805_50",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "https3-301-get.pcap/3/JA4L.1",
@@ -5565,7 +5557,7 @@
     "ours": "33_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/100/JA4L.1",
@@ -5573,7 +5565,7 @@
     "ours": "47_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/111/JA4LS.1",
@@ -5581,7 +5573,7 @@
     "ours": "3915_57",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/112/JA4L.1",
@@ -5589,7 +5581,7 @@
     "ours": "32_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/117/JA4L.1",
@@ -5597,7 +5589,7 @@
     "ours": "",
     "theirs": "47_128_34471",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/117/JA4LS.1",
@@ -5605,7 +5597,7 @@
     "ours": "",
     "theirs": "14207_43_18819",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/156/JA4LS.1",
@@ -5613,7 +5605,7 @@
     "ours": "42103_109",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/157/JA4L.1",
@@ -5621,7 +5613,7 @@
     "ours": "40_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/165/JA4L.1",
@@ -5629,7 +5621,7 @@
     "ours": "",
     "theirs": "40_128_1829",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/165/JA4LS.1",
@@ -5637,7 +5629,7 @@
     "ours": "",
     "theirs": "42103_109_42502",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/186/JA4LS.1",
@@ -5645,7 +5637,7 @@
     "ours": "53595_109",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/187/JA4L.1",
@@ -5653,7 +5645,7 @@
     "ours": "61_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/199/JA4L.1",
@@ -5661,7 +5653,7 @@
     "ours": "",
     "theirs": "61_128_1680",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/199/JA4LS.1",
@@ -5669,7 +5661,7 @@
     "ours": "",
     "theirs": "53595_109_42401",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/23/JA4L.1",
@@ -5677,7 +5669,7 @@
     "ours": "",
     "theirs": "62_128_930",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/23/JA4LS.1",
@@ -5685,7 +5677,7 @@
     "ours": "",
     "theirs": "33804_227_35440",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/73/JA4LS.1",
@@ -5693,7 +5685,7 @@
     "ours": "7096_245",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/74/JA4L.1",
@@ -5701,7 +5693,7 @@
     "ours": "57_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/8/JA4LS.1",
@@ -5709,7 +5701,7 @@
     "ours": "33804_227",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/82/JA4L.1",
@@ -5717,7 +5709,7 @@
     "ours": "",
     "theirs": "57_128_2696",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/82/JA4LS.1",
@@ -5725,7 +5717,7 @@
     "ours": "",
     "theirs": "7096_245_3800",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "latest.pcapng/9/JA4L.1",
@@ -5733,7 +5725,7 @@
     "ours": "62_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "latest.pcapng/99/JA4LS.1",
@@ -5741,7 +5733,7 @@
     "ours": "14207_43",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/2/JA4LS.1",
@@ -5749,7 +5741,7 @@
     "ours": "210_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/3/JA4L.1",
@@ -5757,7 +5749,7 @@
     "ours": "23_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/32/JA4LS.1",
@@ -5765,7 +5757,7 @@
     "ours": "280_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/33/JA4L.1",
@@ -5773,7 +5765,7 @@
     "ours": "22_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/38/JA4L.1",
@@ -5781,7 +5773,7 @@
     "ours": "",
     "theirs": "22_64_274",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "socks-https-example.pcap/38/JA4LS.1",
@@ -5789,7 +5781,7 @@
     "ours": "",
     "theirs": "280_64_18934",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "socks-https-example.pcap/62/JA4LS.1",
@@ -5797,7 +5789,7 @@
     "ours": "233_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/63/JA4L.1",
@@ -5805,7 +5797,7 @@
     "ours": "15_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "socks-https-example.pcap/68/JA4L.1",
@@ -5813,7 +5805,7 @@
     "ours": "",
     "theirs": "15_64_318",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "socks-https-example.pcap/68/JA4LS.1",
@@ -5821,7 +5813,7 @@
     "ours": "",
     "theirs": "233_64_298",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "socks-https-example.pcap/8/JA4L.1",
@@ -5829,7 +5821,7 @@
     "ours": "",
     "theirs": "23_64_200",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "socks-https-example.pcap/8/JA4LS.1",
@@ -5837,7 +5829,7 @@
     "ours": "",
     "theirs": "210_64_1594",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-r.pcap/2/JA4LS.1",
@@ -5845,7 +5837,7 @@
     "ours": "32_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-r.pcap/297/JA4LS.1",
@@ -5853,7 +5845,7 @@
     "ours": "4171_116",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-r.pcap/298/JA4L.1",
@@ -5861,7 +5853,7 @@
     "ours": "14_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-r.pcap/3/JA4L.1",
@@ -5869,7 +5861,7 @@
     "ours": "94_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-r.pcap/304/JA4L.1",
@@ -5877,7 +5869,7 @@
     "ours": "",
     "theirs": "14_64_108",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-r.pcap/304/JA4LS.1",
@@ -5885,7 +5877,7 @@
     "ours": "",
     "theirs": "4171_116_8099",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-r.pcap/393/JA4LS.1",
@@ -5893,7 +5885,7 @@
     "ours": "3169_116",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-r.pcap/394/JA4L.1",
@@ -5901,7 +5893,7 @@
     "ours": "12_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-r.pcap/399/JA4L.1",
@@ -5909,7 +5901,7 @@
     "ours": "",
     "theirs": "12_64_222",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-r.pcap/399/JA4LS.1",
@@ -5917,7 +5909,7 @@
     "ours": "",
     "theirs": "3169_116_7225",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-r.pcap/7/JA4L.1",
@@ -5925,7 +5917,7 @@
     "ours": "",
     "theirs": "94_128_5421",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-r.pcap/7/JA4LS.1",
@@ -5933,7 +5925,7 @@
     "ours": "",
     "theirs": "32_64_9660",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-scp-1050.pcap/10/JA4L.1",
@@ -5941,7 +5933,7 @@
     "ours": "",
     "theirs": "179_128_2773",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-scp-1050.pcap/10/JA4LS.1",
@@ -5949,7 +5941,7 @@
     "ours": "",
     "theirs": "38_64_1921",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh-scp-1050.pcap/2/JA4LS.1",
@@ -5957,7 +5949,7 @@
     "ours": "38_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh-scp-1050.pcap/3/JA4L.1",
@@ -5965,7 +5957,7 @@
     "ours": "179_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2-malformed.pcap/11/JA4L.1",
@@ -5973,7 +5965,7 @@
     "ours": "",
     "theirs": "7_64_45",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2-malformed.pcap/11/JA4LS.1",
@@ -5981,7 +5973,7 @@
     "ours": "",
     "theirs": "462_60_984",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2-malformed.pcap/2/JA4LS.1",
@@ -5989,7 +5981,7 @@
     "ours": "462_60",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2-malformed.pcap/3/JA4L.1",
@@ -5997,7 +5989,7 @@
     "ours": "7_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2-moloch-crash.pcap/11/JA4L.1",
@@ -6005,7 +5997,7 @@
     "ours": "",
     "theirs": "7_64_45",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2-moloch-crash.pcap/11/JA4LS.1",
@@ -6013,7 +6005,7 @@
     "ours": "",
     "theirs": "462_60_984",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2-moloch-crash.pcap/2/JA4LS.1",
@@ -6021,7 +6013,7 @@
     "ours": "462_60",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2-moloch-crash.pcap/3/JA4L.1",
@@ -6029,7 +6021,7 @@
     "ours": "7_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/157/JA4LS.1",
@@ -6037,7 +6029,7 @@
     "ours": "55492_235",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/158/JA4L.1",
@@ -6045,7 +6037,7 @@
     "ours": "56_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/170/JA4L.1",
@@ -6053,7 +6045,7 @@
     "ours": "",
     "theirs": "56_128_1303",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/170/JA4LS.1",
@@ -6061,7 +6053,7 @@
     "ours": "",
     "theirs": "55492_235_57471",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/230/JA4LS.1",
@@ -6069,7 +6061,7 @@
     "ours": "49308_110",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/231/JA4L.1",
@@ -6077,7 +6069,7 @@
     "ours": "46_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/239/JA4L.1",
@@ -6085,7 +6077,7 @@
     "ours": "",
     "theirs": "46_128_3294",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/239/JA4LS.1",
@@ -6093,7 +6085,7 @@
     "ours": "",
     "theirs": "49308_110_50750",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/250/JA4LS.1",
@@ -6101,7 +6093,7 @@
     "ours": "3217_119",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/251/JA4L.1",
@@ -6109,7 +6101,7 @@
     "ours": "55_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/264/JA4LS.1",
@@ -6117,7 +6109,7 @@
     "ours": "18693_241",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/265/JA4L.1",
@@ -6125,7 +6117,7 @@
     "ours": "58_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/274/JA4L.1",
@@ -6133,7 +6125,7 @@
     "ours": "",
     "theirs": "58_128_1588",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/274/JA4LS.1",
@@ -6141,7 +6133,7 @@
     "ours": "",
     "theirs": "18693_241_16515",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/279/JA4LS.1",
@@ -6149,7 +6141,7 @@
     "ours": "12897_50",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/282/JA4L.1",
@@ -6157,7 +6149,7 @@
     "ours": "77_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/288/JA4L.1",
@@ -6165,7 +6157,7 @@
     "ours": "",
     "theirs": "55_128_80306",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/288/JA4LS.1",
@@ -6173,7 +6165,7 @@
     "ours": "",
     "theirs": "3217_119_5882",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/300/JA4L.1",
@@ -6181,7 +6173,7 @@
     "ours": "",
     "theirs": "77_128_1108",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/300/JA4LS.1",
@@ -6189,7 +6181,7 @@
     "ours": "",
     "theirs": "12897_50_15471",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/370/JA4LS.1",
@@ -6197,7 +6189,7 @@
     "ours": "6252_58",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/371/JA4L.1",
@@ -6205,7 +6197,7 @@
     "ours": "45_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/88/JA4LS.1",
@@ -6213,7 +6205,7 @@
     "ours": "12517_53",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/89/JA4L.1",
@@ -6221,7 +6213,7 @@
     "ours": "44_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/954/JA4LS.1",
@@ -6229,7 +6221,7 @@
     "ours": "4272_58",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/955/JA4L.1",
@@ -6237,7 +6229,7 @@
     "ours": "50_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "ssh2.pcapng/97/JA4L.1",
@@ -6245,7 +6237,7 @@
     "ours": "",
     "theirs": "44_128_926",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "ssh2.pcapng/97/JA4LS.1",
@@ -6253,7 +6245,7 @@
     "ours": "",
     "theirs": "12517_53_15110",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tcpdump-geneve.pcap/13/JA4L.1",
@@ -6261,7 +6253,7 @@
     "ours": "",
     "theirs": "93_64_124",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tcpdump-geneve.pcap/13/JA4LS.1",
@@ -6269,7 +6261,7 @@
     "ours": "",
     "theirs": "24_64_380",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tcpdump-geneve.pcap/4/JA4LS.1",
@@ -6277,7 +6269,7 @@
     "ours": "24_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tcpdump-geneve.pcap/5/JA4L.1",
@@ -6285,7 +6277,7 @@
     "ours": "93_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/170/JA4LS.1",
@@ -6293,7 +6285,7 @@
     "ours": "2442_57",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/171/JA4L.1",
@@ -6301,7 +6293,7 @@
     "ours": "15_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/214/JA4L.1",
@@ -6309,7 +6301,7 @@
     "ours": "",
     "theirs": "15_128_1312",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/214/JA4LS.1",
@@ -6317,7 +6309,7 @@
     "ours": "",
     "theirs": "2442_57_3520",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/276/JA4LS.1",
@@ -6325,7 +6317,7 @@
     "ours": "34691_38",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/277/JA4L.1",
@@ -6333,7 +6325,7 @@
     "ours": "15_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/279/JA4LS.1",
@@ -6341,7 +6333,7 @@
     "ours": "36549_35",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/280/JA4L.1",
@@ -6349,7 +6341,7 @@
     "ours": "13_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/484/JA4L.1",
@@ -6357,7 +6349,7 @@
     "ours": "",
     "theirs": "15_128_73",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/484/JA4LS.1",
@@ -6365,7 +6357,7 @@
     "ours": "",
     "theirs": "34691_38_35096",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/580/JA4L.1",
@@ -6373,7 +6365,7 @@
     "ours": "",
     "theirs": "13_128_93",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/580/JA4LS.1",
@@ -6381,7 +6373,7 @@
     "ours": "",
     "theirs": "36549_35_36327",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/582/JA4LS.1",
@@ -6389,7 +6381,7 @@
     "ours": "33515_32",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/583/JA4L.1",
@@ -6397,7 +6389,7 @@
     "ours": "15_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/586/JA4LS.1",
@@ -6405,7 +6397,7 @@
     "ours": "33738_33",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/587/JA4L.1",
@@ -6413,7 +6405,7 @@
     "ours": "11_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/61/JA4LS.1",
@@ -6421,7 +6413,7 @@
     "ours": "34615_35",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/62/JA4L.1",
@@ -6429,7 +6421,7 @@
     "ours": "16_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/729/JA4LS.1",
@@ -6437,7 +6429,7 @@
     "ours": "36498_35",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/730/JA4L.1",
@@ -6445,7 +6437,7 @@
     "ours": "11_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/76/JA4LS.1",
@@ -6453,7 +6445,7 @@
     "ours": "3181_57",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/77/JA4L.1",
@@ -6461,7 +6453,7 @@
     "ours": "14_128",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "tls3.pcapng/81/JA4L.1",
@@ -6469,7 +6461,7 @@
     "ours": "",
     "theirs": "16_128_14777",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/81/JA4LS.1",
@@ -6477,7 +6469,7 @@
     "ours": "",
     "theirs": "34615_35_39381",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/966/JA4L.1",
@@ -6485,7 +6477,7 @@
     "ours": "",
     "theirs": "15_128_115",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/966/JA4LS.1",
@@ -6493,7 +6485,7 @@
     "ours": "",
     "theirs": "33515_32_35062",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/973/JA4L.1",
@@ -6501,7 +6493,7 @@
     "ours": "",
     "theirs": "11_128_453",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/973/JA4LS.1",
@@ -6509,7 +6501,7 @@
     "ours": "",
     "theirs": "33738_33_35118",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/988/JA4L.1",
@@ -6517,7 +6509,7 @@
     "ours": "",
     "theirs": "11_128_502",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "tls3.pcapng/988/JA4LS.1",
@@ -6525,7 +6517,7 @@
     "ours": "",
     "theirs": "36498_35_37058",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4X.1",
@@ -6549,7 +6541,7 @@
     "ours": "5403_120",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "sigalg-grease.pcapng/3/JA4L.1",
@@ -6557,7 +6549,7 @@
     "ours": "93_64",
     "theirs": "",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `wireshark/source/packet-ja4.c:1362-1394` does."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
   },
   {
     "key": "sigalg-grease.pcapng/4/JA4L.1",
@@ -6573,7 +6565,7 @@
     "ours": "",
     "theirs": "93_64_1780",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
     "key": "sigalg-grease.pcapng/17/JA4LS.1",
@@ -6581,6 +6573,342 @@
     "ours": "",
     "theirs": "5403_120_40492",
     "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+  },
+  {
+    "key": "accecn_handshake.pcap/4/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn030000_Host,User-Agent,Accept_",
+    "theirs": "ge11nn030000_Host,User-Agent,Accept__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "accecn_handshake.pcap/4/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn030000_Host,User-Agent,Accept_",
+    "theirs": "ge11nn030000_Host,User-Agent,Accept__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4L.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "30_64_830",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4LS.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "5749_56_15994",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.1",
+    "capability": true,
+    "ours": "",
+    "theirs": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.2",
+    "capability": true,
+    "ours": "",
+    "theirs": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X_r.1",
+    "capability": true,
+    "ours": "",
+    "theirs": "550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X_r.2",
+    "capability": true,
+    "ours": "",
+    "theirs": "550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X.1",
+    "capability": true,
+    "ours": "",
+    "theirs": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X.2",
+    "capability": true,
+    "ours": "",
+    "theirs": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X_r.1",
+    "capability": true,
+    "ours": "",
+    "theirs": "550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X_r.2",
+    "capability": true,
+    "ours": "",
+    "theirs": "550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20",
+    "ruling": "#492",
+    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
+  },
+  {
+    "key": "gre-sample.pcap/22/JA4L.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "36_64_63648",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "gre-sample.pcap/22/JA4LS.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "22952_63_44015",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "http-accept-language.pcap/1/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/1/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/2/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/2/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/3/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/3/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/4/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/4/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/5/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/5/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/6/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03ruru_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03ruru_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/6/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03ruru_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03ruru_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/7/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/7/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/8/JA4H_r.1",
+    "capability": false,
+    "ours": "ge11nn032a00_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn032a00_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "http-accept-language.pcap/8/JA4H_ro.1",
+    "capability": false,
+    "ours": "ge11nn032a00_Host,User-Agent,Accept-Language_",
+    "theirs": "ge11nn032a00_Host,User-Agent,Accept-Language__",
+    "ruling": "#874",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+  },
+  {
+    "key": "macos_tcp_flags.pcap/12/JA4L.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "62_64_3598",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "macos_tcp_flags.pcap/12/JA4LS.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "17255_63_25178",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "sshv1.pcap/17/JA4LS.1",
+    "capability": false,
+    "ours": "28494_61",
+    "theirs": "",
+    "ruling": "#874",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+  },
+  {
+    "key": "sshv1.pcap/18/JA4L.1",
+    "capability": false,
+    "ours": "271_64",
+    "theirs": "",
+    "ruling": "#874",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+  },
+  {
+    "key": "sshv1.pcap/19/JA4L.1",
+    "capability": false,
+    "ours": "39940_64",
+    "theirs": "",
+    "ruling": "#874",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+  },
+  {
+    "key": "sshv1.pcap/22/JA4L.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "271_64_25298",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "sshv1.pcap/22/JA4LS.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "28494_61_44083",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "v6.pcap/17/JA4LS.1",
+    "capability": false,
+    "ours": "28494_61",
+    "theirs": "",
+    "ruling": "#874",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+  },
+  {
+    "key": "v6.pcap/18/JA4L.1",
+    "capability": false,
+    "ours": "271_64",
+    "theirs": "",
+    "ruling": "#874",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+  },
+  {
+    "key": "v6.pcap/19/JA4L.1",
+    "capability": false,
+    "ours": "39940_64",
+    "theirs": "",
+    "ruling": "#874",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+  },
+  {
+    "key": "v6.pcap/22/JA4L.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "271_64_25298",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+  },
+  {
+    "key": "v6.pcap/22/JA4LS.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "28494_61_44083",
+    "ruling": "#874",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
   }
 ]

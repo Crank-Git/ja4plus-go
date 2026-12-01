@@ -593,7 +593,7 @@ func TestJA4XFillsTheRawFormBesideTheFingerprint(t *testing.T) {
 
 func TestJA4XHashesEachRawPartIntoTheMatchingFingerprintPart(t *testing.T) {
 	// R11 of `docs/specs/foxio/JA4X.md` states the hash rule, and
-	// `testdata/foxio/reference/rust/ja4x/src/lib.rs:49` writes
+	// `testdata/foxio-record/reference/rust/ja4x/src/lib.rs:49` writes
 	// `let ja4x = parts.iter().map(hash12).join("_");` over the same three parts that
 	// `:50` joins into the raw form. The raw form is therefore the exact preimage of the
 	// fingerprint, and a raw form that is not fails this test.
@@ -633,7 +633,7 @@ func TestJA4XRawFormHoldsTheObjectIdentifierOfTheCommonName(t *testing.T) {
 
 func TestJA4XLeavesTheRawOriginalOrderEmpty(t *testing.T) {
 	// FoxIO publishes no `JA4X_ro` key. The per-packet vectors write `ja4.ja4x_r` and no
-	// wire-order sibling, and `testdata/foxio/reference/rust/ja4x/src/lib.rs:19` declares
+	// wire-order sibling, and `testdata/foxio-record/reference/rust/ja4x/src/lib.rs:19` declares
 	// `ja4x_r` as the one raw field of the output record. R8 states that no sort applies
 	// to a JA4X list, so a wire-order form would repeat the raw form.
 	//
@@ -710,10 +710,10 @@ func TestJA4XReportsNoRawFormForACertificateItCannotRead(t *testing.T) {
 //
 // Three FoxIO implementations write one JA4X value for each certificate of each
 // Certificate message, and none of them holds a certificate cache.
-// `testdata/foxio/reference/python/ja4x.py:14` states
+// `testdata/foxio-record/reference/python/ja4x.py:14` states
 // `# JA4X does not use any caching from common.py`.
 // `testdata/foxio/reference/wireshark/source/packet-ja4.c:1628` writes one value for each
-// certificate of the message. `testdata/foxio/reference/rust/ja4/src/tls.rs:99` pushes one
+// certificate of the message. `testdata/foxio-record/reference/rust/ja4/src/tls.rs:99` pushes one
 // record for each certificate. So the reference is unanimous, and
 // `.claude/rules/parity.md` `## Where a difference comes from` row 1 names a change to this
 // code and no register entry.

@@ -92,7 +92,7 @@ branch.
 
 | Ruling | Entries | The reason it records |
 |---|---|---|
-| `#502` | 3 | Ruling #502 of 2026-08-14 declines a client RST, because `wireshark/source/packet-ja4.c:1600` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint. |
-| `#503` | 1 | FR-parity-42 makes this library read the reset bit alone, and `wireshark/source/packet-ja4.c:1296` tests the flag byte of frame 119 for equality. |
+| `#502` | 3 | Ruling #502 of 2026-08-14 declines a client RST, because `wireshark/source/packet-ja4.c:1629` keys the connection by the stream and `ja4tsConnKey` keys it by the server endpoint. |
+| `#503` | 1 | FR-parity-42 makes this library read the reset bit alone, and `wireshark/source/packet-ja4.c:1317` tests the flag byte of frame 119 for equality. |
 
 **R30 records the split behind ruling `#503`.**

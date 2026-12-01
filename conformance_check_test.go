@@ -143,7 +143,7 @@ func TestTheStreamAdapterReadsTheKeysForJA4SAndJA4HAndJA4XAndJA4SSH(t *testing.T
 }
 
 // FoxIO writes one entry for each HTTP request, so more than one entry names one stream.
-// `testdata/foxio/python/http2-with-cookies.pcapng.json` holds 16 entries for stream 0 that
+// `testdata/foxio-record/python/http2-with-cookies.pcapng.json` holds 16 entries for stream 0 that
 // each carry the bare key `JA4H` with a different value. The adapter numbers them in entry
 // order, because a single map write would keep the last value alone.
 func TestTheStreamAdapterNumbersRepeatedValuesOfOneStreamInEntryOrder(t *testing.T) {
@@ -371,7 +371,7 @@ func TestTheStreamAdapterKeepsTheOccurrenceNumberTheVectorWrites(t *testing.T) {
 // The adapter recognizes every stream field that the corpus holds. A stream field names
 // the connection or the capture, and it is not a fingerprint.
 func TestTheStreamAdapterRecognizesEveryStreamFieldOfTheCorpus(t *testing.T) {
-	// The nine fields come from a count over `testdata/foxio/python/` at the pinned
+	// The nine fields come from a count over `testdata/foxio-record/python/` at the pinned
 	// commit. `domain`, `client_ttl`, `server_ttl` and `ssh_extras` carry an input of a
 	// fingerprint, and never a fingerprint.
 	fields := []string{
@@ -1221,7 +1221,7 @@ func TestTheHarnessNumbersTheSecondJA4SValueOfOneStream(t *testing.T) {
 // `ja4h_retransmitted_capture_test.go` holds the count the library produces today.
 //
 // `http2-with-cookies.pcapng` is the live example, and #233 named it.
-// `testdata/foxio/python/http2-with-cookies.pcapng.json` holds 16 entries for stream 0, and
+// `testdata/foxio-record/python/http2-with-cookies.pcapng.json` holds 16 entries for stream 0, and
 // 15 of them hold a JA4H key. The vector group therefore holds more than one value, so the
 // harness numbers each one from `http2-with-cookies.pcapng/0/JA4H.1`.
 // Round 52 of the `## Changelog` of `docs/specs/spec.md` records this reading.

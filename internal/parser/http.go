@@ -32,7 +32,7 @@ const methodTokenCharacters = "!#$%&'*+\\-.^_`|~0-9A-Za-z"
 // method such as `PROPFIND`. FR-parity-47 of `docs/specs/features/08-python-parity.md`
 // states the rule, and the port's register row `The JA4H method code for a method outside
 // the nine the Rust reference names` holds the reading. The port decided it at its issue
-// #219 on 2026-08-08, and `python/ja4h.py:9` reads `method.lower()[:2]` and names no
+// #219 on 2026-08-08, and `testdata/foxio-record/reference/python/ja4h.py:9` reads `method.lower()[:2]` and names no
 // method.
 //
 // The path group reads a path that holds a space. A path group of non-space characters

@@ -39,7 +39,7 @@ const derMaxLengthOctets = 4
 //
 // Each string is the lowercase hexadecimal form of the content octets of one ASN.1 OBJECT
 // IDENTIFIER. R9 of `docs/specs/foxio/JA4X.md` states that form, and
-// `testdata/foxio/reference/rust/ja4x/src/lib.rs:68` writes
+// `testdata/foxio-record/reference/rust/ja4x/src/lib.rs:68` writes
 // `hex::encode(a.attr_type().as_bytes())` for the issuer list. `:80` writes
 // `hex::encode(ext.oid.as_bytes())` for the extension list.
 type X509Identifiers struct {

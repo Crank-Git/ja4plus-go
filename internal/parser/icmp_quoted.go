@@ -19,7 +19,7 @@ const quotedTCPHeaderLength = 20
 //
 // The dissector reads the same set, because it decodes a quoted packet for an error message
 // and it then matches the field abbreviation `tcp.flags` anywhere in the protocol tree at
-// `wireshark/source/packet-ja4.c:1261`.
+// `wireshark/source/packet-ja4.c:1281`.
 func quotesAPacket(icmpType uint8) bool {
 	switch icmpType {
 	case layers.ICMPv4TypeDestinationUnreachable,

@@ -109,7 +109,7 @@ and the port half is `Crank-Git/ja4plus#613`.
 
 **The SYN selection rule of ruling #126 reaches JA4L.** A SYN packet with a clear ACK bit
 is the packet that fills point A, for JA4L as well as for JA4T.
-`wireshark/source/packet-ja4.c:1266` is one line, and both methods read it. Issue #543 is
+`testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` is one line, and both methods read it. Issue #543 is
 the reversal path.
 
 ## Where the register records a difference

@@ -10,14 +10,14 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | <https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4L.png> |
-| Pinned commit | `16b96d95c220762cf658f67d678cda2aac95c81e` |
+| Image | <https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4L.png> |
+| Pinned commit | `aaf2113031b76e98642355b69bf83799c3e6b9af` |
 | Retrieval date | 2026-08-11 |
 
 **This page reproduces no image.** The link above reaches it.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `zeek/scripts/fingerprints/ja4l/main.zeek:113` as line 113 of
+`testdata/foxio/reference/`.** Read `zeek/scripts/fingerprints/ja4l/main.zeek:133` as line 133 of
 `testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek`. `docs/specs/foxio/README.md` states the
 rule, and it names each path that the rule does not cover.
 
@@ -43,35 +43,35 @@ readings.
   alone states this rule.
 - **R4** — An underscore separates one part from the next part. Zeek holds
   `option delimiter: string = "_";` at `zeek/scripts/fingerprints/config.zeek:4` and writes it at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:114`. Wireshark writes the format `"%d_%d_%d"` at
-  `wireshark/source/packet-ja4.c:1384`. Python writes `f"{diff}_{ttl}"` at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:134`. Wireshark writes the format `"%d_%d_%d"` at
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1384`. Python writes `f"{diff}_{ttl}"` at
   `python/ja4.py:172`.
 
 ### Part a — the one-way latency
 
 - **R5** — Part a holds the one-way TCP latency in microseconds, which the image labels
   `One-way TCP latency in µs (1ms = 1,000µs)`. Zeek computes it at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:106`. Wireshark computes it at
-  `wireshark/source/packet-ja4.c:1352`. Rust computes it at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:126`. Wireshark computes it at
+  `wireshark/source/packet-ja4.c:1375`. Rust computes it at
   `rust/ja4/src/time/tcp.rs:179`. Python computes it at `python/ja4.py:171`.
 - **R6** — Part a is half of the measured interval, because one measurement covers a round
-  trip. Zeek divides by `2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:106`. Wireshark divides by `2` at
-  `wireshark/source/packet-ja4.c:1354`. Rust divides by `2` at
+  trip. Zeek divides by `2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:126`. Wireshark divides by `2` at
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354`. Rust divides by `2` at
   `rust/ja4/src/time/tcp.rs:179`. Python writes `(dt2 - dt1) // timedelta(microseconds=2)` at
   `python/common.py:184`. At `27f0cbf9` Python wrote `int((dt2-dt1).microseconds/2)`, which dropped each whole second. Issue #253 recorded that defect, and `16b96d95` repaired it.
 - **R7** — On a TCP connection, part a of JA4L measures the ACK against the SYN-ACK. Zeek
-  writes `(c$fp$ja4l$ack - c$fp$ja4l$synack) / 2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:106`.
+  writes `(c$fp$ja4l$ack - c$fp$ja4l$synack) / 2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:126`.
   Wireshark measures `timestamp_C` against `timestamp_B` at
-  `wireshark/source/packet-ja4.c:1381`. Rust measures `t_c` against `t_b` at
+  `wireshark/source/packet-ja4.c:1406`. Rust measures `t_c` against `t_b` at
   `rust/ja4/src/time/tcp.rs:179`. Python measures `C` against `B` at `python/ja4.py:171`.
 - **R8** — On a QUIC connection, part a of JA4L measures the client handshake packet
   against the last server handshake packet. Zeek writes
   `(c$fp$ja4l$client_handshake - c$fp$ja4l$server_handshake) / 2.0` at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:240`. Wireshark measures `timestamp_D` against `timestamp_C` at
-  `wireshark/source/packet-ja4.c:1445`. Rust measures `t_d` against `t_c` at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:242`. Wireshark measures `timestamp_D` against `timestamp_C` at
+  `wireshark/source/packet-ja4.c:1473`. Rust measures `t_d` against `t_c` at
   `rust/ja4/src/time/udp.rs:230`. Python measures `D` against `C` at `python/ja4.py:175`.
 - **R9** — Zeek writes no JA4L value when the interval is negative. Zeek returns at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:111`, and reports an error at `zeek/scripts/fingerprints/ja4l/main.zeek:109`.
+  `zeek/scripts/fingerprints/ja4l/main.zeek:131`, and reports an error at `zeek/scripts/fingerprints/ja4l/main.zeek:129`.
 - **R10** — Zeek states that JA4L cannot work when the packets arrive out of order. Zeek
   holds the comment `# NOTE: JA4L can not work when traffic is out of order` at
   `zeek/scripts/fingerprints/ja4l/main.zeek:7`.
@@ -79,31 +79,31 @@ readings.
 ### Part b — the observed TTL
 
 - **R11** — Part b holds the observed TTL, which the image labels `Observed TTL`. Zeek
-  writes `c$fp$ja4l$ttl_c` at `zeek/scripts/fingerprints/ja4l/main.zeek:115`. Wireshark writes
-  `conn->client_ttl` at `wireshark/source/packet-ja4.c:1385`. Rust writes `client_ttl` at
+  writes `c$fp$ja4l$ttl_c` at `zeek/scripts/fingerprints/ja4l/main.zeek:135`. Wireshark writes
+  `conn->client_ttl` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1385`. Rust writes `client_ttl` at
   `rust/ja4/src/time/tcp.rs:188`. Python writes `conn['client_ttl']` at
   `python/ja4.py:170`.
 - **R12** — Part b of JA4L holds the TTL of the client SYN. Zeek reads `rp$ip$ttl` in
-  `new_connection` at `zeek/scripts/fingerprints/ja4l/main.zeek:92`. Wireshark stores `curr_ttl` on the SYN at
-  `wireshark/source/packet-ja4.c:1272`. Rust reads the TTL on the SYN at
+  `new_connection` at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:92`. Wireshark stores `curr_ttl` on the SYN at
+  `wireshark/source/packet-ja4.c:1293`. Rust reads the TTL on the SYN at
   `rust/ja4/src/time/tcp.rs:216`.
 - **R13** — Part b holds the value the packet carries, and no implementation subtracts it
-  from an initial TTL. Zeek writes the field unchanged at `zeek/scripts/fingerprints/ja4l/main.zeek:115`. Rust
+  from an initial TTL. Zeek writes the field unchanged at `zeek/scripts/fingerprints/ja4l/main.zeek:135`. Rust
   writes the field unchanged at `rust/ja4/src/time/tcp.rs:188`.
 
 ### Part c — the application handshake latency
 
 - **R14** — Part c holds the one-way application handshake latency, which the image labels
   `One-way application handshake latency`. Zeek appends it at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:134`. Wireshark writes it at
-  `wireshark/source/packet-ja4.c:1385`.
+  `zeek/scripts/fingerprints/ja4l/main.zeek:162`. Wireshark writes it at
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1385`.
 - **R15** — Part c of JA4L measures the first client data packet after the server hello.
   Zeek writes `(c$fp$ja4l$first_client_data - c$fp$ja4l$server_hello) / 2.0` at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:126`. Wireshark measures `timestamp_F` against `timestamp_E` at
-  `wireshark/source/packet-ja4.c:1382`.
+  `zeek/scripts/fingerprints/ja4l/main.zeek:154`. Wireshark measures `timestamp_F` against `timestamp_E` at
+  `wireshark/source/packet-ja4.c:1407`.
 - **R16** — Zeek waits for a packet that carries data, and skips a bare ACK. Zeek tests
-  `rp$tcp$dl == 0` at `zeek/scripts/fingerprints/ja4l/main.zeek:120`. Wireshark tests `tcp_len > 0` at
-  `wireshark/source/packet-ja4.c:1320`.
+  `rp$tcp$dl == 0` at `zeek/scripts/fingerprints/ja4l/main.zeek:148`. Wireshark tests `tcp_len > 0` at
+  `wireshark/source/packet-ja4.c:1341`.
 
 ### What the image alone states
 
@@ -136,19 +136,19 @@ readings.
   image alone states this rule.
 - **R22** — No reference implementation computes a distance. The image states the formula
   for a reader, and Zeek, Wireshark, Rust and Python each write only the parts that R5, R11
-  and R14 name. Zeek writes the whole value at `zeek/scripts/fingerprints/ja4l/main.zeek:113`.
+  and R14 name. Zeek writes the whole value at `zeek/scripts/fingerprints/ja4l/main.zeek:133`.
 
 ### What the implementations add
 
 - **R23** — Zeek and Wireshark publish a JA4L delta value that the image does not state.
-  Zeek writes `ja4l_delta` at `zeek/scripts/fingerprints/ja4l/main.zeek:268`. Wireshark registers
-  `ja4.ja4l_delta` at `wireshark/source/packet-ja4.c:1734` and writes it at
-  `wireshark/source/packet-ja4.c:1391`.
+  Zeek writes `ja4l_delta` at `zeek/scripts/fingerprints/ja4l/main.zeek:270`. Wireshark registers
+  `ja4.ja4l_delta` at `wireshark/source/packet-ja4.c:1763` and writes it at
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1391`.
 - **R24** — The JA4L delta is the ratio of the application handshake interval to the
   transport handshake interval. Zeek writes
   `(c$fp$ja4l$first_client_data - c$fp$ja4l$server_hello) / client_denom` at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:268`. Wireshark writes `(double)latency2.nsecs / (double)latency.nsecs`
-  at `wireshark/source/packet-ja4.c:1389`.
+  `zeek/scripts/fingerprints/ja4l/main.zeek:270`. Wireshark writes `(double)latency2.nsecs / (double)latency.nsecs`
+  at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1389`.
 
 ### What each implementation states about JA4LS
 
@@ -157,44 +157,44 @@ image.
 
 - **R25** — Every reference implementation publishes a JA4LS value. Zeek writes `ja4ls` at
   `zeek/scripts/fingerprints/ja4l/main.zeek:61`. Wireshark registers `ja4.ja4ls` at
-  `wireshark/source/packet-ja4.c:1735`. Rust writes `ja4l_s` at `rust/ja4/src/time.rs:21`.
+  `wireshark/source/packet-ja4.c:1764`. Rust writes `ja4l_s` at `rust/ja4/src/time.rs:21`.
   Python writes `JA4L-S` at `python/ja4.py:168`.
 - **R26** — Part a of JA4LS measures the SYN-ACK against the SYN on a TCP connection. Zeek
-  writes `(c$fp$ja4l$synack - c$fp$ja4l$syn) / 2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:150`.
+  writes `(c$fp$ja4l$synack - c$fp$ja4l$syn) / 2.0` at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:150`.
   Wireshark measures `timestamp_B` against `timestamp_A` at
-  `wireshark/source/packet-ja4.c:1369`. Rust measures `t_b` against `t_a` at
+  `wireshark/source/packet-ja4.c:1392`. Rust measures `t_b` against `t_a` at
   `rust/ja4/src/time/tcp.rs:182`. Python measures `A` against `B` at `python/ja4.py:166`.
 - **R27** — Part b of JA4LS holds the TTL of the server SYN-ACK. Zeek reads it at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:144`. Wireshark stores `conn->server_ttl` at
-  `wireshark/source/packet-ja4.c:1286`. Rust reads the TTL on the SYN-ACK at
+  `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:144`. Wireshark stores `conn->server_ttl` at
+  `wireshark/source/packet-ja4.c:1307`. Rust reads the TTL on the SYN-ACK at
   `rust/ja4/src/time/tcp.rs:217`.
 - **R28** — Part c of JA4LS measures the server hello against the client hello. Zeek writes
-  `(c$fp$ja4l$server_hello - c$fp$ja4l$client_hello) / 2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:183`.
+  `(c$fp$ja4l$server_hello - c$fp$ja4l$client_hello) / 2.0` at `zeek/scripts/fingerprints/ja4l/main.zeek:185`.
   Wireshark measures `timestamp_E` against `timestamp_D` at
-  `wireshark/source/packet-ja4.c:1370`.
+  `wireshark/source/packet-ja4.c:1393`.
 
 ### Reference splits
 
 - **R29** — **Reference split.** Zeek and Wireshark write three parts, and Rust and Python
-  write two parts. Zeek appends part c at `zeek/scripts/fingerprints/ja4l/main.zeek:134`. Wireshark writes three
-  parts at `wireshark/source/packet-ja4.c:1383`. Rust writes two parts at
+  write two parts. Zeek appends part c at `zeek/scripts/fingerprints/ja4l/main.zeek:162`. Wireshark writes three
+  parts at `wireshark/source/packet-ja4.c:1408`. Rust writes two parts at
   `rust/ja4/src/time/tcp.rs:188`. Python writes two parts at `python/ja4.py:172`.
   **Issue #127 holds the question.**
 - **R30** — **Reference split.** Wireshark writes the literal `tcp` in the third position
   on an HTTP connection, and Zeek writes no such marker. Wireshark writes the format
-  `"%d_%d_tcp"` at `wireshark/source/packet-ja4.c:1348` and at
-  `wireshark/source/packet-ja4.c:1354`. Zeek writes part c only as a latency, at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:134`. **Issue #127 holds the question.**
+  `"%d_%d_tcp"` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1348` and at
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354`. Zeek writes part c only as a latency, at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:162`. **Issue #127 holds the question.**
 - **R31** — **Reference split.** The four implementations write three different third parts
-  on a QUIC connection. Zeek writes `"q"` at `zeek/scripts/fingerprints/ja4l/main.zeek:232` and at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:251`. Wireshark writes the format `"%d_%d_quic"` at
-  `wireshark/source/packet-ja4.c:1441` and at `wireshark/source/packet-ja4.c:1447`. Rust
+  on a QUIC connection. Zeek writes `"q"` at `zeek/scripts/fingerprints/ja4l/main.zeek:234` and at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:253`. Wireshark writes the format `"%d_%d_quic"` at
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1441` and at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1447`. Rust
   writes no marker at `rust/ja4/src/time/udp.rs:239`. Python writes no marker at
   `python/ja4.py:176`. **Issue #127 holds the question.**
 - **R32** — **Reference split.** Zeek and Rust read the IPv6 hop limit as the observed TTL,
-  and Wireshark reads no IPv6 field. Zeek reads `rp$ip6$hlim` at `zeek/scripts/fingerprints/ja4l/main.zeek:94`.
+  and Wireshark reads no IPv6 field. Zeek reads `rp$ip6$hlim` at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:94`.
   Rust reads `ipv6.hlim` at `rust/ja4/src/time.rs:66`. Wireshark reads only `ip.ttl` at
-  `wireshark/source/packet-ja4.c:1218`. **Issue #128 holds the question.**
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1218`. **Issue #128 holds the question.**
 - **R33** — **Reference split.** The four implementations fill the client measurement point
   `C` from three different packets, and only Python moves the point after it fills it.
   **Issue #196 holds the question.**
@@ -205,22 +205,22 @@ image.
       later packet replaces the point. `python/common.py:111` stops the point once `D`
       fills, which reaches a QUIC connection alone.
     - Wireshark fills `C` from a bare ACK alone, and the point never moves. Wireshark tests
-      `(tcp_flags == 0x010) && (tcp_len == 0)` at `wireshark/source/packet-ja4.c:1302`, and
+      `(tcp_flags == 0x010) && (tcp_len == 0)` at `wireshark/source/packet-ja4.c:1323`, and
       it tests `nstime_is_zero(&conn->timestamp_C)` with `(seq == 1) && (ack == 1)` at
-      `wireshark/source/packet-ja4.c:1311`.
+      `wireshark/source/packet-ja4.c:1332`.
     - Rust fills `C` from the first packet that carries `ACK` and carries no `SYN`. It reads
       no sequence number and no payload. Rust maps the flags at
       `rust/ja4/src/time/tcp.rs:218`, and it reaches the terminal state `Done` at
       `rust/ja4/src/time/tcp.rs:145`, so the point never moves.
     - Zeek fills `C` from the second packet that the originator sends. Zeek reads
-      `threshold == 2` at `zeek/scripts/fingerprints/ja4l/main.zeek:104`, and the event fires once.
+      `threshold == 2` at `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:104`, and the event fires once.
 - **R34** — **The two FoxIO vector sets state two different values for one stream.** On
   stream 0 of `badcurveball.pcap` the per-stream vector holds `JA4L-C` as `2181_64`, and the
   per-packet vector holds `ja4.ja4l` as `2177_64_114797` on frame 9. The capture sends the
   bare ACK at `+0.005918s` and the Client Hello at `+0.005925s`, and the SYN-ACK arrives at
   `+0.001563s`. The bare ACK gives `2177` and the Client Hello gives `2181`. Python fills
   the point from the Client Hello at `python/ja4.py:561`, and Wireshark bars a
-  payload-bearing packet at `wireshark/source/packet-ja4.c:1302`. **R33 states why the two
+  payload-bearing packet at `wireshark/source/packet-ja4.c:1323`. **R33 states why the two
   sets disagree, and issue #196 holds the question.**
 - **R35** — **The two FoxIO vector sets state two different part counts for one QUIC
   connection.** The per-stream set writes two parts, and the per-packet set writes three
@@ -233,7 +233,7 @@ image.
       frame 162 the per-packet vector holds `ja4.ja4l` as `336_128_quic`.
   R31 records the source split that produces the two sets. Python writes no marker at
   `python/ja4.py:176`, and it produces the per-stream set. Wireshark writes the format
-  `"%d_%d_quic"` at `wireshark/source/packet-ja4.c:1441`, and it produces the per-packet set.
+  `"%d_%d_quic"` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1441`, and it produces the per-packet set.
   **One library value reaches one set, so the two sets cannot both match.** The measurement
   reads `epic/48-parity-tls-latency` at `887ab53` with the corpus present. The marker moves
   the library value on 16 per-packet comparisons and on 16 per-stream comparisons, across 3
@@ -248,16 +248,16 @@ image.
   that the ruling knowingly gives up the per-packet vector.
 - **R36** — **Reference split. The maintainer ruled it on 2026-08-14.** Wireshark tests the
   whole TCP flag byte for equality, and the other three implementations test the SYN bit.
-  Wireshark tests `tcp_flags == 0x02` at `wireshark/source/packet-ja4.c:1266`, and it tests
-  `tcp_flags == 0x012` at `wireshark/source/packet-ja4.c:1279`. Python tests
+  Wireshark tests `tcp_flags == 0x02` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266`, and it tests
+  `tcp_flags == 0x012` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279`. Python tests
   `(flags & TCP_FLAGS['SYN']) and not (flags & TCP_FLAGS['ACK'])` at `python/ja4.py:554`.
   Zeek tests `(rp$tcp$flags & TH_SYN) == 0 || (rp$tcp$flags & TH_ACK) == TH_ACK` at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:85`. Rust reads the two flags as separate fields. It reads
+  `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:85`. Rust reads the two flags as separate fields. It reads
   `tcp.flags.ack` at `rust/ja4/src/time/tcp.rs:213`, and it reads `tcp.flags.syn` at
   `rust/ja4/src/time/tcp.rs:214`. **Each Wireshark
   test reads the whole byte, so a SYN that carries one more flag bit reaches no branch.**
   The dissector then fills no connection record, and it publishes no JA4L value.
-  `wireshark/source/packet-ja4.c:1266` is one line, and JA4T and JA4L both read it. **The
+  `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` is one line, and JA4T and JA4L both read it. **The
   maintainer ruled that the SYN bit test of ruling #126 reaches JA4L, and not JA4T alone.**
   Two captures of the corpus open a connection with such a SYN, and they are
   `gre-sample.pcap` and `macos_tcp_flags.pcap`. `testdata/deviations.json` declines 6

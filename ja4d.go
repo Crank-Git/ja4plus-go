@@ -49,7 +49,7 @@ var dhcpMessageMap = map[byte]string{
 // `.claude/rules/rulings.md` `## The source ranking` places a FoxIO image above a reference
 // implementation. R17 of `docs/specs/foxio/JA4D.md` records the image label, which names
 // 50, 53, 81 and 255 and names no code 0. R25 of that page records the reference split. So
-// the entry for code 0 follows `wireshark/source/packet-ja4.c:1526` against the image.
+// the entry for code 0 follows `wireshark/source/packet-ja4.c:1555` against the image.
 //
 // No reference value separates the two sets, and the port marks the same rule uncertain at
 // R10 of the port's `docs/specs/foxio/JA4D.md`. The maintainer asked for a reading that
@@ -145,7 +145,7 @@ func (f *JA4DFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 			}
 		case layers.DHCPOptMaxMessageSize: // 57
 			// R2 of `docs/specs/foxio/JA4D.md` gives subfield 2 four characters, so one
-			// occurrence decides it. `wireshark/source/packet-ja4.c:1508-1512` appends
+			// occurrence decides it. `wireshark/source/packet-ja4.c:1537-1541` appends
 			// every occurrence and reaches a part a of fifteen characters, and this
 			// project declines that defect. FR-parity-51 states the rule, and the port's
 			// register row `Subfield 2 of JA4D when a message repeats option 57` holds the
@@ -161,7 +161,7 @@ func (f *JA4DFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 			// decides the flag. The presence of the option decides nothing. R16 of
 			// `docs/specs/foxio/JA4D.md` records the rank 1 image label
 			// `Has a Domain name (d) or No domain (n)`.
-			// `wireshark/source/packet-ja4.c:1521` tests the field `dhcp.fqdn.name`, and
+			// `wireshark/source/packet-ja4.c:1550` tests the field `dhcp.fqdn.name`, and
 			// `zeek/scripts/fingerprints/ja4d/main.zeek:66` tests the presence. The ruling declines the Zeek
 			// answer, because an image outranks an implementation. The port holds the same
 			// rule at `ja4plus/fingerprinters/ja4d.py:161-165` of tag `v1.1.0`, and the
