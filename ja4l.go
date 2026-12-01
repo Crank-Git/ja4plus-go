@@ -551,8 +551,8 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 	// last of them, so every server packet moves point C until point D fills.
 	// The dissector sets point C once, at the first of them (`wireshark/source/packet-ja4.c:1454-1458`),
 	// and Zeek sets it at the last (`zeek/scripts/fingerprints/ja4l/main.zeek:239,255`). The
-	// maintainer ruled on 2026-12-01 UTC, in #918, that the last one stands, as ruling #528
-	// states. Issue #918 is the reversal path.
+	// maintainer ruled on 2026-12-01 UTC, in #918, that the last one stands. #918 confirms
+	// ruling #528, and a reversal acts on both.
 	if _, ok := conn.timestamps["B"]; ok {
 		if _, ok := conn.timestamps["D"]; !ok && !isClient {
 			conn.timestamps["C"] = ts

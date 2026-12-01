@@ -46,7 +46,7 @@ func TestJA4WritesTheProtocolCharacterDForADTLSClientHello(t *testing.T) {
 	}
 }
 
-// #903: a ServerHello of version 0xfefd inside a record of version 0xfeff writes d12 digits.
+// #903, with Crank-Git/ja4plus#828 for the port half: a ServerHello of version 0xfefd inside a record of version 0xfeff writes d2 digits.
 func TestJA4SReadsTheHelloVersionOfADTLSServerHello(t *testing.T) {
 	hello := parser.BuildServerHello(0xfefd, 0x002f, nil)
 	payload := parser.BuildDTLSRecord(0xfeff, hello, nil)
@@ -85,11 +85,13 @@ func TestJA4ReturnsAnErrorForADTLSClientHelloThatTheDatagramCutsShort(t *testing
 	}
 }
 
-// `technical_details/JA4.md` `### TLS and DTLS Version` states: "If extension 0x002b exists
+// `technical_details/JA4.md:58` states: "If extension 0x002b exists
 // (supported_versions), then the version is the highest value in the extension. Remember to
 // ignore GREASE values." The hello version plays no part. `wireshark/source/packet-ja4.c:31`
 // and `zeek/scripts/fingerprints/ja4/helpers.zeek:106` each compare the values as numbers,
-// so the inverted DTLS wire values keep that order. #903 holds the ruling.
+// so the inverted DTLS wire values keep that order. This is a reading of rank 1 text under
+// the order of authority of #874. The ruling of #903 covers a hello without the extension,
+// and Crank-Git/ja4plus#828 holds the port half.
 func TestJA4ReadsTheHighestExtensionValueAndNeverTheHelloVersion(t *testing.T) {
 	cases := []struct {
 		name  string

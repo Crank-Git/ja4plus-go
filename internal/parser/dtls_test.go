@@ -64,8 +64,8 @@ func TestParseDTLSClientHelloSkipsTheCookie(t *testing.T) {
 	}
 }
 
-// `technical_details/JA4.md` states that the version is the Protocol Version of the hello.
-// The maintainer ruled on 2026-12-01 UTC, in #903, that this library reads it, and never the
+// `technical_details/JA4.md:58` states the version rule.
+// The maintainer ruled on 2026-12-01 UTC, in #903 (Crank-Git/ja4plus#828 holds the port half), that this library reads it, and never the
 // record version that the dissector reads. A DTLS 1.2 client can open with a DTLS 1.0
 // record version, and the two fields then differ.
 func TestParseDTLSClientHelloReadsTheHelloVersion(t *testing.T) {
@@ -188,7 +188,7 @@ func TestParseDTLSServerHelloReadsNothingFromAClientHello(t *testing.T) {
 }
 
 // A ServerHello without supported_versions reads the hello version, and never the record
-// version. #903 holds the ruling.
+// version. #903 holds the ruling, and Crank-Git/ja4plus#828 holds the port half.
 func TestParseDTLSServerHelloReadsTheHelloVersion(t *testing.T) {
 	payload := BuildDTLSRecord(0xfeff, BuildServerHello(0xfefd, 0x1301, nil), nil)
 

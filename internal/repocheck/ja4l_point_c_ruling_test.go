@@ -19,8 +19,8 @@ import (
 // pins the first packet, so no FoxIO text settles the split.
 //
 // The per-packet vector set carries the Wireshark reading, so each comparison below reads
-// the first server handshake packet and the library reads the last one. Issue #528 is the
-// reversal path.
+// the first server handshake packet and the library reads the last one. #918 confirmed
+// ruling #528 on 2026-12-01 UTC, and a reversal acts on both.
 
 // ja4lPointCRulingIssue names the issue that holds the ruling of 2026-08-14.
 const ja4lPointCRulingIssue = "#528"

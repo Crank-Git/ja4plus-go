@@ -71,7 +71,7 @@ func playJA4LWithRetransmissions(t *testing.T, retransmitSYN, retransmitSYNACK b
 	return last
 }
 
-// TestJA4LKeepsTheTimeToLiveOfTheFirstSYN holds ruling #919. A retransmitted SYN with
+// TestJA4LKeepsTheTimeToLiveOfTheFirstSYN holds ruling #919, and Crank-Git/ja4plus#814 holds the port half. A retransmitted SYN with
 // another time-to-live leaves the client value at the first SYN, as
 // `zeek/scripts/fingerprints/ja4l/main.zeek:91-95` does. The dissector overwrites the
 // value at `wireshark/source/packet-ja4.c:1293`, and the ruling declines that behavior.
@@ -80,7 +80,7 @@ func TestJA4LKeepsTheTimeToLiveOfTheFirstSYN(t *testing.T) {
 	ja4lWantValues(t, "frame F", got, "JA4L-S=50000_57_20000", "JA4L-C=50000_64_10000")
 }
 
-// TestJA4LKeepsTheTimeToLiveOfTheFirstSYNACK holds ruling #919. A retransmitted SYN-ACK
+// TestJA4LKeepsTheTimeToLiveOfTheFirstSYNACK holds ruling #919, and Crank-Git/ja4plus#814 holds the port half. A retransmitted SYN-ACK
 // with another time-to-live leaves the server value at the first SYN-ACK, as
 // `zeek/scripts/fingerprints/ja4l/main.zeek:100-104` does. The dissector overwrites the
 // value at `wireshark/source/packet-ja4.c:1307`, and the ruling declines that behavior.

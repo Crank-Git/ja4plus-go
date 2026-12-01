@@ -439,6 +439,9 @@ difference.
 handshake packet. Comment 5294398628 of issue #528 holds the ruling, and issue #528 is the
 reversal path.
 
+**Note of 2026-12-01 UTC:** the maintainer confirmed this ruling in #918, and a reversal
+acts on #918 and on #528 together.
+
 **The library keeps the packet it reads today, so no line of `ja4l.go` changes.** The
 register gains one entry for each per-packet comparison that the point C reading alone
 holds.

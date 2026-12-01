@@ -71,14 +71,15 @@ readings.
   `wireshark/source/packet-ja4.c:1473`. Rust measures `t_d` against `t_c` at
   `rust/ja4/src/time/udp.rs:230`. Python measures `D` against `C` at `python/ja4.py:175`.
   **The reference split on point C is ruled.** Zeek sets `server_handshake` on every server
-  Handshake packet at `zeek/scripts/fingerprints/ja4l/main.zeek:255`, and it returns at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:239` once `client_handshake` holds a value, so Zeek holds the
-  last server Handshake packet before the client Handshake packet. The Wireshark dissector
+  Handshake packet at `zeek/scripts/fingerprints/ja4l/main.zeek:255`. Zeek returns at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:239` once `client_handshake` holds a value. So Zeek
+  holds the last server Handshake packet before the client Handshake packet. The Wireshark dissector
   sets `timestamp_C` only while it is zero, at `wireshark/source/packet-ja4.c:1454-1458`, so it
   holds the first. **The maintainer ruled on 2026-12-01 UTC, in #918, that point C is the last
-  server Handshake packet, and that ruling #528 stands for both repositories.** The library
-  follows Zeek, Rust and Python, and `TestJA4LMovesTheQUICClientPointToTheLastServerPacket`
-  holds the rule. Issue #918 is the reversal path.
+  server Handshake packet.** #918 confirms ruling #528 of 2026-08-14 for both repositories.
+  The library follows Zeek, Rust and Python, and
+  `TestJA4LMovesTheQUICClientPointToTheLastServerPacket` holds the rule. A reversal acts on
+  #918 and on #528 together. Crank-Git/ja4plus#814 holds the port half.
 - **R9** — Zeek writes no JA4L value when the interval is negative. Zeek returns at
   `zeek/scripts/fingerprints/ja4l/main.zeek:131`, and reports an error at `zeek/scripts/fingerprints/ja4l/main.zeek:129`.
 - **R10** — Zeek states that JA4L cannot work when the packets arrive out of order. Zeek
@@ -320,4 +321,4 @@ image.
       the record holds a value on a connection that has no frame F. `testdata/deviations.json`
       registers each such per-stream comparison under #888. Crank-Git/ja4plus#826 holds the
       port half, and issue #888 is the reversal path.
-- **R39** — **The maintainer ruled on 2026-12-01 UTC in #919 that part b reads the time-to-live of the opening SYN for the client and of the first SYN-ACK for the server.** A retransmitted SYN or SYN-ACK does not change the value. Reading: the Zeek package keeps the first at `zeek/scripts/fingerprints/ja4l/main.zeek:91-95` and `zeek/scripts/fingerprints/ja4l/main.zeek:100-104`. The dissector keeps the last, because `wireshark/source/packet-ja4.c:1293` and `wireshark/source/packet-ja4.c:1307` overwrite the stored value on each repeat. The two references split, and the maintainer chose the Zeek reading, which matches the opening-SYN ruling of #890. The library already kept the first value, so no fingerprint moves. `TestJA4LKeepsTheTimeToLiveOfTheFirstSYN` and `TestJA4LKeepsTheTimeToLiveOfTheFirstSYNACK` in `ja4l_first_ttl_test.go` hold the rule. Issue #919 holds the ruling and the reversal path.
+- **R39** — **The maintainer ruled on 2026-12-01 UTC in #919 that part b reads the time-to-live of the opening SYN for the client and of the first SYN-ACK for the server.** A retransmitted SYN or SYN-ACK does not change the value. Reading: the Zeek package keeps the first at `zeek/scripts/fingerprints/ja4l/main.zeek:91-95` and `zeek/scripts/fingerprints/ja4l/main.zeek:100-104`. The dissector keeps the last. `wireshark/source/packet-ja4.c:1293` and `wireshark/source/packet-ja4.c:1307` overwrite the stored value on each repeat. The two references split. The maintainer chose the Zeek reading, which matches the opening-SYN ruling of #890. The library already kept the first value, so no fingerprint moves. `TestJA4LKeepsTheTimeToLiveOfTheFirstSYN` and `TestJA4LKeepsTheTimeToLiveOfTheFirstSYNACK` in `ja4l_first_ttl_test.go` hold the rule. Issue #919 holds the ruling and the reversal path.
