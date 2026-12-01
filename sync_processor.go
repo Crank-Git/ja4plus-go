@@ -94,8 +94,9 @@ func (p *SyncProcessor) CloseConnectionWindow(srcIP string, srcPort uint16, dstI
 }
 
 // GetShardKey returns one routing key for both directions of the connection.
-// It returns an empty string for a packet that carries neither a TCP layer nor a UDP
-// layer. The caller decides what to do with an empty key.
+// An ICMP error message that quotes a TCP header returns the key of the connection it names.
+// It returns an empty string for a packet that carries neither a TCP layer nor a UDP layer
+// and quotes no TCP header. The caller decides what to do with an empty key.
 // It takes the mutex like every other exported method, because FR-concurrency-13 states
 // one rule for the whole type.
 func (p *SyncProcessor) GetShardKey(packet gopacket.Packet) string {

@@ -2040,22 +2040,6 @@
     "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
   },
   {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X",
-    "capability": false,
-    "ours": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
-    "theirs": "",
-    "ruling": "#42",
-    "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X.2",
-    "capability": false,
-    "ours": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
-    "theirs": "",
-    "ruling": "#42",
-    "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
-  },
-  {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4_o",
     "capability": false,
     "ours": "q13d0310h3_55b375c5d22e_045e0fa1773b",
@@ -2080,116 +2064,12 @@
     "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
   },
   {
-    "key": "badcurveball.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "2181_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "278_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/33/JA4L.1",
-    "capability": false,
-    "ours": "349_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/123/JA4L.1",
-    "capability": false,
-    "ours": "247_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "browsers-x509.pcapng/128/JA4LS.1",
-    "capability": true,
-    "ours": "",
-    "theirs": "2948_229_14055",
-    "ruling": "#127",
-    "reason": "Ruling #127 declines part c on a TCP connection, so the library writes its value on frame 121 and no value on this frame, and part c of the vector also discards a whole second because testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1373 reads the nsecs field of a 1028110000 nanosecond interval, which issue #652 measured on 2026-08-15."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "149_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/52/JA4L.1",
     "capability": false,
     "ours": "113_64_quic",
     "theirs": "264_0_quic",
     "ruling": "#229",
     "reason": "The maintainer ruled in issue #229 on 2026-08-15 that this library writes the observed time-to-live, and ruling #528 of 2026-08-14 decides part a because JA4L point C is the last QUIC server handshake packet."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "2219_255",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/11/JA4LS.1",
-    "capability": false,
-    "ours": "1513_255",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/12/JA4L.1",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/20/JA4LS.1",
-    "capability": false,
-    "ours": "1948_255",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/21/JA4L.1",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302` bars the Wireshark value here."
-  },
-  {
-    "key": "http2-with-cookies.pcapng/4/JA4L.1",
-    "capability": false,
-    "ours": "470_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
   },
   {
     "key": "http2-with-cookies.pcapng/15/JA4H_ro.1",
@@ -2310,238 +2190,6 @@
     "theirs": "ge20cr18enus_sec-ch-ua,sec-ch-ua-mobile,user-agent,sec-ch-ua-arch,sec-ch-ua-full-version,sec-ch-ua-platform-version,sec-ch-ua-full-version-list,sec-ch-ua-bitness,sec-ch-ua-model,sec-ch-ua-wow64,sec-ch-ua-platform,accept,x-client-data,sec-fetch-site,sec-fetch-mode,sec-fetch-dest,accept-encoding,accept-language_VISITOR_INFO1_LIVE,LOGIN_INFO,SID,__Secure-1PSIDTS,__Secure-3PSIDTS,__Secure-1PSID,__Secure-3PSID,HSID,SSID,APISID,SAPISID,__Secure-1PAPISID,__Secure-3PAPISID,YSC,VISITOR_PRIVACY_METADATA,SIDCC,__Secure-1PSIDCC,__Secure-3PSIDCC_VISITOR_INFO1_LIVE=5CuVaSL9wDE,LOGIN_INFO=AFmmF2swRgIhAOltLQJUxXKDwpOeYd1REmFWIv-SZOX5_Mt3l8dB8TUyAiEAq9Hxidx9TIYr9Usi0QvZwoAY7hWdD0TrwUBJ-vDNhFw:QUQ3MjNmeHlXOVFoOGc1bWNjT2VKNnZPVlJzVktiM3pXc2ExNENfTkFqZzh6SEFIODBCWUo2d0hZU1preThtcjVjNW1oV1NXX2dXbV9laUsxN2gxNlRMZGM4QlVEMkJNVFR3UWpfbWtoSTdXSlVYUnRIekJiVmxXT0NLMklXRmxDSEZ1M2xDYkZjYld5NTg2azdMOTRuSFg0SEQ1NmhCcXJR,SID=bAiSGpEASIdYDutJlWaOLSpT-A0OtSymfAqQHglc8wCyKvJK3oyvm4YN6azbdj99oAEv6g.,__Secure-1PSIDTS=sidts-CjEB3e41hfRDIv3qE6IhIGL4regkBrZQzMepIsMI60XzPXMHjuDBFb8Jzi6e3Q_XguntEAA,__Secure-3PSIDTS=sidts-CjEB3e41hfRDIv3qE6IhIGL4regkBrZQzMepIsMI60XzPXMHjuDBFb8Jzi6e3Q_XguntEAA,__Secure-1PSID=bAiSGpEASIdYDutJlWaOLSpT-A0OtSymfAqQHglc8wCyKvJK3ZH4QQAFpOKIred2Wu8QgA.,__Secure-3PSID=bAiSGpEASIdYDutJlWaOLSpT-A0OtSymfAqQHglc8wCyKvJK9erTPZ3XpDCPS4p8f5PnjQ.,HSID=AOF5tyazl7ZAKFyZY,SSID=AqFHwVpJHIK9H1lfZ,APISID=pEXHoyISD5STpHG9/AajENhWjLXnfNmbhI,SAPISID=_4e9wsQoZw81B655/A2zwmxsRQhzaXtNW0,__Secure-1PAPISID=_4e9wsQoZw81B655/A2zwmxsRQhzaXtNW0,__Secure-3PAPISID=_4e9wsQoZw81B655/A2zwmxsRQhzaXtNW0,YSC=fmJvKZ98ZzM,VISITOR_PRIVACY_METADATA=CgJDQRICGgA%3D,SIDCC=APoG2W_-Qsh5iRlLVDzN2OkIW0cAz_0yN7-rr-KCkBL1IXxKRG0CdQP6-ZkTxzy7D4H-DselDw,__Secure-1PSIDCC=APoG2W-ysomredm6Llr5hD-_lAbJvmQ7uTdjhZQS5pPUXf4Avu9tKLhKjZXAlGhtseKPB6dC,__Secure-3PSIDCC=APoG2W-TOlRHTYrgLGQiaBdvBhHjJ9JVpf6IZAguDfwj958a7ObWfITcu9ql2EdL0cxQ_e33,",
     "ruling": "#887",
     "reason": "The frozen record at 16b96d95 holds the cookie lists of this value with one trailing comma (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, and both write the cookie lists with no trailing comma, so this library writes none."
-  },
-  {
-    "key": "https3-301-get.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "206_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/10/JA4L.1",
-    "capability": false,
-    "ours": "513_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/75/JA4L.1",
-    "capability": false,
-    "ours": "449_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/101/JA4L.1",
-    "capability": false,
-    "ours": "188_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/158/JA4L.1",
-    "capability": false,
-    "ours": "513_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "latest.pcapng/188/JA4L.1",
-    "capability": false,
-    "ours": "487_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "socks-https-example.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "292_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "socks-https-example.pcap/34/JA4L.1",
-    "capability": false,
-    "ours": "30_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "socks-https-example.pcap/64/JA4L.1",
-    "capability": false,
-    "ours": "26_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-r.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "4991_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-r.pcap/299/JA4L.1",
-    "capability": false,
-    "ours": "2058_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-r.pcap/395/JA4L.1",
-    "capability": false,
-    "ours": "184_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh-scp-1050.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "6615_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2-malformed.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "6310_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2-moloch-crash.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "6310_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/90/JA4L.1",
-    "capability": false,
-    "ours": "414_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/159/JA4L.1",
-    "capability": false,
-    "ours": "234_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/232/JA4L.1",
-    "capability": false,
-    "ours": "161_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/252/JA4L.1",
-    "capability": false,
-    "ours": "563_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/266/JA4L.1",
-    "capability": false,
-    "ours": "236_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "ssh2.pcapng/283/JA4L.1",
-    "capability": false,
-    "ours": "2645_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tcpdump-geneve.pcap/6/JA4L.1",
-    "capability": false,
-    "ours": "3418_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/63/JA4L.1",
-    "capability": false,
-    "ours": "86_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/172/JA4L.1",
-    "capability": false,
-    "ours": "66_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/278/JA4L.1",
-    "capability": false,
-    "ours": "78_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/281/JA4L.1",
-    "capability": false,
-    "ours": "64_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/584/JA4L.1",
-    "capability": false,
-    "ours": "71_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/588/JA4L.1",
-    "capability": false,
-    "ours": "53_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "tls3.pcapng/734/JA4L.1",
-    "capability": false,
-    "ours": "360_128",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4L-C",
@@ -2752,68 +2400,20 @@
     "reason": "The frozen record at 16b96d95 holds the cookie lists of this value with one trailing comma (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, and both write the cookie lists with no trailing comma, so this library writes none."
   },
   {
-    "key": "CVE-2018-6794.pcap/0/JA4L-C",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/0/JA4L-S",
-    "capability": false,
-    "ours": "2219_255",
-    "theirs": "",
-    "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/1/JA4L-C",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/1/JA4L-S",
-    "capability": false,
-    "ours": "1513_255",
-    "theirs": "",
-    "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/192.168.235.1:53648-192.168.235.136:8089/JA4L-C",
-    "capability": false,
-    "ours": "0_128",
-    "theirs": "",
-    "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/192.168.235.1:53648-192.168.235.136:8089/JA4L-S",
-    "capability": false,
-    "ours": "1948_255",
-    "theirs": "",
-    "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
-  },
-  {
     "key": "https-connect.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "45_64",
+    "ours": "45_64_66",
     "theirs": "",
     "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
+    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
     "key": "https-connect.pcap/0/JA4L-S",
     "capability": false,
-    "ours": "13532_57",
+    "ours": "13532_57_31654",
     "theirs": "",
     "ruling": "#361",
-    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method."
+    "reason": "`python/ja4.py:331` deletes every JA4L key when the run names another method, so this vector file publishes no key for the method, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
     "key": "socks4-https.pcap/0/JA4X",
@@ -3154,66 +2754,18 @@
   {
     "key": "gre-sample.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "26150_64",
+    "ours": "36_64_63648",
     "theirs": "26150_255",
     "ruling": "#873",
-    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
     "key": "gre-sample.pcap/0/JA4L-S",
     "capability": false,
-    "ours": "22952_63",
+    "ours": "22952_63_44015",
     "theirs": "22952_236",
     "ruling": "#873",
-    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes."
-  },
-  {
-    "key": "gre-sample.pcap/12/JA4LS.1",
-    "capability": false,
-    "ours": "22952_63",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
-  },
-  {
-    "key": "gre-sample.pcap/13/JA4L.1",
-    "capability": false,
-    "ours": "36_64",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
-  },
-  {
-    "key": "gre-sample.pcap/14/JA4L.1",
-    "capability": false,
-    "ours": "26150_64",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
-  },
-  {
-    "key": "macos_tcp_flags.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "17255_63",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279` reads the whole flag byte of this SYN-ACK for equality."
-  },
-  {
-    "key": "macos_tcp_flags.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "62_64",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
-  },
-  {
-    "key": "macos_tcp_flags.pcap/4/JA4L.1",
-    "capability": false,
-    "ours": "393_64",
-    "theirs": "",
-    "ruling": "#126",
-    "reason": "The maintainer ruled in issue #543 on 2026-08-14 that ruling #126 reaches JA4L, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` reads the whole flag byte of this SYN for equality."
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
     "key": "ssh2.pcapng/1046/JA4L.1",
@@ -3376,1364 +2928,1252 @@
     "reason": "The maintainer ruled in issue #650 on 2026-08-15 that this library declines the value, because the Wireshark reference publishes a JA4S for the six streams whose handshake record spans several TCP segments while the Python reference publishes none for the same six, no FoxIO text settles that split, `docs/audit/ja4t-ja4ssh-ja4s-deviation-cluster.md` records that nobody has determined the Python reference reason, and `docs/audit/ja4s-segment-span-measurement.md` measured that a candidate change closes 0 per-packet deviations and opens 24."
   },
   {
-    "key": "badcurveball.pcap/2/JA4LS.1",
+    "key": "badcurveball.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "781_238",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "2177_64_114797",
+    "theirs": "2181_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "badcurveball.pcap/3/JA4L.1",
+    "key": "browsers-x509.pcapng/0/JA4L-C",
     "capability": false,
-    "ours": "2177_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "56_128_3758",
+    "theirs": "278_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "badcurveball.pcap/9/JA4L.1",
+    "key": "browsers-x509.pcapng/1/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "2177_64_114797",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "badcurveball.pcap/9/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "781_238_9042",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "browsers-x509.pcapng/10/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "56_128_3758",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "browsers-x509.pcapng/10/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "1907_112_343076",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "browsers-x509.pcapng/121/JA4LS.1",
-    "capability": false,
-    "ours": "2948_229",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "browsers-x509.pcapng/122/JA4L.1",
-    "capability": false,
-    "ours": "78_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "browsers-x509.pcapng/128/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "78_128_150466",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "browsers-x509.pcapng/2/JA4LS.1",
-    "capability": false,
-    "ours": "1907_112",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "browsers-x509.pcapng/3/JA4L.1",
-    "capability": false,
-    "ours": "56_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "browsers-x509.pcapng/31/JA4LS.1",
-    "capability": false,
-    "ours": "7166_41",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "browsers-x509.pcapng/32/JA4L.1",
-    "capability": false,
-    "ours": "73_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "browsers-x509.pcapng/46/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "73_128_4054",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "browsers-x509.pcapng/46/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "7166_41_384963",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/2/JA4LS.1",
-    "capability": false,
-    "ours": "5749_56",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/3/JA4L.1",
-    "capability": false,
-    "ours": "30_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "http2-with-cookies.pcapng/12/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "47_128_455044",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "http2-with-cookies.pcapng/12/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "44840_117_48774",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "http2-with-cookies.pcapng/2/JA4LS.1",
-    "capability": false,
-    "ours": "44840_117",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "http2-with-cookies.pcapng/3/JA4L.1",
-    "capability": false,
-    "ours": "47_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "https-connect.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "13532_57",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "https-connect.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "45_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "https-connect.pcap/8/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "45_64_66",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "https-connect.pcap/8/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "13532_57_31654",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "https3-301-get.pcap/10/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "33_64_20332",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "https3-301-get.pcap/10/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "17805_50_18217",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "https3-301-get.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "17805_50",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "https3-301-get.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "33_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/100/JA4L.1",
-    "capability": false,
-    "ours": "47_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/111/JA4LS.1",
-    "capability": false,
-    "ours": "3915_57",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/112/JA4L.1",
-    "capability": false,
-    "ours": "32_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/117/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "47_128_34471",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/117/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "14207_43_18819",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/156/JA4LS.1",
-    "capability": false,
-    "ours": "42103_109",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/157/JA4L.1",
-    "capability": false,
-    "ours": "40_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/165/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "40_128_1829",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/165/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "42103_109_42502",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/186/JA4LS.1",
-    "capability": false,
-    "ours": "53595_109",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/187/JA4L.1",
-    "capability": false,
-    "ours": "61_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/199/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "61_128_1680",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/199/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "53595_109_42401",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/23/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "62_128_930",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/23/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "33804_227_35440",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/73/JA4LS.1",
-    "capability": false,
-    "ours": "7096_245",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/74/JA4L.1",
-    "capability": false,
-    "ours": "57_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/8/JA4LS.1",
-    "capability": false,
-    "ours": "33804_227",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/82/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "57_128_2696",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/82/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "7096_245_3800",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "latest.pcapng/9/JA4L.1",
-    "capability": false,
-    "ours": "62_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "latest.pcapng/99/JA4LS.1",
-    "capability": false,
-    "ours": "14207_43",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "210_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "23_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/32/JA4LS.1",
-    "capability": false,
-    "ours": "280_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/33/JA4L.1",
-    "capability": false,
-    "ours": "22_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/38/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "22_64_274",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "socks-https-example.pcap/38/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "280_64_18934",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "socks-https-example.pcap/62/JA4LS.1",
-    "capability": false,
-    "ours": "233_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/63/JA4L.1",
-    "capability": false,
-    "ours": "15_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "socks-https-example.pcap/68/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "15_64_318",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "socks-https-example.pcap/68/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "233_64_298",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "socks-https-example.pcap/8/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "23_64_200",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "socks-https-example.pcap/8/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "210_64_1594",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-r.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "32_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-r.pcap/297/JA4LS.1",
-    "capability": false,
-    "ours": "4171_116",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-r.pcap/298/JA4L.1",
-    "capability": false,
-    "ours": "14_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-r.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "94_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-r.pcap/304/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "14_64_108",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-r.pcap/304/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "4171_116_8099",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-r.pcap/393/JA4LS.1",
-    "capability": false,
-    "ours": "3169_116",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-r.pcap/394/JA4L.1",
-    "capability": false,
-    "ours": "12_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-r.pcap/399/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "12_64_222",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-r.pcap/399/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "3169_116_7225",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-r.pcap/7/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "94_128_5421",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-r.pcap/7/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "32_64_9660",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-scp-1050.pcap/10/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "179_128_2773",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-scp-1050.pcap/10/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "38_64_1921",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh-scp-1050.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "38_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh-scp-1050.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "179_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2-malformed.pcap/11/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "7_64_45",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2-malformed.pcap/11/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "462_60_984",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2-malformed.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "462_60",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2-malformed.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "7_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2-moloch-crash.pcap/11/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "7_64_45",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2-moloch-crash.pcap/11/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "462_60_984",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2-moloch-crash.pcap/2/JA4LS.1",
-    "capability": false,
-    "ours": "462_60",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2-moloch-crash.pcap/3/JA4L.1",
-    "capability": false,
-    "ours": "7_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/157/JA4LS.1",
-    "capability": false,
-    "ours": "55492_235",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/158/JA4L.1",
-    "capability": false,
-    "ours": "56_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/170/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "56_128_1303",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/170/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "55492_235_57471",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/230/JA4LS.1",
-    "capability": false,
-    "ours": "49308_110",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/231/JA4L.1",
-    "capability": false,
-    "ours": "46_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/239/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "46_128_3294",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/239/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "49308_110_50750",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/250/JA4LS.1",
-    "capability": false,
-    "ours": "3217_119",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/251/JA4L.1",
-    "capability": false,
-    "ours": "55_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/264/JA4LS.1",
-    "capability": false,
-    "ours": "18693_241",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/265/JA4L.1",
-    "capability": false,
-    "ours": "58_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/274/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "58_128_1588",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/274/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "18693_241_16515",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/279/JA4LS.1",
-    "capability": false,
-    "ours": "12897_50",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/282/JA4L.1",
-    "capability": false,
-    "ours": "77_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "73_128_4054",
+    "theirs": "349_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "ssh2.pcapng/288/JA4L.1",
+    "key": "browsers-x509.pcapng/2/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "55_128_80306",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/288/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "3217_119_5882",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "78_128_150466",
+    "theirs": "247_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "ssh2.pcapng/300/JA4L.1",
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "77_128_1108",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "30_64_830",
+    "theirs": "149_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "ssh2.pcapng/300/JA4LS.1",
+    "key": "http-empty-useragent.pcap/0/JA4L-C",
     "capability": false,
     "ours": "",
-    "theirs": "12897_50_15471",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "ssh2.pcapng/370/JA4LS.1",
-    "capability": false,
-    "ours": "6252_58",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/371/JA4L.1",
-    "capability": false,
-    "ours": "45_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "theirs": "177863_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and this library writes no value on that connection because the dissector writes a value only on the frame of a second client payload packet under #888."
   },
   {
-    "key": "ssh2.pcapng/88/JA4LS.1",
+    "key": "http1-with-cookies.pcapng/0/JA4L-C",
     "capability": false,
-    "ours": "12517_53",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/89/JA4L.1",
-    "capability": false,
-    "ours": "44_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/954/JA4LS.1",
-    "capability": false,
-    "ours": "4272_58",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/955/JA4L.1",
-    "capability": false,
-    "ours": "50_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "ssh2.pcapng/97/JA4L.1",
-    "capability": false,
     "ours": "",
-    "theirs": "44_128_926",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "theirs": "20_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and this library writes no value on that connection because the dissector writes a value only on the frame of a second client payload packet under #888."
   },
   {
-    "key": "ssh2.pcapng/97/JA4LS.1",
+    "key": "http2-with-cookies.pcapng/0/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "12517_53_15110",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "47_128_455044",
+    "theirs": "470_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tcpdump-geneve.pcap/13/JA4L.1",
+    "key": "https3-301-get.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "93_64_124",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "33_64_20332",
+    "theirs": "206_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tcpdump-geneve.pcap/13/JA4LS.1",
+    "key": "ipv6.pcapng/0/JA4L-C",
     "capability": false,
     "ours": "",
-    "theirs": "24_64_380",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
-  },
-  {
-    "key": "tcpdump-geneve.pcap/4/JA4LS.1",
-    "capability": false,
-    "ours": "24_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "tcpdump-geneve.pcap/5/JA4L.1",
-    "capability": false,
-    "ours": "93_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
-  },
-  {
-    "key": "tls3.pcapng/170/JA4LS.1",
-    "capability": false,
-    "ours": "2442_57",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "theirs": "3911_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and this library writes no value on that connection because the dissector writes a value only on the frame of a second client payload packet under #888."
   },
   {
-    "key": "tls3.pcapng/171/JA4L.1",
+    "key": "latest.pcapng/1/JA4L-C",
     "capability": false,
-    "ours": "15_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "62_128_930",
+    "theirs": "513_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/214/JA4L.1",
+    "key": "latest.pcapng/10/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "15_128_1312",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "61_128_1680",
+    "theirs": "487_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/214/JA4LS.1",
+    "key": "latest.pcapng/3/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "2442_57_3520",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "57_128_2696",
+    "theirs": "449_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/276/JA4LS.1",
+    "key": "latest.pcapng/5/JA4L-C",
     "capability": false,
-    "ours": "34691_38",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "47_128_34471",
+    "theirs": "188_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/277/JA4L.1",
+    "key": "latest.pcapng/9/JA4L-C",
     "capability": false,
-    "ours": "15_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "40_128_1829",
+    "theirs": "513_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/279/JA4LS.1",
+    "key": "macos_tcp_flags.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "36549_35",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "62_64_3598",
+    "theirs": "393_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/280/JA4L.1",
+    "key": "sigalg-grease.pcapng/0/JA4L-C",
     "capability": false,
-    "ours": "13_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "93_64_1780",
+    "theirs": "303_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/484/JA4L.1",
+    "key": "socks-https-example.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "15_128_73",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "23_64_200",
+    "theirs": "292_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/484/JA4LS.1",
+    "key": "socks-https-example.pcap/2/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "34691_38_35096",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "22_64_274",
+    "theirs": "30_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/580/JA4L.1",
+    "key": "socks-https-example.pcap/4/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "13_128_93",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "15_64_318",
+    "theirs": "26_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/580/JA4LS.1",
+    "key": "socks4-https.pcap/0/JA4L-C",
     "capability": false,
     "ours": "",
-    "theirs": "36549_35_36327",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "theirs": "119433_126",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and this library writes no value on that connection because the dissector writes a value only on the frame of a second client payload packet under #888."
   },
   {
-    "key": "tls3.pcapng/582/JA4LS.1",
+    "key": "ssh-r.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "33515_32",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "94_128_5421",
+    "theirs": "4991_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/583/JA4L.1",
+    "key": "ssh-r.pcap/1/JA4L-C",
     "capability": false,
-    "ours": "15_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "14_64_108",
+    "theirs": "2058_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/586/JA4LS.1",
+    "key": "ssh-r.pcap/2/JA4L-C",
     "capability": false,
-    "ours": "33738_33",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "12_64_222",
+    "theirs": "184_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/587/JA4L.1",
+    "key": "ssh-scp-1050.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "11_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "179_128_2773",
+    "theirs": "6615_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/61/JA4LS.1",
+    "key": "ssh2-malformed.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "34615_35",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "7_64_45",
+    "theirs": "6310_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/62/JA4L.1",
+    "key": "ssh2-moloch-crash.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "16_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "7_64_45",
+    "theirs": "6310_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/729/JA4LS.1",
+    "key": "ssh2.pcapng/11/JA4L-C",
     "capability": false,
-    "ours": "36498_35",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "46_128_3294",
+    "theirs": "161_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/730/JA4L.1",
+    "key": "ssh2.pcapng/12/JA4L-C",
     "capability": false,
-    "ours": "11_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "55_128_80306",
+    "theirs": "563_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/76/JA4LS.1",
+    "key": "ssh2.pcapng/13/JA4L-C",
     "capability": false,
-    "ours": "3181_57",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "58_128_1588",
+    "theirs": "236_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/77/JA4L.1",
+    "key": "ssh2.pcapng/14/JA4L-C",
     "capability": false,
-    "ours": "14_128",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "77_128_1108",
+    "theirs": "2645_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/81/JA4L.1",
+    "key": "ssh2.pcapng/5/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "16_128_14777",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "44_128_926",
+    "theirs": "414_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/81/JA4LS.1",
+    "key": "ssh2.pcapng/8/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "34615_35_39381",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "56_128_1303",
+    "theirs": "234_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/966/JA4L.1",
+    "key": "sshv1.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "15_128_115",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "271_64_25298",
+    "theirs": "39940_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/966/JA4LS.1",
+    "key": "tcpdump-geneve.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "33515_32_35062",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "93_64_124",
+    "theirs": "3418_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/973/JA4L.1",
+    "key": "tls-alpn-h2.pcap/0/JA4L-C",
     "capability": false,
     "ours": "",
-    "theirs": "11_128_453",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "theirs": "3911_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and this library writes no value on that connection because the dissector writes a value only on the frame of a second client payload packet under #888."
   },
   {
-    "key": "tls3.pcapng/973/JA4LS.1",
+    "key": "tls3.pcapng/10/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "33738_33_35118",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "15_128_73",
+    "theirs": "78_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/988/JA4L.1",
+    "key": "tls3.pcapng/11/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "11_128_502",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "15_128_1312",
+    "theirs": "66_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "tls3.pcapng/988/JA4LS.1",
+    "key": "tls3.pcapng/12/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "36498_35_37058",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "11_128_502",
+    "theirs": "360_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "sigalg-grease.pcapng/2/JA4LS.1",
+    "key": "tls3.pcapng/13/JA4L-C",
     "capability": false,
-    "ours": "5403_120",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "15_128_115",
+    "theirs": "71_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "sigalg-grease.pcapng/3/JA4L.1",
+    "key": "tls3.pcapng/14/JA4L-C",
     "capability": false,
-    "ours": "93_64",
-    "theirs": "",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so this library writes two parts on an earlier frame than `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` does."
+    "ours": "11_128_453",
+    "theirs": "53_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "sigalg-grease.pcapng/4/JA4L.1",
+    "key": "tls3.pcapng/7/JA4L-C",
     "capability": false,
-    "ours": "303_64",
-    "theirs": "",
-    "ruling": "#196",
-    "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
+    "ours": "16_128_14777",
+    "theirs": "86_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "sigalg-grease.pcapng/17/JA4L.1",
+    "key": "tls3.pcapng/9/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "93_64_1780",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "13_128_93",
+    "theirs": "64_128",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "sigalg-grease.pcapng/17/JA4LS.1",
+    "key": "v6.pcap/0/JA4L-C",
     "capability": false,
-    "ours": "",
-    "theirs": "5403_120_40492",
-    "ruling": "#127",
-    "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
+    "ours": "271_64_25298",
+    "theirs": "39940_64",
+    "ruling": "#896",
+    "reason": "The maintainer ruled in issue #896 on 2026-12-01 UTC that JA4L-C writes the bare-ACK value alone, and the frozen per-stream record at `16b96d95` holds the second value of the Python implementation, which decides no value here, and the value of this library also carries the third part that the dissector writes under #888."
   },
   {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4L.1",
+    "key": "badcurveball.pcap/0/JA4L-S",
     "capability": false,
-    "ours": "",
-    "theirs": "30_64_830",
+    "ours": "781_238_9042",
+    "theirs": "781_238",
     "ruling": "#888",
-    "reason": "The dissector writes this value on frame 10 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4LS.1",
+    "key": "browsers-x509.pcapng/0/JA4L-S",
+    "capability": false,
+    "ours": "1907_112_343076",
+    "theirs": "1907_112",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "browsers-x509.pcapng/1/JA4L-S",
+    "capability": false,
+    "ours": "7166_41_384963",
+    "theirs": "7166_41",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "browsers-x509.pcapng/2/JA4L-S",
+    "capability": false,
+    "ours": "2948_229_514055",
+    "theirs": "2948_229",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4L-S",
+    "capability": false,
+    "ours": "5749_56_15994",
+    "theirs": "5749_56",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "gre-erspan-vxlan.pcap/0/JA4L-C",
     "capability": false,
     "ours": "",
-    "theirs": "5749_56_15994",
+    "theirs": "953_64",
     "ruling": "#888",
-    "reason": "The dissector writes this value on frame 10 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
-    "key": "gre-sample.pcap/22/JA4L.1",
+    "key": "gre-erspan-vxlan.pcap/0/JA4L-S",
     "capability": false,
     "ours": "",
-    "theirs": "36_64_63648",
+    "theirs": "997_64",
     "ruling": "#888",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
-    "key": "gre-sample.pcap/22/JA4LS.1",
+    "key": "http-empty-useragent.pcap/0/JA4L-S",
     "capability": false,
     "ours": "",
-    "theirs": "22952_63_44015",
+    "theirs": "26_64",
     "ruling": "#888",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
-    "key": "macos_tcp_flags.pcap/12/JA4L.1",
+    "key": "http1-with-cookies.pcapng/0/JA4L-S",
     "capability": false,
     "ours": "",
-    "theirs": "62_64_3598",
+    "theirs": "64_64",
     "ruling": "#888",
-    "reason": "The dissector writes this value on frame 12 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
-    "key": "macos_tcp_flags.pcap/12/JA4LS.1",
+    "key": "http2-with-cookies.pcapng/0/JA4L-S",
+    "capability": false,
+    "ours": "44840_117_48774",
+    "theirs": "44840_117",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "https3-301-get.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "17805_50_18217",
+    "theirs": "17805_50",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ipv6.pcapng/0/JA4L-S",
     "capability": false,
     "ours": "",
-    "theirs": "17255_63_25178",
+    "theirs": "18861_59",
     "ruling": "#888",
-    "reason": "The dissector writes this value on frame 12 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
-    "key": "sshv1.pcap/17/JA4LS.1",
+    "key": "latest.pcapng/1/JA4L-S",
     "capability": false,
-    "ours": "28494_61",
+    "ours": "33804_227_35440",
+    "theirs": "33804_227",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "latest.pcapng/10/JA4L-S",
+    "capability": false,
+    "ours": "53595_109_42401",
+    "theirs": "53595_109",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "latest.pcapng/3/JA4L-S",
+    "capability": false,
+    "ours": "7096_245_3800",
+    "theirs": "7096_245",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "latest.pcapng/5/JA4L-S",
+    "capability": false,
+    "ours": "14207_43_18819",
+    "theirs": "14207_43",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "latest.pcapng/6/JA4L-C",
+    "capability": false,
+    "ours": "",
+    "theirs": "32_128",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "latest.pcapng/6/JA4L-S",
+    "capability": false,
+    "ours": "",
+    "theirs": "3915_57",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "latest.pcapng/9/JA4L-S",
+    "capability": false,
+    "ours": "42103_109_42502",
+    "theirs": "42103_109",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "macos_tcp_flags.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "17255_63_25178",
+    "theirs": "17255_63",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "sigalg-grease.pcapng/0/JA4L-S",
+    "capability": false,
+    "ours": "5403_120_40492",
+    "theirs": "5403_120",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "socks-https-example.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "210_64_1594",
+    "theirs": "210_64",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "socks-https-example.pcap/2/JA4L-S",
+    "capability": false,
+    "ours": "280_64_18934",
+    "theirs": "280_64",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "socks-https-example.pcap/4/JA4L-S",
+    "capability": false,
+    "ours": "233_64_298",
+    "theirs": "233_64",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "socks4-https.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "",
+    "theirs": "40155_52",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh-r.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "32_64_9660",
+    "theirs": "32_64",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh-r.pcap/1/JA4L-S",
+    "capability": false,
+    "ours": "4171_116_8099",
+    "theirs": "4171_116",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh-r.pcap/2/JA4L-S",
+    "capability": false,
+    "ours": "3169_116_7225",
+    "theirs": "3169_116",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh-scp-1050.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "38_64_1921",
+    "theirs": "38_64",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2-malformed.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "462_60_984",
+    "theirs": "462_60",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2-moloch-crash.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "462_60_984",
+    "theirs": "462_60",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/11/JA4L-S",
+    "capability": false,
+    "ours": "49308_110_50750",
+    "theirs": "49308_110",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/12/JA4L-S",
+    "capability": false,
+    "ours": "3217_119_5882",
+    "theirs": "3217_119",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/13/JA4L-S",
+    "capability": false,
+    "ours": "18693_241_16515",
+    "theirs": "18693_241",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/14/JA4L-S",
+    "capability": false,
+    "ours": "12897_50_15471",
+    "theirs": "12897_50",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/15/JA4L-C",
+    "capability": false,
+    "ours": "",
+    "theirs": "45_128",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/15/JA4L-S",
+    "capability": false,
+    "ours": "",
+    "theirs": "6252_58",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/22/JA4L-C",
+    "capability": false,
+    "ours": "",
+    "theirs": "50_128",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/22/JA4L-S",
+    "capability": false,
+    "ours": "",
+    "theirs": "4272_58",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/5/JA4L-S",
+    "capability": false,
+    "ours": "12517_53_15110",
+    "theirs": "12517_53",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/8/JA4L-S",
+    "capability": false,
+    "ours": "55492_235_57471",
+    "theirs": "55492_235",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "sshv1.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "28494_61_44083",
+    "theirs": "28494_61",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tcpdump-geneve.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "24_64_380",
+    "theirs": "24_64",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls-alpn-h2.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "",
+    "theirs": "18861_59",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/10/JA4L-S",
+    "capability": false,
+    "ours": "34691_38_35096",
+    "theirs": "34691_38",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/11/JA4L-S",
+    "capability": false,
+    "ours": "2442_57_3520",
+    "theirs": "2442_57",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/12/JA4L-S",
+    "capability": false,
+    "ours": "36498_35_37058",
+    "theirs": "36498_35",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/13/JA4L-S",
+    "capability": false,
+    "ours": "33515_32_35062",
+    "theirs": "33515_32",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/14/JA4L-S",
+    "capability": false,
+    "ours": "33738_33_35118",
+    "theirs": "33738_33",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/7/JA4L-S",
+    "capability": false,
+    "ours": "34615_35_39381",
+    "theirs": "34615_35",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/8/JA4L-C",
+    "capability": false,
+    "ours": "",
+    "theirs": "14_128",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/8/JA4L-S",
+    "capability": false,
+    "ours": "",
+    "theirs": "3181_57",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "tls3.pcapng/9/JA4L-S",
+    "capability": false,
+    "ours": "36549_35_36327",
+    "theirs": "36549_35",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "v6.pcap/0/JA4L-S",
+    "capability": false,
+    "ours": "28494_61_44083",
+    "theirs": "28494_61",
+    "ruling": "#888",
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
+  },
+  {
+    "key": "ssh2.pcapng/124/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1264/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1265/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1303/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1386/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1387/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1390/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/210/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/221/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/223/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/225/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/263/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/460/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/763/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/766/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/783/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/792/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/794/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/803/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/815/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/817/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/819/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/978/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/980/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/991/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that JA4T reads the SYN that opened the connection alone, so this library writes no value for a repeated SYN, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the rule while the dissector writes a value for every SYN."
+  },
+  {
+    "key": "ssh2.pcapng/1197/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1198/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1244/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1266/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1267/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1312/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1388/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1389/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/1391/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/19/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/21/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/220/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/222/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/224/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/226/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/25/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/678/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/679/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/734/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/764/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/767/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/784/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/793/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/795/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/804/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/816/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/818/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/820/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/979/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/981/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "ssh2.pcapng/992/JA4T.1",
+    "capability": false,
+    "ours": "",
+    "theirs": "64240_2-1-3-1-1-4_1460_8",
+    "ruling": "#890",
+    "reason": "The maintainer ruled on 2026-12-01 UTC that a SYN quoted in an ICMP error message joins the connection it names, so this library writes no second value for a connection whose SYN or earlier quoted copy wrote one, and `zeek/scripts/fingerprints/ja4t/main.zeek:86-90` at `aaf2113` states the opening-SYN rule while the dissector writes a value for every frame."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X",
+    "capability": false,
+    "ours": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
     "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
+    "ruling": "#42",
+    "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
   },
   {
-    "key": "sshv1.pcap/18/JA4L.1",
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X.2",
     "capability": false,
-    "ours": "271_64",
+    "ours": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
     "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "sshv1.pcap/19/JA4L.1",
-    "capability": false,
-    "ours": "39940_64",
-    "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "sshv1.pcap/22/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "271_64_25298",
-    "ruling": "#888",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "sshv1.pcap/22/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "28494_61_44083",
-    "ruling": "#888",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "v6.pcap/17/JA4LS.1",
-    "capability": false,
-    "ours": "28494_61",
-    "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "v6.pcap/18/JA4L.1",
-    "capability": false,
-    "ours": "271_64",
-    "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "v6.pcap/19/JA4L.1",
-    "capability": false,
-    "ours": "39940_64",
-    "theirs": "",
-    "ruling": "#888",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "v6.pcap/22/JA4L.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "271_64_25298",
-    "ruling": "#888",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "v6.pcap/22/JA4LS.1",
-    "capability": false,
-    "ours": "",
-    "theirs": "28494_61_44083",
-    "ruling": "#888",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+    "ruling": "#42",
+    "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4H_ro",

@@ -173,6 +173,15 @@ var ja4tCitationContent = []ja4tCitation{
 	{228, "rust/ja4/src/tcp.rs", 76, `let mss = tcp`},
 	{231, "zeek/src/ja4t.cc", 87, `opt_kind == TCP_OPT_MSS && tcp_opt_offset + 3 < tcp_options_end`},
 	{231, "zeek/src/ja4t.cc", 91, `opt_kind == TCP_OPT_WINDOW_SCALE && tcp_opt_offset + 2 < tcp_options_end`},
+
+	// R32 and R33 — #890 added these rows on 2026-12-01 UTC. Each path names the pin, and
+	// `ja4tSourceLine` reads it there. The other rows read the frozen record.
+	{248, "testdata/foxio/reference/zeek/scripts/fingerprints/ja4t/main.zeek", 86, `if ( pkt$is_orig ) {`},
+	{252, "testdata/foxio/reference/wireshark/source/packet-ja4.c", 1287, `(tcp_flags & 0x012) == 0x002`},
+	{262, "testdata/foxio/reference/wireshark/source/packet-ja4.c", 1284, `& ~0x1C0`},
+	{263, "testdata/foxio/reference/wireshark/source/packet-ja4.c", 1287, `(tcp_flags & 0x012) == 0x002`},
+	{265, "testdata/foxio/reference/wireshark/source/packet-ja4.c", 1300, `(tcp_flags & 0x012) == 0x012`},
+	{267, "testdata/foxio/reference/wireshark/source/packet-ja4.c", 1317, `tcp_flags == 0x004`},
 }
 
 // ja4tPageCitation returns every substantive citation of the page, in page order.
@@ -213,6 +222,11 @@ func ja4tSourceLine(t *testing.T, path string, number int) string {
 	// changed the JA4T code of `zeek/` and `wireshark/` in the commit of the main pin and
 	// deleted `rust/` before it.
 	file := filepath.Join(foxioRecordCorpusDir, "reference", filepath.FromSlash(path))
+	// A path that names the pin reads the corpus of `testdata/foxio.pin`. #890 cites the
+	// dissector at `aaf2113`, where the record holds the earlier code.
+	if strings.HasPrefix(path, "testdata/foxio/reference/") {
+		file = filepath.FromSlash(path)
+	}
 
 	content, err := os.ReadFile(file)
 	if err != nil {

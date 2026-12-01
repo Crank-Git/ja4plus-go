@@ -2,6 +2,7 @@ package parser
 
 import (
 	"encoding/binary"
+	"net"
 
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/layers"
@@ -33,19 +34,24 @@ func quotesAPacket(icmpType uint8) bool {
 	}
 }
 
-// QuotedTCPHeader returns the TCP header that an ICMP error message of the packet quotes.
-// It returns nil when the packet carries no ICMP error message, and it returns nil when the
-// quoted bytes hold no complete TCP header.
+// QuotedTCPConnection returns the TCP header that an ICMP error message of the packet
+// quotes, and the source and destination addresses of the quoted IPv4 header. The addresses
+// name the direction of the connection that the quoted packet belongs to, and they are not
+// the addresses of the ICMP message. It returns nil and two empty strings when the packet
+// carries no ICMP error message, and when the quoted bytes hold no complete TCP header.
 //
 // The maintainer ruled split T1 on 2026-08-14, under #484, and the library reads that
 // header. `gopacket` decodes no IP layer and no TCP layer inside an ICMP payload, so
 // GetTCPLayer reads none of them and this function reads the payload itself. #484 is the
 // reversal path, and the port half is `Crank-Git/ja4plus#610`.
 //
+// The maintainer ruled on 2026-12-01 UTC, under #890, that a quoted SYN joins the connection
+// it names. `JA4TFingerprinter` keys its connection table by these addresses.
+//
 // The payload is untrusted input, so the read bounds the IP header length, the IP total
 // length, the TCP data offset and the TCP option list before it slices. It reads an IPv4
 // header alone, because no capture of the corpus carries an ICMPv6 error message.
-func QuotedTCPHeader(packet gopacket.Packet) *layers.TCP {
+func QuotedTCPConnection(packet gopacket.Packet) (tcp *layers.TCP, srcIP, dstIP string) {
 	for _, layer := range innerLayers(packet) {
 		icmp, held := layer.(*layers.ICMPv4)
 		if !held {
@@ -56,25 +62,26 @@ func QuotedTCPHeader(packet gopacket.Packet) *layers.TCP {
 		// `layers/icmp4.go:261-263`, so one packet reaches one ICMPv4 layer and the decode
 		// chain adds no second one.
 		if !quotesAPacket(icmp.TypeCode.Type()) {
-			return nil
+			return nil, "", ""
 		}
 
-		return decodeQuotedTCPHeader(icmp.LayerPayload())
+		return decodeQuotedTCP(icmp.LayerPayload())
 	}
 
-	return nil
+	return nil, "", ""
 }
 
-// decodeQuotedTCPHeader returns the TCP header that the quoted IPv4 packet of the argument
-// holds. It returns nil for every input that states a length the argument does not hold.
-func decodeQuotedTCPHeader(quoted []byte) *layers.TCP {
+// decodeQuotedTCP returns the TCP header that the quoted IPv4 packet of the argument holds,
+// and the two addresses of its IPv4 header. It returns nil for every input that states a
+// length the argument does not hold.
+func decodeQuotedTCP(quoted []byte) (*layers.TCP, string, string) {
 	if len(quoted) < quotedIPHeaderLength {
-		return nil
+		return nil, "", ""
 	}
 
 	const ipVersion4 = 4
 	if quoted[0]>>4 != ipVersion4 {
-		return nil
+		return nil, "", ""
 	}
 
 	// A declared total length above the carried length names bytes the message never
@@ -88,7 +95,7 @@ func decodeQuotedTCPHeader(quoted []byte) *layers.TCP {
 
 	headerLength := int(quoted[0]&0x0F) * 4
 	if headerLength < quotedIPHeaderLength || headerLength > end {
-		return nil
+		return nil, "", ""
 	}
 
 	// A later fragment of the quoted datagram carries no transport header, so the bytes at
@@ -96,26 +103,30 @@ func decodeQuotedTCPHeader(quoted []byte) *layers.TCP {
 	const fragmentOffsetMask = 0x1FFF
 	const flagsOffset = 6
 	if binary.BigEndian.Uint16(quoted[flagsOffset:flagsOffset+2])&fragmentOffsetMask != 0 {
-		return nil
+		return nil, "", ""
 	}
 
 	const protocolOffset = 9
 	if layers.IPProtocol(quoted[protocolOffset]) != layers.IPProtocolTCP {
-		return nil
+		return nil, "", ""
 	}
 
 	transport := quoted[headerLength:end]
 	if len(transport) < quotedTCPHeaderLength {
-		return nil
+		return nil, "", ""
 	}
 
 	const dataOffsetOffset = 12
 	dataOffset := int(transport[dataOffsetOffset]>>4) * 4
 	if dataOffset < quotedTCPHeaderLength || dataOffset > len(transport) {
-		return nil
+		return nil, "", ""
 	}
 
-	return readQuotedTCPFields(transport[:dataOffset])
+	const sourceOffset, destinationOffset = 12, 16
+	srcIP := net.IP(quoted[sourceOffset : sourceOffset+4]).String()
+	dstIP := net.IP(quoted[destinationOffset : destinationOffset+4]).String()
+
+	return readQuotedTCPFields(transport[:dataOffset]), srcIP, dstIP
 }
 
 // readQuotedTCPFields returns the TCP layer that the header bytes of the argument state. The

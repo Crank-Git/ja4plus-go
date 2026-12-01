@@ -3,6 +3,7 @@
 package ja4plus
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -14,7 +15,9 @@ import (
 //
 // The baseline holds `125000_60` for JA4L-S and `62500_50` for JA4L-C on every tunneled
 // connection, because Zeek reads the time-to-live of the inner packet. The outer layer
-// carries 200, so a library that reads it writes `125000_200`. Issue #873 holds the ruling of
+// carries 200, so a library that reads it writes `125000_200`. The library writes no value on
+// this capture since #888, so the test reads the measurement points and the time-to-live of the
+// state. Issue #873 holds the ruling of
 // 2026-11-30 UTC, and Crank-Git/ja4plus#813 holds the other half. FoxIO `aaf21130` holds the
 // capture and the baseline.
 func TestJA4LWritesTheValuesOfTheZeekBaselineOnGenevePcap(t *testing.T) {
@@ -44,29 +47,38 @@ func TestJA4LWritesTheValuesOfTheZeekBaselineOnGenevePcap(t *testing.T) {
 		}
 	}
 
+	// The capture holds no payload frame that the dissector writes a value on, so the library
+	// writes no value here, and the Zeek baseline holds the two-part values that Zeek writes at
+	// the end of the connection. Ruling #888 follows the dissector, so the test reads the
+	// measurement points and the time-to-live values of the state. Those are the two parts
+	// that the baseline holds.
 	var gotClient, gotServer []string
 
-	processor := NewProcessor()
+	fingerprinter := NewJA4L()
 
 	for _, packet := range loadPCAP(t, filepath.Join(conformanceCorpusDir, "pcap/geneve.pcap")) {
-		results, _ := processor.ProcessPacket(packet)
+		if _, err := fingerprinter.ProcessPacket(packet); err != nil {
+			t.Fatalf("JA4L returns the error %v", err)
+		}
+	}
 
-		for _, result := range results {
-			if result.Type != "ja4l" {
-				continue
+	for _, conn := range fingerprinter.connections {
+		synAck, held := conn.timestamps["B"]
+		if !held {
+			continue
+		}
+
+		if syn, held := conn.timestamps["A"]; held {
+			value := fmt.Sprintf("%d_%d", int(synAck.Sub(syn).Microseconds())/latencyDivisor, conn.ttls["server"])
+			if !slices.Contains(gotServer, value) {
+				gotServer = append(gotServer, value)
 			}
+		}
 
-			label, value, _ := strings.Cut(result.Fingerprint, "=")
-
-			switch label {
-			case "JA4L-C":
-				if !slices.Contains(gotClient, value) {
-					gotClient = append(gotClient, value)
-				}
-			case "JA4L-S":
-				if !slices.Contains(gotServer, value) {
-					gotServer = append(gotServer, value)
-				}
+		if ack, held := conn.timestamps["C"]; held {
+			value := fmt.Sprintf("%d_%d", int(ack.Sub(synAck).Microseconds())/latencyDivisor, conn.ttls["client"])
+			if !slices.Contains(gotClient, value) {
+				gotClient = append(gotClient, value)
 			}
 		}
 	}

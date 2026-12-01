@@ -3,6 +3,7 @@ package ja4plus
 import (
 	"net"
 	"testing"
+	"time"
 
 	"github.com/Crank-Git/ja4plus-go/internal/parser"
 	"github.com/gopacket/gopacket"
@@ -231,8 +232,10 @@ func TestEachBenchmarkPacketProducesOneFingerprint(t *testing.T) {
 		}},
 		{"ja4l", func(tb testing.TB) []FingerprintResult {
 			fp := NewJA4L()
-			_, _ = fp.ProcessPacket(buildTCPPacketWithIPs(tb, benchClientIP(), benchServerIP(), 64, 54321, 443, true, false))
-			r, _ := fp.ProcessPacket(buildTCPPacketWithIPs(tb, benchServerIP(), benchClientIP(), 128, 443, 54321, true, true))
+			var r []FingerprintResult
+			for _, pkt := range benchJA4LConnection(tb) {
+				r, _ = fp.ProcessPacket(pkt)
+			}
 			return r
 		}},
 		{"ja4x", func(tb testing.TB) []FingerprintResult {
@@ -365,19 +368,46 @@ func BenchmarkJA4HFingerprintsOneHTTPRequest(b *testing.B) {
 	}
 }
 
-// BenchmarkJA4LFingerprintsOneTCPHandshake measures JA4L against one SYN and one
-// SYN-ACK. JA4L reports a latency only after it reads both packets.
+// benchJA4LConnection returns the six packets that make one JA4L value: the SYN, the SYN-ACK,
+// the bare ACK and three packets that carry a payload. Ruling #888 moved the value to the last
+// packet, so the test and the benchmark both read the whole list.
+func benchJA4LConnection(tb testing.TB) []gopacket.Packet {
+	tb.Helper()
+
+	client, server := benchClientIP(), benchServerIP()
+	payload := []byte("bench")
+	base := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+
+	packets := []gopacket.Packet{
+		buildTCPStreamPacket(tb, client, server, 64, 54321, 443, true, false, 1000, 0, nil),
+		buildTCPStreamPacket(tb, server, client, 128, 443, 54321, true, true, 5000, 1001, nil),
+		buildTCPStreamPacket(tb, client, server, 64, 54321, 443, false, true, 1001, 5001, nil),
+		buildTCPStreamPacket(tb, client, server, 64, 54321, 443, false, true, 1001, 5001, payload),
+		buildTCPStreamPacket(tb, server, client, 128, 443, 54321, false, true, 5001, 1006, payload),
+		buildTCPStreamPacket(tb, client, server, 64, 54321, 443, false, true, 1006, 5006, payload),
+	}
+
+	for i, pkt := range packets {
+		pkt.Metadata().Timestamp = base.Add(time.Duration(i) * time.Millisecond)
+	}
+
+	return packets
+}
+
+// BenchmarkJA4LFingerprintsOneTCPHandshake measures JA4L against one TCP connection up to the
+// frame that carries the value. The name keeps the label of the dated row in
+// `docs/throughput.md`.
 func BenchmarkJA4LFingerprintsOneTCPHandshake(b *testing.B) {
 	fp := NewJA4L()
-	syn := buildTCPPacketWithIPs(b, benchClientIP(), benchServerIP(), 64, 54321, 443, true, false)
-	synAck := buildTCPPacketWithIPs(b, benchServerIP(), benchClientIP(), 128, 443, 54321, true, true)
+	packets := benchJA4LConnection(b)
 
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		fp.Reset()
-		_, _ = fp.ProcessPacket(syn)
-		_, _ = fp.ProcessPacket(synAck)
+		for _, pkt := range packets {
+			_, _ = fp.ProcessPacket(pkt)
+		}
 	}
 }
 

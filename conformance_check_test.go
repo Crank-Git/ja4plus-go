@@ -549,8 +549,9 @@ func TestTheStreamAdapterNamesTheStreamByTheStreamField(t *testing.T) {
 // connection and never one stream number. FoxIO writes the stream number `0` for two
 // connections of `chrome-cloudflare-quic-with-secrets.pcapng`. The first one carries TCP on
 // the source port `57098`, and the second one carries QUIC on the source port `50280`. The
-// client point of the TCP connection moves, so the library reports `30_64` and then `149_64`
-// for it. Issue #215 holds the reading.
+// client point of the TCP connection never moves, so the library reports `30_64_830` for it, the
+// bare-ACK value with the third part of #888. Issue #896 removed the second value `149_64` on
+// 2026-12-01 UTC. Issue #215 holds the reading.
 //
 // Issue #250 separates the two connections, so each one keeps the bare key `JA4L-C` and the
 // stream name carries the source port.
@@ -573,8 +574,8 @@ func TestTheStreamAdapterReportsOneJA4LCValuePerConnectionOnChromeCloudflareQuic
 	produced := conformanceProducedByStream(t, capture, packets, shape)
 
 	tcp := conformanceKey{Capture: capture, Stream: "0:57098", Method: "JA4L-C"}
-	if produced[tcp] != "149_64" {
-		t.Errorf("the harness reports %q for %q, and the last value of the TCP connection is `149_64`",
+	if produced[tcp] != "30_64_830" {
+		t.Errorf("the harness reports %q for %q, and the value of the TCP connection is `30_64_830`",
 			produced[tcp], tcp)
 	}
 
@@ -1239,11 +1240,12 @@ func TestTheHarnessNumbersTheSecondAndLaterJA4HValuesOfOneStream(t *testing.T) {
 	}
 }
 
-// The maintainer ruled on 2026-08-12 in issue #196 that the harness compares the last JA4L
-// emission of one stream. Round 15 states the ruling, and round 20 reverses no part of it.
+// The harness compares the last JA4L emission of one stream. The maintainer reversed ruling
+// #196 on 2026-12-01 UTC in #896, and the last-emission rule stays for the point C of a QUIC
+// connection that moves.
 //
-// `docs/specs/foxio/JA4L.md` R33 names the measurement point that moves. The reference is a
-// batch program that publishes the final state of its cache, so the last report holds the
+// `docs/specs/foxio/JA4L.md` R33 records the Python rule that moved point C of a TCP
+// connection. The reference is a batch program that publishes the final state of its cache, so the last report holds the
 // value the reference publishes.
 func TestTheHarnessComparesTheLastJA4LValueOfOneStream(t *testing.T) {
 	for _, method := range []string{"JA4L-C", "JA4L-S"} {

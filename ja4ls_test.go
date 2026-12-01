@@ -29,50 +29,38 @@ const serverMeasurementTTL uint8 = 57
 // The value is a round number of milliseconds, so the expected microsecond count is exact.
 const serverMeasurementInterval = 100 * time.Millisecond
 
-// serverValueOfATCPHandshake returns the results that the SYN-ACK of one TCP handshake gives.
+// serverValueOfATCPHandshake returns the results that frame F of one TCP connection gives.
 //
-// The handshake carries the time-to-live of serverMeasurementTTL on the SYN-ACK, and it
-// carries serverMeasurementInterval between the two packets. The client SYN carries the
-// time-to-live 64, which no server value reads.
+// The connection carries the time-to-live of serverMeasurementTTL on the SYN-ACK, and it
+// carries serverMeasurementInterval between the SYN and the SYN-ACK. The client packets carry
+// the time-to-live 64, which no server value reads. The first result is the server value.
 func serverValueOfATCPHandshake(t *testing.T) []FingerprintResult {
 	t.Helper()
 
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
+	plan := ja4lStandardPlan()
+	plan.ServerTTL = serverMeasurementTTL
+	plan.SynAck = serverMeasurementInterval
 
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-
-	if _, err := fp.ProcessPacket(synPkt); err != nil {
-		t.Fatalf("SYN: unexpected error: %v", err)
-	}
-
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, serverMeasurementTTL, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(serverMeasurementInterval)
-
-	results, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-
-	return results
+	return playJA4L(t, NewJA4L(), plan)["F"]
 }
 
-// The ruling of #60 — the SYN-ACK reaches the server measurement point, and the
-// fingerprinter reports the server value from that packet. `docs/specs/foxio/JA4L.md` R26
-// states that part a of JA4LS measures the SYN-ACK against the SYN. A change that stops the
+// The ruling of #60 — the connection reports the server value with the label `JA4L-S`.
+// `docs/specs/foxio/JA4L.md` R26 states that part a of JA4LS measures the SYN-ACK against the
+// SYN. Ruling #888 moved the value from the SYN-ACK frame to frame F. A change that stops the
 // emission fails this test.
-func TestTheSynAckEmitsOneServerValueWithTheJA4LSLabel(t *testing.T) {
+func TestFrameFEmitsOneServerValueWithTheJA4LSLabel(t *testing.T) {
 	results := serverValueOfATCPHandshake(t)
 
-	if len(results) != 1 {
-		t.Fatalf("SYN-ACK: got %d results, want 1", len(results))
+	servers := 0
+
+	for _, result := range results {
+		if strings.HasPrefix(result.Fingerprint, "JA4L-S=") {
+			servers++
+		}
 	}
 
-	if !strings.HasPrefix(results[0].Fingerprint, "JA4L-S=") {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want the prefix %q", results[0].Fingerprint, "JA4L-S=")
+	if servers != 1 {
+		t.Fatalf("frame F: got %d server values in %v, want 1", servers, ja4lFingerprints(results))
 	}
 }
 
@@ -81,44 +69,19 @@ func TestTheSynAckEmitsOneServerValueWithTheJA4LSLabel(t *testing.T) {
 // `ja4plus/processor.py` at `v1.1.0` registers `("ja4l", JA4LFingerprinter)`, so the port
 // writes one type for both methods. A change that writes `ja4ls` fails this test.
 func TestTheServerResultAndTheClientResultCarryOneType(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
-
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	if _, err := fp.ProcessPacket(synPkt); err != nil {
-		t.Fatalf("SYN: unexpected error: %v", err)
+	results := serverValueOfATCPHandshake(t)
+	if len(results) != 2 {
+		t.Fatalf("frame F gives %d results, and it gives the server value and the client value", len(results))
 	}
 
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, serverMeasurementTTL, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(serverMeasurementInterval)
-	serverResults, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-
-	ackPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt.Metadata().Timestamp = baseTime.Add(2 * serverMeasurementInterval)
-	clientResults, err := fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("ACK: unexpected error: %v", err)
-	}
-
-	if len(serverResults) != 1 || len(clientResults) != 1 {
-		t.Fatalf("the handshake gives %d server results and %d client results, and it gives 1 of each",
-			len(serverResults), len(clientResults))
-	}
-
-	if serverResults[0].Type != "ja4l" {
+	if results[0].Type != "ja4l" {
 		t.Errorf("the server result carries the type %q, and the ruling of #60 records %q. Reverse the ruling in #60 before you change it",
-			serverResults[0].Type, "ja4l")
+			results[0].Type, "ja4l")
 	}
 
-	if clientResults[0].Type != serverResults[0].Type {
+	if results[1].Type != results[0].Type {
 		t.Errorf("the client result carries the type %q and the server result carries %q, and one fingerprinter writes one type",
-			clientResults[0].Type, serverResults[0].Type)
+			results[1].Type, results[0].Type)
 	}
 }
 
@@ -130,13 +93,13 @@ func TestTheServerResultAndTheClientResultCarryOneType(t *testing.T) {
 func TestTheServerValueWritesTheObservedTimeToLive(t *testing.T) {
 	results := serverValueOfATCPHandshake(t)
 
-	if len(results) != 1 {
-		t.Fatalf("SYN-ACK: got %d results, want 1", len(results))
+	if len(results) != 2 {
+		t.Fatalf("frame F: got %d results, want 2", len(results))
 	}
 
 	parts := strings.Split(results[0].Fingerprint, "_")
-	if len(parts) != 2 {
-		t.Fatalf("SYN-ACK: Fingerprint = %q, want two parts", results[0].Fingerprint)
+	if len(parts) != 3 {
+		t.Fatalf("frame F: Fingerprint = %q, want three parts", results[0].Fingerprint)
 	}
 
 	if parts[1] != "57" {
@@ -155,13 +118,13 @@ func TestTheServerValueWritesTheObservedTimeToLive(t *testing.T) {
 func TestTheServerValueHalvesTheIntervalBetweenTheMeasurementPoints(t *testing.T) {
 	results := serverValueOfATCPHandshake(t)
 
-	if len(results) != 1 {
-		t.Fatalf("SYN-ACK: got %d results, want 1", len(results))
+	if len(results) != 2 {
+		t.Fatalf("frame F: got %d results, want 2", len(results))
 	}
 
-	if results[0].Fingerprint != "JA4L-S=50000_57" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q. The propagation factor 1.6 writes %q",
-			results[0].Fingerprint, "JA4L-S=50000_57", "JA4L-S=62500_57")
+	if results[0].Fingerprint != "JA4L-S=50000_57_20000" {
+		t.Errorf("frame F: Fingerprint = %q, want %q. The propagation factor 1.6 writes %q",
+			results[0].Fingerprint, "JA4L-S=50000_57_20000", "JA4L-S=62500_57_20000")
 	}
 }
 
@@ -270,30 +233,24 @@ func TestJA4LSReachesNoFrameWhenAQUICConnectionFillsNoPointD(t *testing.T) {
 	}
 }
 
-// TestJA4LSStaysAtTheSynAckFrameOfATCPConnection bounds the change of issue #447 to a QUIC
-// connection. The library emits the TCP server value on the SYN-ACK frame, and issue #447
-// moves that frame nowhere. The TCP emission frame of the reference is a separate
-// question, because `wireshark/source/packet-ja4.c:1361-1373` emits the TCP server value
-// on the first server application packet after point D.
-func TestJA4LSStaysAtTheSynAckFrameOfATCPConnection(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
+// TestJA4LSLeavesTheSynAckFrameOfATCPConnection records that ruling #888 moved the TCP server
+// value off the SYN-ACK frame. Issue #447 had moved the QUIC server value to frame D and left
+// the TCP value on the SYN-ACK frame, because the TCP emission frame of the reference was a
+// separate question. `wireshark/source/packet-ja4.c:1361-1373` and `:1391-1417` write the TCP
+// server value on a payload frame, and the maintainer ruled on 2026-12-01 UTC in #888 that
+// this library follows the dissector.
+func TestJA4LSLeavesTheSynAckFrameOfATCPConnection(t *testing.T) {
+	results := playJA4L(t, NewJA4L(), ja4lStandardPlan())
 
-	syn := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 50000, 443, true, false)
-	syn.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(syn); len(results) != 0 {
-		t.Fatalf("the SYN frame reports %d results, and the reference reports none", len(results))
+	if len(results["SYN"]) != 0 {
+		t.Fatalf("the SYN frame reports %d results, and the reference reports none", len(results["SYN"]))
 	}
 
-	synAck := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 50000, true, true)
-	synAck.Metadata().Timestamp = baseTime.Add(50 * time.Millisecond)
-	results, err := fp.ProcessPacket(synAck)
-	if err != nil {
-		t.Fatalf("the SYN-ACK frame returns the error %v, and a fingerprinter returns none here", err)
+	if len(results["SYN-ACK"]) != 0 {
+		t.Fatalf("the SYN-ACK frame reports %v, and the reference reports no value there", results["SYN-ACK"])
 	}
-	if len(results) != 1 || !strings.HasPrefix(results[0].Fingerprint, "JA4L-S=") {
-		t.Fatalf("the SYN-ACK frame reports %v, and the reference reports the server value there", results)
+
+	if len(results["F"]) != 2 || !strings.HasPrefix(results["F"][0].Fingerprint, "JA4L-S=") {
+		t.Fatalf("frame F reports %v, and the reference reports the server value there", results["F"])
 	}
 }

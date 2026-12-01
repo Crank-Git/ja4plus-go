@@ -24,6 +24,11 @@ A caller has two supported patterns.
 1. **Shard.** Create one `Processor` for each goroutine. Route each packet with
    `GetShardKey`, which returns one key for both directions of a connection. No goroutine
    touches another goroutine's `Processor`.
+   **An ICMP error message that quotes a TCP header returns the key of the connection it
+   names.** #890 added that case on 2026-12-01 UTC, because `JA4TFingerprinter` joins a
+   quoted SYN to its connection and a quoted SYN on another shard writes a second value. A
+   new fingerprinter that reads a packet with no TCP layer and no UDP layer keeps its state
+   on the shard of `GetShardKey`, so it needs the same case.
 2. **Share one `SyncProcessor`.** It wraps a `Processor` and serializes every call with
    one mutex. It costs one mutex acquisition per packet.
 

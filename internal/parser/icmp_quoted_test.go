@@ -113,9 +113,9 @@ func TestQuotedTCPHeaderReadsTheSYNOfAnICMPDestinationUnreachableMessage(t *test
 	quoted := buildQuotedIPPacket(buildQuotedTCPHeader(quotedSYNOptions, 64240), 0)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	tcp := QuotedTCPHeader(packet)
+	tcp := quotedTCPOf(packet)
 	if tcp == nil {
-		t.Fatalf("QuotedTCPHeader read no header of the ICMP payload")
+		t.Fatalf("QuotedTCPConnection read no header of the ICMP payload")
 	}
 	if !tcp.SYN || tcp.ACK {
 		t.Fatalf("the quoted header carries SYN %t and ACK %t", tcp.SYN, tcp.ACK)
@@ -146,8 +146,8 @@ func TestQuotedTCPHeaderReadsEachICMPTypeThatQuotesAPacket(t *testing.T) {
 		layers.ICMPv4TypeParameterProblem,
 	} {
 		packet := buildICMPPacket(t, icmpType, 0, quoted)
-		if QuotedTCPHeader(packet) == nil {
-			t.Fatalf("QuotedTCPHeader read no header of the ICMP type %d", icmpType)
+		if quotedTCPOf(packet) == nil {
+			t.Fatalf("QuotedTCPConnection read no header of the ICMP type %d", icmpType)
 		}
 	}
 }
@@ -160,8 +160,8 @@ func TestQuotedTCPHeaderReadsNoEchoPayload(t *testing.T) {
 
 	for _, icmpType := range []uint8{layers.ICMPv4TypeEchoRequest, layers.ICMPv4TypeEchoReply} {
 		packet := buildICMPPacket(t, icmpType, 0, quoted)
-		if tcp := QuotedTCPHeader(packet); tcp != nil {
-			t.Fatalf("QuotedTCPHeader read a header of the ICMP type %d", icmpType)
+		if tcp := quotedTCPOf(packet); tcp != nil {
+			t.Fatalf("QuotedTCPConnection read a header of the ICMP type %d", icmpType)
 		}
 	}
 }
@@ -174,8 +174,8 @@ func TestQuotedTCPHeaderReadsNoTruncatedTransportHeader(t *testing.T) {
 	quoted := buildQuotedIPPacket(full[:8], 0)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of eight quoted transport bytes")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of eight quoted transport bytes")
 	}
 }
 
@@ -187,8 +187,8 @@ func TestQuotedTCPHeaderReadsNoPayloadThatDeclaresMoreBytesThanItCarries(t *test
 	quoted := buildQuotedIPPacket(full[:12], 500)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a payload that declares 500 bytes")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a payload that declares 500 bytes")
 	}
 }
 
@@ -200,8 +200,8 @@ func TestQuotedTCPHeaderReadsNoHeaderPastTheDeclaredLength(t *testing.T) {
 	quoted := buildQuotedIPPacket(full, uint16(20+len(full)-4))
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header whose data offset passes the declared length")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header whose data offset passes the declared length")
 	}
 }
 
@@ -213,8 +213,8 @@ func TestQuotedTCPHeaderReadsNoDataOffsetThatPassesThePayload(t *testing.T) {
 	quoted := buildQuotedIPPacket(header, 0)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header whose data offset states 60 bytes")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header whose data offset states 60 bytes")
 	}
 }
 
@@ -226,8 +226,8 @@ func TestQuotedTCPHeaderReadsNoDataOffsetBelowFiveWords(t *testing.T) {
 	quoted := buildQuotedIPPacket(header, 0)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header whose data offset states four words")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header whose data offset states four words")
 	}
 }
 
@@ -238,8 +238,8 @@ func TestQuotedTCPHeaderReadsNoIPHeaderLengthThatPassesThePayload(t *testing.T) 
 	quoted[0] = 0x4F
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted[:24])
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a 60-byte IP header inside 24 bytes")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a 60-byte IP header inside 24 bytes")
 	}
 }
 
@@ -250,8 +250,8 @@ func TestQuotedTCPHeaderReadsNoIPHeaderLengthBelowFiveWords(t *testing.T) {
 	quoted[0] = 0x44
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a 16-byte IP header")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a 16-byte IP header")
 	}
 }
 
@@ -263,8 +263,8 @@ func TestQuotedTCPHeaderReadsNoLaterFragment(t *testing.T) {
 	binary.BigEndian.PutUint16(quoted[6:8], 1)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a later fragment")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a later fragment")
 	}
 }
 
@@ -274,8 +274,8 @@ func TestQuotedTCPHeaderReadsNoProtocolOtherThanTCP(t *testing.T) {
 	quoted[9] = byte(layers.IPProtocolUDP)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a quoted UDP datagram")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a quoted UDP datagram")
 	}
 }
 
@@ -286,8 +286,8 @@ func TestQuotedTCPHeaderReadsNoIPVersionOtherThanFour(t *testing.T) {
 	quoted[0] = 0x60
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a quoted IPv6 packet")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a quoted IPv6 packet")
 	}
 }
 
@@ -305,9 +305,9 @@ func TestQuotedTCPHeaderReadsATruncatedMultipathOption(t *testing.T) {
 	quoted := buildQuotedIPPacket(header, 0)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	tcp := QuotedTCPHeader(packet)
+	tcp := quotedTCPOf(packet)
 	if tcp == nil {
-		t.Fatalf("QuotedTCPHeader read no header of a well-formed 24-byte quoted header")
+		t.Fatalf("QuotedTCPConnection read no header of a well-formed 24-byte quoted header")
 	}
 	if tcp.Window != 64240 {
 		t.Fatalf("the quoted header carries the window %d, and the test needs 64240", tcp.Window)
@@ -339,9 +339,9 @@ func TestQuotedTCPHeaderReadsAHeaderThatCarriesNoOption(t *testing.T) {
 	quoted := buildQuotedIPPacket(header, 0)
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, quoted)
 
-	tcp := QuotedTCPHeader(packet)
+	tcp := quotedTCPOf(packet)
 	if tcp == nil {
-		t.Fatalf("QuotedTCPHeader read no header of a 20-byte quoted TCP header")
+		t.Fatalf("QuotedTCPConnection read no header of a 20-byte quoted TCP header")
 	}
 	if !tcp.SYN || tcp.ACK {
 		t.Fatalf("the quoted header carries SYN %t and ACK %t", tcp.SYN, tcp.ACK)
@@ -362,8 +362,8 @@ func TestQuotedTCPHeaderReadsAHeaderThatCarriesNoOption(t *testing.T) {
 func TestQuotedTCPHeaderReadsNoEmptyPayload(t *testing.T) {
 	packet := buildICMPPacket(t, layers.ICMPv4TypeDestinationUnreachable, 13, nil)
 
-	if tcp := QuotedTCPHeader(packet); tcp != nil {
-		t.Fatalf("QuotedTCPHeader read a header of an empty payload")
+	if tcp := quotedTCPOf(packet); tcp != nil {
+		t.Fatalf("QuotedTCPConnection read a header of an empty payload")
 	}
 }
 
@@ -391,7 +391,15 @@ func TestQuotedTCPHeaderReadsNoPacketWithoutAnICMPLayer(t *testing.T) {
 	}
 	packet := gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
 
-	if held := QuotedTCPHeader(packet); held != nil {
-		t.Fatalf("QuotedTCPHeader read a header of a packet that carries no ICMP layer")
+	if held := quotedTCPOf(packet); held != nil {
+		t.Fatalf("QuotedTCPConnection read a header of a packet that carries no ICMP layer")
 	}
+}
+
+// quotedTCPOf returns the TCP header that QuotedTCPConnection reads, and it drops the
+// addresses.
+func quotedTCPOf(packet gopacket.Packet) *layers.TCP {
+	tcp, _, _ := QuotedTCPConnection(packet)
+
+	return tcp
 }

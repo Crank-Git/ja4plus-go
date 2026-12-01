@@ -2,6 +2,7 @@ package ja4plus
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -16,11 +17,16 @@ import (
 const quicPort uint16 = 443
 
 // quicMarker names the protocol of a QUIC connection in the third part of a JA4L value.
-// A TCP connection carries two parts, and a QUIC connection carries three.
+// A TCP connection carries a latency as its third part since #888, and a QUIC connection carries
+// this marker.
 // `ja4plus/fingerprinters/ja4l.py:62` defines `QUIC_MARKER = "quic"`, and the port writes
 // three parts at `:549` and at `:602`. Issue #197 holds the ruling, and port issue #225
 // holds the other half.
 const quicMarker = "quic"
+
+// httpMarker names an HTTP connection in the third part of a JA4L value.
+// `wireshark/source/packet-ja4.c:1370` writes the format `"%d_%d_tcp"` for it.
+const httpMarker = "tcp"
 
 // latencyDivisor turns a measured time into the one-way latency that JA4L reports.
 // One measurement covers a round trip. `docs/specs/foxio/JA4L.md` R6 states the rule.
@@ -52,10 +58,15 @@ type connState struct {
 	// isns holds the initial sequence number of each endpoint, keyed by the endpoint.
 	// The client measurement point reads a relative sequence number, and a relative number
 	// needs the initial sequence number that the SYN of the endpoint carries.
-	isns      map[string]uint32
-	direction string // "forward" or "reverse"
-	connKey   string
-	proto     string // "tcp" or "udp"
+	isns map[string]uint32
+	// clientEndpoint and serverEndpoint name the two roles that the handshake fixes.
+	// The dissector reads a payload packet by these roles, and never by the packet order.
+	// `wireshark/source/packet-ja4.c:434-441` states the two tests.
+	clientEndpoint string
+	serverEndpoint string
+	direction      string // "forward" or "reverse"
+	connKey        string
+	proto          string // "tcp" or "udp"
 	// The four fields below hold the endpoints that every result of this connection
 	// reports. The first packet fixes them, because a mirror sends both directions from
 	// one outer address pair and a later packet would otherwise pair that one address with
@@ -190,6 +201,11 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 
 		conn.isns[source] = tcpLayer.Seq
 
+		// Every SYN fixes the two roles. `wireshark/source/packet-ja4.c:1287-1290` does the
+		// same, so the sender of a SYN is the client.
+		conn.clientEndpoint = source
+		conn.serverEndpoint = tcpEndpoint(groupDstIP, dstPort)
+
 		if _, held := conn.timestamps["A"]; held {
 			return nil, nil
 		}
@@ -204,6 +220,13 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 	if tcpLayer.SYN && tcpLayer.ACK {
 		conn.isns[source] = tcpLayer.Seq
 
+		// A SYN-ACK fixes the roles only when no SYN fixed them first.
+		// `wireshark/source/packet-ja4.c:1301-1305` states the condition.
+		if conn.clientEndpoint == "" {
+			conn.clientEndpoint = tcpEndpoint(groupDstIP, dstPort)
+			conn.serverEndpoint = source
+		}
+
 		if _, held := conn.timestamps["B"]; held {
 			return nil, nil
 		}
@@ -211,16 +234,21 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 		conn.timestamps["B"] = ts
 		conn.ttls["server"] = ttl
 
-		if synTime, ok := conn.timestamps["A"]; ok {
-			return f.emitResult("JA4L-S", ts.Sub(synTime), ttl, conn, ts), nil
-		}
+		// The SYN-ACK writes no value. The dissector writes the server value on a later frame,
+		// together with the client value. Issue #888 holds the ruling of 2026-12-01 UTC.
+		return nil, nil
+	}
+
+	target := tcpEndpoint(groupDstIP, dstPort)
+
+	if holdsABareACK(tcpLayer) {
+		f.clientPoint(conn, tcpLayer, source, target, ts)
 
 		return nil, nil
 	}
 
-	// ACK packet that carries no SYN.
-	if tcpLayer.ACK && !tcpLayer.SYN {
-		return f.clientPoint(conn, tcpLayer, source, tcpEndpoint(groupDstIP, dstPort), ts), nil
+	if len(tcpLayer.Payload) > 0 {
+		return f.applicationPoint(conn, source, tcpLayer.Payload, ts), nil
 	}
 
 	return nil, nil
@@ -286,87 +314,151 @@ func (c *connState) restart() {
 	c.timestamps = make(map[string]time.Time)
 	c.ttls = make(map[string]uint8)
 	c.isns = make(map[string]uint32)
+	c.clientEndpoint = ""
+	c.serverEndpoint = ""
 }
 
-// holdsACompleteHTTPRequest reports whether the payload holds an HTTP request with its whole
-// header block.
+// holdsABareACK reports whether the dissector reads the packet as the bare ACK of the handshake.
 //
-// The reference keeps the timestamps of a packet under the protocol that its dissector
-// reports, and `testdata/foxio-record/reference/python/common.py:77-83` gives a packet of the `http` protocol a separate
-// cache. That cache holds no measurement point of the connection, so a packet that carries a
-// whole request moves the client point of no connection. A packet that carries the first part
-// of a request reaches the same cache as any other TCP packet, and it does move the point.
-//
-// `latest.pcapng` stream 6 and `http-empty-useragent.pcap` prove the two halves.
-//
-// **The deciding source is the dissector of the reference, and never a terminator this
-// library chooses.** `testdata/foxio-record/reference/python/common.py:78` routes a packet whose `hl` is `http` to a cache
-// that holds no measurement point. `testdata/foxio-record/reference/python/ja4.py:389` sets `hl` from the layer name that
-// tshark reports. So the question is whether the Wireshark HTTP dissector reads the header
-// block as complete in this one segment.
-//
-// **It reads `\n\r\n` as complete.** `epan/tvbuff.c:4203` of Wireshark v4.6.0 compiles the
-// line-end pattern over both `\r` and `\n`, so a bare line feed ends a line, and
-// `epan/req_resp_hdrs.c:143` breaks out of the header loop on the first line of length 0.
-// `docs/audit/upstream-versions.md` records why v4.6.0 is the version this project reads.
-//
-// **#685 read that source and repaired the gate on 2026-08-15 UTC.** The gate held its own
-// pair of fixed byte groups, `\r\n\r\n` and `\n\n`, and the pair declined `\n\r\n`. So the
-// library moved the measurement point on a request that the reference routes away from it.
-// No capture of the FoxIO corpus holds a mixed terminator, so the four conformance figures
-// do not move. `ja4l_test.go` builds the separating packet, and issue
-// #685 is the reversal path.
-func holdsACompleteHTTPRequest(payload []byte) bool {
-	if !parser.IsHTTPRequest(payload) {
-		return false
-	}
-
-	return parser.HoldsAHeaderBlockTerminator(payload)
+// `wireshark/source/packet-ja4.c:1323` tests `(tcp_flags == 0x010) && (tcp_len == 0)`. The
+// flag byte loses the three congestion bits first, so `NS`, `CWR` and `ECE` do not bar the
+// packet, and every other flag does.
+func holdsABareACK(tcpLayer *layers.TCP) bool {
+	return tcpLayer.ACK &&
+		!tcpLayer.FIN && !tcpLayer.SYN && !tcpLayer.RST && !tcpLayer.PSH && !tcpLayer.URG &&
+		len(tcpLayer.Payload) == 0
 }
 
-// clientPoint moves the client measurement point to this packet, and it returns the JA4L-C
-// value that the packet gives.
+// dissectedAsHTTP reports whether the dissector finds the HTTP protocol item in the tree of
+// the packet.
 //
-// The reference records the point on every packet that carries `ACK`, carries no `SYN`, and
-// holds the relative sequence number `1` and the relative acknowledgment number `1`. That is
-// the bare ACK of the handshake first, and then the first packet of the application
-// handshake. `testdata/foxio-record/reference/python/ja4.py:561` states the rule.
+// `wireshark/source/packet-ja4.c:1355` tests `proto_find_first_finfo(tree, proto_http)`. The
+// plugin primes the request fields of `interesting_hfids` at `:101-104` and no response field,
+// so the item exists for a packet that carries an HTTP request and for no other packet.
+// `https-connect.pcap` proves it. Frame 6 holds the HTTP response `HTTP/1.0 200 OK`, and the
+// per-packet vector writes no JA4L value there. It writes the value on frame 8, which holds
+// the Client Hello. `ssh2.pcapng` frame 376 holds an HTTP response too, and no frame of that
+// stream holds a value. So a request decides, and a response never does.
+func dissectedAsHTTP(payload []byte) bool {
+	return parser.IsHTTPRequest(payload)
+}
+
+// clientPoint fixes the client measurement point at this packet.
 //
-// The point moves. `testdata/foxio-record/reference/python/common.py:101` omits `C` from the fields
-// that it declines to update, so a later packet replaces the point and the value.
-//
-// The point moves in either direction, and the value reads the client TTL for a packet of
-// either direction. `testdata/foxio-record/reference/python/ja4.py:170` reads `client_ttl`.
-//
-// Issue #196 holds the reading.
+// The point lands on the first bare ACK that holds the relative sequence number `1` and the
+// relative acknowledgment number `1`. `wireshark/source/packet-ja4.c:1332` states the test.
+// The bare ACK writes no value. The dissector writes the client value on a later frame, and
+// `applicationPoint` holds that frame. The maintainer ruled on 2026-12-01 UTC in #888 that
+// this library follows the dissector. #896 holds the earlier ruling that the point never
+// moves, and Crank-Git/ja4plus#826 holds the other half of that one.
 func (f *JA4LFingerprinter) clientPoint(
 	conn *connState,
 	tcpLayer *layers.TCP,
 	source, target string,
 	ts time.Time,
-) []FingerprintResult {
-	synAckTime, held := conn.timestamps["B"]
-	if !held {
-		return nil
+) {
+	if _, written := conn.timestamps["C"]; written {
+		return
 	}
 
-	clientTTL, held := conn.ttls["client"]
-	if !held {
-		return nil
+	if _, held := conn.timestamps["B"]; !held {
+		return
+	}
+
+	if _, held := conn.ttls["client"]; !held {
+		return
 	}
 
 	sequence, acknowledgment, read := conn.relativeNumbers(source, target, tcpLayer.Seq, tcpLayer.Ack)
 	if !read || sequence != 1 || acknowledgment != 1 {
-		return nil
-	}
-
-	if holdsACompleteHTTPRequest(tcpLayer.Payload) {
-		return nil
+		return
 	}
 
 	conn.timestamps["C"] = ts
+}
 
-	return f.emitResult("JA4L-C", ts.Sub(synAckTime), clientTTL, conn, ts)
+// applicationPoint fixes the three application points of a TCP connection, and it returns the
+// two values that the packet gives.
+//
+// `wireshark/source/packet-ja4.c:1338-1417` states the rule. Once the bare ACK fills point C,
+// point D is the first client packet that carries a payload. Point E is the first server
+// packet that carries a payload after D, and point F is the next client packet that carries a
+// payload. A server packet that the dissector reads as HTTP writes both values on frame E with the
+// token `tcp` as the third part. A client packet that the dissector does not read as HTTP writes both values on frame F, and the third
+// part is the interval between D and E for JA4L-S and between E and F for JA4L-C.
+//
+// The rule requires a time-to-live of the client and of the server, and a time-to-live of
+// zero counts as absent. `wireshark/source/packet-ja4.c:1345` tests both.
+func (f *JA4LFingerprinter) applicationPoint(conn *connState, source string, payload []byte, ts time.Time) []FingerprintResult {
+	if _, held := conn.timestamps["C"]; !held {
+		return nil
+	}
+
+	clientTTL, serverTTL := conn.ttls["client"], conn.ttls["server"]
+	if clientTTL == 0 || serverTTL == 0 {
+		return nil
+	}
+
+	fromClient := source == conn.clientEndpoint
+	http := dissectedAsHTTP(payload)
+	fromServer := source == conn.serverEndpoint
+
+	if _, held := conn.timestamps["D"]; !held && fromClient {
+		conn.timestamps["D"] = ts
+
+		return nil
+	}
+
+	var results []FingerprintResult
+
+	if _, held := conn.timestamps["D"]; held && fromServer {
+		if _, held := conn.timestamps["E"]; !held {
+			conn.timestamps["E"] = ts
+
+			if http {
+				results = f.writeBothValues(conn, ts, httpMarker, 0, 0)
+			}
+		}
+	}
+
+	if _, held := conn.timestamps["E"]; held && fromClient {
+		if _, held := conn.timestamps["F"]; !held {
+			// Point F fills on the first client payload after E, whether or not it is HTTP.
+			// An HTTP request fills the point and writes nothing, so the connection never
+			// writes a value afterward. `wireshark/source/packet-ja4.c:1385-1390` fills
+			// `timestamp_F` before it tests `!is_http`.
+			conn.timestamps["F"] = ts
+
+			if !http {
+				serverThird := conn.timestamps["E"].Sub(conn.timestamps["D"])
+				clientThird := ts.Sub(conn.timestamps["E"])
+				results = f.writeBothValues(conn, ts, "", serverThird, clientThird)
+			}
+		}
+	}
+
+	return results
+}
+
+// writeBothValues returns the JA4L-S value and the JA4L-C value of one frame.
+// The marker is the third part when it is not empty. Otherwise the third part is the half of
+// the interval that the caller passes, for each value.
+func (f *JA4LFingerprinter) writeBothValues(
+	conn *connState, ts time.Time, marker string, serverThird, clientThird time.Duration,
+) []FingerprintResult {
+	serverMarker, clientMarker := marker, marker
+	if marker == "" {
+		serverMarker = strconv.Itoa(int(serverThird.Microseconds()) / latencyDivisor)
+		clientMarker = strconv.Itoa(int(clientThird.Microseconds()) / latencyDivisor)
+	}
+
+	// The reference writes the server value before the client value on one frame.
+	// `wireshark/source/packet-ja4.c:1392-1413` updates `hf_ja4ls` and then `hf_ja4l`.
+	results := f.emitResult("JA4L-S", conn.timestamps["B"].Sub(conn.timestamps["A"]),
+		conn.ttls["server"], conn, ts, serverMarker)
+
+	return append(results, f.emitResult("JA4L-C", conn.timestamps["C"].Sub(conn.timestamps["B"]),
+		conn.ttls["client"], conn, ts, clientMarker)...)
 }
 
 func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintResult, error) {
@@ -470,9 +562,9 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 			// `wireshark/source/packet-ja4.c:1471` updates `hf_ja4ls`, and
 			// `wireshark/source/packet-ja4.c:1478` updates `hf_ja4l` after it.
 			serverDelay := conn.timestamps["B"].Sub(conn.timestamps["A"])
-			results := f.emitResult("JA4L-S", serverDelay, conn.ttls["server"], conn, ts)
+			results := f.emitResult("JA4L-S", serverDelay, conn.ttls["server"], conn, ts, quicMarker)
 			clientTTL := conn.ttls["client"]
-			return append(results, f.emitResult("JA4L-C", ts.Sub(conn.timestamps["C"]), clientTTL, conn, ts)...), nil
+			return append(results, f.emitResult("JA4L-C", ts.Sub(conn.timestamps["C"]), clientTTL, conn, ts, quicMarker)...), nil
 		}
 	}
 
@@ -539,7 +631,7 @@ func (f *JA4LFingerprinter) indexReported(conn *connState) {
 	f.groupingKeys[reportedKey] = conn.connKey
 }
 
-func (f *JA4LFingerprinter) emitResult(label string, diff time.Duration, ttl uint8, conn *connState, ts time.Time) []FingerprintResult {
+func (f *JA4LFingerprinter) emitResult(label string, diff time.Duration, ttl uint8, conn *connState, ts time.Time, third string) []FingerprintResult {
 	// JA4L reports one-way latency, so the value is half the time between the two
 	// measurement points.
 	// `docs/specs/foxio/JA4L.md` R6 states the rule. R6 cites four FoxIO reference
@@ -559,11 +651,9 @@ func (f *JA4LFingerprinter) emitResult(label string, diff time.Duration, ttl uin
 	}
 	fingerprint := fmt.Sprintf("%s=%d_%d", label, latencyUS, ttl)
 
-	// A QUIC connection reaches this method only through processUDP, which admits a UDP
-	// flow that carries a QUIC long header alone. The protocol token therefore names QUIC.
-	if conn.proto == "udp" {
-		fingerprint = fmt.Sprintf("%s_%s", fingerprint, quicMarker)
-	}
+	// The third part is the marker of an HTTP or QUIC connection, or the latency between two
+	// application points of any other TCP connection.
+	fingerprint = fmt.Sprintf("%s_%s", fingerprint, third)
 
 	result := FingerprintResult{
 		Fingerprint: fingerprint,
