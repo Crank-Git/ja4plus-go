@@ -257,9 +257,9 @@ func TestJA4T_Reset(t *testing.T) {
 // The vector holds `64240_2-1-3-1-1-4_1460_8` on each of the 31 deviating frames of
 // `ssh2.pcapng`, and `docs/audit/ja4t-ja4ssh-ja4s-deviation-cluster.md` records that value
 // at `## Cause 1 — the library reads no TCP header that an ICMP error message quotes`.
-// `wireshark/source/packet-ja4.c:1261` matches the field abbreviation `tcp.flags` anywhere
-// in the protocol tree, `wireshark/source/packet-ja4.c:1266` sets `syn = 1` for the flag
-// byte `0x02`, and `wireshark/source/packet-ja4.c:1583-1584` writes `hf_ja4t` for the frame.
+// `wireshark/source/packet-ja4.c:1281` matches the field abbreviation `tcp.flags` anywhere
+// in the protocol tree, `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` sets `syn = 1` for the flag
+// byte `0x02`, and `wireshark/source/packet-ja4.c:1612-1613` writes `hf_ja4t` for the frame.
 //
 // The test below builds the ICMP payload byte by byte. A serializer writes the option
 // region that `gopacket` produces, and the ruling needs the exact option list of the
@@ -390,10 +390,10 @@ func TestJA4TReportsTheOuterAddressPairOfAnICMPErrorMessage(t *testing.T) {
 // this reading at `layers/tcp.go:338-344`. So the library still reads `tcp.Contents`.
 //
 // Four sources write one entry for each byte, and one source writes none.
-// `wireshark/source/packet-ja4.c:1456` appends one entry for each `tcp.option_kind` field
+// `wireshark/source/packet-ja4.c:1485` appends one entry for each `tcp.option_kind` field
 // occurrence, and `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70` reads that same field list. The port reads the
 // raw option bytes in `ja4plus/utils/tcp_options.py`. The per-packet vectors hold two
-// entries. `zeek/src/ja4t.cc:71-73` breaks the loop before the append, so Zeek writes
+// entries. `testdata/foxio-record/reference/zeek/src/ja4t.cc:71-73` breaks the loop before the append, so Zeek writes
 // none. `docs/specs/foxio/JA4T.md` R10 marks that break a reference split.
 //
 // Ruling #125 stays closed. It keys the part width on the value, and this ruling decides
@@ -631,8 +631,8 @@ func TestTCPOptionEntriesReadsNoValueFromAShortOption(t *testing.T) {
 //
 // The port holds the same rule at `ja4plus/utils/tcp_options.py:115-118`, at tag `v1.3.0`
 // of Crank-Git/ja4plus. FoxIO `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:76-82` and
-// `wireshark/source/packet-ja4.c:1461-1466` at `16b96d95` read the field that Wireshark
-// core adds only at those lengths. FoxIO `zeek/src/ja4t.cc:87-93` reads any length, and
+// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1461-1466` at `16b96d95` read the field that Wireshark
+// core adds only at those lengths. FoxIO `testdata/foxio-record/reference/zeek/src/ja4t.cc:87-93` reads any length, and
 // the ruling declines that reading.
 //
 // No corpus capture holds an option of another length, so each test below builds one.
@@ -732,8 +732,8 @@ func TestJA4TSReadsNoValueFromAnOptionOfAnotherLength(t *testing.T) {
 //
 // Every FoxIO implementation writes each kind it reads, at FoxIO `16b96d95`.
 // `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70` pushes every `tcp.option_kind`, and
-// `wireshark/source/packet-ja4.c:1456-1458` appends every `tcp.option_kind` with `"%d-"`.
-// `zeek/src/ja4t.cc:69-75` pushes every kind except kind 0, and `docs/specs/foxio/JA4T.md`
+// `wireshark/source/packet-ja4.c:1485-1487` appends every `tcp.option_kind` with `"%d-"`.
+// `testdata/foxio-record/reference/zeek/src/ja4t.cc:69-75` pushes every kind except kind 0, and `docs/specs/foxio/JA4T.md`
 // R10 records that one exception as the split that #297 ruled. The port appends every kind
 // at `ja4plus/utils/tcp_options.py:112-114`, at tag `v1.3.0`.
 
@@ -857,7 +857,7 @@ func TestTCPOptionEntriesStopsAtAMalformedLengthOfAnUnnamedOption(t *testing.T) 
 // The rule separates two readings of the reference. `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:151` tests the SYN
 // bit and the ACK bit, and `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:159` asserts `is_initial_syn(0xC2)`.
 // `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:162` asserts that `0x12` reaches no value, which is the SYN-ACK half.
-// `zeek/scripts/fingerprints/ja4t/main.zeek:64` and `wireshark/source/packet-ja4.c:1266` each test the whole
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:64` and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` each test the whole
 // flag byte against `0x02`, so each one declines a SYN that carries the ECN flags.
 //
 // The ruling of 2026-08-13 cites the `0xC2` assertion at `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:158`, and that
@@ -986,17 +986,17 @@ func TestJA4TReadsNoSYNThatCarriesTheACKFlag(t *testing.T) {
 //
 // The three FoxIO implementations disagreed at `27f0cbf9`, so the authority rule settled nothing. Two of
 // the three write the two-digit form, and the ruling follows them. Zeek writes `"00"` for
-// an empty option list at `zeek/scripts/fingerprints/ja4t/main.zeek:137`, `fmt("%02d", ...)` for part c at
-// `zeek/scripts/fingerprints/ja4t/main.zeek:140` and `"00"` for a zero part d at `zeek/scripts/fingerprints/ja4t/main.zeek:143`.
-// Wireshark writes the same three forms at `wireshark/source/packet-ja4.c:664-673`. Rust
+// an empty option list at `zeek/scripts/fingerprints/ja4t/main.zeek:226`, `fmt("%02d", ...)` for part c at
+// `zeek/scripts/fingerprints/ja4t/main.zeek:229` and `"00"` for a zero part d at `zeek/scripts/fingerprints/ja4t/main.zeek:232`.
+// Wireshark writes the same three forms at `wireshark/source/packet-ja4.c:687-696`. Rust
 // wrote one digit at `27f0cbf9`, and it writes the same three forms at `16b96d95`:
 // `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:136` and `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:143`. So the three implementations
 // now agree. `docs/specs/foxio/JA4T.md` R26, R27 and R28 hold the reading.
 //
 // The rule keys on the value, and never on the presence of the option. A SYN that carries
 // a Window Scale option of zero writes the same part as a SYN that carries no such
-// option. `wireshark/source/packet-ja4.c:668` tests `data->window_scale == 0`, and
-// `zeek/scripts/fingerprints/ja4t/main.zeek:142` tests `c$fp$ja4t$syn_opts$window_scale == 0`. Both read the
+// option. `wireshark/source/packet-ja4.c:691` tests `data->window_scale == 0`, and
+// `zeek/scripts/fingerprints/ja4t/main.zeek:231` tests `c$fp$ja4t$syn_opts$window_scale == 0`. Both read the
 // value. The tests below build the present-and-zero packet, which no corpus capture
 // reaches.
 //

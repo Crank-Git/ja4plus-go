@@ -25,7 +25,7 @@ maintainer widened it on 2026-08-13. The table holds for every other question.
 ## A reading cites a file and a line
 
 A claim about a source is worthless without the location. Write
-`wireshark/source/packet-ja4.c:1595`, not "the Wireshark dissector".
+`wireshark/source/packet-ja4.c:1624`, not "the Wireshark dissector".
 
 **Read the source at the pinned commit.** `testdata/foxio.pin` holds it. A reading of a
 moving branch is a reading of something the next person cannot see.
@@ -346,7 +346,7 @@ questions, and no one of the three is one of the four.
 FoxIO value contradicts a rule that every implementation enforces.
 `docs/specs/foxio/JA4SSH.md` R13 is a rank 1 rule, and it states that the mode is `0` when
 the side sent no SSH packet. `zeek/src/ja4ssh.cc:32`,
-`wireshark/source/packet-ja4.c:400`, `testdata/foxio-record/reference/rust/ja4/src/ssh.rs:284` and
+`wireshark/source/packet-ja4.c:415`, `testdata/foxio-record/reference/rust/ja4/src/ssh.rs:284` and
 `testdata/foxio-record/reference/python/ja4ssh.py:51`
 each enforce R13. `testdata/foxio-record/python/ssh-scp-1050.pcap.json` holds
 `c112s1460_c0s200_c36s0`, which pairs a client mode of `112` with a client packet count of

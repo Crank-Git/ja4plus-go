@@ -129,7 +129,7 @@ func TestTLSTranscriptionRulesThatNameAnImplementationCarryAFileAndALine(t *test
 			cited := map[string]bool{}
 			for _, match := range tlsTranscriptionCitationPattern.FindAllStringSubmatch(rule, -1) {
 				for _, root := range tlsTranscriptionImplementationRoots {
-					if strings.HasPrefix(match[1], root) {
+					if strings.HasPrefix(strings.TrimPrefix(match[1], "testdata/foxio-record/reference/"), root) {
 						cited[root] = true
 					}
 				}

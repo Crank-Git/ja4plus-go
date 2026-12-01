@@ -435,7 +435,7 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 	}
 
 	// Point B fills here, and the server value reaches the caller at point D below.
-	// `wireshark/source/packet-ja4.c:1432-1451` writes `hf_ja4ls` and `hf_ja4l` inside the
+	// `wireshark/source/packet-ja4.c:1459-1480` writes `hf_ja4ls` and `hf_ja4l` inside the
 	// branch that fills `timestamp_D`, so one frame carries both values. Issue #447 holds
 	// the measurement, and `ja4ls_test.go` holds the frame.
 	if _, ok := conn.timestamps["A"]; ok {
@@ -467,8 +467,8 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 			conn.timestamps["D"] = ts
 
 			// The reference writes the server value before the client value on this frame.
-			// `wireshark/source/packet-ja4.c:1443` updates `hf_ja4ls`, and
-			// `wireshark/source/packet-ja4.c:1449` updates `hf_ja4l` after it.
+			// `wireshark/source/packet-ja4.c:1471` updates `hf_ja4ls`, and
+			// `wireshark/source/packet-ja4.c:1478` updates `hf_ja4l` after it.
 			serverDelay := conn.timestamps["B"].Sub(conn.timestamps["A"])
 			results := f.emitResult("JA4L-S", serverDelay, conn.ttls["server"], conn, ts)
 			clientTTL := conn.ttls["client"]

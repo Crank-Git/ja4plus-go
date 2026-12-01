@@ -255,7 +255,7 @@ func (f *JA4SSHFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerpri
 
 	// The third packet of the TCP handshake is a bare ACK. It arrives before the first SSH
 	// packet, and the reference counts it. The state table therefore needs the connection
-	// before any SSH data reaches it. `wireshark/source/packet-ja4.c:1302` reads no SSH state
+	// before any SSH data reaches it. `wireshark/source/packet-ja4.c:1323` reads no SSH state
 	// first, and `testdata/foxio-record/reference/python/ja4ssh.py:112` counts the same packet.
 	// The TCP port picks the connection this test opens. A bare ACK on every TCP connection
 	// would fill the state table with traffic that carries no SSH. The port holds the same test
@@ -264,12 +264,12 @@ func (f *JA4SSHFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerpri
 
 	// A packet that carries the FIN flag and the ACK flag closes the connection. The
 	// reference emits the window the connection holds open on it.
-	// `wireshark/source/packet-ja4.c:1400` tests the flags and
-	// `wireshark/source/packet-ja4.c:1402` writes the value. `testdata/foxio-record/reference/python/ja4.py:546` tests the two
+	// `wireshark/source/packet-ja4.c:1427` tests the flags and
+	// `wireshark/source/packet-ja4.c:1429` writes the value. `testdata/foxio-record/reference/python/ja4.py:546` tests the two
 	// flags and `testdata/foxio-record/reference/python/ja4.py:547` calls `finalize_ja4ssh`. The port holds the rule at
 	// `ja4plus/fingerprinters/ja4ssh.py:268`.
 	// The test reads the two flags alone, and it reads no other flag, so a FIN+PSH+ACK packet
-	// reaches the emission. `wireshark/source/packet-ja4.c:1400` tests `tcp_flags == 0x011`
+	// reaches the emission. `wireshark/source/packet-ja4.c:1427` tests `tcp_flags == 0x011`
 	// instead, and issue #222 follows the port.
 	closesConnection := tcp.FIN && tcp.ACK
 
@@ -360,7 +360,7 @@ func (f *JA4SSHFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerpri
 	// Count the SSH packets that FoxIO counts. The reference reads the label that the
 	// `tshark` SSH dissector writes. That dissector labels the segment that completes an SSH
 	// message. It labels no segment that holds part of one.
-	// `wireshark/source/packet-ja4.c:1469` counts one packet for each `ssh.direction` field,
+	// `wireshark/source/packet-ja4.c:1498` counts one packet for each `ssh.direction` field,
 	// and `testdata/foxio-record/reference/python/ja4ssh.py:94` counts the packet whose protocol list holds `ssh`. The port
 	// holds the same rule at `ja4plus/fingerprinters/ja4ssh.py:247`.
 	// The version line of either direction identifies the connection, so an opaque record

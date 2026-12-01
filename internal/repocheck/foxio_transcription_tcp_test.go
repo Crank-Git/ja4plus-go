@@ -230,7 +230,7 @@ func TestFoxioTCPTranscriptionMarksTheEndOfOptionListSplit(t *testing.T) {
 	for _, part := range []string{
 		"`zeek/src/ja4t.cc:71`",
 		"`wireshark/source/packet-ja4.c:1456`",
-		"`testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70`",
+		"`rust/ja4/src/tcp.rs:70`",
 		"2-1-3-1-1-8-4-0-0",
 		"#297",
 	} {

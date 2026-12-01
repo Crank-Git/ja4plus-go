@@ -442,7 +442,7 @@ list and a subject list that are equal, which is the self-signed certificate tha
 ### The evidence, the port and the cost
 
 - **The FoxIO implementations agree, and each one produces a value for certificate 2.** The
-  per-stream vector `testdata/foxio-record/python/badcurveball.pcap.json` holds `JA4X.2`, and the
+  per-stream vector `testdata/foxio/python/badcurveball.pcap.json` holds `JA4X.2`, and the
   per-packet vector holds `JA4X.2` and `JA4X_r.2` for frame 7. **The Wireshark x509 dissector
   and the `x509_parser` crate each read the certificate structure, and neither one validates
   the curve.**
@@ -481,7 +481,7 @@ belongs to the per-stream set. The per-stream vector set publishes JA4X alone, b
 **So that rule accounts for the 45 and for the 57, and it accounts for neither of the 2.**
 
 **The 2 are `https-connect.pcap/0/JA4X` and `https-connect.pcap/0/JA4X.2`.**
-`testdata/foxio-record/python/https-connect.pcap.json` holds one stream entry, and that entry names
+`testdata/foxio/python/https-connect.pcap.json` holds one stream entry, and that entry names
 `JA4H` and `JA4H_ro` and no JA4X key at all. **So the reference publishes no JA4X value for
 that capture, and the library publishes two.** **That is a disagreement about coverage, and
 it is no disagreement about a value.** `## No cause reaches a maintainer ruling` below

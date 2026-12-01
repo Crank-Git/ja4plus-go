@@ -34,12 +34,12 @@ the rule, and it names each path that the rule does not cover.
 - **R4** — Each part holds one client value and one server value. The letter `c` marks the
   client value, and the letter `s` marks the server value. Zeek writes the format
   `"c%ds%d_c%ds%d_c%ds%d"` at `zeek/src/ja4ssh.cc:66-72`. Wireshark writes the same format
-  at `wireshark/source/packet-ja4.c:656`. Rust writes
+  at `wireshark/source/packet-ja4.c:679`. Rust writes
   `"c{mode_client}s{mode_server}_c{nr_ssh_client_packets}s{nr_ssh_server_packets}_c{nr_tcp_client_acks}s{nr_tcp_server_acks}"`
   at `rust/ja4/src/ssh.rs:288`. Python writes the same shape at `python/ja4ssh.py:152`.
 - **R5** — An underscore separates one part from the next part. Zeek writes it inside the
   format at `zeek/src/ja4ssh.cc:66-72`. Wireshark writes it inside the format at
-  `wireshark/source/packet-ja4.c:656`.
+  `wireshark/source/packet-ja4.c:679`.
 
 ### The window
 
@@ -51,15 +51,15 @@ the rule, and it names each path that the rule does not cover.
   `ssh_sample_count = 200` at `python/ja4.py:430`.
 - **R7** — The window counts SSH packets, and it counts no bare ACK. Zeek counts the two
   payload vectors at `zeek/scripts/fingerprints/ja4ssh/main.zeek:93`. Wireshark counts a packet that carries
-  `ssh.direction` at `wireshark/source/packet-ja4.c:1472`. Rust counts the two SSH packet
+  `ssh.direction` at `wireshark/source/packet-ja4.c:1501`. Rust counts the two SSH packet
   counters at `rust/ja4/src/ssh.rs:35`. Python counts a packet that carries SSH at
   `python/ja4ssh.py:99`.
 - **R8** — The counters reset after each window. Zeek clears them at
   `zeek/scripts/fingerprints/ja4ssh/main.zeek:52`. Wireshark clears them at
-  `wireshark/source/packet-ja4.c:1485`.
+  `wireshark/source/packet-ja4.c:1514`.
 - **R9** — Zeek, Wireshark and Rust each write one value for an open window at the end of
   the connection. Zeek writes it at `zeek/scripts/fingerprints/ja4ssh/main.zeek:103`. Wireshark writes it on a
-  FIN+ACK packet at `wireshark/source/packet-ja4.c:1402`. Rust writes it at
+  FIN+ACK packet at `wireshark/source/packet-ja4.c:1429`. Rust writes it at
   `rust/ja4/src/ssh.rs:52`.
 
 ### Part a — the mode of the packet length
@@ -67,20 +67,20 @@ the rule, and it names each path that the rule does not cover.
 - **R10** — Part a holds the mode of the client packet length and the mode of the server
   packet length, which the image labels `Mode of Client Packet Length` and
   `Mode of Server Packet Length`. Zeek computes it at `zeek/src/ja4ssh.cc:55`.
-  Wireshark computes it at `wireshark/source/packet-ja4.c:656`. Rust computes it at
+  Wireshark computes it at `wireshark/source/packet-ja4.c:679`. Rust computes it at
   `rust/ja4/src/ssh.rs:284`. Python computes it at `python/ja4ssh.py:146`.
 - **R11** — The mode reads the TCP payload length. Zeek reads `rp$tcp$dl` at
   `zeek/scripts/fingerprints/ja4ssh/main.zeek:80`. Wireshark reads `tcp_len` at
-  `wireshark/source/packet-ja4.c:1477`. Rust reads `tcp.len` at `rust/ja4/src/ssh.rs:235`.
+  `wireshark/source/packet-ja4.c:1506`. Rust reads `tcp.len` at `rust/ja4/src/ssh.rs:235`.
 - **R12** — Where two lengths appear the same number of times, the smaller length is the
   mode. Zeek tests `idx.second == max && idx.first < mode` at `zeek/src/ja4ssh.cc:35`. Wireshark
-  tests `pkt_len < max_mode` at `wireshark/source/packet-ja4.c:410`. Rust calls
+  tests `pkt_len < max_mode` at `wireshark/source/packet-ja4.c:425`. Rust calls
   `min_key_with_max_value` at `rust/ja4/src/ssh.rs:284`. Python writes
   `min(k for k, v in counts.items() if v == max_count)` at `python/ja4ssh.py:54`. The image
   states no tie rule.
 - **R13** — The mode is `0` when the side sent no SSH packet. Zeek defaults `mode` to `0`
   at `zeek/src/ja4ssh.cc:32`. Wireshark defaults `max_mode` to `0` at
-  `wireshark/source/packet-ja4.c:400`. Rust writes `unwrap_or(0)` at
+  `wireshark/source/packet-ja4.c:415`. Rust writes `unwrap_or(0)` at
   `rust/ja4/src/ssh.rs:284`. Python returns `0` at `python/ja4ssh.py:51`.
 
 ### Part b — the SSH packet counts
@@ -88,7 +88,7 @@ the rule, and it names each path that the rule does not cover.
 - **R14** — Part b holds the count of SSH packets from each side, which the image labels
   `SSH packets sent from client` and `SSH packets sent from server`. Zeek writes the two
   vector lengths at `zeek/src/ja4ssh.cc:59`. Wireshark writes `conn->client_pkts` and
-  `conn->server_pkts` at `wireshark/source/packet-ja4.c:657`. Rust writes
+  `conn->server_pkts` at `wireshark/source/packet-ja4.c:680`. Rust writes
   `nr_ssh_client_packets` and `nr_ssh_server_packets` at `rust/ja4/src/ssh.rs:288`. Python
   writes `client_packets` and `server_packets` at `python/ja4ssh.py:152`.
 
@@ -97,13 +97,13 @@ the rule, and it names each path that the rule does not cover.
 - **R15** — Part c holds the count of bare ACKs from each side, which the image labels
   `Bare ACKs sent from client` and `Bare ACKs sent from server`. Zeek writes `orig_ack` and
   `resp_ack` at `zeek/src/ja4ssh.cc:51`. Wireshark writes `conn->tcp_client_acks` and
-  `conn->tcp_server_acks` at `wireshark/source/packet-ja4.c:658`. Rust writes
+  `conn->tcp_server_acks` at `wireshark/source/packet-ja4.c:681`. Rust writes
   `nr_tcp_client_acks` and `nr_tcp_server_acks` at `rust/ja4/src/ssh.rs:288`.
 - **R16** — A bare ACK is a packet whose TCP flags equal `0x10` and whose payload is empty.
   Zeek tests `rp$tcp$dl == 0` and `rp$tcp$flags == 0x10` at
   `zeek/scripts/fingerprints/ja4ssh/main.zeek:75-76`.
   Wireshark tests `(tcp_flags == 0x010) && (tcp_len == 0)` at
-  `wireshark/source/packet-ja4.c:1302`. Rust holds
+  `wireshark/source/packet-ja4.c:1323`. Rust holds
   `const BARE_ACK_FLAG: &str = "0x0010";` at `rust/ja4/src/ssh.rs:228`. Python tests
   `flags == 0x0010 and tcp_len == 0` at `python/ja4ssh.py:112`.
 - **R17** — The image states that the initiating side sends the bare ACKs, and it writes
@@ -136,8 +136,8 @@ the rule, and it names each path that the rule does not cover.
 
 - **R23** — **Reference split.** Wireshark and Python decide the bare ACK side from the TCP
   port 22, and Zeek and Rust decide it from the connection direction. Wireshark tests
-  `dstport == 22` at `wireshark/source/packet-ja4.c:1303` and `srcport == 22` at
-  `wireshark/source/packet-ja4.c:1306`. Python tests the same two ports at
+  `dstport == 22` at `wireshark/source/packet-ja4.c:1324` and `srcport == 22` at
+  `wireshark/source/packet-ja4.c:1327`. Python tests the same two ports at
   `python/ja4ssh.py:113` and `python/ja4ssh.py:115`. Zeek reads `is_orig` at
   `zeek/scripts/fingerprints/ja4ssh/main.zeek:72`. Rust reads the sender at `rust/ja4/src/ssh.rs:247`. An SSH
   connection on another port reaches a bare ACK count in Zeek and in Rust, and a count of

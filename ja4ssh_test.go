@@ -426,7 +426,7 @@ func TestJA4SSH_GetHASSHFingerprints(t *testing.T) {
 // The part c rules of issue #221. Part c counts the bare ACK of the TCP handshake, which
 // arrives before the first SSH packet of the connection.
 //
-// `wireshark/source/packet-ja4.c:1302` counts a bare ACK on port 22 and it reads no SSH state
+// `wireshark/source/packet-ja4.c:1323` counts a bare ACK on port 22 and it reads no SSH state
 // first. `testdata/foxio-record/reference/python/ja4ssh.py:112` counts the same packet. The port holds the rule at
 // `ja4plus/fingerprinters/ja4ssh.py:176`.
 //
@@ -439,8 +439,8 @@ func TestJA4SSH_GetHASSHFingerprints(t *testing.T) {
 // counts the first 4 and it drops frame 340, because frame 335 is a FIN+ACK packet.
 // `testdata/foxio-record/reference/python/ja4.py:546` tests the two flags and `testdata/foxio-record/reference/python/ja4.py:547` calls `finalize_ja4ssh` on
 // that frame. `testdata/foxio-record/reference/python/ja4.py:368` deletes the stream from the cache, so no later packet reaches
-// the value. `wireshark/source/packet-ja4.c:1399` tests the same two flags, and
-// `wireshark/source/packet-ja4.c:1401` writes the value.
+// the value. `wireshark/source/packet-ja4.c:1426` tests the same two flags, and
+// `wireshark/source/packet-ja4.c:1428` writes the value.
 // Issue #222 closed the window on that FIN+ACK packet, so this library now counts 4.
 // Before issue #221 the library counted 4 of the 5 and it dropped frame 298, so part c read
 // `c4s5` from the wrong 4 packets.
@@ -518,7 +518,7 @@ func TestJA4SSHCountsTheServerBareACKThatPrecedesTheVersionLine(t *testing.T) {
 }
 
 // TestJA4SSHOpensNoConnectionForABareACKOffPort22 holds the TCP port test of issue #221.
-// `wireshark/source/packet-ja4.c:1303` and `testdata/foxio-record/reference/python/ja4ssh.py:113` both read the TCP port. The
+// `wireshark/source/packet-ja4.c:1324` and `testdata/foxio-record/reference/python/ja4ssh.py:113` both read the TCP port. The
 // port holds the same test at `ja4plus/fingerprinters/ja4ssh.py:176`.
 //
 // A bare ACK on every TCP connection would fill the state table with traffic that carries no
@@ -917,8 +917,8 @@ func TestSyncProcessorCloseConnectionWindowReturnsTheJoinedResults(t *testing.T)
 // The FIN+ACK rules of issue #222. A connection that closes emits the window it holds open,
 // and the emission starts a new window.
 //
-// Three sources state the emission. `wireshark/source/packet-ja4.c:1400` tests the TCP flags
-// and `wireshark/source/packet-ja4.c:1402` writes the value. `testdata/foxio-record/reference/python/ja4.py:546` tests the two
+// Three sources state the emission. `wireshark/source/packet-ja4.c:1427` tests the TCP flags
+// and `wireshark/source/packet-ja4.c:1429` writes the value. `testdata/foxio-record/reference/python/ja4.py:546` tests the two
 // flags and `testdata/foxio-record/reference/python/ja4.py:547` calls `finalize_ja4ssh`, which `testdata/foxio-record/reference/python/ja4.py:361` defines.
 // The port emits the window at `ja4plus/fingerprinters/ja4ssh.py:268`.
 //
@@ -926,14 +926,14 @@ func TestSyncProcessorCloseConnectionWindowReturnsTheJoinedResults(t *testing.T)
 // `testdata/foxio-record/reference/python/ja4.py:368` deletes the stream from the cache, so no later packet of the stream
 // reads a counter of the emitted window. The port clears the four counters at
 // `ja4plus/fingerprinters/ja4ssh.py:439` through `ja4plus/fingerprinters/ja4ssh.py:442`.
-// `wireshark/source/packet-ja4.c:1485` clears the counters of a filled window alone, so
+// `wireshark/source/packet-ja4.c:1514` clears the counters of a filled window alone, so
 // Wireshark writes one value twice on `ssh-r.pcap`, at frame 1850 and at frame 1851. This
 // library follows the port, and the maintainer's rule of 2026-08-12 states that order.
 //
 // The flag test reads the two flags, and it reads no other flag.
 // `testdata/foxio-record/reference/python/ja4.py:546` and `ja4plus/fingerprinters/ja4ssh.py:268` both test the FIN bit and the
 // ACK bit, so a FIN+PSH+ACK packet reaches the emission.
-// `wireshark/source/packet-ja4.c:1400` tests `tcp_flags == 0x011` instead, and this library
+// `wireshark/source/packet-ja4.c:1427` tests `tcp_flags == 0x011` instead, and this library
 // follows the port.
 //
 // `sshPayloadOfSize` and `sshSeqOfPacket` live in `ja4ssh_test.go`. `buildSSHPacket`
@@ -977,7 +977,7 @@ func buildSSHFINACK(srcIP, dstIP string, srcPort, dstPort uint16, seq uint32) go
 //
 // `testdata/foxio-record/reference/python/ja4.py:546` and `ja4plus/fingerprinters/ja4ssh.py:268` each test the FIN bit and the
 // ACK bit, so this packet reaches the emission.
-// `wireshark/source/packet-ja4.c:1400` tests `tcp_flags == 0x011`, which this packet fails.
+// `wireshark/source/packet-ja4.c:1427` tests `tcp_flags == 0x011`, which this packet fails.
 func buildSSHFINPSHACK(srcIP, dstIP string, srcPort, dstPort uint16, payload []byte, seq uint32) gopacket.Packet {
 	ip := &layers.IPv4{
 		SrcIP:    net.ParseIP(srcIP),

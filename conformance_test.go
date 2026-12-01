@@ -1132,7 +1132,7 @@ var conformanceLastEmissionMethods = map[string]bool{
 // `frame.number` names the frame. `ja4.ja4l_delta` and `ja4.ja4ls_delta` each hold a ratio
 // of two durations. `docs/specs/foxio/JA4L.md` R23 records that no FoxIO image states the
 // ratio, and R24 records the formula that Wireshark writes at
-// `wireshark/source/packet-ja4.c:1389`. `docs/specs/foxio/zeek.md:95` records that this
+// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1389`. `docs/specs/foxio/zeek.md:95` records that this
 // project declines both as a reference value for any method.
 //
 // FR-conformance-26 forbids a skipped key, so the adapter recognizes each one here.

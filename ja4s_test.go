@@ -392,7 +392,7 @@ func TestComputeJA4S_NilPacket(t *testing.T) {
 // `testdata/foxio-record/python/badcurveball.pcap.json:18` holds `JA4S_r`, and the extension list
 // of it is not sorted. A sorted list reads `0000,000b,0010,0023,ff01`, so this vector
 // separates the wire order from the sorted order. `testdata/foxio-record/reference/rust/ja4/src/tls.rs:487` and
-// `wireshark/source/packet-ja4.c:547` each build the raw form from the string the
+// `wireshark/source/packet-ja4.c:578` each build the raw form from the string the
 // fingerprint hashes. `ja4plus/fingerprinters/ja4s.py:179` states the same rule for the
 // Python port. Issue #275 records the measurement.
 func TestTheJA4SRawFormHoldsTheExtensionsInTheWireOrder(t *testing.T) {

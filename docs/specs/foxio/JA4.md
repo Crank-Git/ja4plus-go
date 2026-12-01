@@ -56,14 +56,14 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
 
 - **R3** — A DTLS client hello produces the protocol character `d`. **The image states no
   DTLS character.** `technical_details/JA4.md:54` states it, and
-  `wireshark/source/packet-ja4.c:731` corroborates.
+  `wireshark/source/packet-ja4.c:754` corroborates.
 
 - **R4** — Part a carries a 2-character TLS version. The image states `TLS version, 1.2 =
   “12”, 1.3 = “13”`. `python/common.py:16` corroborates.
 
 - **R5** — The version map holds nine values. **The image states two of them.**
   `technical_details/JA4.md:60` states the full map, and
-  `wireshark/source/packet-ja4.c:76` corroborates it.
+  `wireshark/source/packet-ja4.c:78` corroborates it.
 
 - **R6** — A version the map does not hold produces `00`. **The image alone states no
   such rule.** `technical_details/JA4.md:70` states it, `rust/ja4/src/tls.rs:555`
@@ -135,12 +135,12 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
     the first one for the empty value.**
   - `zeek/src/ja4.cc:77-80` produces the same two characters, because `[0]` and `[-1]`
     reach the same character.
-  - `wireshark/source/packet-ja4.c:552-554` produces the same two characters. It reads the
+  - `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:552-554` produces the same two characters. It reads the
     first character of the stored value, and it reads the character at the last index, which
     is the same character. **That code sits in `ja4s_r`, so it renders JA4S and not JA4.**
     Reading 2 below states that the dissector registers no JA4 field, and it corroborates a
     JA4 rule only where it shares code with another method. **The ALPN store at
-    `wireshark/source/packet-ja4.c:1023-1034` is the shared code**, because it reads the
+    `wireshark/source/packet-ja4.c:1046-1052` is the shared code**, because it reads the
     client field and the server field into one buffer.
   - `python/ja4.py:149-158` produces the same two characters. Its comment at
     `python/ja4.py:150` states `a single character supplies both ends`. At `27f0cbf9` FoxIO
@@ -148,7 +148,7 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
   - `rust/ja4/src/tls.rs:645` reads no last character, and `rust/ja4/src/tls.rs:353`
     then writes `0` in its place. **The ruling departs from Rust.** Wireshark also writes
     `99` for a one-character value that is not alphanumeric, at
-    `wireshark/source/packet-ja4.c:1027-1028`, and the ruling departs from that value too.
+    `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1027-1028`, and the ruling departs from that value too.
 
 - **R19** — **Reference split.** An ALPN value whose first byte or last byte is not
   printable ASCII produces four different results.
@@ -157,7 +157,7 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
   - `python/ja4.py:156-157` writes `9` for each end character that is not ASCII. At
     `27f0cbf9` it wrote `99` when the first character was above 127.
   - `rust/ja4/src/tls.rs:635-647` writes `9` for each end character that is not ASCII.
-  - `wireshark/source/packet-ja4.c:1027-1028` writes `99` when the first byte is not an
+  - `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1027-1028` writes `99` when the first byte is not an
     ASCII alphanumeric character.
   - `zeek/src/ja4.cc:77-80` writes the raw first byte and the raw last byte.
 
@@ -244,7 +244,7 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
 - **R31** — The signature algorithm list skips a GREASE value. **The image alone states no
   such rule.** `python/common.py:213` corroborates, and `technical_details/JA4.md:40`
   states the general GREASE rule that covers it. `rust/ja4/src/tls.rs:295` and
-  `zeek/scripts/fingerprints/ja4/helpers.zeek:134-136` skip the value at `16b96d95`, and
+  `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4/helpers.zeek:134-136` skip the value at `16b96d95`, and
   each one kept it at `27f0cbf9`.
 
 ## Readings this page records
@@ -261,7 +261,7 @@ A reading is a conclusion about a source. None of these carries a rule.
   are unaffected.** No implementation produces the composite value the image shows.
 
 - **Reading 2** — **The Wireshark dissector produces no JA4 client value at the pin.**
-  `wireshark/source/packet-ja4.c:1723` registers `JA4S`, `JA4X`, `JA4H`, `JA4L`, `JA4LS`,
+  `wireshark/source/packet-ja4.c:1752` registers `JA4S`, `JA4X`, `JA4H`, `JA4L`, `JA4LS`,
   `JA4SSH`, `JA4T`, `JA4TS` and `JA4D`, and it registers no `JA4` field. The dissector
   therefore corroborates a JA4 rule only where it shares code with another method, as R3
   and R19 above show.

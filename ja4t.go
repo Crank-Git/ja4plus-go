@@ -29,7 +29,7 @@ func (f *JA4TFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 	if tcp == nil {
 		// The maintainer ruled split T1 on 2026-08-14, under #484, and the library reads the
 		// TCP header that an ICMP error message quotes.
-		// `wireshark/source/packet-ja4.c:1261` matches the field abbreviation `tcp.flags`
+		// `wireshark/source/packet-ja4.c:1281` matches the field abbreviation `tcp.flags`
 		// anywhere in the protocol tree, and the per-packet vector holds 31 such values in
 		// `ssh2.pcapng`. `ja4t_test.go` holds the ruling, #484 is the reversal
 		// path, and `Crank-Git/ja4plus#610` carries the port half.
@@ -41,7 +41,7 @@ func (f *JA4TFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 	// The line below tests two bits, and it reads no other flag. The maintainer ruled that
 	// selection on 2026-08-13, under #126, so a SYN that carries the ECN flags reaches a
 	// value. `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:151` tests the same two bits, and
-	// `zeek/scripts/fingerprints/ja4t/main.zeek:64` and `wireshark/source/packet-ja4.c:1266` each test the whole
+	// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:64` and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` each test the whole
 	// flag byte against `0x02`. The port holds the bit test at
 	// `ja4plus/fingerprinters/ja4t.py:159`. `Crank-Git/ja4plus#603` is open, and it adds the
 	// row of the `## Parity with ja4plus` section on the port side.
@@ -102,15 +102,15 @@ func tcpOptionEntries(region []byte) (entries []string, mss uint16, wscale uint8
 		}
 		// Part b holds the kind of every option, and not the kinds of a name list. #808
 		// records the reading: `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:70` and
-		// `wireshark/source/packet-ja4.c:1456-1458` each write every `tcp.option_kind`.
+		// `wireshark/source/packet-ja4.c:1485-1487` each write every `tcp.option_kind`.
 		entries = append(entries, strconv.Itoa(int(kind)))
 		// The segment size is read only from an option of length 4, and the window scale
 		// only from an option of length 3. The maintainer ruled this on 2026-10-01 UTC, and
 		// #814 is the reversal path. FoxIO `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:76-82` and
-		// `wireshark/source/packet-ja4.c:1461-1466` at `16b96d95` read the fields that the
+		// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1461-1466` at `16b96d95` read the fields that the
 		// Wireshark core adds only at those lengths. The port reads the same lengths at
 		// `ja4plus/utils/tcp_options.py:115-118`, at tag `v1.3.0`. The ruling declines
-		// `zeek/src/ja4t.cc:87-93`, which reads any length.
+		// `testdata/foxio-record/reference/zeek/src/ja4t.cc:87-93`, which reads any length.
 		switch kind {
 		case layers.TCPOptionKindMSS:
 			if length == tcpOptionLengthMSS {
@@ -164,8 +164,8 @@ func generateTCPFingerprint(packet gopacket.Packet, tcp *layers.TCP, fpType stri
 
 	// The two-digit form keys on the value, and never on the presence of the option. An
 	// absent option and an option that carries zero therefore write the same part.
-	// Ruling #125 states the form, and `wireshark/source/packet-ja4.c:668` and
-	// `zeek/scripts/fingerprints/ja4t/main.zeek:142` each test the value.
+	// Ruling #125 states the form, and `wireshark/source/packet-ja4.c:691` and
+	// `zeek/scripts/fingerprints/ja4t/main.zeek:231` each test the value.
 	optionParts, mss, wscale := tcpOptionEntries(tcpOptionRegion(tcp))
 
 	optionsStr := "00"
@@ -174,10 +174,10 @@ func generateTCPFingerprint(packet gopacket.Packet, tcp *layers.TCP, fpType stri
 	}
 
 	// Part c and part d take different forms above zero. Zeek writes part c as
-	// `fmt("%02d", ...)` at `zeek/scripts/fingerprints/ja4t/main.zeek:140`, so a segment size below 10 carries
+	// `fmt("%02d", ...)` at `zeek/scripts/fingerprints/ja4t/main.zeek:229`, so a segment size below 10 carries
 	// a leading zero. Zeek writes part d as `"%d"` above zero at
-	// `zeek/scripts/fingerprints/ja4t/main.zeek:145`, so a window scale carries none.
-	// `wireshark/source/packet-ja4.c:664-676` writes the same two forms.
+	// `zeek/scripts/fingerprints/ja4t/main.zeek:234`, so a window scale carries none.
+	// `wireshark/source/packet-ja4.c:687-699` writes the same two forms.
 	wscaleStr := "00"
 	if wscale != 0 {
 		wscaleStr = strconv.Itoa(int(wscale))

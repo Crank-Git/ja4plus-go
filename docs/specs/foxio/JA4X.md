@@ -71,7 +71,7 @@ like Issuer Org to eliminate FPs`.
 
 - **R3** — One certificate produces one JA4X value. **The image alone states no such
   rule.** `python/ja4x.py:96` corroborates by writing one value per certificate of the
-  packet, and `wireshark/source/packet-ja4.c:1629` corroborates.
+  packet, and `wireshark/source/packet-ja4.c:1658` corroborates.
 
 - **R4** — Part a is a hash of the issuer relative distinguished names. The image states
   `Hash of Issuer RDNs, in order`. `python/ja4x.py:113` corroborates, and
@@ -110,7 +110,7 @@ like Issuer Org to eliminate FPs`.
 
 - **R12** — **Reference split.** An empty list produces two different values.
   - `rust/ja4x/src/lib.rs:169` writes the zero sentinel `000000000000`, and
-    `wireshark/source/packet-ja4.c:590` writes the same value.
+    `wireshark/source/packet-ja4.c:613` writes the same value.
   - `python/ja4x.py:95` hashes the empty string, which produces `e3b0c44298fc`.
 
   **The image carries a value for each half of the split.** The two `Sliver, Havoc C2`

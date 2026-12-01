@@ -1865,7 +1865,7 @@ const ja4hPipelinedSecondRequest = "GET /second HTTP/1.1\r\n" +
 //     `event http_message_done(c: connection, is_orig: bool, stat: http_message_stat)`, and
 //     `zeek/scripts/fingerprints/ja4h/main.zeek:123` clears the state in `event http_request`.
 //   - **The count of the Wireshark dissector is unverified.**
-//     `wireshark/source/packet-ja4.c:1756` reads `register_postdissector(ja4_handle);`, and no
+//     `wireshark/source/packet-ja4.c:1785` reads `register_postdissector(ja4_handle);`, and no
 //     documentation this project reached states how often Wireshark calls a postdissector. **A
 //     reversal of this ruling starts at this row**, because the ruling does not rest on it.
 //

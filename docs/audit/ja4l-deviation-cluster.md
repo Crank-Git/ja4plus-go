@@ -149,7 +149,7 @@ the register needs the same change.
 **No. This is a reference split, and `docs/specs/foxio/JA4L.md` R29 already records it.**
 Zeek appends part c at `zeek/ja4l/main.zeek:133`, and Wireshark writes three parts at
 `wireshark/source/packet-ja4.c:1383`. Rust writes two parts at
-`testdata/foxio-record/reference/rust/ja4/src/time/tcp.rs:186`, and Python writes two parts at `testdata/foxio-record/reference/python/ja4.py:161`.
+`rust/ja4/src/time/tcp.rs:186`, and Python writes two parts at `python/ja4.py:161`.
 
 **The two FoxIO vector sets carry the two answers.** Wireshark produces the per-packet set,
 and Python produces the per-stream set. `docs/specs/foxio/JA4L.md` R35 states the
@@ -308,7 +308,7 @@ old frame.
 
 **The four implementations agree on the frame.** Zeek writes the client value at
 `zeek/ja4l/main.zeek:248` inside the branch that fills `client_handshake`, and Rust reaches
-`Done` at `testdata/foxio-record/reference/rust/ja4/src/time/udp.rs:185-202` on the client handshake packet. The port emits
+`Done` at `rust/ja4/src/time/udp.rs:185-202` on the client handshake packet. The port emits
 the server value earlier, at `ja4plus/fingerprinters/ja4l.py:549-551`, so **the port carries
 this gap too.**
 
@@ -350,7 +350,7 @@ sentence reads the run of 2026-08-13. **The maintainer ruled the split on 2026-0
 
 The other three implementations move the point.
 
-- Python returns early only once `D` is present. `testdata/foxio-record/reference/python/common.py:109-112`:
+- Python returns early only once `D` is present. `python/common.py:109-112`:
 
   ```python
       # special requirement for ja4c when the C timestamp needs to be the
@@ -359,7 +359,7 @@ The other three implementations move the point.
           return
   ```
 
-- Rust assigns on every server handshake packet, at `testdata/foxio-record/reference/rust/ja4/src/time/udp.rs:181-184`:
+- Rust assigns on every server handshake packet, at `rust/ja4/src/time/udp.rs:181-184`:
 
   ```rust
                   Timestamp::ServerHandshake(t_c) => {
@@ -721,7 +721,7 @@ walk, and a coalesced datagram carries one such field for each QUIC packet:
             if (strcmp(field->hfinfo->abbrev, "quic.long.packet_type") == 0) {
 ```
 
-**FoxIO's Python reads the first packet alone.** `testdata/foxio-record/reference/python/ja4.py:403-404` drops every QUIC
+**FoxIO's Python reads the first packet alone.** `python/ja4.py:403-404` drops every QUIC
 layer after the first:
 
 ```python
@@ -729,14 +729,14 @@ layer after the first:
                 quic = quic[0]
 ```
 
-**Rust reads the first packet alone.** `testdata/foxio-record/reference/rust/ja4/src/time/udp.rs:258` takes the first `quic`
-protocol of the packet, and `testdata/foxio-record/reference/rust/ja4/src/time/udp.rs:278` takes the first field of it:
+**Rust reads the first packet alone.** `rust/ja4/src/time/udp.rs:258` takes the first `quic`
+protocol of the packet, and `rust/ja4/src/time/udp.rs:278` takes the first field of it:
 
 ```rust
         let Ok(packet_type) = quic.first("quic.long.packet_type") else {
 ```
 
-`testdata/foxio-record/reference/rust/ja4/src/pcap.rs:123` states what `first` returns:
+`rust/ja4/src/pcap.rs:123` states what `first` returns:
 
 ```rust
     /// Returns the [value] of the first field ([`rtshark::Metadata`]) with the given name.
@@ -755,8 +755,8 @@ states no answer for Zeek, and it counts 2 against 2 at worst and 3 against 2 at
 ### The vector sets carry the disagreement
 
 **The per-stream set is FoxIO's Python output, and it holds no client value for either
-connection.** `testdata/foxio-record/python/ssh2.pcapng.json` holds `"JA4L-S": "16192_57"` for
-stream 33 and no `JA4L-C`. `testdata/foxio-record/python/tls3.pcapng.json` holds
+connection.** `testdata/foxio/python/ssh2.pcapng.json` holds `"JA4L-S": "16192_57"` for
+stream 33 and no `JA4L-C`. `testdata/foxio/python/tls3.pcapng.json` holds
 `"JA4L-S": "3583_57"` for stream 25 and no `JA4L-C`.
 
 **Every other QUIC stream of `tls3.pcapng` holds both values.** Streams 21, 22, 23, 24 and
@@ -801,7 +801,7 @@ each row of `### The four rows` above, and the run reports all four as accepted.
 
 **The ruling reaches the four per-packet rows, and it reaches neither per-stream row.** Both
 sides of a per-stream comparison read the first QUIC packet alone, because FoxIO's Python
-produces the per-stream set and `testdata/foxio-record/reference/python/ja4.py:403-404` drops every QUIC layer after the
+produces the per-stream set and `python/ja4.py:403-404` drops every QUIC layer after the
 first. **So the ruled rule cannot produce the per-stream difference**, and a decline there
 would hide the fall-through of `processUDP` behind a ruling that does not reach it.
 **Issue #675 holds that fall-through.**
@@ -934,7 +934,7 @@ deviations and 637 register keys. Two comparisons of the whole corpus read
 #### The emission point is not the difference
 
 **The reference computes the QUIC server value inside its point D branch, and the library
-does the same.** `testdata/foxio-record/reference/python/ja4.py:585-587` calls `calculate_ja4_latency` only when
+does the same.** `python/ja4.py:585-587` calls `calculate_ja4_latency` only when
 `cache_update` fills point `D`:
 
 ```python
@@ -944,7 +944,7 @@ does the same.** `testdata/foxio-record/reference/python/ja4.py:585-587` calls `
 ```
 
 **`calculate_ja4_latency` then writes the server value from point A and point B alone.**
-`testdata/foxio-record/reference/python/ja4.py:154-157` reads no point C and no point D:
+`python/ja4.py:154-157` reads no point C and no point D:
 
 ```python
             if 'B' in conn and 'A' in conn:
@@ -953,14 +953,14 @@ does the same.** `testdata/foxio-record/reference/python/ja4.py:585-587` calls `
                 cache_update(x, 'JA4L-S',  f"{diff}_{ttl}", STREAM)
 ```
 
-**The client value needs point C and point D**, at `testdata/foxio-record/reference/python/ja4.py:162-164`. So a connection
+**The client value needs point C and point D**, at `python/ja4.py:162-164`. So a connection
 that fills point D and no point C reaches one value and not two, which is what each vector
 holds.
 
 #### The fall-through: the library gates point D on point C
 
 **The reference fills point D on a client Handshake packet, and it reads no point C.**
-`testdata/foxio-record/reference/python/ja4.py:585` tests the packet type and the destination port, and nothing else.
+`python/ja4.py:585` tests the packet type and the destination port, and nothing else.
 
 **`processUDP` in `ja4l.go` fills point D only when point C is present.** Its point D branch
 opens with a test of `conn.timestamps["C"]`. A connection with no point C therefore reaches
@@ -996,7 +996,7 @@ states, and the fall-through above is the only reason it publishes nothing.
 
 **`tls3.pcapng/25` carries a second difference, and the fall-through does not reach it.**
 The library reads point B at the first server Initial packet, and the reference reads it at
-the Initial packet that carries the ServerHello. `testdata/foxio-record/reference/python/ja4.py:580-581` states the
+the Initial packet that carries the ServerHello. `python/ja4.py:580-581` states the
 reference rule:
 
 ```python
@@ -1004,11 +1004,11 @@ reference rule:
                     cache_update(x, 'B', x['timestamp'], STREAM) 
 ```
 
-**`testdata/foxio-record/reference/python/common.py:101` names `B` among the fields the reference never updates**, so the
+**`python/common.py:101` names `B` among the fields the reference never updates**, so the
 first Initial packet that carries a ServerHello fixes the point.
 
 **Two different files state a JA4L rule at lines 580 and 581, and both citations are
-right.** `testdata/foxio-record/reference/python/ja4.py:580-581` above names the FoxIO reference. `ja4plus/fingerprinters/ja4l.py:580-581`
+right.** `python/ja4.py:580-581` above names the FoxIO reference. `ja4plus/fingerprinters/ja4l.py:580-581`
 in the comment of `processUDP` in `ja4l.go` names the port at tag `v1.1.0`, and it states
 that the two client points read a Handshake packet only. The batch #684 round read both
 files and confirmed each one on 2026-08-15 UTC. **The shared line pair is a coincidence,
@@ -1174,7 +1174,7 @@ open.
 ### This is the defect that #253 records, in a second implementation
 
 **#253 records the same defect class in FoxIO's reference Python.**
-`testdata/foxio-record/reference/python/common.py:182` holds `return int((dt2-dt1).microseconds/2)`, and
+`python/common.py:182` holds `return int((dt2-dt1).microseconds/2)`, and
 `timedelta.microseconds` is the sub-second field. #253 states the question it leaves open:
 
 > **Whether any corpus capture holds a latency above one second is the question this issue leaves open**, and it decides whether the defect reaches a published vector.
@@ -1196,7 +1196,7 @@ does.
 |---|---|---|
 | Wireshark | The `nsecs` field of the delta. | `wireshark/source/packet-ja4.c:1373` |
 | Zeek | The whole timestamp, in microseconds. | `zeek/ja4l/main.zeek:74`, `zeek/ja4l/main.zeek:125` |
-| FoxIO's reference Python | The `microseconds` field of the delta. | `testdata/foxio-record/reference/python/common.py:182` |
+| FoxIO's reference Python | The `microseconds` field of the delta. | `python/common.py:182` |
 
 `zeek/ja4l/main.zeek:74` returns `cp$ts_sec * 1000000.0 + cp$ts_usec`, so the Zeek package
 keeps the whole interval. **FoxIO's reference Python carries the same defect as Wireshark**,
@@ -1230,7 +1230,7 @@ question, and it holds two answers.
 ## What #253 and #249 explain
 
 **#253 explains no deviation of this cluster.** It reads that FoxIO's reference Python
-computes `int((dt2-dt1).microseconds/2)` at `testdata/foxio-record/reference/python/common.py:182`, which truncates every
+computes `int((dt2-dt1).microseconds/2)` at `python/common.py:182`, which truncates every
 interval above one second and turns a negative interval into a large positive one. **The
 second half of #253 is now measured: the cluster holds one candidate.**
 `chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4L-S` reads `10990_56` in the
@@ -1289,7 +1289,7 @@ produces no value there at all.
 Two runs of `make conformance` on `batch/668-route-and-declines` report
 `the vector holds a value the library does not produce` for the per-stream row, with the
 corpus present at the pinned commit `27f0cbf9fd3000c072f82a0f7d0361dc99acf6c8`.
-`testdata/foxio-record/python/tls3.pcapng.json` holds `"JA4L-S": "3583_57"` for stream 25 and no
+`testdata/foxio/python/tls3.pcapng.json` holds `"JA4L-S": "3583_57"` for stream 25 and no
 `JA4L-C`, and `testdata/foxio/wireshark/tls3.pcapng.json` holds `ja4.ja4ls`
 `3051_57_quic` on frame 297.
 

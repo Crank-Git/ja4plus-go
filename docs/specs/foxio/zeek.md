@@ -6,16 +6,18 @@ reference value.
 
 **This project read the package at FoxIO commit
 `16b96d95c220762cf658f67d678cda2aac95c81e`, and #874 moved `testdata/foxio.pin` to
-`aaf2113031b76e98642355b69bf83799c3e6b9af` on 2026-12-01 UTC.** The line citations of this
-page have not been reread at the new commit. FoxIO changed `zeek/scripts/fingerprints/ja4l/main.zeek`,
-`zeek/scripts/fingerprints/ja4t/main.zeek` and `zeek/src/ja4.bif`, and it removed `zeek/src/ja4t.cc`
-and `zeek/src/ja4t.h`, so a reader checks a line of those five files at the frozen record,
-`testdata/foxio-record/reference/zeek/`. FoxIO replaced the script package with a compiled plugin after `27f0cbf9`, so the plugin code sits under `zeek/src/` and each remaining script sits under `zeek/scripts/fingerprints/`.
+`aaf2113031b76e98642355b69bf83799c3e6b9af` on 2026-12-01 UTC.** #874 reread each line
+citation of this page at the new commit. A citation that names a line of the new tree
+states its line at `aaf21130`. A line whose text is gone from the new tree reads at the
+frozen record, and its citation carries the path `testdata/foxio-record/reference/`. FoxIO
+changed `zeek/scripts/fingerprints/ja4l/main.zeek`, `zeek/scripts/fingerprints/ja4t/main.zeek` and
+`zeek/src/ja4.bif`, and it removed `zeek/src/ja4t.cc` and `zeek/src/ja4t.h`, so the record holds
+the old lines of those five files. FoxIO replaced the script package with a compiled plugin after `27f0cbf9`, so the plugin code sits under `zeek/src/` and each remaining script sits under `zeek/scripts/fingerprints/`.
 Read the package at <https://github.com/FoxIO-LLC/ja4/tree/main/zeek>.
 
 Every claim below cites a file and a line, in the form `zeek/<file>:<line>`. The path is
 relative to the root of the FoxIO repository, and never to the `zeek/` directory. **Join
-it to `testdata/foxio/reference/`.** Read `zeek/scripts/fingerprints/ja4l/main.zeek:113` as line 113 of
+it to `testdata/foxio/reference/`.** Read `zeek/scripts/fingerprints/ja4l/main.zeek:133` as line 133 of
 `testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek`. `docs/specs/foxio/README.md` states the
 rule, and it names each path that the rule does not cover.
 
@@ -43,10 +45,10 @@ value.
 | JA4 raw, original order | `ssl.log` | `ja4_ro` | `zeek/src/ja4.cc:237-238` |
 | JA4S | `ssl.log` | `ja4s` | `zeek/src/ja4s.cc:97` |
 | JA4H | `http.log` | `ja4h` | `zeek/src/ja4h.cc:69` |
-| JA4L | `conn.log` | `ja4l` | `zeek/scripts/fingerprints/ja4l/main.zeek:113` |
-| JA4LS | `conn.log` | `ja4ls` | `zeek/scripts/fingerprints/ja4l/main.zeek:157` |
-| JA4T | `conn.log` | `ja4t` | `zeek/scripts/fingerprints/ja4t/main.zeek:132` |
-| JA4TS | `conn.log` | `ja4ts` | `zeek/scripts/fingerprints/ja4t/main.zeek:150` |
+| JA4L | `conn.log` | `ja4l` | `zeek/scripts/fingerprints/ja4l/main.zeek:133` |
+| JA4LS | `conn.log` | `ja4ls` | `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:157` |
+| JA4T | `conn.log` | `ja4t` | `zeek/scripts/fingerprints/ja4t/main.zeek:221` |
+| JA4TS | `conn.log` | `ja4ts` | `zeek/scripts/fingerprints/ja4t/main.zeek:239` |
 | JA4SSH | `ja4ssh.log` | `ja4ssh` | `zeek/src/ja4ssh.cc:66-72` |
 | JA4D | `ja4d.log` | `ja4d` | `zeek/scripts/fingerprints/ja4d/main.zeek:106` |
 
@@ -75,18 +77,18 @@ the Zeek package states nothing, so it corroborates nothing.
 `docs/specs/features/11-foxio-reference.md` states that a Zeek baseline is not a reference
 value for every method, and it names JA4L and JA4LS. The reading below holds the evidence.
 
-1. **Zeek writes a third component into `ja4l`.** `zeek/scripts/fingerprints/ja4l/main.zeek:133` and
-   `zeek/scripts/fingerprints/ja4l/main.zeek:134` append `(first_client_data - server_hello) / 2` to the value
-   that `zeek/scripts/fingerprints/ja4l/main.zeek:113` already built. The deleted specification states two
+1. **Zeek writes a third component into `ja4l`.** `zeek/scripts/fingerprints/ja4l/main.zeek:161` and
+   `zeek/scripts/fingerprints/ja4l/main.zeek:162` append `(first_client_data - server_hello) / 2` to the value
+   that `zeek/scripts/fingerprints/ja4l/main.zeek:133` already built. The deleted specification states two
    components: `JA4L-C = {(C - B) / 2}_Client TTL`, at `JA4L.md:19`.
-2. **Zeek writes a third component into `ja4ls`.** `zeek/scripts/fingerprints/ja4l/main.zeek:190` and
-   `zeek/scripts/fingerprints/ja4l/main.zeek:191` append `(server_hello - client_hello) / 2`. `JA4L.md:20`
+2. **Zeek writes a third component into `ja4ls`.** `zeek/scripts/fingerprints/ja4l/main.zeek:192` and
+   `zeek/scripts/fingerprints/ja4l/main.zeek:193` append `(server_hello - client_hello) / 2`. `JA4L.md:20`
    states `JA4L-S = {(B - A) / 2}_Server TTL`.
-3. **Zeek appends `q` for QUIC.** `zeek/scripts/fingerprints/ja4l/main.zeek:232` appends `"q"` to `ja4ls`, and
-   `zeek/scripts/fingerprints/ja4l/main.zeek:251` appends `"q"` to `ja4l`. `JA4L.md:36` and `JA4L.md:37` state
+3. **Zeek appends `q` for QUIC.** `zeek/scripts/fingerprints/ja4l/main.zeek:234` appends `"q"` to `ja4ls`, and
+   `zeek/scripts/fingerprints/ja4l/main.zeek:253` appends `"q"` to `ja4l`. `JA4L.md:36` and `JA4L.md:37` state
    the QUIC formula, and they state no such marker.
 4. **Zeek writes two fields that no FoxIO method defines.**
-   `zeek/scripts/fingerprints/ja4l/main.zeek:268` writes `ja4l_delta`, and `zeek/scripts/fingerprints/ja4l/main.zeek:273` writes
+   `zeek/scripts/fingerprints/ja4l/main.zeek:270` writes `ja4l_delta`, and `zeek/scripts/fingerprints/ja4l/main.zeek:275` writes
    `ja4ls_delta`. Each field holds a ratio of two durations, and it is not a fingerprint.
 5. **Zeek states its own limit.** `zeek/scripts/fingerprints/ja4l/main.zeek:7` states
    `# NOTE: JA4L can not work when traffic is out of order`. The script at the pin holds
@@ -100,23 +102,23 @@ deleted text is the primary source for the JA4LS schema.
 ### The two Zeek latency ratios
 
 This project declines `ja4l_delta` and `ja4ls_delta` as a reference value for any method.
-FoxIO defines no method that emits either field. `zeek/scripts/fingerprints/ja4l/main.zeek:268` and
-`zeek/scripts/fingerprints/ja4l/main.zeek:273` write them with the format `%.1f`.
+FoxIO defines no method that emits either field. `zeek/scripts/fingerprints/ja4l/main.zeek:270` and
+`zeek/scripts/fingerprints/ja4l/main.zeek:275` write them with the format `%.1f`.
 
 ### The Zeek JA4TS delay
 
 **This project declines the Zeek JA4TS delay.** Zeek truncates each delay to a whole
 second. This project rounds each delay to the nearest whole second, half away from zero.
 
-1. **Zeek truncates the SYN-ACK delay.** `zeek/scripts/fingerprints/ja4t/main.zeek:114` holds
+1. **Zeek truncates the SYN-ACK delay.** `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:114` holds
    `c$fp$ja4t$synack_delays += double_to_count(ts - c$fp$ja4t$last_ts)/1000000;`. The
    operator `/` on two `count` values of microseconds discards the remainder.
-   `zeek/scripts/fingerprints/ja4t/main.zeek:96` writes the 120-second timeout as `120000000`, which states the
+   `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:96` writes the 120-second timeout as `120000000`, which states the
    unit.
-2. **Zeek truncates the reset delay.** `zeek/scripts/fingerprints/ja4t/main.zeek:169` holds
+2. **Zeek truncates the reset delay.** `zeek/scripts/fingerprints/ja4t/main.zeek:258` holds
    `c$conn$ja4ts += fmt("-R%d", double_to_count(c$fp$ja4t$rst_ts - c$fp$ja4t$last_ts)/1000000);`.
-3. **Wireshark rounds.** `wireshark/source/packet-ja4.c:277` holds
-   `return (int64_t)(round(nstime_to_sec(&result)));`. `wireshark/source/packet-ja4.c:694`
+3. **Wireshark rounds.** `wireshark/source/packet-ja4.c:280` holds
+   `return (int64_t)(round(nstime_to_sec(&result)));`. `wireshark/source/packet-ja4.c:717`
    calls the same function for the reset delay.
 4. **The deleted text corroborates Wireshark.** `JA4T.md:86` holds this sentence:
 
@@ -176,16 +178,16 @@ Each reading below records what the Zeek package holds. None of them decides a v
 
 ### JA4T and JA4TS
 
-- `zeek/scripts/fingerprints/ja4t/main.zeek:64` reads the SYN packet only when the TCP flags equal `TH_SYN`
+- `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:64` reads the SYN packet only when the TCP flags equal `TH_SYN`
   exactly. A SYN packet that carries an ECN flag reaches no fingerprint.
-- `zeek/scripts/fingerprints/ja4t/main.zeek:137` writes `00` for an empty TCP option list, and
-  `zeek/scripts/fingerprints/ja4t/main.zeek:143` writes `00` for a window scale of zero.
-- `zeek/scripts/fingerprints/ja4t/main.zeek:119` stops at ten retransmission delays, and
-  `zeek/scripts/fingerprints/ja4t/main.zeek:96` stops 120 seconds after the last SYN-ACK. `JA4T.md:106` states
+- `zeek/scripts/fingerprints/ja4t/main.zeek:226` writes `00` for an empty TCP option list, and
+  `zeek/scripts/fingerprints/ja4t/main.zeek:232` writes `00` for a window scale of zero.
+- `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:119` stops at ten retransmission delays, and
+  `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:96` stops 120 seconds after the last SYN-ACK. `JA4T.md:106` states
   the same two limits.
-- `zeek/scripts/fingerprints/ja4t/main.zeek:168` appends the reset delay only when the delay list holds at least
+- `zeek/scripts/fingerprints/ja4t/main.zeek:257` appends the reset delay only when the delay list holds at least
   one value.
-- `zeek/scripts/fingerprints/ja4t/main.zeek:49` returns an empty option set when the link layer is not Ethernet.
+- `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:49` returns an empty option set when the link layer is not Ethernet.
 
 ### JA4SSH
 
@@ -218,7 +220,7 @@ skipped value is the last value, the output keeps a trailing delimiter.**
 
 - The package states no rule for JA4X, for JA4D6 and for JA4TScan.
 - The package states no rule for a JA4LS value that a QUIC connection produces from the
-  server side alone. `zeek/scripts/fingerprints/ja4l/main.zeek:228` builds the QUIC `ja4ls` value from the two
+  server side alone. `zeek/scripts/fingerprints/ja4l/main.zeek:230` builds the QUIC `ja4ls` value from the two
   initial packets.
 - The package states no raw variant for JA4L, for JA4T, for JA4TS, for JA4SSH and for
   JA4D. `zeek/scripts/fingerprints/config.zeek` holds a `_raw` switch for JA4, for JA4S and for JA4H only.

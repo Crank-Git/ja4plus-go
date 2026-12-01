@@ -264,9 +264,9 @@ func buildTCPPacketWithIPv6(t *testing.T, srcIP, dstIP net.IP, hopLimit uint8, s
 // the IPv6 hop limit as the observed time-to-live, and it writes JA4L over IPv6. That is
 // candidate 1 of the issue, and the library declines the Wireshark restriction to IPv4.
 //
-// The references split two against one. `zeek/scripts/fingerprints/ja4l/main.zeek:94` and
-// `zeek/scripts/fingerprints/ja4l/main.zeek:146` read `rp$ip6$hlim`, and `testdata/foxio-record/reference/rust/ja4/src/time.rs:66` reads
-// `ipv6.hlim`. `wireshark/source/packet-ja4.c:1218` reads `ip.ttl` alone, and it holds no
+// The references split two against one. `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:94` and
+// `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:146` read `rp$ip6$hlim`, and `testdata/foxio-record/reference/rust/ja4/src/time.rs:66` reads
+// `ipv6.hlim`. `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1218` reads `ip.ttl` alone, and it holds no
 // IPv6 branch. `JA4L.png` labels part b `Observed TTL`, and it names no address family.
 //
 // The maintainer records the answer as a reading of the port, and not as a ruling of this
@@ -1685,9 +1685,9 @@ func TestJA4LHoldsOneClientValueForOneConnection(t *testing.T) {
 // TestJA4LWritesNoTCPLiteralInAnyValue holds FR-parity-21.
 //
 // `docs/specs/foxio/JA4L.md` R30 records the split that this project declines. Wireshark
-// writes the format `"%d_%d_tcp"` at `wireshark/source/packet-ja4.c:1348` and at
-// `wireshark/source/packet-ja4.c:1354`, and Zeek writes no such marker at
-// `zeek/scripts/fingerprints/ja4l/main.zeek:134`. The maintainer ruled on issue #247, and round 25 of the
+// writes the format `"%d_%d_tcp"` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1348` and at
+// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354`, and Zeek writes no such marker at
+// `zeek/scripts/fingerprints/ja4l/main.zeek:162`. The maintainer ruled on issue #247, and round 25 of the
 // `## Changelog` of `docs/specs/spec.md` records it: "The maintainer ruled on #247, and
 // `#127` stands."
 //
@@ -2024,10 +2024,10 @@ func TestAMixedLineEndingRequestMovesNoClientMeasurementPoint(t *testing.T) {
 // reference implementations disagree on a reordered capture.
 //
 // The three references at the commit in `testdata/foxio.pin` behave as follows.
-// `wireshark/source/packet-ja4.c:1346` measures `timestamp_B` against `timestamp_A` and
+// `wireshark/source/packet-ja4.c:1368` measures `timestamp_B` against `timestamp_A` and
 // reports the value on a later application packet. `testdata/foxio-record/reference/python/ja4.py:165` reads
 // `if 'B' in conn and 'A' in conn` and reports the value on the bare ACK at
-// `testdata/foxio-record/reference/python/ja4.py:563`. `zeek/scripts/fingerprints/ja4l/main.zeek:151-156` returns before it assigns `ja4l_s` when
+// `testdata/foxio-record/reference/python/ja4.py:563`. `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4l/main.zeek:151-156` returns before it assigns `ja4l_s` when
 // the interval is below zero, and `zeek/scripts/fingerprints/ja4l/main.zeek:7` states
 // `# NOTE: JA4L can not work when traffic is out of order`.
 //
@@ -2125,8 +2125,8 @@ func TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture(t *testing
 //   - `testdata/foxio-record/reference/python/common.py:184` returns `(dt2 - dt1) // timedelta(microseconds=2)`.
 //   - `testdata/foxio-record/reference/rust/ja4/src/time/tcp.rs:179` divides the interval by 2, and `:180` holds the comment
 //     `// 0 if the difference == 1`.
-//   - `wireshark/source/packet-ja4.c:1354` writes `latency.nsecs / 2 / 1000`.
-//   - `zeek/scripts/fingerprints/ja4l/main.zeek:113` writes `double_to_count(dt)` of the
+//   - `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354` writes `latency.nsecs / 2 / 1000`.
+//   - `zeek/scripts/fingerprints/ja4l/main.zeek:133` writes `double_to_count(dt)` of the
 //     halved interval.
 //
 // The port writes `int((end - start) / LATENCY_DIVISOR)` at

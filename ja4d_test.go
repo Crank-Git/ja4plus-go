@@ -216,7 +216,7 @@ func FuzzComputeJA4DReadsAnyFrame(f *testing.F) {
 // `Has a Domain name (d) or No domain (n)`, and `.claude/rules/rulings.md`
 // `## The source ranking` places an image above every implementation.
 //
-// `wireshark/source/packet-ja4.c:1521` tests the field `dhcp.fqdn.name`, so the name
+// `wireshark/source/packet-ja4.c:1550` tests the field `dhcp.fqdn.name`, so the name
 // decides the character there. `zeek/scripts/fingerprints/ja4d/main.zeek:66` tests `options?$client_fqdn`, so
 // the presence decides it there. The ruling declines the Zeek answer, because the image
 // outranks it. The port ships the same rule at `ja4plus/fingerprinters/ja4d.py:161-165` of
@@ -350,7 +350,7 @@ func buildDHCPPacketWithOptions(tb testing.TB, options layers.DHCPOptions) gopac
 // The port's register row `Subfield 2 of JA4D when a message repeats option 57` holds the
 // reading, and the port decided it as D4 of its issue #231 on 2026-08-08. R2 of
 // `docs/specs/foxio/JA4D.md` gives part a eleven characters and subfield 2 four of them,
-// and the image decides schema. `wireshark/source/packet-ja4.c:1508-1512` appends `"%04d"`
+// and the image decides schema. `wireshark/source/packet-ja4.c:1537-1541` appends `"%04d"`
 // on each occurrence and reaches a part a of fifteen characters, and this project declines
 // that defect. `ja4plus/fingerprinters/ja4d.py:153-158` of the port holds the same guard.
 //
@@ -431,7 +431,7 @@ func TestJA4DWritesElevenCharactersInPartA(t *testing.T) {
 //
 // The port's register row `JA4D on a BOOTP message that carries no option 53` holds the
 // reading, and the port decided it as D2 of its issue #231 on 2026-08-08.
-// `wireshark/source/packet-ja4.c:1498` sets the emit flag inside the option 53 block
+// `wireshark/source/packet-ja4.c:1527` sets the emit flag inside the option 53 block
 // alone, and `zeek/scripts/fingerprints/ja4d/main.zeek:36-38` emits `00000`. Two references against one keep
 // this reading.
 //
