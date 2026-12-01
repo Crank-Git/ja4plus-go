@@ -117,7 +117,8 @@ commit `a9fcfd21` of 2026-11-17, so two implementations remain at the pin.
 3. **The Zeek package.** It is the second reading. It decides where the dissector reports
    no value, for example JA4L in a tunnel. `docs/specs/foxio/zeek.md` names each exception.
 4. **A deleted FoxIO text specification.** It corroborates, and **it never outranks an
-   image**. `docs/specs/foxio/deleted-text-specifications.md` holds the seven of them.
+   image**. `docs/specs/foxio/deleted-text-specifications.md` holds the seven of them. The
+   maintainer ruled this rank on 2026-12-01 UTC, in #891, and #891 is the reversal path.
 
 **Where the dissector and the Zeek package disagree, a reading records both and asks the
 maintainer.** That disagreement is a reference split, and the stop conditions below apply.
