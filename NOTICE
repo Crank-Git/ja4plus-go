@@ -65,6 +65,11 @@ This project read the FoxIO License 1.1 text from `LICENSE` at commit
 aaf2113031b76e98642355b69bf83799c3e6b9af of <https://github.com/FoxIO-LLC/ja4>. The text is unchanged
 since commit 27f0cbf9fd3000c072f82a0f7d0361dc99acf6c8. `testdata/foxio.pin` holds the commit.
 
+The fetched corpus at that commit holds four captures that this project had not read before
+#874: `pcap/accecn_handshake.pcap`, `pcap/geneve.pcap`, `pcap/http-accept-language.pcap`
+and `wireshark/test/testdata/ja4s-alpn.pcap`. The captures are FoxIO material under the same
+terms, and the repository tracks none of them.
+
 A later FoxIO change to the license produces a new issue in this repository.
 
 ## The FoxIO License 1.1 text

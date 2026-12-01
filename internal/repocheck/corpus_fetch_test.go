@@ -37,8 +37,8 @@ func newCorpusFetchRoot(t *testing.T) string {
 
 	root := t.TempDir()
 	for path, mode := range map[string]os.FileMode{
-		"scripts/fetch-corpus.sh": 0o755,
-		"testdata/foxio.pin":      0o644,
+		"scripts/fetch-corpus.sh":   0o755,
+		"testdata/foxio.pin":        0o644,
 		"testdata/foxio-record.pin": 0o644,
 	} {
 		content, err := os.ReadFile(path)

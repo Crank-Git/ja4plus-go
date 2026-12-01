@@ -922,6 +922,21 @@ that the interface declares.
 
 ### Changed
 
+- **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
+  record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the
+  specification text decides first, the Wireshark dissector second, and the Zeek package
+  third. The maintainer ruled the order on 2026-11-30 UTC and the record on 2026-12-01 UTC,
+  and issue #874 holds both. `testdata/foxio-record.pin` names the record, and the second
+  pin of #875 is gone. `make corpus` writes the captures and the per-packet vectors of the
+  new pin to `testdata/foxio/`, and it writes the per-stream vectors and the reference tree of
+  the record to `testdata/foxio-record/`. The corpus gains `accecn_handshake.pcap`,
+  `geneve.pcap` and `http-accept-language.pcap`, and `make conformance` reports 1832
+  matches, 0 deviations and 791 accepted deviations before, and 1862, 0 and 838 after. The
+  register holds 823 keys before and 864 after. **No library behavior changed.** The 42 new
+  entries record the raw JA4H value that ends in a double underscore, the three-field JA4L
+  and JA4LS values of the dissector, and the JA4X values of a QUIC capture. The 4 entries
+  of #871 and the 2 entries of #873 stay, because the frozen record still holds the old
+  values.
 - **JA4L reads the time-to-live of the innermost IP layer of a tunnel.** FoxIO Zeek
   baseline `tests.ja4-conn-geneve` at `aaf21130` expects `125000_60` and `62500_50` on
   `geneve.pcap`, and the library wrote the outer value `200`. Issue #873 holds the

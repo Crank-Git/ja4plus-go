@@ -39,16 +39,16 @@ deviation list that Epic 5 closes.
 
 - **FR-conformance-1** — `testdata/foxio.pin` names one full FoxIO commit hash. It names
   the commit of the captures, the vectors and the reference tree that every reading cites.
-  #797 added a second pin on 2026-10-01 UTC, and #801 removed it. **#875 added
-  `testdata/foxio-next.pin` on 2026-11-30 UTC**, and it names the commit `aaf21130`. #874
-  moves `testdata/foxio.pin` to that commit and removes the second pin.
+  #797 added a second pin on 2026-10-01 UTC, and #801 removed it. #875 added a second pin
+  on 2026-11-30 UTC, and #874 moved `testdata/foxio.pin` to the commit `aaf21130` on
+  2026-12-01 UTC and removed that second pin. **`testdata/foxio-record.pin` names `16b96d95`**,
+  the frozen record that the maintainer ruled on 2026-12-01 UTC.
 - **FR-conformance-2** — `scripts/fetch-corpus.sh` fetches the captures, the vectors and
   the reference tree from one archive, at the commit in `testdata/foxio.pin`. It fetches a
-  second archive at the commit in `testdata/foxio-next.pin`, into `testdata/foxio-next/`,
-  until #874 removes that pin.
+  second archive at the commit in `testdata/foxio-record.pin`, into `testdata/foxio-record/`.
 - **FR-conformance-3** — The script writes the captures to `testdata/foxio/pcap/`.
 - **FR-conformance-4** — The script writes the per-stream vectors to
-  `testdata/foxio/python/`.
+  `testdata/foxio-record/python/`, from the archive of the record pin.
 - **FR-conformance-5** — The script writes the per-packet vectors to
   `testdata/foxio/wireshark/`.
 - **FR-conformance-6** — The script downloads nothing when the corpus is present and the
@@ -163,9 +163,9 @@ deviation list that Epic 5 closes.
 - **FR-conformance-35** — The CI job fails when the suite reports any deviation.
 - **FR-conformance-36** — The CI job fails when the suite skips.
 - **FR-conformance-37** — The CI job caches the corpus by the pinned commit, by the commit
-  of `testdata/foxio-next.pin` and by the hash of `scripts/fetch-corpus.sh`. That script
+  of `testdata/foxio-record.pin` and by the hash of `scripts/fetch-corpus.sh`. That script
   decides which directories a complete corpus holds, so a layout change misses the cache.
-  A move of the second pin misses it too.
+  A move of the record pin misses it too.
 
 ## User flows
 
