@@ -472,7 +472,9 @@ func TestJA4LFillsTheQUICClientPointsInTheReferenceDirection(t *testing.T) {
 // TestJA4LMovesTheQUICClientPointToTheLastServerPacket holds the rule that the reference
 // states. `ja4plus/fingerprinters/ja4l.py:591-593` writes point C for every server packet
 // that leads point D, so the last server packet supplies the point.
-// Issue #186 holds the reading.
+// Issue #186 holds the reading. The maintainer ruled on 2026-12-01 UTC, in #918, that the last
+// server Handshake packet stands, and the dissector reads the first. Crank-Git/ja4plus#814
+// holds the port half.
 func TestJA4LMovesTheQUICClientPointToTheLastServerPacket(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)

@@ -36,13 +36,28 @@ func TestJA4WritesTheProtocolCharacterDForADTLSClientHello(t *testing.T) {
 		t.Fatalf("ProcessPacket = %v, %v, want one result", results, err)
 	}
 
-	// The part reads: protocol d, version d1 of the record, name d, 2 ciphers, 2 extensions, h2.
-	if !strings.HasPrefix(results[0].Fingerprint, "dd1d0202h2_") {
-		t.Errorf("Fingerprint = %q, want the prefix dd1d0202h2_", results[0].Fingerprint)
+	// The part reads: protocol d, version d2 of the hello, name d, although the record says 1.0, 2 ciphers, 2 extensions, h2.
+	if !strings.HasPrefix(results[0].Fingerprint, "dd2d0202h2_") {
+		t.Errorf("Fingerprint = %q, want the prefix dd2d0202h2_", results[0].Fingerprint)
 	}
 
 	if results[0].DstPort != 4433 {
 		t.Errorf("DstPort = %d, want 4433", results[0].DstPort)
+	}
+}
+
+// #903, with Crank-Git/ja4plus#828 for the port half: a ServerHello of version 0xfefd inside a record of version 0xfeff writes d2 digits.
+func TestJA4SReadsTheHelloVersionOfADTLSServerHello(t *testing.T) {
+	hello := parser.BuildServerHello(0xfefd, 0x002f, nil)
+	payload := parser.BuildDTLSRecord(0xfeff, hello, nil)
+
+	results, err := NewJA4S().ProcessPacket(dtlsDatagram(t, payload, 4433, 40000))
+	if err != nil || len(results) != 1 {
+		t.Fatalf("ProcessPacket = %v, %v, want one result", results, err)
+	}
+
+	if !strings.HasPrefix(results[0].Fingerprint, "dd200") {
+		t.Errorf("Fingerprint = %q, want the prefix dd200", results[0].Fingerprint)
 	}
 }
 
@@ -70,20 +85,45 @@ func TestJA4ReturnsAnErrorForADTLSClientHelloThatTheDatagramCutsShort(t *testing
 	}
 }
 
-// The dissector takes the larger of the record version and each supported_versions value as
-// numbers. A DTLS 1.0 record version of 0xfeff therefore outranks the value 0xfefc, and a
-// reader that prefers the extension alone writes d3.
-// `wireshark/source/packet-ja4.c:1042` holds the maximum.
-func TestJA4TakesTheLargerOfTheRecordVersionAndTheExtensionForDTLS(t *testing.T) {
-	hello := &parser.ClientHello{IsDTLS: true, Version: 0xfeff, SupportedVersions: []uint16{0xfefc}}
-
-	if got := ja4PartA(hello); !strings.HasPrefix(got, "dd1") {
-		t.Errorf("part a = %q, want the prefix dd1", got)
+// `technical_details/JA4.md:58` states: "If extension 0x002b exists
+// (supported_versions), then the version is the highest value in the extension. Remember to
+// ignore GREASE values." The hello version plays no part. `wireshark/source/packet-ja4.c:31`
+// and `zeek/scripts/fingerprints/ja4/helpers.zeek:106` each compare the values as numbers,
+// so the inverted DTLS wire values keep that order. This is a reading of rank 1 text under
+// the order of authority of #874. The ruling of #903 covers a hello without the extension,
+// and Crank-Git/ja4plus#828 holds the port half.
+func TestJA4ReadsTheHighestExtensionValueAndNeverTheHelloVersion(t *testing.T) {
+	cases := []struct {
+		name  string
+		hello *parser.ClientHello
+		want  string
+	}{
+		{"an extension of 0xfefc alone beats a 0xfefd hello", &parser.ClientHello{IsDTLS: true, Version: 0xfefd, SupportedVersions: []uint16{0xfefc}}, "dd3"},
+		{"the larger number of two values wins", &parser.ClientHello{IsDTLS: true, Version: 0xfeff, SupportedVersions: []uint16{0xfefc, 0xfefd}}, "dd2"},
+		{"a GREASE value is ignored", &parser.ClientHello{IsDTLS: true, Version: 0xfeff, SupportedVersions: []uint16{0x0a0a, 0xfefc}}, "dd3"},
+		{"TLS ignores the hello version too", &parser.ClientHello{Version: 0x0303, SupportedVersions: []uint16{0x0302}}, "t11"},
+		{"a hello without the extension reads its own version", &parser.ClientHello{IsDTLS: true, Version: 0xfefd}, "dd2"},
 	}
 
-	tlsHello := &parser.ClientHello{Version: 0x0303, SupportedVersions: []uint16{0x0302}}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := ja4PartA(c.hello); !strings.HasPrefix(got, c.want) {
+				t.Errorf("part a = %q, want the prefix %s", got, c.want)
+			}
+		})
+	}
+}
 
-	if got := ja4PartA(tlsHello); !strings.HasPrefix(got, "t11") {
-		t.Errorf("part a = %q, want the prefix t11, because TLS reads the extension alone", got)
+func TestJA4SReadsTheExtensionValueOfADTLSServerHello(t *testing.T) {
+	hello := parser.BuildServerHello(0xfefd, 0x002f, []parser.TLSExtension{parser.MakeSupportedVersionsServerExtension(0xfefc)})
+	payload := parser.BuildDTLSRecord(0xfeff, hello, nil)
+
+	results, err := NewJA4S().ProcessPacket(dtlsDatagram(t, payload, 4433, 40000))
+	if err != nil || len(results) != 1 {
+		t.Fatalf("ProcessPacket = %v, %v, want one result", results, err)
+	}
+
+	if !strings.HasPrefix(results[0].Fingerprint, "dd3") {
+		t.Errorf("Fingerprint = %q, want the prefix dd3", results[0].Fingerprint)
 	}
 }

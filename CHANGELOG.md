@@ -223,8 +223,14 @@ that the interface declares.
   2026-12-01 UTC, and it changes no exported name. The maintainer ruled the character, and
   `technical_details/JA4.md:54` and `wireshark/source/packet-ja4.c:754` state it. A DTLS
   ClientHello and a DTLS ServerHello that one UDP datagram holds whole now give a value.
-  The version characters read the record version, as `wireshark/source/packet-ja4.c:1014`
-  does. A fragmented DTLS hello gives no value, because the library keeps no fragment table
+  The version characters read the Protocol Version of the hello. #903 records the
+  maintainer ruling of 2026-12-01 UTC for a hello without `supported_versions`:
+  `technical_details/JA4.md:58` ranks above the dissector, which reads the record version at
+  `wireshark/source/packet-ja4.c:1014`. With `supported_versions` the version is the highest
+  value of the extension, compared as numbers, and the hello version plays no part. That
+  case is a reading of `technical_details/JA4.md:58` at rank 1 under the order of authority
+  of #874, and the maintainer ruling does not cover it. DTLS JA4S with the extension also
+  moves where the record version was numerically larger than the extension value. A fragmented DTLS hello gives no value, because the library keeps no fragment table
   for DTLS. The Zeek baseline of `tests.ja4-dtls` writes `t` for the same capture, and this
   library declines that character. The register holds no entry for it, because FoxIO marks
   the capture `notest` and the vectors hold no value for it. `TestTheDTLSCaptureWritesTheProtocolCharacterD`
@@ -599,6 +605,12 @@ that the interface declares.
 
 ### Fixed
 
+- **JA4L reads the time-to-live of the opening SYN and of the first SYN-ACK, and a test holds
+  it.** The maintainer ruled on 2026-12-01 UTC in #919 that a retransmitted SYN or SYN-ACK
+  does not change part b, as `zeek/scripts/fingerprints/ja4l/main.zeek:91-104` does. The
+  dissector overwrites the value, and the ruling declines that. The library already kept the
+  first value, so no fingerprint moves, and `make conformance` reports no change. Rule R39 of
+  `docs/specs/foxio/JA4L.md` states it.
 - **JA4L writes no value after an HTTP request fills point F, and JA4T keys a connection by
   the innermost IP pair.** Batch #900 holds both repairs. A TCP connection whose first client
   payload after point E is an HTTP request fills point F and writes nothing, as
@@ -991,6 +1003,14 @@ that the interface declares.
   QUIC capture of the corpus that carries a client hello. Issue #42 holds the measurement.
 
 ### Changed
+
+- **QUIC JA4L point C stays the last server Handshake packet, and no fingerprint value
+  moves.** The maintainer ruled on 2026-12-01 UTC in #918 that ruling #528 stands for both
+  repositories. Zeek holds the last server Handshake packet before the client Handshake
+  packet (`zeek/scripts/fingerprints/ja4l/main.zeek:239,255`), and the dissector holds the
+  first (`wireshark/source/packet-ja4.c:1454-1458`). `docs/specs/foxio/JA4L.md` R8 and the
+  comment of `ja4l.go` record the ruling, and
+  `TestJA4LMovesTheQUICClientPointToTheLastServerPacket` holds it.
 
 - **JA4L and JA4LS follow the dissector: the value carries a third part, and it lands on a
   payload frame.** The maintainer ruled on 2026-12-01 UTC in #888 that a TCP connection

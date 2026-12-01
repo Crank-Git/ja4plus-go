@@ -64,17 +64,18 @@ func TestParseDTLSClientHelloSkipsTheCookie(t *testing.T) {
 	}
 }
 
-// The dissector reads `dtls.record.version` at `wireshark/source/packet-ja4.c:1014`, and
-// it never reads the version of the hello. The two differ in a DTLS 1.2 client that opens
-// with a DTLS 1.0 record version. #897 records the reading.
-func TestParseDTLSClientHelloReadsTheRecordVersion(t *testing.T) {
+// `technical_details/JA4.md:58` states the version rule.
+// The maintainer ruled on 2026-12-01 UTC, in #903 (Crank-Git/ja4plus#828 holds the port half), that this library reads it, and never the
+// record version that the dissector reads. A DTLS 1.2 client can open with a DTLS 1.0
+// record version, and the two fields then differ.
+func TestParseDTLSClientHelloReadsTheHelloVersion(t *testing.T) {
 	hello, err := ParseDTLSClientHello(dtlsTestHello(0xfeff, 0xfefd, nil))
 	if err != nil || hello == nil {
 		t.Fatalf("ParseDTLSClientHello = %v, %v, want a hello", hello, err)
 	}
 
-	if hello.Version != 0xfeff {
-		t.Errorf("Version = %#x, want the record version 0xfeff", hello.Version)
+	if hello.Version != 0xfefd {
+		t.Errorf("Version = %#x, want the hello version 0xfefd", hello.Version)
 	}
 }
 
@@ -186,20 +187,18 @@ func TestParseDTLSServerHelloReadsNothingFromAClientHello(t *testing.T) {
 	}
 }
 
-// The dissector takes the larger of the record version and each supported_versions value,
-// as numbers. 0xfeff is larger than 0xfefc.
-func TestParseDTLSServerHelloTakesTheLargerOfTheRecordVersionAndTheExtension(t *testing.T) {
-	payload := BuildDTLSRecord(0xfeff, BuildServerHello(0xfefd, 0x1301, []TLSExtension{
-		MakeSupportedVersionsServerExtension(0xfefc),
-	}), nil)
+// A ServerHello without supported_versions reads the hello version, and never the record
+// version. #903 holds the ruling, and Crank-Git/ja4plus#828 holds the port half.
+func TestParseDTLSServerHelloReadsTheHelloVersion(t *testing.T) {
+	payload := BuildDTLSRecord(0xfeff, BuildServerHello(0xfefd, 0x1301, nil), nil)
 
 	hello, err := ParseDTLSServerHello(payload)
 	if err != nil || hello == nil {
 		t.Fatalf("ParseDTLSServerHello = %v, %v", hello, err)
 	}
 
-	if hello.Version != 0xfeff {
-		t.Errorf("Version = %#x, want 0xfeff", hello.Version)
+	if hello.Version != 0xfefd {
+		t.Errorf("Version = %#x, want 0xfefd", hello.Version)
 	}
 }
 

@@ -201,10 +201,13 @@ publishes both of them.
 A delegated ruling is permitted only when every one of these is true.
 
 1. A published rule states the answer, and that rule ranks at 1 or at 2 in the source
-   ranking above. **Whether a rule of the Zeek package, at rank 3, qualifies is an open
-   question.** The grant of 2026-08-12 named rank 1 and rank 2 sources, and #874 added the
-   Zeek package at rank 3 afterwards. The maintainer has not ruled the question, and this
-   file does not decide it. Issue #915 holds the question.
+   ranking above. **The narrow delegation stays at rank 1 and rank 2 sources.** The grant
+   of 2026-08-12 named those two ranks, and #874 added the Zeek package at rank 3
+   afterwards. **A schema question that rests on a Zeek rule alone goes to the
+   maintainer.** The maintainer ruled this on 2026-12-01 UTC. The ruling of #915 names the
+   current rank 1 and rank 2 sources: the specification text and the dissector. The question
+   to the maintainer stated them, and the grant of 2026-08-12 used the older numbers. Issue
+   #915 is the reversal path.
 2. Every FoxIO implementation enforces that rule. One implementation that departs makes
    the question a reference split, and this section bars a reference split.
 3. A recorded measurement proves the violation, and each citation names a file and a line.

@@ -181,11 +181,13 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 	// `gre-erspan-vxlan.pcap` stream 0 would reach no client value.
 	source := tcpEndpoint(groupSrcIP, srcPort)
 
-	// Point A and point B never move. `testdata/foxio-record/reference/python/common.py:101` names `A` and `B` among the
-	// fields that the reference declines to update, so a repeated SYN or a repeated SYN-ACK
-	// keeps the first timestamp and the first TTL. A second server value would repeat the
-	// first, and the reference publishes one server value for one connection.
-	// `ja4plus/fingerprinters/ja4l.py:456-461` holds the same rule, and the port measured the
+	// Point A and point B never move, and neither does the time-to-live that each one
+	// carries. The maintainer ruled on 2026-12-01 UTC in #919 that JA4L reads the
+	// time-to-live of the opening SYN and of the first SYN-ACK. The Zeek package does the
+	// same: `zeek/scripts/fingerprints/ja4l/main.zeek:91-95` skips a retransmitted SYN, and
+	// `zeek/scripts/fingerprints/ja4l/main.zeek:100-104` reads the first SYN-ACK alone. The
+	// dissector differs, because `wireshark/source/packet-ja4.c:1293` and `:1307` overwrite
+	// the value on each repeat. The ruling declines that behavior. The port measured the
 	// repeat on `ssh2.pcapng` stream 15 in its issue #272.
 
 	// SYN packet (not SYN-ACK).
@@ -547,6 +549,10 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 
 	// The server sends one to five Handshake packets. The client measurement starts at the
 	// last of them, so every server packet moves point C until point D fills.
+	// The dissector sets point C once, at the first of them (`wireshark/source/packet-ja4.c:1454-1458`),
+	// and Zeek sets it at the last (`zeek/scripts/fingerprints/ja4l/main.zeek:239,255`). The
+	// maintainer ruled on 2026-12-01 UTC, in #918, that the last one stands. #918 confirms
+	// ruling #528, and a reversal acts on both.
 	if _, ok := conn.timestamps["B"]; ok {
 		if _, ok := conn.timestamps["D"]; !ok && !isClient {
 			conn.timestamps["C"] = ts
