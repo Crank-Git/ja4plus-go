@@ -92,12 +92,16 @@ const releaseTagVariable = "JA4PLUS_RELEASE_TAG"
 // exported name and moves no fingerprint value. It moves the build toolchain to go1.26.11
 // and one dependency, so it is a patch version.
 //
+// **The `v1.4.0` release moved it to `v1.4.0` on 2026-12-01 UTC.** That release changes no
+// exported name. It moves three fingerprint values on the same input, so it is a minor
+// version.
+//
 // **Two other constants hold the same tag**, and `release_tag_constants_test.go` compares
 // the three. `prereleaseInstallVersion` in `prerelease_install_test.go` and
 // `publishedModuleVersion` in `prerelease_module_contents_test.go` are the two. The
 // `# Five constants carry the module path and the tag` section of `prerelease_install_test.go`
 // states the hazard, and #106 built the guard.
-const defaultReleaseTag = "v1.3.4"
+const defaultReleaseTag = "v1.4.0"
 
 // releaseIssue names the issue that publishes a release for a tag under test.
 const releaseIssue = 100
