@@ -39,6 +39,7 @@ func newCorpusFetchRoot(t *testing.T) string {
 	for path, mode := range map[string]os.FileMode{
 		"scripts/fetch-corpus.sh": 0o755,
 		"testdata/foxio.pin":      0o644,
+		"testdata/foxio-next.pin": 0o644,
 	} {
 		content, err := os.ReadFile(path)
 		if err != nil {
@@ -151,7 +152,7 @@ func fileURL(path string) string {
 }
 
 func TestFoxioPinNamesOneFullCommitHash(t *testing.T) {
-	for _, path := range []string{"testdata/foxio.pin"} {
+	for _, path := range []string{"testdata/foxio.pin", "testdata/foxio-next.pin"} {
 		content, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatalf("read %s: %v", path, err)
@@ -279,7 +280,7 @@ func TestFetchCorpusFetchesAgainWhenAReadingPinWroteTheReferenceTree(t *testing.
 	if err != nil {
 		t.Fatalf("the second run failed: %v\n%s", err, output)
 	}
-	if strings.Contains(output, "downloads nothing") {
+	if strings.Contains(output, "the corpus is present at "+readTrimmedFile(t, "testdata/foxio.pin")) {
 		t.Errorf("the second run kept a reference tree that the reading pin wrote:\n%s", output)
 	}
 	if _, statErr := os.Stat(marker); statErr == nil {
@@ -490,4 +491,139 @@ func readTrimmedFile(t *testing.T, path string) string {
 	}
 
 	return strings.TrimSpace(string(content))
+}
+
+// #875 — the batch of #871, #872 and #873 reads files that exist at the second pin alone.
+// The maintainer ruled on 2026-11-30 UTC to keep `testdata/foxio.pin` where it is. #874
+// moves the main pin after the batch.
+func TestFoxioNextPinNamesTheSecondCommit(t *testing.T) {
+	const second = "aaf2113031b76e98642355b69bf83799c3e6b9af"
+
+	if pin := readTrimmedFile(t, "testdata/foxio-next.pin"); pin != second {
+		t.Errorf("testdata/foxio-next.pin holds %q, and #875 names %q", pin, second)
+	}
+
+	if main := readTrimmedFile(t, "testdata/foxio.pin"); main == second {
+		t.Errorf("testdata/foxio.pin holds the second commit, and #875 leaves the main pin alone")
+	}
+}
+
+// #875 — the second corpus holds the captures, the per-packet vectors and the reference tree.
+// FoxIO deleted `python/` before the second commit, so the second corpus holds no per-stream
+// vectors.
+func TestFetchCorpusWritesTheSecondCorpusUnderTheFoxioNextPath(t *testing.T) {
+	requireCorpusFetchTools(t)
+
+	root := newCorpusFetchRoot(t)
+	output, err := runFetchCorpus(t, root, fileURL(newCorpusArchive(t)))
+	if err != nil {
+		t.Fatalf("the script failed: %v\n%s", err, output)
+	}
+
+	if _, statErr := os.Stat(filepath.Join(root, "testdata/foxio-next/python")); statErr == nil {
+		t.Errorf("testdata/foxio-next/python exists, and the second commit holds no per-stream vectors")
+	}
+
+	for _, path := range []string{
+		"testdata/foxio-next/pcap/tls12.pcap",
+		"testdata/foxio-next/wireshark/dhcp.pcapng.json",
+		"testdata/foxio-next/reference/zeek/src/ja4t.cc",
+		"testdata/foxio-next/reference/technical_details/JA4.png",
+	} {
+		if _, statErr := os.Stat(filepath.Join(root, path)); statErr != nil {
+			t.Errorf("%s is absent: %v\n%s", path, statErr, output)
+		}
+	}
+}
+
+// #875 — each corpus records its own commit, so the second pin never moves the first.
+func TestFetchCorpusRecordsEachPinInItsOwnFetchedFile(t *testing.T) {
+	requireCorpusFetchTools(t)
+
+	root := newCorpusFetchRoot(t)
+	next := "0123456789abcdef0123456789abcdef01234567"
+	if err := os.WriteFile(filepath.Join(root, "testdata", "foxio-next.pin"), []byte(next+"\n"), 0o644); err != nil {
+		t.Fatalf("write the second pin: %v", err)
+	}
+
+	output, err := runFetchCorpus(t, root, fileURL(newCorpusArchive(t)))
+	if err != nil {
+		t.Fatalf("the script failed: %v\n%s", err, output)
+	}
+
+	main := readTrimmedFile(t, filepath.Join(root, "testdata", "foxio.pin"))
+	if got := readTrimmedFile(t, filepath.Join(root, "testdata", "foxio", ".fetched")); got != main {
+		t.Errorf("testdata/foxio/.fetched holds %q, and the main pin holds %q", got, main)
+	}
+
+	if got := readTrimmedFile(t, filepath.Join(root, "testdata", "foxio-next", ".fetched")); got != next {
+		t.Errorf("testdata/foxio-next/.fetched holds %q, and the second pin holds %q", got, next)
+	}
+}
+
+// #875 — a corpus at the pinned commit downloads nothing, the second corpus included.
+func TestFetchCorpusDownloadsNothingForTheSecondCorpusAtItsPin(t *testing.T) {
+	requireCorpusFetchTools(t)
+
+	root := newCorpusFetchRoot(t)
+	if output, err := runFetchCorpus(t, root, fileURL(newCorpusArchive(t))); err != nil {
+		t.Fatalf("the first run failed: %v\n%s", err, output)
+	}
+
+	output, err := runFetchCorpus(t, root, "file:///nonexistent/corpus.tar.gz")
+	if err != nil {
+		t.Fatalf("the second run reached the network: %v\n%s", err, output)
+	}
+}
+
+// #875 — a moved second pin fetches the second corpus again and leaves the first alone.
+func TestFetchCorpusFetchesTheSecondCorpusAgainWhenItsPinMoves(t *testing.T) {
+	requireCorpusFetchTools(t)
+
+	root := newCorpusFetchRoot(t)
+	archive := fileURL(newCorpusArchive(t))
+	if output, err := runFetchCorpus(t, root, archive); err != nil {
+		t.Fatalf("the first run failed: %v\n%s", err, output)
+	}
+
+	moved := "0123456789abcdef0123456789abcdef01234567"
+	if err := os.WriteFile(filepath.Join(root, "testdata", "foxio-next.pin"), []byte(moved+"\n"), 0o644); err != nil {
+		t.Fatalf("move the second pin: %v", err)
+	}
+
+	if output, err := runFetchCorpus(t, root, archive); err != nil {
+		t.Fatalf("the run after the moved pin failed: %v\n%s", err, output)
+	}
+
+	if got := readTrimmedFile(t, filepath.Join(root, "testdata", "foxio-next", ".fetched")); got != moved {
+		t.Errorf("testdata/foxio-next/.fetched holds %q, and the moved pin holds %q", got, moved)
+	}
+}
+
+// #875 — a missing second pin stops the script and names the file.
+func TestFetchCorpusNamesTheSecondPinWhenItIsAbsent(t *testing.T) {
+	requireCorpusFetchTools(t)
+
+	root := newCorpusFetchRoot(t)
+	if err := os.Remove(filepath.Join(root, "testdata", "foxio-next.pin")); err != nil {
+		t.Fatalf("remove the second pin: %v", err)
+	}
+
+	output, err := runFetchCorpus(t, root, fileURL(newCorpusArchive(t)))
+	if err == nil || !strings.Contains(output, "foxio-next.pin") {
+		t.Errorf("the script must fail and name foxio-next.pin, got err %v\n%s", err, output)
+	}
+}
+
+// #875 — the conformance files of the root package name the second corpus once, and the
+// path matches the one the fetch script writes. #871, #872 and #873 read that constant.
+func TestTheConformanceFilesNameTheSecondCorpusDirectory(t *testing.T) {
+	source := readRepoFile(t, "conformance_test.go")
+	if !strings.Contains(source, `foxioNextCorpusDir = "testdata/foxio-next"`) {
+		t.Errorf("conformance_test.go declares no foxioNextCorpusDir = \"testdata/foxio-next\"")
+	}
+
+	if !strings.Contains(readRepoFile(t, ".gitignore"), "testdata/foxio-next/") {
+		t.Errorf(".gitignore holds testdata/foxio-next/ in git, and the corpus is FoxIO-licensed")
+	}
 }

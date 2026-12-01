@@ -188,6 +188,7 @@ jobs:
         id: pin
         run: |
           echo "commit=$(tr -d '[:space:]' < testdata/foxio.pin)" >> "$GITHUB_OUTPUT"
+          echo "next=$(tr -d '[:space:]' < testdata/foxio-next.pin)" >> "$GITHUB_OUTPUT"
 
       # FR-conformance-37 keys the cache by the pinned commit and by the hash of
       # `scripts/fetch-corpus.sh`. A pin move misses the cache, so the next run fetches the
@@ -206,8 +207,10 @@ jobs:
       - name: Restore the corpus
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: testdata/foxio
-          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
+          path: |
+            testdata/foxio
+            testdata/foxio-next
+          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ steps.pin.outputs.next }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
 
       # `make corpus` reads the FoxIO repository over the network, and it downloads nothing
       # when the cache restored the corpus. The default job bound is 360 minutes, so this
@@ -529,13 +532,17 @@ jobs:
       # already exists, so the second job to finish saves nothing and it fails nothing.
       - name: Read the corpus pin
         id: pin
-        run: echo "commit=$(tr -d '[:space:]' < testdata/foxio.pin)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "commit=$(tr -d '[:space:]' < testdata/foxio.pin)" >> "$GITHUB_OUTPUT"
+          echo "next=$(tr -d '[:space:]' < testdata/foxio-next.pin)" >> "$GITHUB_OUTPUT"
 
       - name: Restore the corpus
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: testdata/foxio
-          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
+          path: |
+            testdata/foxio
+            testdata/foxio-next
+          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ steps.pin.outputs.next }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
 
       # `make corpus` reads the FoxIO repository over the network, and it downloads nothing
       # when the cache restored the corpus. The default job bound is 360 minutes, so this
