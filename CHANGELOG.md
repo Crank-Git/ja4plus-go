@@ -503,7 +503,7 @@ that the interface declares.
 - One exported name, which carries the FoxIO `JA4_o` value: the `OriginalOrder` field of
   `FingerprintResult`. `JA4_o` hashes each list of the wire-order raw form, and
   `RawOriginalOrder` holds the same two lists unhashed, so one function builds the two.
-  `testdata/foxio/reference/python/ja4.py:291` states the form. The FoxIO key suffix names
+  `testdata/foxio-record/reference/python/ja4.py:291` states the form. The FoxIO key suffix names
   each of the four value fields, so `Raw` carries `_r`, `OriginalOrder` carries `_o` and
   `RawOriginalOrder` carries `_ro`. This project rejects the names
   `FingerprintOriginalOrder`, `HashedOriginalOrder` and `JA4O`. Epic 10 freezes the exported surface
@@ -746,10 +746,10 @@ that the interface declares.
   two sets differ. The form is
   `<part a>_<header names>_<sorted cookie names>_<sorted cookie pairs>`.
   `testdata/foxio/reference/wireshark/source/packet-ja4.c:603` writes the four fields, and
-  `testdata/foxio/reference/python/ja4h.py:82` writes the same four. Both references sort the
+  `testdata/foxio-record/reference/python/ja4h.py:82` writes the same four. Both references sort the
   cookie by the cookie name alone:
   `testdata/foxio/reference/wireshark/source/packet-ja4.c:525` writes the pair list in the name
-  order, and `testdata/foxio/reference/python/ja4h.py:68` sorts the pair list by the name. The
+  order, and `testdata/foxio-record/reference/python/ja4h.py:68` sorts the pair list by the name. The
   base value hashes the same two strings, so `ja4hSortedCookieStrings` builds them once for both
   forms and the base value cannot drift from the raw form. The two references disagree on the
   request that holds no cookie, where Wireshark writes four fields and the FoxIO Python

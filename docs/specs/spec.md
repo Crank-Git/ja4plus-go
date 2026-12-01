@@ -1163,7 +1163,7 @@ split**, and `.claude/rules/rulings.md` `## What stays with the maintainer` rese
 |---|---|
 | `testdata/foxio-record/python/chrome-cloudflare-quic-with-secrets.pcapng.json` | `ge20nn12enus_60f823d07c94_000000000000_000000000000` |
 | `testdata/foxio/wireshark/chrome-cloudflare-quic-with-secrets.pcapng.json`, frame 12, key `ja4.ja4h` | `ge20nn12enus_60f823d07c94_000000000000_000000000000` |
-| `testdata/foxio/reference/rust/ja4/src/snapshots/ja4__insta@chrome-cloudflare-quic-with-secrets.pcapng.snap:18` | `ge20nn12enus_60f823d07c94_000000000000_000000000000`, and `ge20nn16enus_0f5a7a41a252_000000000000_000000000000` at `27f0cbf9` |
+| `testdata/foxio-record/reference/rust/ja4/src/snapshots/ja4__insta@chrome-cloudflare-quic-with-secrets.pcapng.snap:18` | `ge20nn12enus_60f823d07c94_000000000000_000000000000`, and `ge20nn16enus_0f5a7a41a252_000000000000_000000000000` at `27f0cbf9` |
 
 **The split was two against one at `27f0cbf9`, and the three agree at `16b96d95`.** #801
 read the change on 2026-10-01 UTC, so no ruling is needed. The paragraphs below record the

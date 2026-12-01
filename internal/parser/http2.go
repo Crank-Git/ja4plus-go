@@ -21,7 +21,7 @@ const HTTP2ClientPreface = "PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n"
 // `ja4hNormalizeVersion` in `ja4h.go` reads this token and writes the JA4H version code
 // `20`. `testdata/foxio/reference/wireshark/source/packet-ja4.c:1152-1153` writes that code
 // for a frame that carries `http2.headers.method`, and
-// `testdata/foxio/reference/python/ja4h.py:31-32` writes it for the `http2` layer.
+// `testdata/foxio-record/reference/python/ja4h.py:31-32` writes it for the `http2` layer.
 const http2VersionToken = "HTTP/2"
 
 // The frame header of RFC 9113 section 4.1, and the two frame types that carry a field
@@ -414,7 +414,7 @@ func http2RequestOfFields(fields []hpack.HeaderField) *HTTPRequest {
 // into separate fields, and this capture shape is what the reference reads.
 // `testdata/foxio/reference/wireshark/source/packet-ja4.c:1174-1175` splits one
 // `http2.headers.cookie` field on `=` into two parts and reads no semicolon, and
-// `testdata/foxio/reference/python/ja4h.py:59` reads one pair from each entry of the list
+// `testdata/foxio-record/reference/python/ja4h.py:59` reads one pair from each entry of the list
 // that `tshark` supplies. The HTTP/1.x reader splits the one Cookie header on a semicolon,
 // which is what RFC 9113 section 8.2.3 states for that context.
 //
