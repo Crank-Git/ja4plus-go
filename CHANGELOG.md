@@ -939,6 +939,13 @@ that the interface declares.
   deviations before, and 1832, 0 and 791 after, on the tree that holds #873. The register
   holds 819 keys before and 823 after. The 4 new entries hold `tls-non-ascii-alpn.pcapng`, because the vector at the pin
   still holds `99`. The move of the pin retires them.
+- **JA4H writes the language code that `decode_http_lang` of the FoxIO Wireshark dissector
+  writes.** The code skips whitespace and `-`, writes a letter in lower case, and writes
+  any other byte as two hex digits, so `  en - US` writes `enus` and `*` writes `2a00`. The
+  maintainer ruled it on 2026-11-30 UTC, and issue #872 holds the ruling.
+  Crank-Git/ja4plus#812 holds the other half. No value of the main corpus moves, and the
+  register gains no entry. `make conformance` reports 1832 matches, 0 deviations and 791
+  accepted deviations before and after.
 - **JA4T and JA4TS read the maximum segment size only from an option of length 4, and the
   window scale only from an option of length 3.** An option of another length still writes
   its kind to part b, and its value reads as absent. Issue #814 holds the maintainer's
