@@ -376,12 +376,10 @@ func ja4PartA(ch *parser.ClientHello) string {
 	version := ch.Version
 	sv := parser.FilterGreaseValues(ch.SupportedVersions)
 	if len(sv) > 0 {
-		// The dissector starts the maximum at the version of a DTLS hello, as
-		// numbers. `wireshark/source/packet-ja4.c:1042` holds it. TLS starts at nothing.
+		// `technical_details/JA4.md` states that the version is the highest value in the
+		// extension, so the hello version plays no part. The dissector and Zeek compare the
+		// values as numbers, and so does this loop. #903 holds the ruling.
 		maxV := sv[0]
-		if ch.IsDTLS && ch.Version > maxV {
-			maxV = ch.Version
-		}
 		for _, v := range sv[1:] {
 			if v > maxV {
 				maxV = v

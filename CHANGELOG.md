@@ -226,7 +226,7 @@ that the interface declares.
   The version characters read the Protocol Version of the hello. #903 records the
   maintainer ruling of 2026-12-01 UTC: `technical_details/JA4.md` `### TLS and DTLS Version`
   ranks above the dissector, which reads the record version at
-  `wireshark/source/packet-ja4.c:1014`. A fragmented DTLS hello gives no value, because the library keeps no fragment table
+  `wireshark/source/packet-ja4.c:1014`. With `supported_versions` the version is the highest value of the extension, compared as numbers, and the hello version plays no part. A fragmented DTLS hello gives no value, because the library keeps no fragment table
   for DTLS. The Zeek baseline of `tests.ja4-dtls` writes `t` for the same capture, and this
   library declines that character. The register holds no entry for it, because FoxIO marks
   the capture `notest` and the vectors hold no value for it. `TestTheDTLSCaptureWritesTheProtocolCharacterD`
