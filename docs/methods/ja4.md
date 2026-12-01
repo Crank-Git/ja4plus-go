@@ -21,7 +21,8 @@ other method carries the FoxIO License 1.1 terms that the licensing page states.
 ### Part a
 
 **The protocol character is `t` for TCP and `q` for QUIC.** R2 holds the image label. R3
-records that a DTLS client hello produces `d`, and the image states no such rule.
+records that a DTLS client hello produces `d`, and the image states no such rule. The library
+reads a DTLS client hello that one UDP datagram holds whole.
 
 **The TLS version is two characters, and it reads the highest value of the
 `supported_versions` extension.** R7 and R8 hold the reading. R6 states that an unmapped

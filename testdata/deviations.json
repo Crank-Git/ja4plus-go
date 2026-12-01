@@ -2080,22 +2080,6 @@
     "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
   },
   {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/12/JA4H_r.1",
-    "capability": false,
-    "ours": "ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language_",
-    "theirs": "ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/12/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language_",
-    "theirs": "ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
     "key": "badcurveball.pcap/4/JA4L.1",
     "capability": false,
     "ours": "2181_64",
@@ -2720,1002 +2704,10 @@
     "reason": "The maintainer ruled on 2026-08-12 that the part a mode reads its own window, and `JA4SSH.md` R13 bars a mode beside no SSH packet."
   },
   {
-    "key": "CVE-2018-6794.pcap/6/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language_",
-    "theirs": "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/6/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language_",
-    "theirs": "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/16/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nr06ruru_Host,Connection,User-Agent,Accept,Accept-Encoding,Accept-Language_",
-    "theirs": "ge11nr06ruru_Host,Connection,User-Agent,Accept,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "CVE-2018-6794.pcap/16/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nr06ruru_Host,Connection,User-Agent,Accept,Accept-Encoding,Accept-Language_",
-    "theirs": "ge11nr06ruru_Host,Connection,User-Agent,Accept,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "gre-erspan-vxlan.pcap/4/JA4H_r.1",
-    "capability": false,
-    "ours": "ge10nn000000__",
-    "theirs": "ge10nn000000___",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "gre-erspan-vxlan.pcap/4/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge10nn000000__",
-    "theirs": "ge10nn000000___",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http-empty-useragent.pcap/9/JA4H_r.1",
-    "capability": false,
-    "ours": "ge10nn010000_User-Agent_",
-    "theirs": "ge10nn010000_User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http-empty-useragent.pcap/9/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge10nn010000_User-Agent_",
-    "theirs": "ge10nn010000_User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
     "key": "http1-with-cookies.pcapng/5/JA4H_ro.1",
     "capability": false,
     "ours": "ge11cr04da00_Host,User-Agent,Accept,Accept-Language_yummy_cookie,tasty_cookie_yummy_cookie=choco,tasty_cookie=strawberry",
     "theirs": "ge11cr04da00_Host,User-Agent,Accept,Accept-Language_yummy_cookie,tasty_cookie_yummy_cookie=choco,tasty_cookie=strawberry,",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/2/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/2/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/6/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/6/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/8/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/8/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/10/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/10/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/12/JA4H_r.1",
-    "capability": false,
-    "ours": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language_",
-    "theirs": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/12/JA4H_ro.1",
-    "capability": false,
-    "ours": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language_",
-    "theirs": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/15/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/15/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/19/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/19/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/22/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/22/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/26/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/26/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/29/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/29/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/32/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/32/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/34/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/34/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/36/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/36/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/39/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/39/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/42/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/42/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/47/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/47/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/49/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/49/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/51/JA4H_r.1",
-    "capability": false,
-    "ours": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language_",
-    "theirs": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/51/JA4H_ro.1",
-    "capability": false,
-    "ours": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language_",
-    "theirs": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/55/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/55/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/59/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/59/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/61/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/61/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/64/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/64/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/67/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn040000_Host,User-Agent,Accept,Range_",
-    "theirs": "ge11nn040000_Host,User-Agent,Accept,Range__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/67/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn040000_Host,User-Agent,Accept,Range_",
-    "theirs": "ge11nn040000_Host,User-Agent,Accept,Range__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/69/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn040000_User-Agent,Host,Connection,Accept-Encoding_",
-    "theirs": "ge11nn040000_User-Agent,Host,Connection,Accept-Encoding__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/69/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn040000_User-Agent,Host,Connection,Accept-Encoding_",
-    "theirs": "ge11nn040000_User-Agent,Host,Connection,Accept-Encoding__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/71/JA4H_r.1",
-    "capability": false,
-    "ours": "he11nn040000_User-Agent,Host,Connection,Accept-Encoding_",
-    "theirs": "he11nn040000_User-Agent,Host,Connection,Accept-Encoding__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/71/JA4H_ro.1",
-    "capability": false,
-    "ours": "he11nn040000_User-Agent,Host,Connection,Accept-Encoding_",
-    "theirs": "he11nn040000_User-Agent,Host,Connection,Accept-Encoding__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/73/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/73/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/77/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/77/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/81/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/81/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/85/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/85/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/95/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/95/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/100/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/100/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/104/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/104/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/106/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/106/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/109/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/109/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/113/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/113/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/117/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/117/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/121/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/121/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/131/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/131/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/136/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/136/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/140/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/140/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/142/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/142/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
-    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/147/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/147/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/149/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/149/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/151/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/151/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/153/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/153/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/156/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/156/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/158/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn040000_Host,User-Agent,Connection,Accept-Encoding_",
-    "theirs": "ge11nn040000_Host,User-Agent,Connection,Accept-Encoding__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/158/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn040000_Host,User-Agent,Connection,Accept-Encoding_",
-    "theirs": "ge11nn040000_Host,User-Agent,Connection,Accept-Encoding__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/161/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn030000_Host,Connection,User-Agent_",
-    "theirs": "ge11nn030000_Host,Connection,User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/161/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn030000_Host,Connection,User-Agent_",
-    "theirs": "ge11nn030000_Host,Connection,User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/165/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/165/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/167/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/167/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/169/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/169/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/173/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/173/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
-    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/175/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn030000_Host,Connection,User-Agent_",
-    "theirs": "ge11nn030000_Host,Connection,User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/175/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn030000_Host,Connection,User-Agent_",
-    "theirs": "ge11nn030000_Host,Connection,User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/179/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/179/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/181/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/181/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/183/JA4H_r.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "http1.pcapng/183/JA4H_ro.1",
-    "capability": false,
-    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
-    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "https-connect.pcap/4/JA4H_r.1",
-    "capability": false,
-    "ours": "co10nn010000_User-Agent_",
-    "theirs": "co10nn010000_User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "https-connect.pcap/4/JA4H_ro.1",
-    "capability": false,
-    "ours": "co10nn010000_User-Agent_",
-    "theirs": "co10nn010000_User-Agent__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "latest.pcapng/113/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_",
-    "theirs": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "latest.pcapng/113/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_",
-    "theirs": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__",
     "ruling": "#285",
     "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
   },
@@ -3736,22 +2728,6 @@
     "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
   },
   {
-    "key": "single-packets.pcap/3/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
-    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "single-packets.pcap/3/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
-    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
     "key": "single-packets.pcap/4/JA4H_ro.1",
     "capability": false,
     "ours": "po11cr09enus_Accept,Accept-Language,User-Agent,Content-Type,Accept-Encoding,Host,Content-Length,Connection,Cache-Control_RT,ServerPool_RT=%1%enc%3Atg%2FlU7zufFPUle8wLxga3M9JuU9Wqi9L5JCsWOqGF5aUK4qCG413AHFq%2BvIG1jhcNox8JbUSTxk%3D,ServerPool=R",
@@ -3768,90 +2744,10 @@
     "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
   },
   {
-    "key": "single-packets.pcap/6/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
-    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "single-packets.pcap/6/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
-    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "single-packets.pcap/7/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
-    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "single-packets.pcap/7/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
-    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
     "key": "single-packets.pcap/8/JA4H_ro.1",
     "capability": false,
     "ours": "ge11cr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_visitor_id413862,visitor_id413862-hash,pardot_visitor_id413862=286585660,visitor_id413862-hash=1f00bdb076b5fb707c70254849819ec1797d3e27cef91a61a9488cb7ca0ebf77f226caa4075591b2591bf9a1ccdf29432c67379b,pardot=tee2foreb3fefpgvk8u1056vt3",
     "theirs": "ge11cr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_visitor_id413862,visitor_id413862-hash,pardot_visitor_id413862=286585660,visitor_id413862-hash=1f00bdb076b5fb707c70254849819ec1797d3e27cef91a61a9488cb7ca0ebf77f226caa4075591b2591bf9a1ccdf29432c67379b,pardot=tee2foreb3fefpgvk8u1056vt3,",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "ssh2.pcapng/372/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn030000_Connection,User-Agent,Host_",
-    "theirs": "ge11nn030000_Connection,User-Agent,Host__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "ssh2.pcapng/372/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn030000_Connection,User-Agent,Host_",
-    "theirs": "ge11nn030000_Connection,User-Agent,Host__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "ssh2.pcapng/956/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn030000_Connection,User-Agent,Host_",
-    "theirs": "ge11nn030000_Connection,User-Agent,Host__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "ssh2.pcapng/956/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn030000_Connection,User-Agent,Host_",
-    "theirs": "ge11nn030000_Connection,User-Agent,Host__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "tls3.pcapng/78/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_",
-    "theirs": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__",
-    "ruling": "#285",
-    "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
-  },
-  {
-    "key": "tls3.pcapng/78/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_",
-    "theirs": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__",
     "ruling": "#285",
     "reason": "The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set."
   },
@@ -6576,22 +5472,6 @@
     "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
-    "key": "accecn_handshake.pcap/4/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn030000_Host,User-Agent,Accept_",
-    "theirs": "ge11nn030000_Host,User-Agent,Accept__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "accecn_handshake.pcap/4/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn030000_Host,User-Agent,Accept_",
-    "theirs": "ge11nn030000_Host,User-Agent,Accept__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4L.1",
     "capability": false,
     "ours": "",
@@ -6622,134 +5502,6 @@
     "theirs": "22952_63_44015",
     "ruling": "#888",
     "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/1/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/1/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/2/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/2/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/3/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/3/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/4/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/4/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/5/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/5/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/6/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03ruru_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03ruru_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/6/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03ruru_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03ruru_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/7/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/7/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/8/JA4H_r.1",
-    "capability": false,
-    "ours": "ge11nn032a00_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn032a00_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
-  },
-  {
-    "key": "http-accept-language.pcap/8/JA4H_ro.1",
-    "capability": false,
-    "ours": "ge11nn032a00_Host,User-Agent,Accept-Language_",
-    "theirs": "ge11nn032a00_Host,User-Agent,Accept-Language__",
-    "ruling": "#887",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "macos_tcp_flags.pcap/12/JA4L.1",
@@ -6846,5 +5598,549 @@
     "theirs": "28494_61_44083",
     "ruling": "#888",
     "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4H_ro",
+    "capability": false,
+    "ours": "ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language__",
+    "theirs": "ge20nn12enus_sec-ch-ua,sec-ch-ua-mobile,sec-ch-ua-platform,upgrade-insecure-requests,user-agent,accept,sec-fetch-site,sec-fetch-mode,sec-fetch-user,sec-fetch-dest,accept-encoding,accept-language_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "CVE-2018-6794.pcap/0/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language__",
+    "theirs": "ge11nn07ruru_Host,Connection,User-Agent,Upgrade-Insecure-Requests,Accept,Accept-Encoding,Accept-Language_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "CVE-2018-6794.pcap/1/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nr06ruru_Host,Connection,User-Agent,Accept,Accept-Encoding,Accept-Language__",
+    "theirs": "ge11nr06ruru_Host,Connection,User-Agent,Accept,Accept-Encoding,Accept-Language_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http-empty-useragent.pcap/0/JA4H_ro",
+    "capability": false,
+    "ours": "ge10nn010000_User-Agent__",
+    "theirs": "ge10nn010000_User-Agent_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/0/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/1/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/10/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/11/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/12/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/13/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/14/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/15/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/16/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/18/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/19/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/2/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/20/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/21/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/22/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn040000_Host,User-Agent,Accept,Range__",
+    "theirs": "ge11nn040000_Host,User-Agent,Accept,Range_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/23/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn040000_User-Agent,Host,Connection,Accept-Encoding__",
+    "theirs": "ge11nn040000_User-Agent,Host,Connection,Accept-Encoding_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/24/JA4H_ro",
+    "capability": false,
+    "ours": "he11nn040000_User-Agent,Host,Connection,Accept-Encoding__",
+    "theirs": "he11nn040000_User-Agent,Host,Connection,Accept-Encoding_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/25/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/26/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/27/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/28/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/29/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/3/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/30/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/31/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/32/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/33/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/34/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/35/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/36/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/37/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/38/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/39/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/4/JA4H_ro.1",
+    "capability": false,
+    "ours": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language__",
+    "theirs": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/4/JA4H_ro.2",
+    "capability": false,
+    "ours": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language__",
+    "theirs": "he11nn05enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/40/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info__",
+    "theirs": "ge11nn050000_Host,Date,User-Agent,X-AV-Physical-Unit-Info,X-AV-Client-Info_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/41/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/42/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/43/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/44/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/45/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/46/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn040000_Host,User-Agent,Connection,Accept-Encoding__",
+    "theirs": "ge11nn040000_Host,User-Agent,Connection,Accept-Encoding_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/47/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn030000_Host,Connection,User-Agent__",
+    "theirs": "ge11nn030000_Host,Connection,User-Agent_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/48/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
+    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/49/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
+    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/5/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/50/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
+    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/51/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/52/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn030000_Host,Connection,User-Agent__",
+    "theirs": "ge11nn030000_Host,Connection,User-Agent_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/53/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
+    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/54/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
+    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/55/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma__",
+    "theirs": "po11nn080000_Host,User-Agent,Content-Length,Content-Type,SOAPAction,Connection,Cache-Control,Pragma_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/6/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/7/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/8/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "http1.pcapng/9/JA4H_ro",
+    "capability": false,
+    "ours": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length__",
+    "theirs": "po11nn050000_Host,Accept,User-Agent,Content-Type,Content-Length_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "https-connect.pcap/0/JA4H_ro",
+    "capability": false,
+    "ours": "co10nn010000_User-Agent__",
+    "theirs": "co10nn010000_User-Agent_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "latest.pcapng/6/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__",
+    "theirs": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "single-packets.pcap/2/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
+    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "single-packets.pcap/5/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
+    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "single-packets.pcap/6/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection__",
+    "theirs": "ge11nr06enus_Accept,Accept-Language,User-Agent,Accept-Encoding,Host,Connection_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "ssh2.pcapng/15/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn030000_Connection,User-Agent,Host__",
+    "theirs": "ge11nn030000_Connection,User-Agent,Host_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "ssh2.pcapng/22/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn030000_Connection,User-Agent,Host__",
+    "theirs": "ge11nn030000_Connection,User-Agent,Host_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
+  },
+  {
+    "key": "tls3.pcapng/8/JA4H_ro",
+    "capability": false,
+    "ours": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__",
+    "theirs": "ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_",
+    "ruling": "#887",
+    "reason": "The frozen record at 16b96d95 holds this value with one trailing underscore (the `ja4h.py` of that record), and the order of authority ranks the dissector (`packet-ja4.c`) and the Zeek package (`ja4h.cc`) at aaf2113 above the record, so this library writes the empty cookie parts as a trailing double underscore."
   }
 ]

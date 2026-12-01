@@ -143,9 +143,10 @@ Issue #162 states this classification, and the project manager decided it on iss
 | `internal/parser/compressed_certificate.go` | #889 |
 | `internal/parser/quic_coalesced.go` | #889 |
 | `ja4x_quic.go` | #889 |
+| `internal/parser/dtls.go` | #897 |
 <!-- added-files:end -->
 
-**The table holds 33 rows, and no audit reads any of the 33 files.** Each row names the
+**The table holds 34 rows, and no audit reads any of the 34 files.** Each row names the
 issue that added the file after the audit of Epic 2.
 
 - Issue #200 added `internal/parser/ssh_tracker.go`.
@@ -172,6 +173,7 @@ issue that added the file after the audit of Epic 2.
   `cmd/ja4plus/scan.go`, which holds the `scan` subcommand.
 - Issue #889 added `internal/parser/compressed_certificate.go`, `internal/parser/quic_coalesced.go`
   and `ja4x_quic.go`.
+- Issue #897 added `internal/parser/dtls.go`.
 
 **Issue #611 wrote the eight rows that name a file of `internal/capture/`.** The directory
 held eight files that ship and seven test files, measured on 2026-08-15 with
