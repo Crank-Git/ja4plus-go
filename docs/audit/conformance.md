@@ -11,12 +11,12 @@ The corpus holds the FoxIO commit `16b96d95c220762cf658f67d678cda2aac95c81e`.
 | Measure | Count |
 |---|---|
 | Captures | 39 |
-| Matches | 1838 |
+| Matches | 1836 |
 | Deviations | 0 |
-| Accepted deviations | 785 |
+| Accepted deviations | 787 |
 | Unaccepted uncovered values | 194 |
 | Accepted uncovered values | 32 |
-| Accepted comparisons | 817 |
+| Accepted comparisons | 819 |
 | Stale register entries | 0 |
 | Orphan register entries | 0 |
 | Captures the suite compared | 36 |
@@ -26,7 +26,7 @@ The two vector sets cover different methods, so the report counts each one on it
 
 | Vector set | Matches | Deviations | Accepted deviations | Unaccepted uncovered values | Accepted uncovered values |
 |---|---|---|---|---|---|
-| per-stream | 1159 | 0 | 290 | 166 | 14 |
+| per-stream | 1157 | 0 | 292 | 166 | 14 |
 | per-packet | 679 | 0 | 495 | 28 | 18 |
 
 An accepted deviation is an entry of `testdata/deviations.json`, which records a ruling.
@@ -35,7 +35,7 @@ The register holds one entry for each accepted comparison, so the accepted compa
 
 ## Deviations
 
-The run reports 785 deviations in 74 groups. One group is one capture, one method and one vector set.
+The run reports 787 deviations in 76 groups. One group is one capture, one method and one vector set.
 
 This file is tracked in git, so the table holds at most 3 deviations of each group. The `Deviations` column counts the whole group.
 `conformance.log` holds every deviation, `make conformance` writes it in CI, and the conformance job uploads it as an artifact.
@@ -78,6 +78,8 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `gre-erspan-vxlan.pcap` | per-packet | JA4H | 2 | `gre-erspan-vxlan.pcap/4/JA4H_r.1` | the two values differ (accepted) | `ge10nn000000___` | `ge10nn000000__` |
 | `gre-erspan-vxlan.pcap` | per-packet | JA4H | 2 | `gre-erspan-vxlan.pcap/4/JA4H_ro.1` | the two values differ (accepted) | `ge10nn000000___` | `ge10nn000000__` |
 | `gre-sample.pcap` | per-packet | JA4SSH | 1 | `gre-sample.pcap/31/JA4SSH.1` | the vector holds a value the library does not produce (accepted) | `c24s23_c4s4_c5s4` | (none) |
+| `gre-sample.pcap` | per-stream | JA4L | 1 | `gre-sample.pcap/0/JA4L-C` | the two values differ (accepted) | `26150_255` | `26150_64` |
+| `gre-sample.pcap` | per-stream | JA4LS | 1 | `gre-sample.pcap/0/JA4L-S` | the two values differ (accepted) | `22952_236` | `22952_63` |
 | `http-empty-useragent.pcap` | per-packet | JA4H | 2 | `http-empty-useragent.pcap/9/JA4H_r.1` | the two values differ (accepted) | `ge10nn010000_User-Agent__` | `ge10nn010000_User-Agent_` |
 | `http-empty-useragent.pcap` | per-packet | JA4H | 2 | `http-empty-useragent.pcap/9/JA4H_ro.1` | the two values differ (accepted) | `ge10nn010000_User-Agent__` | `ge10nn010000_User-Agent_` |
 | `http1-with-cookies.pcapng` | per-packet | JA4H | 1 | `http1-with-cookies.pcapng/5/JA4H_ro.1` | the two values differ (accepted) | `ge11cr04da00_Host,User-Agent,Accept,Accept-Language_yummy_cookie,tasty_cookie_yummy_cookie=choco,tasty_cookie=strawberry,` | `ge11cr04da00_Host,User-Agent,Accept,Accept-Language_yummy_cookie,tasty_cookie_yummy_cookie=choco,tasty_cookie=strawberry` |
@@ -266,9 +268,9 @@ This file is tracked in git, so the table holds at most 3 uncovered values of ea
 | `gre-erspan-vxlan.pcap` | per-stream | JA4H | 3 | `gre-erspan-vxlan.pcap/0/JA4H` | `ge10nn000000_e3b0c44298fc_000000000000_000000000000` | no |
 | `gre-erspan-vxlan.pcap` | per-stream | JA4H | 3 | `gre-erspan-vxlan.pcap/0/JA4H_r` | `ge10nn000000__` | no |
 | `gre-erspan-vxlan.pcap` | per-stream | JA4H | 3 | `gre-erspan-vxlan.pcap/0/JA4H_ro` | `ge10nn000000__` | no |
-| `gre-sample.pcap` | per-packet | JA4L | 2 | `gre-sample.pcap/13/JA4L.1` | `36_255` | yes |
-| `gre-sample.pcap` | per-packet | JA4L | 2 | `gre-sample.pcap/14/JA4L.1` | `26150_255` | yes |
-| `gre-sample.pcap` | per-packet | JA4LS | 1 | `gre-sample.pcap/12/JA4LS.1` | `22952_236` | yes |
+| `gre-sample.pcap` | per-packet | JA4L | 2 | `gre-sample.pcap/13/JA4L.1` | `36_64` | yes |
+| `gre-sample.pcap` | per-packet | JA4L | 2 | `gre-sample.pcap/14/JA4L.1` | `26150_64` | yes |
+| `gre-sample.pcap` | per-packet | JA4LS | 1 | `gre-sample.pcap/12/JA4LS.1` | `22952_63` | yes |
 | `gre-sample.pcap` | per-packet | JA4T | 1 | `gre-sample.pcap/11/JA4T.1` | `5744_2-4-8-1-3_1436_00` | no |
 | `gre-sample.pcap` | per-packet | JA4TS | 1 | `gre-sample.pcap/12/JA4TS.1` | `5792_2-4-8-1-3_1460_00` | no |
 | `gre-sample.pcap` | per-stream | JA4SSH | 1 | `gre-sample.pcap/0/JA4SSH` | `c24s23_c4s4_c5s4` | no |
@@ -469,8 +471,8 @@ The table holds one row for each capture and each method. A row records `not app
 | `gre-sample.pcap` | JA4H | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `gre-sample.pcap` | JA4X | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `gre-sample.pcap` | JA4SSH | per-packet | deviation | 1 | 1 | — |
-| `gre-sample.pcap` | JA4L | per-stream | match | 1 | 0 | — |
-| `gre-sample.pcap` | JA4LS | per-stream | match | 1 | 0 | — |
+| `gre-sample.pcap` | JA4L | per-stream | deviation | 0 | 1 | — |
+| `gre-sample.pcap` | JA4LS | per-stream | deviation | 0 | 1 | — |
 | `gre-sample.pcap` | JA4T | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `gre-sample.pcap` | JA4TS | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `gre-sample.pcap` | JA4D | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
