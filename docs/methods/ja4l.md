@@ -96,8 +96,9 @@ three parts, and that the reference Rust and the reference Python write two.
 
 **The IPv6 hop limit.** R32 records the split.
 
-**Which packet fills point C.** R33 records that the four implementations differ. Issue
-#196 holds it.
+**Which packet fills point C.** R33 records that the four implementations differ. The
+maintainer ruled on 2026-12-01 UTC in #896 that point C lands on the first bare ACK and never
+moves, as the Wireshark dissector does. A later packet writes no second JA4L-C value.
 
 ## Two rulings that the maintainer made on 2026-08-14
 
@@ -120,8 +121,8 @@ holds the entries, and this page states no count of them.
 
 | Key | Rulings |
 |---|---|
-| `JA4L-C` | `#197`, `#361`, `#873` |
-| `JA4L.1` | `#126`, `#127`, `#196`, `#229`, `#449`, `#528`, `#888` |
+| `JA4L-C` | `#197`, `#361`, `#873`, `#896` |
+| `JA4L.1` | `#126`, `#127`, `#229`, `#449`, `#528`, `#888` |
 
 **Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4L reads the time-to-live of the
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
@@ -131,6 +132,9 @@ innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer v
 dissector writes a third field on one frame of a connection, and this library writes the
 two-field value on the frames before it. Each entry leaves the register when #888 lands.
 
-**Ruling `#196` is the maintainer's, of 2026-08-12.** **Ruling `#126` and ruling `#528`
+**Ruling `#896` is the maintainer's, of 2026-12-01 UTC, and it reverses ruling #196.** The
+frozen per-stream record holds the second value of the Python implementation, so each entry
+of #896 records a per-stream comparison where the record and this library differ.
+**Ruling `#126` and ruling `#528`
 each reached this table on 2026-08-14.** The [JA4LS](ja4ls.md) page holds the server half
 of the same table.

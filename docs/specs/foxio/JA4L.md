@@ -197,7 +197,9 @@ image.
   `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1218`. **Issue #128 holds the question.**
 - **R33** — **Reference split.** The four implementations fill the client measurement point
   `C` from three different packets, and only Python moves the point after it fills it.
-  **Issue #196 holds the question.**
+  **The maintainer ruled on 2026-12-01 UTC in #896 that this library fills `C` from the bare
+  ACK alone and never moves the point, as Wireshark does.** Ruling #196 is reversed, and the
+  Python rule below is a record and no longer a behavior of this library.
     - Python fills `C` from every packet that carries `ACK`, carries no `SYN`, and holds the
       relative sequence number `1` and the relative acknowledgment number `1`. A payload
       does not bar the packet. Python reads the condition at `python/ja4.py:561`.
@@ -221,7 +223,8 @@ image.
   `+0.001563s`. The bare ACK gives `2177` and the Client Hello gives `2181`. Python fills
   the point from the Client Hello at `python/ja4.py:561`, and Wireshark bars a
   payload-bearing packet at `wireshark/source/packet-ja4.c:1323`. **R33 states why the two
-  sets disagree, and issue #196 holds the question.**
+  sets disagree.** The maintainer ruled on 2026-12-01 UTC in #896 that this library writes
+  the per-packet value, `2177`, and the per-stream comparison is a registered deviation.
 - **R35** — **The two FoxIO vector sets state two different part counts for one QUIC
   connection.** The per-stream set writes two parts, and the per-packet set writes three
   parts with the marker `quic`. Two pairs separate the part count alone, because the latency

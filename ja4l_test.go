@@ -177,17 +177,14 @@ func TestJA4L_MinimumLatency(t *testing.T) {
 	}
 }
 
-// TestJA4LMovesTheClientPointToARepeatedBareACK holds the client point rule on a repeated
+// TestJA4LWritesNoSecondValueForARepeatedBareACK holds the client point rule on a repeated
 // bare ACK.
 //
 // A repeated bare ACK holds the relative sequence number `1` and the relative
-// acknowledgment number `1`, so it meets the rule that
-// `testdata/foxio-record/reference/python/ja4.py:561` states.
-// `testdata/foxio-record/reference/python/common.py:101` omits `C` from the fields it declines to
-// update, so the second packet replaces the point and the reference reports the later value.
-// Issue #196 holds the reading, and it replaces the earlier expectation that the second
-// packet reports nothing.
-func TestJA4LMovesTheClientPointToARepeatedBareACK(t *testing.T) {
+// acknowledgment number `1`, and the point already sits on the first one. The dissector
+// writes the first value alone. The maintainer ruled on 2026-12-01 UTC in #896 that JA4L-C
+// writes the bare-ACK value alone, and that ruling reverses #196.
+func TestJA4LWritesNoSecondValueForARepeatedBareACK(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	clientIP := net.IP{192, 168, 1, 1}
@@ -211,8 +208,8 @@ func TestJA4LMovesTheClientPointToARepeatedBareACK(t *testing.T) {
 	ackPkt2 := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
 	ackPkt2.Metadata().Timestamp = baseTime.Add(150 * time.Millisecond)
 	results, _ = fp.ProcessPacket(ackPkt2)
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=50000_64" {
-		t.Errorf("second bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=50000_64")
+	if len(results) != 0 {
+		t.Errorf("second bare ACK: expected no results, got %v", results)
 	}
 }
 
@@ -1019,68 +1016,6 @@ func ja4lLastFingerprint(t *testing.T, results []FingerprintResult) string {
 	return results[0].Fingerprint
 }
 
-// TestJA4LMovesTheClientPointToTheClientHelloOfBadcurveballPcap holds the client point rule
-// of the reference on the four frames that open stream 0 of `badcurveball.pcap`.
-//
-// `testdata/foxio-record/reference/python/ja4.py:561` records the client point on every packet that
-// carries `ACK`, carries no `SYN`, and holds the relative sequence number `1` and the
-// relative acknowledgment number `1`. `testdata/foxio-record/reference/python/common.py:101` omits
-// `C` from the fields it declines to update, so a later packet moves the point.
-//
-// The bare ACK arrives at `+0.005918s` and the Client Hello at `+0.005925s`, so the point
-// moves 7 microseconds and the value moves from `2177_64` to `2181_64`. The per-stream
-// vector holds `2181_64`. Issue #196 holds the reading.
-func TestJA4LMovesTheClientPointToTheClientHelloOfBadcurveballPcap(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{172, 130, 128, 76}
-	serverIP := net.IP{54, 226, 182, 138}
-
-	const (
-		clientISN uint32 = 2717333804
-		serverISN uint32 = 1253214926
-	)
-
-	synPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 55318, 443, true, false, clientISN, 0, nil)
-	synPkt.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(synPkt); len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %v", results)
-	}
-
-	synAckPkt := buildTCPStreamPacket(t, serverIP, clientIP, 238, 443, 55318, true, true, serverISN, clientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(1563 * time.Microsecond)
-	results, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-S=781_238" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", got, "JA4L-S=781_238")
-	}
-
-	ackPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 55318, 443, false, true, clientISN+1, serverISN+1, nil)
-	ackPkt.Metadata().Timestamp = baseTime.Add(5918 * time.Microsecond)
-	results, err = fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("bare ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=2177_64" {
-		t.Errorf("bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=2177_64")
-	}
-
-	// The Client Hello carries the first payload byte of the client, so it holds the
-	// relative sequence number `1` and it moves the point.
-	clientHello := []byte{0x16, 0x03, 0x01, 0x02, 0x00, 0x01, 0x00, 0x01, 0xfc}
-	helloPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 55318, 443, false, true, clientISN+1, serverISN+1, clientHello)
-	helloPkt.Metadata().Timestamp = baseTime.Add(5925 * time.Microsecond)
-	results, err = fp.ProcessPacket(helloPkt)
-	if err != nil {
-		t.Fatalf("Client Hello: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=2181_64" {
-		t.Errorf("Client Hello: Fingerprint = %q, want %q", got, "JA4L-C=2181_64")
-	}
-}
-
 // TestJA4LMovesNoClientPointForAPacketThatAcknowledgesPayload holds the second half of the
 // relative number rule. Frame 5 of `badcurveball.pcap` acknowledges the 517 payload bytes of
 // the Client Hello, so its relative acknowledgment number is 518 and it moves no point.
@@ -1178,18 +1113,13 @@ func TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6(t *testing.T) 
 	}
 }
 
-// TestJA4LMovesTheClientPointToThePartialRequestOfHttpEmptyUseragentPcap holds the second
-// half of the complete request rule, and it holds the TTL rule of the client point.
+// TestJA4LWritesTheBareACKValueAloneOnHttpEmptyUseragentPcap holds the bare-ACK rule on
+// the three request packets of `http-empty-useragent.pcap`.
 //
-// `http-empty-useragent.pcap` sends the request line, the header and the blank line in three
-// packets. The request line holds no blank line, so the dissector reports it as a TCP packet
-// and it moves the client point. The reference `JA4L-C` is `177863_64`.
-//
-// Frame 4 is a bare ACK the server sends, and it holds the relative sequence number `1` and
-// the relative acknowledgment number `1`. It moves the point, and
-// `testdata/foxio-record/reference/python/ja4.py:170` reads `client_ttl` for every client value.
-// Issue #196 holds the reading.
-func TestJA4LMovesTheClientPointToThePartialRequestOfHttpEmptyUseragentPcap(t *testing.T) {
+// The client bare ACK writes the one value, and neither the server bare ACK of frame 4 nor
+// the request line writes a second one. The maintainer ruled on 2026-12-01 UTC in #896 that
+// JA4L-C writes the bare-ACK value alone, and that ruling reverses #196.
+func TestJA4LWritesTheBareACKValueAloneOnHttpEmptyUseragentPcap(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	loopback := net.ParseIP("::1")
@@ -1217,19 +1147,18 @@ func TestJA4LMovesTheClientPointToThePartialRequestOfHttpEmptyUseragentPcap(t *t
 		t.Errorf("client bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=5_64")
 	}
 
-	// The server sends this bare ACK, and the client TTL of 64 fills the value. The hop
-	// limit of this packet is 55, so a value of `10_55` reads the wrong TTL.
+	// The point sits on the client bare ACK, so this server bare ACK writes no second value.
 	serverAck := buildTCPStreamPacket(t, loopback, loopback, 55, 9200, 57722, false, true, serverISN+1, clientISN+1, nil)
 	serverAck.Metadata().Timestamp = baseTime.Add(74 * time.Microsecond)
 	results, err = fp.ProcessPacket(serverAck)
 	if err != nil {
 		t.Fatalf("server bare ACK: unexpected error: %v", err)
 	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=10_64" {
-		t.Errorf("server bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=10_64")
+	if len(results) != 0 {
+		t.Errorf("server bare ACK: expected no results, got %v", results)
 	}
 
-	// The request line holds no blank line, so it moves the point.
+	// The request line holds no blank line, and it still writes no second value.
 	requestLine := buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
 		clientISN+1, serverISN+1, []byte("GET / HTTP/1.0\n"))
 	requestLine.Metadata().Timestamp = baseTime.Add(355780 * time.Microsecond)
@@ -1237,8 +1166,8 @@ func TestJA4LMovesTheClientPointToThePartialRequestOfHttpEmptyUseragentPcap(t *t
 	if err != nil {
 		t.Fatalf("request line: unexpected error: %v", err)
 	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=177863_64" {
-		t.Errorf("request line: Fingerprint = %q, want %q", got, "JA4L-C=177863_64")
+	if len(results) != 0 {
+		t.Errorf("request line: expected no results, got %v", results)
 	}
 
 	// The header line starts at the relative sequence number 16, so it moves no point.
@@ -1589,26 +1518,13 @@ func TestJA4LKeepsPointAWhenARepeatedSYNCarriesTheSameInitialSequenceNumber(t *t
 
 // TestJA4LHoldsOneClientValueForOneConnection holds FR-parity-16.
 //
-// The connection holds one client measurement point, and a later packet replaces the value of
-// that point. Every emission carries the endpoints that `report()` fixed, so a caller that
-// keys on the connection holds one client value.
+// The connection holds one client measurement point, and it writes one client value. A later
+// packet of the same shape writes no second value. The maintainer ruled on 2026-12-01 UTC in
+// #896 that JA4L-C writes the bare-ACK value alone, and that ruling reverses #196. The
+// conformance harness still compares the last emission, which #196 ruled, and that emission
+// is now the only one.
 //
-// `ja4plus/fingerprinters/ja4l.py:177-180` states the rule:
-//
-//	# The reference holds one client value for one connection and overwrites it
-//	# while the measurement point moves. A later packet therefore replaces the
-//	# value this fingerprinter already reported, and it adds no second value.
-//
-// The port keeps the index of the value it reported, and it overwrites that entry. This
-// library keeps no such index, because ProcessPacket returns each result to the caller.
-// Issue #25 removed the results slice. The maintainer ruled in issue #196 that the
-// conformance harness compares the last emission. That last emission carries the one client
-// value of the connection.
-//
-// This test reads the count of results and the reported endpoints.
-// TestJA4LMovesTheClientPointToARepeatedBareACK reads the two values instead, through
-// ja4lLastFingerprint, which admits more than one result. Port issue #272 holds the other
-// half.
+// Port issue #272 holds the other half of FR-parity-16.
 func TestJA4LHoldsOneClientValueForOneConnection(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
@@ -1637,39 +1553,16 @@ func TestJA4LHoldsOneClientValueForOneConnection(t *testing.T) {
 		t.Fatalf("first bare ACK: expected one result, got %v", firstResults)
 	}
 
-	// The second packet runs from the server to the client. The client point moves in either
-	// direction, at `ja4l.go:288`, so this packet reports the client value of the same
-	// connection. A connection that did not fix its endpoints would name the reverse pair
-	// here, and the caller would hold two client values.
+	// The second packet runs from the server to the client. The point sits on the first
+	// packet, so the second packet writes no value.
 	secondACK := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, false, true)
 	secondACK.Metadata().Timestamp = baseTime.Add(150 * time.Millisecond)
 	secondResults, err := fp.ProcessPacket(secondACK)
 	if err != nil {
 		t.Fatalf("second bare ACK: unexpected error: %v", err)
 	}
-	if len(secondResults) != 1 {
-		t.Fatalf("second bare ACK: expected one result, got %v", secondResults)
-	}
-
-	// The second value replaces the first one. Two equal values would read as one value that
-	// the second packet repeated, and the point would then not have moved.
-	if firstResults[0].Fingerprint == secondResults[0].Fingerprint {
-		t.Errorf("the two emissions carry one value %q, and the client point did not move",
-			firstResults[0].Fingerprint)
-	}
-
-	// The two emissions describe one connection, so each one carries the endpoints that the
-	// first packet fixed. A second endpoint pair would name a second connection, and the
-	// caller would then hold two client values.
-	if firstResults[0].SrcIP != secondResults[0].SrcIP ||
-		firstResults[0].DstIP != secondResults[0].DstIP ||
-		firstResults[0].SrcPort != secondResults[0].SrcPort ||
-		firstResults[0].DstPort != secondResults[0].DstPort {
-		t.Errorf("the two emissions name two connections: %s:%d-%s:%d and %s:%d-%s:%d",
-			firstResults[0].SrcIP, firstResults[0].SrcPort,
-			firstResults[0].DstIP, firstResults[0].DstPort,
-			secondResults[0].SrcIP, secondResults[0].SrcPort,
-			secondResults[0].DstIP, secondResults[0].DstPort)
+	if len(secondResults) != 0 {
+		t.Fatalf("second bare ACK: expected no results, got %v", secondResults)
 	}
 
 	// The connection holds one client point, so the state map holds one entry for `C`.

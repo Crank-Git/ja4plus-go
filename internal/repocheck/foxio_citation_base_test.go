@@ -950,7 +950,6 @@ var foxioRegisterCitationAnchor = map[string]string{
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266":      `if (tcp_flags == 0x02) {`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279":      `if (tcp_flags == 0x012) {`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1296":      `(tcp_flags == 0x004)`,
-	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1302":      `(tcp_flags == 0x010)`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394": `!nstime_is_zero(&conn->timestamp_E)`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1373":      `latency2.nsecs / 2 / 1000`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408":      `"quic.long.packet_type"`,
