@@ -27,7 +27,7 @@ Never describe an external interface from memory. A capability you cannot confir
 | `golang.org/x/crypto` | v0.59.0, read 2026-11-19 | <https://pkg.go.dev/golang.org/x/crypto> |
 | `golang.org/x/net` | v0.63.0, read 2026-11-30 | <https://pkg.go.dev/golang.org/x/net> |
 | RFC 8879 certificate compression | RFC 8879, read 2026-12-01 | <https://www.rfc-editor.org/rfc/rfc8879> |
-| `github.com/dsnet/compress` | `v0.0.2-0.20230904184137-39efe44ab707`, read 2026-12-01; only its `brotli` package | <https://pkg.go.dev/github.com/dsnet/compress/brotli> |
+| `github.com/dsnet/compress` | `v0.0.2-0.20230904184137-39efe44ab707`, read 2026-12-01; only its `brotli` package. The maintained `github.com/andybalholm/brotli` imports `net/http`, which FR-lookup-4 bars from the core graph | <https://pkg.go.dev/github.com/dsnet/compress/brotli> |
 | `github.com/klauspost/compress` | v1.20.5, read 2026-12-01; only its `zstd` package | <https://pkg.go.dev/github.com/klauspost/compress/zstd> |
 | `ja4db.com` read API | Unversioned | <https://ja4db.com> |
 | `govulncheck` | Pinned in the workflow | <https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck> |

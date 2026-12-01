@@ -1295,7 +1295,8 @@ that the interface declares.
     package reads a stream. The module holds no tagged release after `v0.0.1`, and the
     commit is the latest one of the default branch. **The module `github.com/andybalholm/brotli`
     is the maintained alternative, and it imports `net/http`**, so it fails
-    `TestTheDependencyGraphOfTheCorePackageHoldsNoHTTPClient`.
+    `TestTheDependencyGraphOfTheCorePackageHoldsNoHTTPClient` (FR-lookup-4), and the
+    project manager ruled on 2026-12-01 UTC that this module stays out.
   - `github.com/klauspost/compress` to v1.20.5. Only its `zstd` package reads a stream.
 
 ## [v1.4.0]
