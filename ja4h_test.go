@@ -2023,10 +2023,10 @@ func TestJA4H_ProducesNoDuplicateForARetransmissionOfAPipelinedSegment(t *testin
 // per-stream vector set publishes no `JA4H_r` value. #274 read the per-stream set and left
 // `Raw` empty, #290 recorded that the two sets differ, and #310 fills the field.
 //
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:603` builds the value as
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` builds the value as
 // `<part a>_<header names>_<sorted cookie names>_<sorted cookie pairs>`, and
 // `testdata/foxio-record/reference/python/ja4h.py:78` builds the same four fields.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:525` sorts the cookie by name,
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:537` sorts the cookie by name,
 // and `testdata/foxio-record/reference/python/ja4h.py:68` sorts it by name too. The two cookie
 // fields of the raw sorted form therefore hold the two strings the base value hashes.
 //
@@ -2087,7 +2087,7 @@ func TestJA4H_RawHoldsTheSortedCookieOrder(t *testing.T) {
 //
 // `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields under
 // `if 'cookie_fields' in x`, so a request with no cookie ends after one underscore.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:603` writes two trailing
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` writes two trailing
 // underscores for the same request. **#285 held that reference split, and the maintainer
 // ruled it on 2026-08-12. The library keeps the per-stream shape.** This test fails when a
 // later ruling reverses the shape, which is the point of it.
@@ -2611,9 +2611,9 @@ func TestJA4H_RemovesARangeThatReachesTheMaximumAge(t *testing.T) {
 // Both FoxIO references read the request and decline every retransmission.
 // `testdata/foxio-record/reference/python/ja4.py:589-591` calls `to_ja4h` for a packet whose
 // highest layer is `http`, and the tshark HTTP dissector reads no retransmitted segment.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1149` sets `http_req` from an
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1168` sets `http_req` from an
 // `http.request.method` field, and
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1634` emits the value only when
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1663` emits the value only when
 // that field was present.
 //
 // #446 built the guard that produces this count, and `segmentCarriesNoNewRequest` in

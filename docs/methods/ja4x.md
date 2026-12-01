@@ -79,8 +79,9 @@ records the measurement, and `ja4x.go` falls back to `parser.ReadX509Identifiers
 
 ## Where the register records a difference
 
-`testdata/deviations.json` holds 6 entries under `JA4X` and 6 under `JA4X_r`, measured on
-this branch. **Every one of the 12 sits under ruling `#375`**, and each one records this
-reason:
+`testdata/deviations.json` holds the entries under the keys of `JA4X` and `JA4X_r`. Count
+them with the ruling field of that file, because this page states no count. Ruling `#375`
+covers the SOCKS4 tunnel, and ruling `#492` covers the QUIC capture. Each `#375` entry
+records this reason:
 
 > testdata/foxio-record/python/socks4-https.pcap.json and testdata/foxio/wireshark/socks4-https.pcap.json publish no JA4X key, and the port ruled at Crank-Git/ja4plus#138 that the three JA4X values on the SOCKS4 tunnel stay.

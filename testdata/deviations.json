@@ -6580,32 +6580,32 @@
     "capability": false,
     "ours": "ge11nn030000_Host,User-Agent,Accept_",
     "theirs": "ge11nn030000_Host,User-Agent,Accept__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "accecn_handshake.pcap/4/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn030000_Host,User-Agent,Accept_",
     "theirs": "ge11nn030000_Host,User-Agent,Accept__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4L.1",
     "capability": false,
     "ours": "",
     "theirs": "30_64_830",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 10 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/10/JA4LS.1",
     "capability": false,
     "ours": "",
     "theirs": "5749_56_15994",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 10 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.1",
@@ -6676,239 +6676,239 @@
     "capability": false,
     "ours": "",
     "theirs": "36_64_63648",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "gre-sample.pcap/22/JA4LS.1",
     "capability": false,
     "ours": "",
     "theirs": "22952_63_44015",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "http-accept-language.pcap/1/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/1/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/2/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/2/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/3/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/3/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/4/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/4/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/5/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/5/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03enus_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03enus_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/6/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03ruru_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03ruru_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/6/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03ruru_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03ruru_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/7/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/7/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn03da00_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn03da00_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/8/JA4H_r.1",
     "capability": false,
     "ours": "ge11nn032a00_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn032a00_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "http-accept-language.pcap/8/JA4H_ro.1",
     "capability": false,
     "ours": "ge11nn032a00_Host,User-Agent,Accept-Language_",
     "theirs": "ge11nn032a00_Host,User-Agent,Accept-Language__",
-    "ruling": "#874",
-    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore."
+    "ruling": "#887",
+    "reason": "The dissector and the Zeek package join the four parts of the raw value with an underscore each, so an empty cookie part leaves a trailing double underscore, and this library writes one underscore, and the entry is provisional until #887 lands."
   },
   {
     "key": "macos_tcp_flags.pcap/12/JA4L.1",
     "capability": false,
     "ours": "",
     "theirs": "62_64_3598",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 12 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "macos_tcp_flags.pcap/12/JA4LS.1",
     "capability": false,
     "ours": "",
     "theirs": "17255_63_25178",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 12 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "sshv1.pcap/17/JA4LS.1",
     "capability": false,
     "ours": "28494_61",
     "theirs": "",
-    "ruling": "#874",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+    "ruling": "#888",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
     "key": "sshv1.pcap/18/JA4L.1",
     "capability": false,
     "ours": "271_64",
     "theirs": "",
-    "ruling": "#874",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+    "ruling": "#888",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
     "key": "sshv1.pcap/19/JA4L.1",
     "capability": false,
     "ours": "39940_64",
     "theirs": "",
-    "ruling": "#874",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+    "ruling": "#888",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
     "key": "sshv1.pcap/22/JA4L.1",
     "capability": false,
     "ours": "",
     "theirs": "271_64_25298",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "sshv1.pcap/22/JA4LS.1",
     "capability": false,
     "ours": "",
     "theirs": "28494_61_44083",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "v6.pcap/17/JA4LS.1",
     "capability": false,
     "ours": "28494_61",
     "theirs": "",
-    "ruling": "#874",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+    "ruling": "#888",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
     "key": "v6.pcap/18/JA4L.1",
     "capability": false,
     "ours": "271_64",
     "theirs": "",
-    "ruling": "#874",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+    "ruling": "#888",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
     "key": "v6.pcap/19/JA4L.1",
     "capability": false,
     "ours": "39940_64",
     "theirs": "",
-    "ruling": "#874",
-    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead."
+    "ruling": "#888",
+    "reason": "This library writes the two-field value on this frame, and the dissector writes no value on it, because the dissector writes one three-field value on frame 22 instead, and the entry is provisional until #888 lands."
   },
   {
     "key": "v6.pcap/22/JA4L.1",
     "capability": false,
     "ours": "",
     "theirs": "271_64_25298",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   },
   {
     "key": "v6.pcap/22/JA4LS.1",
     "capability": false,
     "ours": "",
     "theirs": "28494_61_44083",
-    "ruling": "#874",
-    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame."
+    "ruling": "#888",
+    "reason": "The dissector writes this value on frame 22 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
   }
 ]

@@ -110,5 +110,5 @@ library.**
 
 **Ruling `#871` covers the ALPN value of `tls-non-ascii-alpn.pcapng`.** The maintainer ruled
 on 2026-11-30 UTC that `ALPNValue` follows `technical_details/JA4.md:95-101`. The vector at
-the pin holds `99`, and this library writes `bd`. Issue #874 retires these entries when it
-moves the pin.
+the pin holds `99`, and this library writes `bd`. Issue #874 moved the pin, and the entries stay in the register as a
+record of the vector of `16b96d95`.

@@ -9,7 +9,9 @@ import (
 
 // The maintainer ruled issue #543 on 2026-08-14. The SYN bit test of ruling #126 reaches
 // JA4L, and it reaches JA4T as well. `wireshark/source/packet-ja4.c:1266` is one line, and
-// both methods read it.
+// both methods read it. Every line of this file reads FoxIO `16b96d95`, which the audit page
+// cites, and a reader finds each file below `testdata/foxio-record/reference/`. The main pin
+// `aaf21130` moved the dissector lines.
 //
 // The dissector tests the whole flag byte for equality, so a SYN that carries one more flag
 // bit reaches no branch. The connection record never fills, and the per-packet vector file

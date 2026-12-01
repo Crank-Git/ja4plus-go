@@ -835,7 +835,7 @@ func computeJA4HFromRequest(req *parser.HTTPRequest) string {
 //
 // Both lists sort by the cookie name. `testdata/foxio-record/reference/python/ja4h.py:68` sorts
 // the pair list by the name alone, and
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:525` writes the pair list in the
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:537` writes the pair list in the
 // name order too.
 func ja4hSortedCookieStrings(req *parser.HTTPRequest) (string, string) {
 	sortedNames := make([]string, len(req.CookieNames))
@@ -903,7 +903,7 @@ func ja4hRawPrefix(req *parser.HTTPRequest) string {
 // A request that carries no cookie ends after the header names and one underscore.
 // `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields only when the
 // request holds a cookie, and `computeJA4HRawOriginalOrder` ends the same way.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:603` writes two trailing
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` writes two trailing
 // underscores for that request. **#285 holds that reference split, and the maintainer rules
 // it.** This function follows `computeJA4HRawOriginalOrder`, so one ruling moves both forms.
 func computeJA4HRaw(req *parser.HTTPRequest) string {

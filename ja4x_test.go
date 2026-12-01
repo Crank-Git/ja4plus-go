@@ -712,7 +712,7 @@ func TestJA4XReportsNoRawFormForACertificateItCannotRead(t *testing.T) {
 // Certificate message, and none of them holds a certificate cache.
 // `testdata/foxio-record/reference/python/ja4x.py:14` states
 // `# JA4X does not use any caching from common.py`.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1628` writes one value for each
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1657` writes one value for each
 // certificate of the message. `testdata/foxio-record/reference/rust/ja4/src/tls.rs:99` pushes one
 // record for each certificate. So the reference is unanimous, and
 // `.claude/rules/parity.md` `## Where a difference comes from` row 1 names a change to this
