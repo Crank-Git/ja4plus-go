@@ -961,6 +961,13 @@ that the interface declares.
 
 ### Changed
 
+- **The JA4H method code follows the 43-method table of the Wireshark dissector.** The
+  maintainer ruled on 2026-12-01 UTC, in #906, that part a writes the code of
+  `http_method_map` in `packet-ja4.c`, and `00` for a method that the table does not hold.
+  `PROPFIND` now writes `pf`, `MKCOL` writes `ml`, and `FOO` writes `00`. `GET` and `POST`
+  are unchanged. The special case for `M-SEARCH` leaves, because the table holds it. The
+  match ignores case. No capture of the corpus changes its value.
+
 - **JA4H reads an HTTP request over UDP on port 1900.** The maintainer ruled on 2026-12-01
   UTC, in #895, that JA4H follows the Wireshark dissector, which reads an SSDP request over
   UDP. Ruling #441 is reversed, and the 108 entries under it leave the register. An SSDP

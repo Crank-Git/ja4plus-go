@@ -792,22 +792,73 @@ func ja4hLanguageCode(value string) string {
 	return code.String()[:4]
 }
 
+// ja4hMethodCodes holds the 43 methods of `http_method_map` in
+// `wireshark/source/packet-ja4.c` at FoxIO commit aaf2113 (lines 1099 to 1143), with the
+// method in lowercase. The dissector compares with `g_ascii_strcasecmp`, so the lookup
+// lowercases the method. The maintainer ruled on 2026-12-01 UTC, in #906, that the method
+// code follows the table. The table gives `PRI` and `PURGE` the same code `pr`.
+var ja4hMethodCodes = map[string]string{
+	"acl":               "ac",
+	"baseline-control":  "ba",
+	"bind":              "bi",
+	"checkin":           "cn",
+	"checkout":          "ct",
+	"connect":           "co",
+	"copy":              "cy",
+	"delete":            "de",
+	"get":               "ge",
+	"head":              "he",
+	"label":             "la",
+	"link":              "li",
+	"lock":              "lo",
+	"merge":             "me",
+	"mkactivity":        "ma",
+	"mkcalendar":        "mc",
+	"mkcol":             "ml",
+	"mkredirectref":     "mr",
+	"mkworkspace":       "mw",
+	"move":              "mo",
+	"m-search":          "ms",
+	"notify":            "no",
+	"options":           "op",
+	"patch":             "pa",
+	"post":              "po",
+	"pri":               "pr",
+	"propfind":          "pf",
+	"proppatch":         "pp",
+	"purge":             "pr",
+	"put":               "pu",
+	"rebind":            "rb",
+	"report":            "rp",
+	"search":            "se",
+	"subscribe":         "su",
+	"trace":             "tr",
+	"unbind":            "ub",
+	"uncheckout":        "uc",
+	"unlink":            "ui",
+	"unlock":            "uo",
+	"unsubscribe":       "un",
+	"update":            "up",
+	"updateredirectref": "ur",
+	"version-control":   "ve",
+}
+
+// ja4hMethodCodeOf returns the two-character method code of part a.
+// It returns `00` for a method that the table does not hold, as the dissector does at
+// `wireshark/source/packet-ja4.c:1157`.
+func ja4hMethodCodeOf(method string) string {
+	if code, ok := ja4hMethodCodes[strings.ToLower(method)]; ok {
+		return code
+	}
+	return "00"
+}
+
 // ja4hPartA builds part a of the JA4H value from a parsed HTTP request.
 //
 // The base value and the two raw forms share part a, so one function builds it for the
 // three. A second copy of this arithmetic would let the forms disagree.
 func ja4hPartA(req *parser.HTTPRequest) string {
-	// method: first 2 chars, lowercase.
-	method := strings.ToLower(req.Method)
-	if method == "m-search" {
-		// `packet-ja4.c:1127` holds `{"M-SEARCH", "ms"}`. The first two characters read
-		// `m-`, so the one method that an SSDP request over UDP brings reads the table. #895
-		// reaches no other method of the table, and the PM holds that question.
-		method = "ms"
-	}
-	if len(method) > 2 {
-		method = method[:2]
-	}
+	method := ja4hMethodCodeOf(req.Method)
 
 	// version: strip "HTTP/" and dots -> "10", "11", "20", "30" (FoxIO PR #288).
 	// Wireshark dissector behavior: lowercase any letters, drop dots; if the

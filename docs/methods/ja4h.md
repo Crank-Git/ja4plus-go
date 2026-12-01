@@ -80,7 +80,10 @@ ends.
 
 **The method code of an unusual method.** R3 and R4 record four different answers. The
 Wireshark dissector holds a table of 43 methods, the Zeek package holds a table of nine,
-and the reference Python lowercases the first two characters of any method.
+and the reference Python lowercases the first two characters of any method. **The
+maintainer ruled on 2026-12-01 UTC, in #906, that the library follows the table of the
+dissector.** `PROPFIND` writes `pf`, `MKCOL` writes `ml`, and a method that the table does
+not hold writes `00`. The match ignores case. Issue #906 is the reversal path.
 
 **The non-alphabetic Accept-Language character.** R17 records two answers.
 

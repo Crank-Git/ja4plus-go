@@ -1758,16 +1758,11 @@ func TestJA4H_DropsAHeaderWithAnEmptyNameFromPartAAndFromPartB(t *testing.T) {
 	}
 }
 
-// The port's register row `The JA4H method code for a method outside the nine the Rust
-// reference names` holds this reading, and the port decided it at its issue #219 on
-// 2026-08-08. The three FoxIO references disagree, so the port follows
-// `testdata/foxio-record/reference/python/ja4h.py:9`, which reads `method.lower()[:2]` and names no method. The
-// maintainer ruled on 2026-08-13 that a row the port's register already holds lands in
-// this repository as a reading. FR-parity-47 and FR-parity-48 of
-// `docs/specs/features/08-python-parity.md` state the rule.
-//
-// No vector carries a method outside the nine, so these constructed requests are the
-// separating input that `.claude/rules/rulings.md` requires.
+// The maintainer ruled on 2026-12-01 UTC, in #906, that the method code follows the
+// 43-method table of the dissector. That ruling replaces the reading of the port's issue
+// #219, which took the first two characters of any method. The port's half of the ruling
+// is the port's issue for #906. `ja4h_method_table_test.go` holds the whole table, and the
+// cases below read the method code through the packet path.
 
 // ja4hMethodCode returns the first two characters of part a of the JA4H value.
 // It fails the test when the packet produces no JA4H value.
@@ -1793,32 +1788,33 @@ func ja4hWebDAVRequest(method string) string {
 		"\r\n"
 }
 
-func TestJA4HWritesPrForThePropfindMethod(t *testing.T) {
-	if got := ja4hMethodCode(t, ja4hWebDAVRequest("PROPFIND")); got != "pr" {
-		t.Errorf("PROPFIND writes the method code %q, want %q", got, "pr")
+func TestJA4HWritesPfForThePropfindMethod(t *testing.T) {
+	if got := ja4hMethodCode(t, ja4hWebDAVRequest("PROPFIND")); got != "pf" {
+		t.Errorf("PROPFIND writes the method code %q, want %q", got, "pf")
 	}
 }
 
-func TestJA4HWritesMkForTheMkcolMethod(t *testing.T) {
-	if got := ja4hMethodCode(t, ja4hWebDAVRequest("MKCOL")); got != "mk" {
-		t.Errorf("MKCOL writes the method code %q, want %q", got, "mk")
+func TestJA4HWritesMlForTheMkcolMethod(t *testing.T) {
+	if got := ja4hMethodCode(t, ja4hWebDAVRequest("MKCOL")); got != "ml" {
+		t.Errorf("MKCOL writes the method code %q, want %q", got, "ml")
 	}
 }
 
-// TestJA4HWritesTwoLowerCaseCharactersForAnyMethodToken holds the rule that
-// FR-parity-47 states. A method that the Wireshark map omits writes a code, and a method
-// shorter than two characters writes the whole token.
-func TestJA4HWritesTwoLowerCaseCharactersForAnyMethodToken(t *testing.T) {
+// TestJA4HWritesTheTableCodeAndZeroZeroForAnUnknownMethod holds the ruling of #906. A
+// method of the table writes its code, and a method outside the table writes `00`.
+func TestJA4HWritesTheTableCodeAndZeroZeroForAnUnknownMethod(t *testing.T) {
 	cases := []struct {
 		method string
 		want   string
 	}{
-		{"PROPFIND", "pr"},
-		{"MKCOL", "mk"},
-		{"PROPPATCH", "pr"},
-		{"REPORT", "re"},
-		{"UNLOCK", "un"},
+		{"PROPFIND", "pf"},
+		{"MKCOL", "ml"},
+		{"PROPPATCH", "pp"},
+		{"REPORT", "rp"},
+		{"UNLOCK", "uo"},
 		{"GET", "ge"},
+		{"POST", "po"},
+		{"BREW", "00"},
 	}
 	for _, c := range cases {
 		t.Run(c.method, func(t *testing.T) {
