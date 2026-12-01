@@ -40,6 +40,12 @@ it from their own suite, so it yields no stream and no method. It reaches no
 `<capture>/<stream>/<method>` register key. FR-gaps-19 records `not applicable` for it, and
 FR-gaps-20 requires an entry here.
 
+**#897 made the library read `dtls-udp.notest.cap`, and the capture stays excluded.** The
+suite compares per-stream and per-packet vectors, and FoxIO publishes none for this capture.
+The only FoxIO values for it sit in the Zeek baseline `tests.ja4-dtls`, which is no vector.
+A register key needs a vector value to compare, so no entry fits. `TestTheDTLSCaptureWritesTheProtocolCharacterD`
+holds the values instead, and `docs/specs/foxio/zeek.md` records the one-character difference.
+
 **This ruling is reversible.** A later reader reverses it with a new fact, and not with a
 new opinion.
 

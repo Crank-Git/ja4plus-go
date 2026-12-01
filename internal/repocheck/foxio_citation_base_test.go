@@ -943,8 +943,7 @@ var foxioRegisterCitationShape = regexp.MustCompile(`[A-Za-z0-9_./-]+:[0-9]+(?:-
 // then named a line inside the file, and that line held different code. A reason that adds
 // a citation adds its anchor here, and the test fails until it does.
 var foxioRegisterCitationAnchor = map[string]string{
-	"python/ja4.py:331": `delete_keys(['JA4L-S', 'JA4L-C'], final)`,
-	"testdata/foxio-record/reference/python/ja4.py:505": `if 'tcp' in x['protos']:`,
+	"python/ja4.py:331":  `delete_keys(['JA4L-S', 'JA4L-C'], final)`,
 	"python/ja4.py:601":  `#finalize_ja4ssh()`,
 	"python/ja4ssh.py:8": `ja4sh_stats = {`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266":      `if (tcp_flags == 0x02) {`,
