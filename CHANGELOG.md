@@ -13,11 +13,10 @@ never states the count that the issue first wrote, so the enumeration is a state
 present and never a history. Issue #42 put 256
 entries into `testdata/deviations.json`, and the register held no entry before that. Issue #196
 put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issue #285 put
-21 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
-#441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
+21 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
 issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 68 more, and issue #888 put 16 more.
+more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 68 more, issue #888 put 16 more, and issue #895 put 72 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -130,13 +129,13 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1960 matches, 0
-deviations, 742 accepted deviations and 768 register keys. The run also reports 196 unaccepted
+reports 2068 matches, 0
+deviations, 706 accepted deviations and 732 register keys. The run also reports 232 unaccepted
 uncovered values and 26 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 742 and
-26 add up to the 768 register keys. A count that an entry below states therefore differs from
+An accepted deviation and an accepted uncovered value each name one register entry, so 706 and
+26 add up to the 732 register keys. A count that an entry below states therefore differs from
 a fresh run.
-**The register now holds every deviation the run reports, so the run exits 0.**
+**The register holds every deviation the run reports, so the run exits 0.** Issue #895 registered the 72 per-stream comparisons of the SSDP streams under ruling #895, because the frozen record holds no value for them.
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
 status unblocks the `v1.0.0` tag.
 The last 2 rows are two per-stream `JA4L-S` comparisons, and the maintainer declined each one
@@ -961,6 +960,12 @@ that the interface declares.
   QUIC capture of the corpus that carries a client hello. Issue #42 holds the measurement.
 
 ### Changed
+
+- **JA4H reads an HTTP request over UDP on port 1900.** The maintainer ruled on 2026-12-01
+  UTC, in #895, that JA4H follows the Wireshark dissector, which reads an SSDP request over
+  UDP. Ruling #441 is reversed, and the 108 entries under it leave the register. An SSDP
+  `M-SEARCH` request now produces a JA4H value with method code `ms`. A datagram on another
+  port produces no value. The port half is `Crank-Git/ja4plus#824`.
 
 - **The FoxIO pin moves to `aaf21130`, and the per-stream vector set stays as a frozen
   record at `16b96d95`.** FoxIO deleted `python/` and `rust/` on 2026-11-17, so the

@@ -104,13 +104,17 @@ and it calls `parser.TruncatedHash` for part c and for part d. **So one request 
 ## Where the register records a difference
 
 `testdata/deviations.json` holds the entries under `JA4H.1`, `JA4H_r.1` and `JA4H_ro.1`.
-Count them with the ruling field of that file, because this page states no count. Three
-rulings cover them. Ruling `#441` covers all three keys, ruling `#285` covers the raw
-keys, and ruling `#887` covers the raw keys of the requests that carry no cookie.
+Count them with the ruling field of that file, because this page states no count. Two
+rulings cover them. Ruling `#285` covers the raw keys, and ruling `#887` covers the raw
+keys of the requests that carry no cookie.
 
-**Ruling `#441` records a capability decline.**
-
-> #467 records ruling #441, and the library reads TCP alone as testdata/foxio-record/reference/python/ja4.py:505 does, so this SSDP request over UDP produces no value.
+**The library reads an HTTP request over UDP on port 1900.** The maintainer ruled on
+2026-12-01 UTC that JA4H follows the Wireshark dissector, and #895 built it. The dissector
+routes a datagram to its HTTP reader when either UDP port is 1900, the SSDP port, so an SSDP
+`M-SEARCH` request produces a value. The library reads one datagram and keeps no stream
+state. A datagram on another port produces no value. The method code of `M-SEARCH` is `ms`,
+as `packet-ja4.c` holds it. Ruling `#441` is reversed, and issue #895 is the reversal path.
+The port half is `Crank-Git/ja4plus#824`.
 
 **Ruling `#285` records a disagreement between the two FoxIO vector sets.**
 

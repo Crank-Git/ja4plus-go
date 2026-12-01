@@ -11,12 +11,12 @@ The corpus holds the FoxIO commit `aaf2113031b76e98642355b69bf83799c3e6b9af`.
 | Measure | Count |
 |---|---|
 | Captures | 42 |
-| Matches | 1960 |
+| Matches | 2068 |
 | Deviations | 0 |
-| Accepted deviations | 742 |
-| Unaccepted uncovered values | 196 |
+| Accepted deviations | 706 |
+| Unaccepted uncovered values | 232 |
 | Accepted uncovered values | 26 |
-| Accepted comparisons | 768 |
+| Accepted comparisons | 732 |
 | Stale register entries | 0 |
 | Orphan register entries | 0 |
 | Captures the suite compared | 39 |
@@ -26,8 +26,8 @@ The two vector sets cover different methods, so the report counts each one on it
 
 | Vector set | Matches | Deviations | Accepted deviations | Unaccepted uncovered values | Accepted uncovered values |
 |---|---|---|---|---|---|
-| per-stream | 1087 | 0 | 364 | 170 | 14 |
-| per-packet | 873 | 0 | 378 | 26 | 12 |
+| per-stream | 1087 | 0 | 436 | 206 | 14 |
+| per-packet | 981 | 0 | 270 | 26 | 12 |
 
 An accepted deviation is an entry of `testdata/deviations.json`, which records a ruling.
 An accepted uncovered value is an entry of that file too, and `## Uncovered values` below states what an uncovered value is.
@@ -35,7 +35,7 @@ The register holds one entry for each accepted comparison, so the accepted compa
 
 ## Deviations
 
-The run reports 742 deviations in 88 groups. One group is one capture, one method and one vector set.
+The run reports 706 deviations in 85 groups. One group is one capture, one method and one vector set.
 
 This file is tracked in git, so the table holds at most 3 deviations of each group. The `Deviations` column counts the whole group.
 `conformance.log` holds every deviation, `make conformance` writes it in CI, and the conformance job uploads it as an artifact.
@@ -107,9 +107,6 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `https3-301-get.pcap` | per-packet | JA4TS | 3 | `https3-301-get.pcap/20/JA4TS.1` | the vector holds a value the library does not produce (accepted) | `14240_2-4-8-1-3_1436_10` | (none) |
 | `https3-301-get.pcap` | per-packet | JA4TS | 3 | `https3-301-get.pcap/21/JA4TS.1` | the vector holds a value the library does not produce (accepted) | `14240_2-4-8-1-3_1436_10` | (none) |
 | `https3-301-get.pcap` | per-packet | JA4TS | 3 | `https3-301-get.pcap/23/JA4TS.1` | the vector holds a value the library does not produce (accepted) | `14240_2-4-8-1-3_1436_10` | (none) |
-| `latest.pcapng` | per-packet | JA4H | 9 | `latest.pcapng/172/JA4H.1` | the vector holds a value the library does not produce (accepted) | `ms11nn040000_a3c882e23515_000000000000_000000000000` | (none) |
-| `latest.pcapng` | per-packet | JA4H | 9 | `latest.pcapng/172/JA4H_r.1` | the vector holds a value the library does not produce (accepted) | `ms11nn040000_HOST,MAN,MX,ST__` | (none) |
-| `latest.pcapng` | per-packet | JA4H | 9 | `latest.pcapng/172/JA4H_ro.1` | the vector holds a value the library does not produce (accepted) | `ms11nn040000_HOST,MAN,MX,ST__` | (none) |
 | `latest.pcapng` | per-packet | JA4L | 16 | `latest.pcapng/10/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `513_128` |
 | `latest.pcapng` | per-packet | JA4L | 16 | `latest.pcapng/100/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `47_128` |
 | `latest.pcapng` | per-packet | JA4L | 16 | `latest.pcapng/101/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `188_128` |
@@ -119,7 +116,9 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `latest.pcapng` | per-packet | JA4S | 4 | `latest.pcapng/163/JA4S.1` | the vector holds a value the library does not produce (accepted) | `t120300_c030_09f674154ab3` | (none) |
 | `latest.pcapng` | per-packet | JA4S | 4 | `latest.pcapng/163/JA4S_r.1` | the vector holds a value the library does not produce (accepted) | `t120300_c030_0005,0017,ff01` | (none) |
 | `latest.pcapng` | per-packet | JA4S | 4 | `latest.pcapng/197/JA4S.1` | the vector holds a value the library does not produce (accepted) | `t120300_c030_09f674154ab3` | (none) |
-| `latest.pcapng` | per-stream | JA4H | 1 | `latest.pcapng/6/JA4H_ro` | the two values differ (accepted) | `ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_` | `ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__` |
+| `latest.pcapng` | per-stream | JA4H | 7 | `latest.pcapng/172.16.226.151:60394-239.255.255.250:1900/JA4H` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn040000_a3c882e23515_000000000000_000000000000` |
+| `latest.pcapng` | per-stream | JA4H | 7 | `latest.pcapng/172.16.226.151:60394-239.255.255.250:1900/JA4H.2` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn040000_a3c882e23515_000000000000_000000000000` |
+| `latest.pcapng` | per-stream | JA4H | 7 | `latest.pcapng/172.16.226.151:60394-239.255.255.250:1900/JA4H.3` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn040000_a3c882e23515_000000000000_000000000000` |
 | `macos_tcp_flags.pcap` | per-packet | JA4L | 3 | `macos_tcp_flags.pcap/12/JA4L.1` | the vector holds a value the library does not produce (accepted) | `62_64_3598` | (none) |
 | `macos_tcp_flags.pcap` | per-packet | JA4L | 3 | `macos_tcp_flags.pcap/3/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `62_64` |
 | `macos_tcp_flags.pcap` | per-packet | JA4L | 3 | `macos_tcp_flags.pcap/4/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `393_64` |
@@ -173,9 +172,6 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `ssh2-moloch-crash.pcap` | per-packet | JA4L | 3 | `ssh2-moloch-crash.pcap/4/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `6310_64` |
 | `ssh2-moloch-crash.pcap` | per-packet | JA4LS | 2 | `ssh2-moloch-crash.pcap/11/JA4LS.1` | the vector holds a value the library does not produce (accepted) | `462_60_984` | (none) |
 | `ssh2-moloch-crash.pcap` | per-packet | JA4LS | 2 | `ssh2-moloch-crash.pcap/2/JA4LS.1` | the library produces a value the vector does not hold (accepted) | (none) | `462_60` |
-| `ssh2.pcapng` | per-packet | JA4H | 87 | `ssh2.pcapng/1025/JA4H.1` | the vector holds a value the library does not produce (accepted) | `ms11nn050000_2ba00a982a15_000000000000_000000000000` | (none) |
-| `ssh2.pcapng` | per-packet | JA4H | 87 | `ssh2.pcapng/1025/JA4H_r.1` | the vector holds a value the library does not produce (accepted) | `ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__` | (none) |
-| `ssh2.pcapng` | per-packet | JA4H | 87 | `ssh2.pcapng/1025/JA4H_ro.1` | the vector holds a value the library does not produce (accepted) | `ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__` | (none) |
 | `ssh2.pcapng` | per-packet | JA4L | 21 | `ssh2.pcapng/1046/JA4L.1` | the vector holds a value the library does not produce (accepted) | `279_128_quic` | (none) |
 | `ssh2.pcapng` | per-packet | JA4L | 21 | `ssh2.pcapng/158/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `56_128` |
 | `ssh2.pcapng` | per-packet | JA4L | 21 | `ssh2.pcapng/159/JA4L.1` | the library produces a value the vector does not hold (accepted) | (none) | `234_128` |
@@ -188,8 +184,9 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `ssh2.pcapng` | per-stream | JA4 | 8 | `ssh2.pcapng/33/JA4` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0312h3_55b375c5d22e_73e2d9e6cde6` |
 | `ssh2.pcapng` | per-stream | JA4 | 8 | `ssh2.pcapng/33/JA4_o` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0312h3_55b375c5d22e_fde15aea1603` |
 | `ssh2.pcapng` | per-stream | JA4 | 8 | `ssh2.pcapng/33/JA4_r` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0312h3_1301,1302,1303_000a,000d,001b,0029,002a,002b,002d,0033,0039,4469_0403,0804,0401,0503,0805,0501,0806,0601,0201` |
-| `ssh2.pcapng` | per-stream | JA4H | 2 | `ssh2.pcapng/15/JA4H_ro` | the two values differ (accepted) | `ge11nn030000_Connection,User-Agent,Host_` | `ge11nn030000_Connection,User-Agent,Host__` |
-| `ssh2.pcapng` | per-stream | JA4H | 2 | `ssh2.pcapng/22/JA4H_ro` | the two values differ (accepted) | `ge11nn030000_Connection,User-Agent,Host_` | `ge11nn030000_Connection,User-Agent,Host__` |
+| `ssh2.pcapng` | per-stream | JA4H | 60 | `ssh2.pcapng/15/JA4H_ro` | the two values differ (accepted) | `ge11nn030000_Connection,User-Agent,Host_` | `ge11nn030000_Connection,User-Agent,Host__` |
+| `ssh2.pcapng` | per-stream | JA4H | 60 | `ssh2.pcapng/172.16.225.130:57323-239.255.255.250:1900/JA4H` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn050000_2ba00a982a15_000000000000_000000000000` |
+| `ssh2.pcapng` | per-stream | JA4H | 60 | `ssh2.pcapng/172.16.225.130:57323-239.255.255.250:1900/JA4H.2` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn050000_2ba00a982a15_000000000000_000000000000` |
 | `ssh2.pcapng` | per-stream | JA4L | 1 | `ssh2.pcapng/36/JA4L-C` | the two values differ (accepted) | `169_128` | `169_128_quic` |
 | `ssh2.pcapng` | per-stream | JA4LS | 2 | `ssh2.pcapng/33/JA4L-S` | the vector holds a value the library does not produce (accepted) | `16192_57` | (none) |
 | `ssh2.pcapng` | per-stream | JA4LS | 2 | `ssh2.pcapng/36/JA4L-S` | the two values differ (accepted) | `5389_57` | `5389_57_quic` |
@@ -224,9 +221,6 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `tls-sni.pcapng` | per-stream | JA4 | 80 | `tls-sni.pcapng/142.251.111.101:443-192.168.1.168:60486/JA4` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_55b375c5d22e_cd85d2d88918` |
 | `tls-sni.pcapng` | per-stream | JA4 | 80 | `tls-sni.pcapng/142.251.111.101:443-192.168.1.168:60486/JA4_o` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_55b375c5d22e_69d12ce3ef74` |
 | `tls-sni.pcapng` | per-stream | JA4 | 80 | `tls-sni.pcapng/142.251.111.101:443-192.168.1.168:60486/JA4_r` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_1301,1302,1303_000a,000d,001b,002b,002d,0033,0039,4469_0403,0804,0401,0503,0805,0501,0806,0601,0201` |
-| `tls3.pcapng` | per-packet | JA4H | 12 | `tls3.pcapng/47/JA4H.1` | the vector holds a value the library does not produce (accepted) | `ms11nn050000_1ae2aaf984bf_000000000000_000000000000` | (none) |
-| `tls3.pcapng` | per-packet | JA4H | 12 | `tls3.pcapng/47/JA4H_r.1` | the vector holds a value the library does not produce (accepted) | `ms11nn050000_Host,Content-Length,MAN,MX,ST__` | (none) |
-| `tls3.pcapng` | per-packet | JA4H | 12 | `tls3.pcapng/47/JA4H_ro.1` | the vector holds a value the library does not produce (accepted) | `ms11nn050000_Host,Content-Length,MAN,MX,ST__` | (none) |
 | `tls3.pcapng` | per-packet | JA4L | 27 | `tls3.pcapng/147/JA4L.1` | the two values differ (accepted) | `90_128_quic` | `59_128_quic` |
 | `tls3.pcapng` | per-packet | JA4L | 27 | `tls3.pcapng/153/JA4L.1` | the two values differ (accepted) | `101_128_quic` | `40_128_quic` |
 | `tls3.pcapng` | per-packet | JA4L | 27 | `tls3.pcapng/167/JA4L.1` | the two values differ (accepted) | `81_128_quic` | `59_128_quic` |
@@ -236,7 +230,9 @@ This file is tracked in git, so the table holds at most 3 deviations of each gro
 | `tls3.pcapng` | per-stream | JA4 | 24 | `tls3.pcapng/21/JA4` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_55b375c5d22e_cd85d2d88918` |
 | `tls3.pcapng` | per-stream | JA4 | 24 | `tls3.pcapng/21/JA4_o` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_55b375c5d22e_985e08bbd12b` |
 | `tls3.pcapng` | per-stream | JA4 | 24 | `tls3.pcapng/21/JA4_r` | the library produces a value the vector does not hold (accepted) | (none) | `q13d0310h3_1301,1302,1303_000a,000d,001b,002b,002d,0033,0039,4469_0403,0804,0401,0503,0805,0501,0806,0601,0201` |
-| `tls3.pcapng` | per-stream | JA4H | 1 | `tls3.pcapng/8/JA4H_ro` | the two values differ (accepted) | `ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since_` | `ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__` |
+| `tls3.pcapng` | per-stream | JA4H | 9 | `tls3.pcapng/192.168.1.100:41236-239.255.255.250:1900/JA4H` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn040000_39fc906f0f96_000000000000_000000000000` |
+| `tls3.pcapng` | per-stream | JA4H | 9 | `tls3.pcapng/192.168.1.100:41236-239.255.255.250:1900/JA4H.2` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn040000_39fc906f0f96_000000000000_000000000000` |
+| `tls3.pcapng` | per-stream | JA4H | 9 | `tls3.pcapng/192.168.1.100:41236-239.255.255.250:1900/JA4H_ro` | the library produces a value the vector does not hold (accepted) | (none) | `ms11nn040000_HOST,MAN,ST,MX__` |
 | `tls3.pcapng` | per-stream | JA4L | 5 | `tls3.pcapng/21/JA4L-C` | the two values differ (accepted) | `59_128` | `59_128_quic` |
 | `tls3.pcapng` | per-stream | JA4L | 5 | `tls3.pcapng/22/JA4L-C` | the two values differ (accepted) | `336_128` | `336_128_quic` |
 | `tls3.pcapng` | per-stream | JA4L | 5 | `tls3.pcapng/23/JA4L-C` | the two values differ (accepted) | `40_128` | `40_128_quic` |
@@ -261,7 +257,7 @@ The library produces a value, and the vector file of the capture publishes no ke
 
 The count below holds the accepted values and the unaccepted ones. The summary above counts the two apart.
 
-The run reports 222 uncovered values in 56 groups, and the register accepts 26 of them. One group is one capture, one method and one vector set.
+The run reports 258 uncovered values in 56 groups, and the register accepts 26 of them. One group is one capture, one method and one vector set.
 
 This file is tracked in git, so the table holds at most 3 uncovered values of each group. The `Uncovered` column counts the whole group.
 
@@ -339,7 +335,9 @@ This file is tracked in git, so the table holds at most 3 uncovered values of ea
 | `ipv6.pcapng` | per-packet | JA4LS | 1 | `ipv6.pcapng/2/JA4LS.1` | `18861_59` | no |
 | `ipv6.pcapng` | per-stream | JA4X | 2 | `ipv6.pcapng/0/JA4X_r` | `550406,55040a,55040b,550403_55040f,2b0601040182373c020103,2b0601040182373c020102,550405,550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
 | `ipv6.pcapng` | per-stream | JA4X | 2 | `ipv6.pcapng/0/JA4X_r.2` | `550406,55040a,55040b,550403_550406,55040a,55040b,550403_551d0e,551d23,551d13,551d0f,2b06010505070101,551d1f,551d20` | no |
-| `latest.pcapng` | per-stream | JA4H | 1 | `latest.pcapng/6/JA4H_r` | `ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__` | no |
+| `latest.pcapng` | per-stream | JA4H | 4 | `latest.pcapng/172.16.226.151:60394-239.255.255.250:1900/JA4H_r` | `ms11nn040000_HOST,MAN,MX,ST__` | no |
+| `latest.pcapng` | per-stream | JA4H | 4 | `latest.pcapng/172.16.226.151:60394-239.255.255.250:1900/JA4H_r.2` | `ms11nn040000_HOST,MAN,MX,ST__` | no |
+| `latest.pcapng` | per-stream | JA4H | 4 | `latest.pcapng/172.16.226.151:60394-239.255.255.250:1900/JA4H_r.3` | `ms11nn040000_HOST,MAN,MX,ST__` | no |
 | `latest.pcapng` | per-stream | JA4X | 8 | `latest.pcapng/1/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
 | `latest.pcapng` | per-stream | JA4X | 8 | `latest.pcapng/1/JA4X_r.2` | `550406,55040a,55040b,550403_550406,55040a,550403_551d13,551d0e,551d23,551d0f,551d25,2b06010505070101,551d1f,551d20` | no |
 | `latest.pcapng` | per-stream | JA4X | 8 | `latest.pcapng/10/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_2b06010401d679020402,2b060104018237150a,2b0601040182371507,2b06010505070101,551d0e,551d0f,551d11,551d13,551d1f,551d20,551d23,551d25` | no |
@@ -360,8 +358,9 @@ This file is tracked in git, so the table holds at most 3 uncovered values of ea
 | `socks4-https.pcap` | per-stream | JA4X | 6 | `socks4-https.pcap/0/JA4X.3` | `e7bc7ebc3d9e_14f85a9f494d_9c8ed4a87d4b` | yes |
 | `ssh2-malformed.pcap` | per-stream | JA4SSH | 1 | `ssh2-malformed.pcap/0/JA4SSH` | `c16s23_c7s6_c3s4` | no |
 | `ssh2-moloch-crash.pcap` | per-stream | JA4SSH | 1 | `ssh2-moloch-crash.pcap/0/JA4SSH` | `c16s23_c7s6_c3s4` | no |
-| `ssh2.pcapng` | per-stream | JA4H | 2 | `ssh2.pcapng/15/JA4H_r` | `ge11nn030000_Connection,User-Agent,Host__` | no |
-| `ssh2.pcapng` | per-stream | JA4H | 2 | `ssh2.pcapng/22/JA4H_r` | `ge11nn030000_Connection,User-Agent,Host__` | no |
+| `ssh2.pcapng` | per-stream | JA4H | 31 | `ssh2.pcapng/15/JA4H_r` | `ge11nn030000_Connection,User-Agent,Host__` | no |
+| `ssh2.pcapng` | per-stream | JA4H | 31 | `ssh2.pcapng/172.16.225.130:57323-239.255.255.250:1900/JA4H_r` | `ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__` | no |
+| `ssh2.pcapng` | per-stream | JA4H | 31 | `ssh2.pcapng/172.16.225.130:57323-239.255.255.250:1900/JA4H_r.2` | `ms11nn050000_HOST,MAN,MX,ST,USER-AGENT__` | no |
 | `ssh2.pcapng` | per-stream | JA4X | 12 | `ssh2.pcapng/11/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_2b06010401d679020402,2b060104018237150a,2b0601040182371507,2b06010505070101,551d0e,551d0f,551d11,551d13,551d1f,551d20,551d23,551d25` | no |
 | `ssh2.pcapng` | per-stream | JA4X | 12 | `ssh2.pcapng/11/JA4X_r.2` | `550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20,2b0601040182371501` | no |
 | `ssh2.pcapng` | per-stream | JA4X | 12 | `ssh2.pcapng/12/JA4X_r` | `550406,55040a,550403_550403_2b06010401d679020402,2b060104018237150a,2b0601040182371507,2b06010505070101,551d0e,551d0f,551d11,551d1f,551d20,551d23,551d25` | no |
@@ -375,7 +374,9 @@ This file is tracked in git, so the table holds at most 3 uncovered values of ea
 | `tls-handshake.pcapng` | per-stream | JA4X | 14 | `tls-handshake.pcapng/33/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
 | `tls-handshake.pcapng` | per-stream | JA4X | 14 | `tls-handshake.pcapng/33/JA4X_r.2` | `550406,55040a,55040b,550403_550406,55040a,550403_551d13,551d0e,551d23,551d0f,551d25,2b06010505070101,551d1f,551d20` | no |
 | `tls-handshake.pcapng` | per-stream | JA4X | 14 | `tls-handshake.pcapng/34/JA4X_r` | `550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402` | no |
-| `tls3.pcapng` | per-stream | JA4H | 1 | `tls3.pcapng/8/JA4H_r` | `ge11nn07enus_Host,Connection,User-Agent,Accept-Encoding,Accept-Language,If-None-Match,If-Modified-Since__` | no |
+| `tls3.pcapng` | per-stream | JA4H | 5 | `tls3.pcapng/192.168.1.100:41236-239.255.255.250:1900/JA4H_r` | `ms11nn040000_HOST,MAN,ST,MX__` | no |
+| `tls3.pcapng` | per-stream | JA4H | 5 | `tls3.pcapng/192.168.1.100:41236-239.255.255.250:1900/JA4H_r.2` | `ms11nn040000_HOST,MAN,ST,MX__` | no |
+| `tls3.pcapng` | per-stream | JA4H | 5 | `tls3.pcapng/192.168.1.188:36710-239.255.255.250:1900/JA4H_r` | `ms11nn050000_Host,Content-Length,MAN,MX,ST__` | no |
 | `v6.pcap` | per-stream | JA4SSH | 1 | `v6.pcap/0/JA4SSH` | `c20s20_c18s25_c10s1` | no |
 
 ## Stale register entries
@@ -607,7 +608,7 @@ The table holds one row for each capture and each method. A row records `not app
 | `ipv6.pcapng` | JA4D6 | — | not applicable | 0 | 0 | FoxIO writes JA4D and JA4D6 under the single field `ja4.ja4d`, and FR-conformance-25 compares the two under JA4D. |
 | `latest.pcapng` | JA4 | per-stream | match | 20 | 0 | — |
 | `latest.pcapng` | JA4S | per-packet and per-stream | deviation | 12 | 4 | — |
-| `latest.pcapng` | JA4H | per-packet and per-stream | deviation | 4 | 10 | — |
+| `latest.pcapng` | JA4H | per-packet and per-stream | deviation | 13 | 7 | — |
 | `latest.pcapng` | JA4X | per-packet and per-stream | match | 24 | 0 | — |
 | `latest.pcapng` | JA4SSH | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `latest.pcapng` | JA4L | per-packet and per-stream | deviation | 6 | 16 | — |
@@ -750,7 +751,7 @@ The table holds one row for each capture and each method. A row records `not app
 | `ssh2-moloch-crash.pcap` | JA4D6 | — | not applicable | 0 | 0 | FoxIO writes JA4D and JA4D6 under the single field `ja4.ja4d`, and FR-conformance-25 compares the two under JA4D. |
 | `ssh2.pcapng` | JA4 | per-stream | deviation | 20 | 8 | — |
 | `ssh2.pcapng` | JA4S | per-packet and per-stream | deviation | 16 | 8 | — |
-| `ssh2.pcapng` | JA4H | per-packet and per-stream | deviation | 8 | 89 | — |
+| `ssh2.pcapng` | JA4H | per-packet and per-stream | deviation | 95 | 60 | — |
 | `ssh2.pcapng` | JA4X | per-packet and per-stream | match | 36 | 0 | — |
 | `ssh2.pcapng` | JA4SSH | per-packet and per-stream | deviation | 2 | 1 | — |
 | `ssh2.pcapng` | JA4L | per-packet and per-stream | deviation | 9 | 22 | — |
@@ -838,7 +839,7 @@ The table holds one row for each capture and each method. A row records `not app
 | `tls12.pcap` | JA4D6 | — | not applicable | 0 | 0 | FoxIO writes JA4D and JA4D6 under the single field `ja4.ja4d`, and FR-conformance-25 compares the two under JA4D. |
 | `tls3.pcapng` | JA4 | per-stream | deviation | 28 | 24 | — |
 | `tls3.pcapng` | JA4S | per-packet and per-stream | deviation | 40 | 12 | — |
-| `tls3.pcapng` | JA4H | per-packet and per-stream | deviation | 4 | 13 | — |
+| `tls3.pcapng` | JA4H | per-packet and per-stream | deviation | 16 | 9 | — |
 | `tls3.pcapng` | JA4X | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `tls3.pcapng` | JA4SSH | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `tls3.pcapng` | JA4L | per-packet and per-stream | deviation | 9 | 32 | — |

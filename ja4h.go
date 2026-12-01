@@ -138,7 +138,7 @@ func (f *JA4HFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 
 	tcp := parser.GetTCPLayer(packet)
 	if tcp == nil {
-		return nil, nil
+		return f.processDatagram(packet), nil
 	}
 
 	payload := tcp.Payload
@@ -264,6 +264,55 @@ func (f *JA4HFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 		f.rememberTheConsumedRequest(streamKey, entry.bufferStart, len(assembled), now)
 	}
 	return []FingerprintResult{result}, nil
+}
+
+// ja4hUDPPort is the one UDP port whose datagram the dissector reads as HTTP.
+// `wireshark/source/packet-http.c` registers it with
+// `dissector_add_uint_with_preference("udp.port", UDP_PORT_SSDP, ssdp_handle)`, and
+// `udp.port` matches either end. `packet-ja4.c` then fingerprints each `http.request.method`
+// field that the dissection produced. #895 reverses ruling #441 and records the reading.
+const ja4hUDPPort = 1900
+
+// ja4hUDPPortMatches reports whether either end of the datagram is the SSDP port.
+func ja4hUDPPortMatches(src, dst uint16) bool {
+	return src == ja4hUDPPort || dst == ja4hUDPPort
+}
+
+// processDatagram returns the JA4H value of an HTTP request that one UDP datagram holds.
+// It keeps no state, because a datagram has no stream to reassemble. A request that the
+// datagram does not complete reaches no value, as it does on the TCP path.
+func (f *JA4HFingerprinter) processDatagram(packet gopacket.Packet) []FingerprintResult {
+	udp := parser.GetUDPLayer(packet)
+	if udp == nil || len(udp.Payload) == 0 {
+		return nil
+	}
+	if !ja4hUDPPortMatches(uint16(udp.SrcPort), uint16(udp.DstPort)) {
+		return nil
+	}
+	payload := udp.Payload
+	if !parser.IsHTTPRequest(payload) {
+		return nil
+	}
+	req := parser.ParseHTTPRequest(payload)
+	if req == nil || !parser.HTTPMessageIsComplete(payload, req) {
+		return nil
+	}
+	fingerprint := computeJA4HFromRequest(req)
+	if fingerprint == "" {
+		return nil
+	}
+	srcIP, dstIP, _, _ := parser.GetIPInfo(packet)
+	return []FingerprintResult{{
+		Fingerprint:      fingerprint,
+		Raw:              computeJA4HRaw(req),
+		RawOriginalOrder: computeJA4HRawOriginalOrder(req),
+		Type:             "ja4h",
+		SrcIP:            srcIP,
+		DstIP:            dstIP,
+		SrcPort:          uint16(udp.SrcPort),
+		DstPort:          uint16(udp.DstPort),
+		Timestamp:        parser.GetPacketTimestamp(packet),
+	}}
 }
 
 // holdsHTTP2Decode reports whether the stream carries a protected HTTP/2 connection that a
@@ -656,6 +705,9 @@ func (f *JA4HFingerprinter) CleanupConnection(srcIP string, srcPort uint16, dstI
 func ComputeJA4H(packet gopacket.Packet) string {
 	payload := parser.GetTCPPayload(packet)
 	if payload == nil {
+		if results := NewJA4H().processDatagram(packet); len(results) == 1 {
+			return results[0].Fingerprint
+		}
 		return ""
 	}
 	req := parser.ParseHTTPRequest(payload)
@@ -747,6 +799,12 @@ func ja4hLanguageCode(value string) string {
 func ja4hPartA(req *parser.HTTPRequest) string {
 	// method: first 2 chars, lowercase.
 	method := strings.ToLower(req.Method)
+	if method == "m-search" {
+		// `packet-ja4.c:1127` holds `{"M-SEARCH", "ms"}`. The first two characters read
+		// `m-`, so the one method that an SSDP request over UDP brings reads the table. #895
+		// reaches no other method of the table, and the PM holds that question.
+		method = "ms"
+	}
 	if len(method) > 2 {
 		method = method[:2]
 	}
