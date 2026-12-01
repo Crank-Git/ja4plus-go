@@ -375,14 +375,16 @@ func TestJA4LReadsTheInnerTransportLayerOnTheGeneveCapture(t *testing.T) {
 }
 
 // The reported address pair reads the outer layer on a GRE capture, and the time-to-live
-// reads the outer layer with it.
+// reads the inner layer. Issue #873 moved the time-to-live to the inner layer on
+// 2026-11-30 UTC, and Crank-Git/ja4plus#813 holds the other half. The Python vector keeps
+// the outer value, and `testdata/deviations.json` registers the difference.
 //
 // The capture is `gre-sample.pcap` and the method is JA4L. The capture separates the two
 // address layers and the two time-to-live values: the outer layer carries `172.27.1.66`
 // with a time-to-live of 255, and the inner layer carries `66.59.111.190` with a
 // time-to-live of 64. `testdata/foxio/python/gre-sample.pcap.json` holds
 // `"src": "172.27.1.66"`, `"client_ttl": "255"` and `"JA4L-C": "26150_255"`.
-func TestJA4LReadsTheOuterTimeToLiveOnTheGRECapture(t *testing.T) {
+func TestJA4LReadsTheInnerTimeToLiveOnTheGRECapture(t *testing.T) {
 	tunnelSkipWithoutCapture(t, "gre-sample.pcap")
 
 	packets := loadPCAP(t, filepath.Join(corpusCaptureDir, "gre-sample.pcap"))
@@ -409,8 +411,8 @@ func TestJA4LReadsTheOuterTimeToLiveOnTheGRECapture(t *testing.T) {
 			held = true
 
 			// The fingerprint reads `JA4L-C=<latency>_<time-to-live>`.
-			if !strings.HasSuffix(result.Fingerprint, "_255") {
-				t.Errorf("JA4L produces %q, and the outer time-to-live of the client is 255",
+			if !strings.HasSuffix(result.Fingerprint, "_64") {
+				t.Errorf("JA4L produces %q, and the inner time-to-live of the client is 64",
 					result.Fingerprint)
 			}
 

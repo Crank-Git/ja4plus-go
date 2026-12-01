@@ -68,8 +68,9 @@ the deviation list exists, not before.
   key, so it holds the outer address pair and the inner port pair.
 - **FR-gaps-14a** — The first packet of one connection fixes the reported key, and a later
   packet does not move it.
-- **FR-gaps-14b** — A JA4L value and a JA4LS value read the time-to-live of the outer
-  address layer.
+- **FR-gaps-14b** — A JA4L value and a JA4LS value read the time-to-live of the innermost
+  address layer. #873 moved both from the outer layer on 2026-12-01 UTC, and #873 is the
+  reversal path.
 - **FR-gaps-14c** — `CleanupConnection` reads the reported key, so a caller removes a
   connection with the address pair that a `FingerprintResult` carries.
 - **FR-gaps-14d** — `JA4Fingerprinter` and `JA4SFingerprinter` each hold an index that pairs

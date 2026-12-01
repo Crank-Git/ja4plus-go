@@ -17,7 +17,7 @@ put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issu
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
 issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 2 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, and issue #492 put 2 more.
+more, issue #492 put 2 more, issue #873 put 2 more, and issue #871 put 4 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -122,11 +122,11 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1838 matches, 0
-deviations, 785 accepted deviations and 817 register keys. The run also reports 194 unaccepted
+reports 1832 matches, 0
+deviations, 791 accepted deviations and 823 register keys. The run also reports 194 unaccepted
 uncovered values and 32 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 785 and
-32 add up to the 817 register keys. A count that an entry below states therefore differs from
+An accepted deviation and an accepted uncovered value each name one register entry, so 791 and
+32 add up to the 823 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register now holds every deviation the run reports, so the run exits 0.**
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
@@ -922,6 +922,30 @@ that the interface declares.
 
 ### Changed
 
+- **JA4L reads the time-to-live of the innermost IP layer of a tunnel.** FoxIO Zeek
+  baseline `tests.ja4-conn-geneve` at `aaf21130` expects `125000_60` and `62500_50` on
+  `geneve.pcap`, and the library wrote the outer value `200`. Issue #873 holds the
+  maintainer's ruling of 2026-11-30 UTC, and Crank-Git/ja4plus#813 holds the other half.
+  `GetIPInfo` still reports the outer layer, and `GetInnermostTTL` reads the inner one. On
+  the main corpus, `gre-sample.pcap` moves 5 values: its 2 per-stream comparisons leave
+  the matches for 2 new register entries, and 3 per-packet entries record the new value.
+  `make conformance` reports 1838 matches before and 1836 after, measured on 2026-12-01 UTC.
+- **JA4 and JA4S write the FoxIO form of an ALPN value whose end byte is not ASCII
+  alphanumeric.** The field writes the high hex digit of the first byte and the low hex
+  digit of the last byte, so `0xba 0xad` writes `bd` and `0x20 0x61` writes `21`. The
+  maintainer ruled it on 2026-11-30 UTC, and issue #871 holds the ruling. It reverses the
+  ALPN rule of #801. FoxIO commit `aaf21130` applies the specification text in the Wireshark
+  dissector. `make conformance` reports 1836 matches, 0 deviations and 787 accepted
+  deviations before, and 1832, 0 and 791 after, on the tree that holds #873. The register
+  holds 819 keys before and 823 after. The 4 new entries hold `tls-non-ascii-alpn.pcapng`, because the vector at the pin
+  still holds `99`. The move of the pin retires them.
+- **JA4H writes the language code that `decode_http_lang` of the FoxIO Wireshark dissector
+  writes.** The code skips whitespace and `-`, writes a letter in lower case, and writes
+  any other byte as two hex digits, so `  en - US` writes `enus` and `*` writes `2a00`. The
+  maintainer ruled it on 2026-11-30 UTC, and issue #872 holds the ruling.
+  Crank-Git/ja4plus#812 holds the other half. No value of the main corpus moves, and the
+  register gains no entry. `make conformance` reports 1832 matches, 0 deviations and 791
+  accepted deviations before and after.
 - **JA4T and JA4TS read the maximum segment size only from an option of length 4, and the
   window scale only from an option of length 3.** An option of another length still writes
   its kind to part b, and its value reads as absent. Issue #814 holds the maintainer's

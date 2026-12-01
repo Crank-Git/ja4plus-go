@@ -48,6 +48,10 @@ const (
 	conformancePacketVectorDir = conformanceCorpusDir + "/wireshark"
 	// conformanceFetchedFile records the commit that `make corpus` fetched.
 	conformanceFetchedFile = conformanceCorpusDir + "/.fetched"
+	// foxioNextCorpusDir holds the corpus at `testdata/foxio-next.pin`. #875 added it for the
+	// batch of #871, #872 and #873, which test against FoxIO files that exist at the second
+	// commit alone. `make corpus` fetches it, and the layout matches the main corpus.
+	foxioNextCorpusDir = "testdata/foxio-next"
 )
 
 // conformanceNotestMarker names a capture that FoxIO excludes from its own tests.
@@ -117,6 +121,18 @@ func conformanceSkipWithoutCorpus(t *testing.T) {
 	if conformanceCorpusIsAbsent() {
 		t.Log(conformanceSkipMarker)
 		t.Skipf("%s is absent, so run `make corpus` to fetch the FoxIO corpus", conformanceCorpusDir)
+	}
+}
+
+// conformanceSkipWithoutNextCorpus skips the test when the second corpus is absent. It
+// writes the same message as `conformanceSkipWithoutCorpus`, so the message names
+// `make corpus` for the second corpus too.
+func conformanceSkipWithoutNextCorpus(t *testing.T) {
+	t.Helper()
+
+	if _, err := os.Stat(foxioNextCorpusDir); err != nil {
+		t.Log(conformanceSkipMarker)
+		t.Skipf("%s is absent, so run `make corpus` to fetch the FoxIO corpus", foxioNextCorpusDir)
 	}
 }
 
@@ -3917,4 +3933,87 @@ func conformanceWriteReport(report *conformanceReport) error {
 	}
 
 	return nil
+}
+
+// TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector reads the eight requests of
+// `pcap/http-accept-language.pcap` at FoxIO aaf2113 and compares the base JA4H value of
+// each one with `wireshark/http-accept-language.pcap.json`.
+//
+// The maintainer ruled on 2026-11-30 UTC, in #872, that the dissector decides the language
+// code, and Crank-Git/ja4plus#812 holds the port half of the ruling. The test compares the
+// base value alone. The raw forms end in `__` at that commit, and #874 owns that ending.
+func TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector(t *testing.T) {
+	conformanceSkipWithoutNextCorpus(t)
+
+	const capture = "http-accept-language.pcap"
+
+	packets := loadPCAP(t, filepath.Join(foxioNextCorpusDir, "pcap", capture))
+	records := conformanceReadPacketVector(t, filepath.Join(foxioNextCorpusDir, "wireshark", capture+".json"))
+	expected := conformanceExpectedFromPacketVector(t, capture, records)
+	produced := conformanceProducedByFrame(t, capture, packets)
+
+	compared := 0
+
+	for key, want := range expected {
+		if key.Method != "JA4H.1" {
+			continue
+		}
+
+		compared++
+
+		if got := produced[key]; got != want {
+			t.Errorf("frame %s: got %q, want %q", key.Stream, got, want)
+		}
+	}
+
+	if compared != 8 {
+		t.Errorf("the vector holds %d JA4H values, and the capture holds 8 requests", compared)
+	}
+}
+
+// TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest reads
+// `wireshark/ja4s-alpn.pcap` at FoxIO `aaf21130` and expects the values of
+// `test_ja4s_alpn_encoding` in `wireshark/test/test_tshark_output.py`.
+//
+// The maintainer ruled on 2026-11-30 UTC, in #871, to follow the FoxIO text at
+// `technical_details/JA4.md:95-101`. `Crank-Git/ja4plus#811` holds the port half and the table
+// of the eleven inputs. The capture holds 17 TLS ServerHello messages and one DTLS 1.2
+// ServerHello on UDP port 4433. The library reads no DTLS, so it writes no JA4S for the
+// last one, and #871 records that gap as out of scope.
+func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) {
+	conformanceSkipWithoutNextCorpus(t)
+
+	codes := []string{
+		"00", "00", "hh", "h1", "20", "ab", "60", "21", "3b", "01", "hz", "08", "60", "ab", "ad", "3d",
+	}
+	want := []string{"t120000_002f_000000000000"}
+	wantRaw := []string{"t120000_002f_"}
+
+	for _, code := range codes {
+		want = append(want, "t1201"+code+"_002f_0b08e3dcc50f")
+		wantRaw = append(wantRaw, "t1201"+code+"_002f_0010")
+	}
+
+	packets := loadPCAP(t, filepath.Join(foxioNextCorpusDir, "wireshark", "ja4s-alpn.pcap"))
+	processor := NewProcessor()
+
+	var got, gotRaw []string
+
+	for _, packet := range packets {
+		results, _ := processor.ProcessPacket(packet)
+		for _, result := range results {
+			if method, fingerprint, held := conformanceMethodOfResultType(result); held && method == "JA4S" {
+				got = append(got, fingerprint)
+				gotRaw = append(gotRaw, result.Raw)
+			}
+		}
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("JA4S values = %q, want %q", got, want)
+	}
+
+	if !slices.Equal(gotRaw, wantRaw) {
+		t.Errorf("JA4S_r values = %q, want %q", gotRaw, wantRaw)
+	}
 }

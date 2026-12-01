@@ -40,7 +40,9 @@ and the last two rows reach no file of this checkout.
 
 **Each citation of this directory reads the commit in `testdata/foxio.pin`.** #797 read
 the reference tree at a second commit, `27f0cbf9`, from 2026-10-01 UTC. #801 reread each
-citation at `16b96d95` and removed that second pin, so every base below reads one commit.
+citation at `16b96d95` and removed that second pin. **#875 added a second pin on
+2026-11-30 UTC**: `testdata/foxio-next.pin` names `aaf21130`, and base 8 below reads it.
+#874 removes that pin, so every other base reads one commit.
 
 | N | Base | A citation of that base | Where a reader resolves it |
 |---|---|---|---|
@@ -51,6 +53,7 @@ citation at `16b96d95` and removed that second pin, so every base below reads on
 | 5 | This repository | `.claude/rules/rulings.md:4` | Line 4 of that file, from the root of this checkout |
 | 6 | The FoxIO repository at a commit that the sentence names | `technical_details/JA4L.md` | The FoxIO repository at that commit. FoxIO deleted the file before the pin, so the corpus holds it at no path. |
 | 7 | The port repository `Crank-Git/ja4plus` | `ja4plus/fingerprinters/ja4ssh.py` | The port, at the tag that the sentence around the citation names |
+| 8 | The second corpus of #875, at the commit of `testdata/foxio-next.pin` | `testdata/foxio-next/pcap/http-accept-language.pcap` | The same path of this checkout, after `make corpus`. #874 removes the base. |
 
 **Every page of this directory uses more than one base, and this page states no count of
 pages.** A count of pages goes stale at the next edit. The stale rule then sends a reader

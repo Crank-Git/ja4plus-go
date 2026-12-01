@@ -183,15 +183,16 @@ jobs:
         with:
           go-version: '~1.26.11'
 
-      # The cache key and the job summary both name the pinned commit, so read it once.
+      # The cache key and the job summary both name the pinned commits, so read them once.
       - name: Read the corpus pin
         id: pin
         run: |
           echo "commit=$(tr -d '[:space:]' < testdata/foxio.pin)" >> "$GITHUB_OUTPUT"
+          echo "next=$(tr -d '[:space:]' < testdata/foxio-next.pin)" >> "$GITHUB_OUTPUT"
 
-      # FR-conformance-37 keys the cache by the pinned commit and by the hash of
-      # `scripts/fetch-corpus.sh`. A pin move misses the cache, so the next run fetches the
-      # new corpus.
+      # FR-conformance-37 keys the cache by the pinned commit, by the commit of
+      # `testdata/foxio-next.pin` and by the hash of `scripts/fetch-corpus.sh`. A move of
+      # either pin misses the cache, so the next run fetches the new corpus.
       #
       # The hash names the corpus layout, because that script decides which directories a
       # complete corpus holds. `actions/cache@v4` writes no entry when the key matches an
@@ -202,12 +203,14 @@ jobs:
       # nothing until the hash arrived. The commit that changes the script changes the key,
       # and the key needs no version number that a reader must remember.
       #
-      # `corpus_fetch_test.go` holds the two parts of the key.
+      # `corpus_fetch_test.go` holds the three parts of the key.
       - name: Restore the corpus
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: testdata/foxio
-          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
+          path: |
+            testdata/foxio
+            testdata/foxio-next
+          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ steps.pin.outputs.next }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
 
       # `make corpus` reads the FoxIO repository over the network, and it downloads nothing
       # when the cache restored the corpus. The default job bound is 360 minutes, so this
@@ -227,7 +230,7 @@ jobs:
           fi
           echo "testdata/foxio/pcap holds $captures captures."
 
-      # The `conformance` build tag hides two test files from every other job, so no
+      # The `conformance` build tag hides three test files from every other job, so no
       # other job compiles them. `go vet` type-checks them, and a compile error fails here
       # rather than reaching the run below, which holds the exit status back.
       - name: Vet the conformance suite
@@ -529,13 +532,17 @@ jobs:
       # already exists, so the second job to finish saves nothing and it fails nothing.
       - name: Read the corpus pin
         id: pin
-        run: echo "commit=$(tr -d '[:space:]' < testdata/foxio.pin)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "commit=$(tr -d '[:space:]' < testdata/foxio.pin)" >> "$GITHUB_OUTPUT"
+          echo "next=$(tr -d '[:space:]' < testdata/foxio-next.pin)" >> "$GITHUB_OUTPUT"
 
       - name: Restore the corpus
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: testdata/foxio
-          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
+          path: |
+            testdata/foxio
+            testdata/foxio-next
+          key: foxio-corpus-${{ steps.pin.outputs.commit }}-${{ steps.pin.outputs.next }}-${{ hashFiles('scripts/fetch-corpus.sh') }}
 
       # `make corpus` reads the FoxIO repository over the network, and it downloads nothing
       # when the cache restored the corpus. The default job bound is 360 minutes, so this

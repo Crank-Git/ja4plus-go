@@ -2704,3 +2704,39 @@ func TestJA4H_ProducesOneValueForEachRequestOfTheRetransmittedCapture(t *testing
 		}
 	}
 }
+
+// TestJA4H_LanguageCodeFollowsTheDissector holds the eight requests of FoxIO
+// `pcap/http-accept-language.pcap` and three values that the pcap does not hold: a digit,
+// a hex pair that crosses the fourth character, and a semicolon.
+// `decode_http_lang` of `wireshark/source/packet-ja4.c` at FoxIO aaf2113 decides each
+// expected code. The maintainer ruled on 2026-11-30 UTC, in #872, that the dissector
+// decides, and Crank-Git/ja4plus#812 holds the port half of the ruling.
+func TestJA4H_LanguageCodeFollowsTheDissector(t *testing.T) {
+	tests := []struct {
+		name     string
+		lang     string
+		expected string
+	}{
+		{"skips a hyphen inside the value", "en-u-s", "enus"},
+		{"skips every hyphen of a four letter value", "e-n-U-S", "enus"},
+		{"skips whitespace and a hyphen", "  en - US", "enus"},
+		{"stops at the first comma", "da, en-GB;q=0.8, en;q=0.7", "da00"},
+		{"stops at a semicolon", "en-US;q=0.9", "enus"},
+		{"reads the primary value of a list", "en-US,en;q=0.9", "enus"},
+		{"lowers a letter", "ru-RU", "ruru"},
+		{"pads a short value", "da", "da00"},
+		{"writes an asterisk as two hex digits", "*", "2a00"},
+		{"writes a digit as two hex digits", "1a", "31a0"},
+		{"truncates a hex pair that crosses the fourth character", "abc*", "abc2"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			raw := "GET / HTTP/1.1\r\nHost: x\r\nAccept-Language: " + tt.lang + "\r\n\r\n"
+			fp := ComputeJA4H(buildTCPPacketWithPayload(t, []byte(raw)))
+			partA := strings.Split(fp, "_")[0]
+			if got := partA[len(partA)-4:]; got != tt.expected {
+				t.Errorf("lang code: got %q, want %q (partA=%q)", got, tt.expected, partA)
+			}
+		})
+	}
+}

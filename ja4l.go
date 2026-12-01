@@ -129,7 +129,15 @@ func (f *JA4LFingerprinter) processTCP(packet gopacket.Packet) ([]FingerprintRes
 		return nil, nil
 	}
 
-	srcIP, dstIP, ttl, ok := parser.GetIPInfo(packet)
+	srcIP, dstIP, _, ok := parser.GetIPInfo(packet)
+	if !ok {
+		return nil, nil
+	}
+
+	// The time-to-live reads the innermost IP layer, and the reported pair reads the
+	// outer layer. Issue #873 holds the ruling of 2026-11-30 UTC, and
+	// Crank-Git/ja4plus#813 holds the other half.
+	ttl, ok := parser.GetInnermostTTL(packet)
 	if !ok {
 		return nil, nil
 	}
@@ -375,7 +383,15 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 		return nil, nil
 	}
 
-	srcIP, dstIP, ttl, ok := parser.GetIPInfo(packet)
+	srcIP, dstIP, _, ok := parser.GetIPInfo(packet)
+	if !ok {
+		return nil, nil
+	}
+
+	// The time-to-live reads the innermost IP layer, and the reported pair reads the
+	// outer layer. Issue #873 holds the ruling of 2026-11-30 UTC, and
+	// Crank-Git/ja4plus#813 holds the other half.
+	ttl, ok := parser.GetInnermostTTL(packet)
 	if !ok {
 		return nil, nil
 	}

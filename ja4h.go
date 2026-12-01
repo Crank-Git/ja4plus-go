@@ -700,6 +700,46 @@ func ja4hNormalizeVersion(v string) string {
 	return out
 }
 
+// ja4hLanguageCode builds the four character language code of JA4H part a.
+//
+// It follows `decode_http_lang` of `wireshark/source/packet-ja4.c:487-518` at FoxIO
+// aaf2113. The maintainer ruled on 2026-11-30 UTC, in #872, that the dissector decides,
+// and Crank-Git/ja4plus#812 holds the port half of the ruling. The function reads one byte
+// at a time and stops at the end, at `,`, at `;`, or once four characters are written.
+// It skips whitespace and `-`. It writes a letter in lower case. Line 496 tests
+// `g_ascii_isalpha`, so a digit is not a letter, and lines 501-505 write every other byte
+// as two lower-case hex digits that count as two characters. The code gains trailing `0`
+// characters up to four (lines 510-512) and truncates to four (line 513), so a hex pair
+// that crosses the fourth character loses its second digit. An empty value gives `0000`.
+func ja4hLanguageCode(value string) string {
+	const hexDigits = "0123456789abcdef"
+
+	var code strings.Builder
+	count := 0
+	for i := 0; i < len(value) && value[i] != ',' && value[i] != ';' && count < 4; i++ {
+		c := value[i]
+		switch {
+		case c == ' ' || (c >= '\t' && c <= '\r') || c == '-':
+			continue
+		case c >= 'A' && c <= 'Z':
+			code.WriteByte(c + ('a' - 'A'))
+			count++
+		case c >= 'a' && c <= 'z':
+			code.WriteByte(c)
+			count++
+		default:
+			code.WriteByte(hexDigits[c>>4])
+			code.WriteByte(hexDigits[c&0xF])
+			count += 2
+		}
+	}
+	for ; count < 4; count++ {
+		code.WriteByte('0')
+	}
+
+	return code.String()[:4]
+}
+
 // ja4hPartA builds part a of the JA4H value from a parsed HTTP request.
 //
 // The base value and the two raw forms share part a, so one function builds it for the
@@ -737,24 +777,7 @@ func ja4hPartA(req *parser.HTTPRequest) string {
 		headerCount = 99
 	}
 
-	// language: clean and truncate.
-	langCode := "0000"
-	if req.Language != "" {
-		lang := strings.ToLower(req.Language)
-		lang = strings.ReplaceAll(lang, "-", "")
-		lang = strings.ReplaceAll(lang, ";", ",")
-		parts := strings.Split(lang, ",")
-		cleaned := parts[0]
-		if len(cleaned) > 4 {
-			cleaned = cleaned[:4]
-		}
-		if cleaned != "" {
-			langCode = cleaned
-			for len(langCode) < 4 {
-				langCode += "0"
-			}
-		}
-	}
+	langCode := ja4hLanguageCode(req.Language)
 
 	return fmt.Sprintf("%s%s%s%s%02d%s", method, ver, cookieFlag, refererFlag, headerCount, langCode)
 }
