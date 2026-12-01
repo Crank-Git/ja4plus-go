@@ -10,7 +10,7 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | [`technical_details/JA4H.png`](https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4H.png) |
+| Image | [`technical_details/JA4H.png`](https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4H.png) |
 | SHA-256 | `08592925d1371d64bf42eeed90506dddf30e4451ba062485ae437abe6c556b80` |
 | Image title | `JA4H: HTTP Client Fingerprint` |
 | License mark on the image | `Patent Pending` and `FoxIO License 1.1` |
@@ -20,7 +20,7 @@ states how to read a citation.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
 `testdata/foxio/reference/`.** Read `python/ja4h.py:13` as line 13 of
-`testdata/foxio/reference/python/ja4h.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio-record/reference/python/ja4h.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **`technical_details/JA4H.md` builds no fingerprint.** It holds one section, and that
@@ -127,7 +127,7 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
   - **The maintainer ruled this split on 2026-11-30 UTC, in #872, and the dissector
     decides.** The ruling reads `decode_http_lang` at `wireshark/source/packet-ja4.c:487-518`
     at FoxIO `aaf2113031b76e98642355b69bf83799c3e6b9af`, which is the second pin. A reader
-    finds that file at `testdata/foxio-next/reference/wireshark/source/packet-ja4.c`.
+    finds that file at `testdata/foxio/reference/wireshark/source/packet-ja4.c`.
     Crank-Git/ja4plus#812 holds the port half, and #872 is the reversal path.
   - **The rule at `aaf2113`.** The function reads one byte at a time. It stops at the end
     of the value, at `,`, at `;`, or after four output characters (line 492). It skips
@@ -136,8 +136,8 @@ The image labels the four parts `JA4H_a`, `JA4H_b`, `JA4H_c` and `JA4H_d`.
     two characters (lines 499-506). It pads with `0` to four characters (lines 510-512) and
     truncates to four (line 513). So `  en - US` gives `enus`, `*` gives `2a00`, and `1a`
     gives `31a0`.
-  - **The vector.** `testdata/foxio-next/pcap/http-accept-language.pcap` holds eight requests, and
-    `testdata/foxio-next/wireshark/http-accept-language.pcap.json` holds one value for each.
+  - **The vector.** `testdata/foxio/pcap/http-accept-language.pcap` holds eight requests, and
+    `testdata/foxio/wireshark/http-accept-language.pcap.json` holds one value for each.
     `TestTheJA4HLanguageCodeMatchesTheFoxIOLanguageVector` compares the base value of
     each one. `ja4hLanguageCode` in `ja4h.go` implements the rule.
 

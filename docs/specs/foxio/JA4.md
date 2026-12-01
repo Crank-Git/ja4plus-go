@@ -10,7 +10,7 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | [`technical_details/JA4.png`](https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4.png) |
+| Image | [`technical_details/JA4.png`](https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4.png) |
 | SHA-256 | `1bd63c14b3b96c2b70bfa8e85632450c9396af9a13e274489c0cb02f2a7e9615` |
 | Image title | `JA4: TLS Client Fingerprint` |
 | License mark on the image | `BSD 3-Clause License` |
@@ -20,7 +20,7 @@ states how to read a citation.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
 `testdata/foxio/reference/`.** Read `python/ja4.py:222` as line 222 of
-`testdata/foxio/reference/python/ja4.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio-record/reference/python/ja4.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 JA4 is the one method that holds a complete text specification at the pinned commit. The

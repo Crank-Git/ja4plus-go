@@ -14,9 +14,9 @@ source states. A page decides no value.** `.claude/rules/rulings.md` states who 
 |---|---|
 | Repository | <https://github.com/FoxIO-LLC/ja4> |
 | Directory | `technical_details/` |
-| Pinned commit | `16b96d95c220762cf658f67d678cda2aac95c81e` |
-| Commit date | 2026-09-22 |
-| Retrieval date | 2026-10-01 |
+| Pinned commit | `aaf2113031b76e98642355b69bf83799c3e6b9af` |
+| Commit date | 2026-11-25 |
+| Retrieval date | 2026-12-01 |
 | Pin file | `testdata/foxio.pin` |
 
 The pinned commit equals the commit in `testdata/foxio.pin`. A test holds that equality,
@@ -24,7 +24,7 @@ because a moved pin that leaves this page behind records a hash of material the 
 longer reads.
 
 Each file below is at
-<https://github.com/FoxIO-LLC/ja4/tree/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details>.
+<https://github.com/FoxIO-LLC/ja4/tree/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details>.
 Append the file name to that address to reach one file. **This directory reproduces no
 FoxIO image.** It links to each one.
 
@@ -38,22 +38,41 @@ and the last two rows reach no file of this checkout.
 `make corpus` writes the FoxIO repository to `testdata/foxio/reference/`, and
 `scripts/fetch-corpus.sh` writes it from the archive of the captures and the vectors.
 
-**Each citation of this directory reads the commit in `testdata/foxio.pin`.** #797 read
-the reference tree at a second commit, `27f0cbf9`, from 2026-10-01 UTC. #801 reread each
-citation at `16b96d95` and removed that second pin. **#875 added a second pin on
-2026-11-30 UTC**: `testdata/foxio-next.pin` names `aaf21130`, and base 8 below reads it.
-#874 removes that pin, so every other base reads one commit.
+**Each citation of this directory reads the commit in `testdata/foxio.pin`, unless the base
+says otherwise.** #797 read the reference tree at a second commit, `27f0cbf9`, from
+2026-10-01 UTC. #801 reread each citation at `16b96d95` and removed that second pin.
+#875 added a second pin for one batch on 2026-11-30 UTC. #874 moved the main pin to
+`aaf21130` on 2026-12-01 UTC and removed the second pin.
+
+**FoxIO deleted `python/` and `rust/` in its commit `a9fcfd21` of 2026-11-17, so the main
+corpus holds neither one.** The maintainer ruled on 2026-12-01 UTC, in #874, to keep the
+per-stream vector set as a frozen record at `testdata/foxio-record.pin`, which names
+`16b96d95`. Base 8 reads that record.
+
+**The order of authority.** The maintainer ruled it on 2026-11-30 UTC, and #874 holds the
+ruling for both repositories.
+
+1. The FoxIO specification text in `technical_details/` decides first.
+2. The Wireshark dissector, `wireshark/source/packet-ja4.c`, decides where the text states
+   nothing. Its expected files are the JSON files of the `wireshark/test/testdata/`
+   directory, and the corpus holds them under `testdata/foxio/wireshark/`.
+3. The Zeek package is the second reading. It decides where the dissector reports no value,
+   for example JA4L in a tunnel.
+
+Where the dissector and the Zeek package disagree, a reading records both and asks the
+maintainer. **The frozen record ranks below all three.** It decides no value, and a
+register entry names each place where the record and the order above differ.
 
 | N | Base | A citation of that base | Where a reader resolves it |
 |---|---|---|---|
-| 1 | The FoxIO repository at the pin | `python/ja4.py:172` | Line 161 of `testdata/foxio/reference/python/ja4.py` |
+| 1 | The FoxIO repository at the pin | `zeek/src/ja4h.cc:70` | Line 70 of `testdata/foxio/reference/zeek/src/ja4h.cc` |
 | 2 | `technical_details/` at the pin | `JA4T.png`, `JA4H.md` | `testdata/foxio/reference/technical_details/JA4T.png` |
 | 3 | A moved corpus directory | `pcap/badcurveball.pcap` | The right-hand column of `### The three moved directories` below |
 | 4 | A recovered file of `docs/specs/foxio/deleted-text-specifications.md` | `JA4L.md:19` | Line 19 of the block that the `### JA4L.md` heading of that page carries |
 | 5 | This repository | `.claude/rules/rulings.md:4` | Line 4 of that file, from the root of this checkout |
 | 6 | The FoxIO repository at a commit that the sentence names | `technical_details/JA4L.md` | The FoxIO repository at that commit. FoxIO deleted the file before the pin, so the corpus holds it at no path. |
 | 7 | The port repository `Crank-Git/ja4plus` | `ja4plus/fingerprinters/ja4ssh.py` | The port, at the tag that the sentence around the citation names |
-| 8 | The second corpus of #875, at the commit of `testdata/foxio-next.pin` | `testdata/foxio-next/pcap/http-accept-language.pcap` | The same path of this checkout, after `make corpus`. #874 removes the base. |
+| 8 | The frozen record, at the commit of `testdata/foxio-record.pin` | `python/ja4.py:172`, `rust/ja4/src/tcp.rs:136` | The same path below `testdata/foxio-record/reference/`, after `make corpus`. FoxIO deleted `python/` and `rust/` before the pin, so a citation of either one reads here. A citation of the record may also write the full path `testdata/foxio-record/reference/python/ja4.py`. |
 
 **Every page of this directory uses more than one base, and this page states no count of
 pages.** A count of pages goes stale at the next edit. The stale rule then sends a reader
@@ -75,11 +94,11 @@ to the corpus directory of the right-hand column.
 | The FoxIO path a citation names | Where `make corpus` writes it | What it holds |
 |---|---|---|
 | `pcap` | `testdata/foxio/pcap/` | The captures |
-| `python/test/testdata` | `testdata/foxio/python/` | The per-stream vectors |
+| `python/test/testdata` | `testdata/foxio-record/python/` | The per-stream vectors, frozen at the record pin |
 | `wireshark/test/testdata` | `testdata/foxio/wireshark/` | The per-packet vectors |
 
-**`testdata/foxio/python/` holds no source file, and it is never the base of a citation.**
-A reader who joins `python/ja4.py` to `testdata/foxio/` lands in the vector directory and
+**`testdata/foxio-record/python/` holds no source file, and it is never the base of a citation.**
+A reader who joins `python/ja4.py` to `testdata/foxio-record/` lands in the vector directory and
 reaches nothing. **That failure is silent.** Issue #254 records the measurement, and one
 wrong citation reached a ruling on 2026-08-12.
 
@@ -175,14 +194,15 @@ The directory holds twelve files at the pinned commit: three text files and nine
 | `README.md` | 1567 | `f02d776f50c1b805c3c5ad0c6ed6bf33f6d51aeb2888b69f803eb7a35099b8e6` |
 
 The twelve files hold 685996 bytes. The byte count of each row equals the blob size that
-`git ls-tree -r --long 16b96d95c220762cf658f67d678cda2aac95c81e technical_details/`
+`git ls-tree -r --long aaf2113031b76e98642355b69bf83799c3e6b9af technical_details/`
 reports.
 
 ## Reproduce the measurement
 
-`scripts/fetch-corpus.sh` moves `pcap`, `python/test/testdata` and
-`wireshark/test/testdata` into `testdata/foxio/`. It then writes the rest of the FoxIO
-repository to `testdata/foxio/reference/`, at the same commit.
+`scripts/fetch-corpus.sh` moves `pcap` and `wireshark/test/testdata` into `testdata/foxio/`.
+It then writes the rest of the FoxIO repository to `testdata/foxio/reference/`, at the same
+commit. It moves `python/test/testdata` into `testdata/foxio-record/`, and it writes the
+FoxIO repository of the record pin to `testdata/foxio-record/reference/`.
 `testdata/foxio/reference/technical_details/` therefore holds each file of the table above,
 so `make corpus` reproduces every row.
 
@@ -193,7 +213,7 @@ If you hold no corpus, run the command below from an empty directory.
 
 ```sh
 git clone https://github.com/FoxIO-LLC/ja4.git &&
-  git -C ja4 checkout 16b96d95c220762cf658f67d678cda2aac95c81e &&
+  git -C ja4 checkout aaf2113031b76e98642355b69bf83799c3e6b9af &&
   wc -c ja4/technical_details/* &&
   shasum -a 256 ja4/technical_details/*
 ```

@@ -10,8 +10,8 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | <https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4D.png> |
-| Pinned commit | `16b96d95c220762cf658f67d678cda2aac95c81e` |
+| Image | <https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4D.png> |
+| Pinned commit | `aaf2113031b76e98642355b69bf83799c3e6b9af` |
 | Retrieval date | 2026-08-11 |
 
 **This page reproduces no image.** The link above reaches it.

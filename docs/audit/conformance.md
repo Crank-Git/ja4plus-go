@@ -11,7 +11,7 @@ The corpus holds the FoxIO commit `aaf2113031b76e98642355b69bf83799c3e6b9af`.
 | Measure | Count |
 |---|---|
 | Captures | 42 |
-| Matches | 1861 |
+| Matches | 1862 |
 | Deviations | 0 |
 | Accepted deviations | 838 |
 | Unaccepted uncovered values | 192 |
@@ -27,7 +27,7 @@ The two vector sets cover different methods, so the report counts each one on it
 | Vector set | Matches | Deviations | Accepted deviations | Unaccepted uncovered values | Accepted uncovered values |
 |---|---|---|---|---|---|
 | per-stream | 1153 | 0 | 296 | 166 | 14 |
-| per-packet | 708 | 0 | 542 | 26 | 12 |
+| per-packet | 709 | 0 | 542 | 26 | 12 |
 
 An accepted deviation is an entry of `testdata/deviations.json`, which records a ruling.
 An accepted uncovered value is an entry of that file too, and `## Uncovered values` below states what an uncovered value is.
@@ -450,7 +450,7 @@ The table holds one row for each capture and each method. A row records `not app
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4X | per-packet and per-stream | deviation | 0 | 10 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4SSH | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4L | per-packet and per-stream | deviation | 1 | 5 | — |
-| `chrome-cloudflare-quic-with-secrets.pcapng` | JA4LS | per-packet and per-stream | deviation | 1 | 3 | — |
+| `chrome-cloudflare-quic-with-secrets.pcapng` | JA4LS | per-packet and per-stream | deviation | 2 | 3 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4T | per-packet | match | 1 | 0 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4TS | per-packet | match | 1 | 0 | — |
 | `chrome-cloudflare-quic-with-secrets.pcapng` | JA4D | — | not applicable | 0 | 0 | No vector of the corpus holds a value for the method on the capture. |

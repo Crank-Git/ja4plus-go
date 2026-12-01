@@ -5,7 +5,12 @@ computes, what it does not compute, and which values this project declines to tr
 reference value.
 
 **This project read the package at FoxIO commit
-`16b96d95c220762cf658f67d678cda2aac95c81e`.** `testdata/foxio.pin` holds the same commit. FoxIO replaced the script package with a compiled plugin after `27f0cbf9`, so the plugin code sits under `zeek/src/` and each remaining script sits under `zeek/scripts/fingerprints/`.
+`16b96d95c220762cf658f67d678cda2aac95c81e`, and #874 moved `testdata/foxio.pin` to
+`aaf2113031b76e98642355b69bf83799c3e6b9af` on 2026-12-01 UTC.** The line citations of this
+page have not been reread at the new commit. FoxIO changed `zeek/scripts/fingerprints/ja4l/main.zeek`,
+`zeek/scripts/fingerprints/ja4t/main.zeek` and `zeek/src/ja4.bif`, and it removed `zeek/src/ja4t.cc`
+and `zeek/src/ja4t.h`, so a reader checks a line of those five files at the frozen record,
+`testdata/foxio-record/reference/zeek/`. FoxIO replaced the script package with a compiled plugin after `27f0cbf9`, so the plugin code sits under `zeek/src/` and each remaining script sits under `zeek/scripts/fingerprints/`.
 Read the package at <https://github.com/FoxIO-LLC/ja4/tree/main/zeek>.
 
 Every claim below cites a file and a line, in the form `zeek/<file>:<line>`. The path is

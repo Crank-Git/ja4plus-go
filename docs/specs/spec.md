@@ -260,7 +260,7 @@ implementation to achieve, stays out.
   `Crank-Git/ja4plus#775`, and #796 built the scanner in package `scan`.
   `features/17-active-scan.md` states what this project builds.
 - **JA4Scan carries no ruling.** `License FAQ.md:5` names `JA4Scan`, `LICENSE:3` spells
-  it `JA4SScan`, and the FoxIO `README.md:299` names neither spelling. It names `JA4Scan-TLS` and `JA4Scan-QUIC`, and FoxIO publishes no
+  it `JA4SScan`, and the FoxIO `README.md:252` names neither spelling. It names `JA4Scan-TLS` and `JA4Scan-QUIC`, and FoxIO publishes no
   format and no implementation. **This project decided nothing about it, so this section
   states no reason.** A stated reason would assert a ruling that no round holds.
 - **JA4E carries no ruling, for the same cause.** `LICENSE:3` is the one FoxIO record
@@ -493,7 +493,7 @@ requirement and holds the acceptance criteria.
 
 | Item | This project today | What must change | Rule | Ruling |
 |---|---|---|---|---|
-| The methods the FoxIO License 1.1 covers | The README claims BSD 3-Clause for the whole library, and links to a `LICENSE` file that does not exist. | Name the methods this project implements under the license, state that FoxIO's list is wider, and cite the pinned commit. **Assert no equality with FoxIO's list.** Three FoxIO records at the pinned commit name three different sets: `License FAQ.md:5` names twelve, the FoxIO `README.md:299` names fifteen, and `LICENSE:3` names thirteen and spells the scanner `JA4SScan`. | — | #388, #466 |
+| The methods the FoxIO License 1.1 covers | The README claims BSD 3-Clause for the whole library, and links to a `LICENSE` file that does not exist. | Name the methods this project implements under the license, state that FoxIO's list is wider, and cite the pinned commit. **Assert no equality with FoxIO's list.** Three FoxIO records at the pinned commit name three different sets: `License FAQ.md:5` names twelve, the FoxIO `README.md:252` names fifteen, and `LICENSE:3` names thirteen and spells the scanner `JA4SScan`. | — | #388, #466 |
 | JA4TScan | Implemented by #796 in package `scan`, on 2026-10-01 UTC. | **The decline is reversed in both repositories.** Both ports read `FoxIO-LLC/ja4tscan` at `d01bfec4`, and this project adopted the interface, the flags and the value form of the port under rule 2. The port's register holds the three departures from `module_ja4tscan.c` and the flag rule against `module_ja4tscan.c:310`, and `features/17-active-scan.md` names each one. **This program departs from the port in three places, and no departure moves a value.** The scan output follows the output schema of this program and not the eleven-field schema of the port, because the two passive schemas already differed before #796. The maintainer confirmed that choice on 2026-10-01 UTC, the `The JSON schema of the command-line program` row of `#### Interface` records it, and this repository's issue #796 is the reversal path. A refused option exits with status 1, as every other command of this program does, and the port exits with status 2. A first target that routes through a loopback interface stops the scan, and the port warns at each send. `features/17-active-scan.md` `## Where this repository differs from the port` states each one. | 2 | #197, #775, #776 |
 
 Verified against <https://github.com/Crank-Git/ja4plus> (`docs/specs/spec.md`, retrieved

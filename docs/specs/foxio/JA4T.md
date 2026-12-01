@@ -10,15 +10,15 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | <https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4T.png> |
-| Pinned commit | `16b96d95c220762cf658f67d678cda2aac95c81e` |
+| Image | <https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4T.png> |
+| Pinned commit | `aaf2113031b76e98642355b69bf83799c3e6b9af` |
 | Retrieval date | 2026-08-11 |
 
 **This page reproduces no image.** The link above reaches it.
 
-A citation names a path in the FoxIO repository at the pinned commit. **Join it to
-`testdata/foxio/reference/`.** Read `zeek/scripts/fingerprints/ja4t/main.zeek:114` as line 114 of
-`testdata/foxio/reference/zeek/scripts/fingerprints/ja4t/main.zeek`. `docs/specs/foxio/README.md` states the
+A citation names a path in the FoxIO repository at `16b96d95`, the frozen record. **Join it to
+`testdata/foxio-record/reference/`.** Read `zeek/scripts/fingerprints/ja4t/main.zeek:114` as line 114 of
+`testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek`. `docs/specs/foxio/README.md` states the
 rule, and it names each path that the rule does not cover.
 
 ## What the image specifies

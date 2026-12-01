@@ -965,7 +965,7 @@
     "ours": "t13d1516bd_8daaf6152771_e5627efa2ab1",
     "theirs": "t13d151699_8daaf6152771_e5627efa2ab1",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-non-ascii-alpn.pcapng/0/JA4_r.1",
@@ -973,7 +973,7 @@
     "ours": "t13d1516bd_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0015,0017,001b,0023,002b,002d,0033,4469,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
     "theirs": "t13d151699_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0015,0017,001b,0023,002b,002d,0033,4469,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-non-ascii-alpn.pcapng/0/JA4_o.1",
@@ -981,7 +981,7 @@
     "ours": "t13d1516bd_acb858a92679_8fc3c02244b2",
     "theirs": "t13d151699_acb858a92679_8fc3c02244b2",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-non-ascii-alpn.pcapng/0/JA4_ro.1",
@@ -989,7 +989,7 @@
     "ours": "t13d1516bd_1301,1302,1303,c02b,c02f,c02c,c030,cca9,cca8,c013,c014,009c,009d,002f,0035_ff01,0033,002d,0005,4469,000d,0010,0023,001b,002b,0000,0012,000a,0017,000b,0015_0403,0804,0401,0503,0805,0501,0806,0601",
     "theirs": "t13d151699_1301,1302,1303,c02b,c02f,c02c,c030,cca9,cca8,c013,c014,009c,009d,002f,0035_ff01,0033,002d,0005,4469,000d,0010,0023,001b,002b,0000,0012,000a,0017,000b,0015_0403,0804,0401,0503,0805,0501,0806,0601",
     "ruling": "#871",
-    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the vector at the pin holds the 99 of the deleted Python implementation."
+    "reason": "The first ALPN value 0xba 0xad writes bd under the FoxIO rule of the FoxIO JA4 specification text that #871 follows, and the frozen per-stream record at `16b96d95` holds the 99 of the deleted Python implementation."
   },
   {
     "key": "tls-sni.pcapng/142.251.111.101:443-192.168.1.168:60486/JA4",
@@ -2126,14 +2126,6 @@
     "theirs": "",
     "ruling": "#196",
     "reason": "The maintainer ruled in issue #196 on 2026-08-12 that part a reads the Python measurement point, so the library reports part a on this frame."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/52/JA4LS.1",
-    "capability": false,
-    "ours": "9285_56_quic",
-    "theirs": "9285_0_quic",
-    "ruling": "#229",
-    "reason": "The maintainer ruled in issue #229 on 2026-08-15 that this library writes the observed time-to-live, because the vector time-to-live `0` on a second QUIC connection over one four-tuple describes the capture rather than the connection."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/52/JA4L.1",
@@ -5117,7 +5109,7 @@
     "ours": "26150_64",
     "theirs": "26150_255",
     "ruling": "#873",
-    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the vector holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 255 of the Python implementation, which Crank-Git/ja4plus#813 changes."
   },
   {
     "key": "gre-sample.pcap/0/JA4L-S",
@@ -5125,7 +5117,7 @@
     "ours": "22952_63",
     "theirs": "22952_236",
     "ruling": "#873",
-    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the vector holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes."
+    "reason": "The maintainer ruled in issue #873 on 2026-11-30 UTC that the time-to-live reads the innermost IP layer, and the frozen per-stream record at `16b96d95` holds the outer value 236 of the Python implementation, which Crank-Git/ja4plus#813 changes."
   },
   {
     "key": "gre-sample.pcap/12/JA4LS.1",

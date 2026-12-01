@@ -10,7 +10,7 @@ states how to read a citation.
 
 | Fact | Value |
 |---|---|
-| Image | [`technical_details/JA4X.png`](https://github.com/FoxIO-LLC/ja4/blob/16b96d95c220762cf658f67d678cda2aac95c81e/technical_details/JA4X.png) |
+| Image | [`technical_details/JA4X.png`](https://github.com/FoxIO-LLC/ja4/blob/aaf2113031b76e98642355b69bf83799c3e6b9af/technical_details/JA4X.png) |
 | SHA-256 | `71f3bd839ca7e228da8ee69dce69de870d5ee69f3e91534356bae1a48d7f322a` |
 | Image title | `JA4X: X509 Fingerprint` |
 | Image subtitle | `(fingerprints how a cert is created)` |
@@ -21,7 +21,7 @@ states how to read a citation.
 
 A citation names a path in the FoxIO repository at the pinned commit. **Join it to
 `testdata/foxio/reference/`.** Read `python/ja4x.py:95` as line 95 of
-`testdata/foxio/reference/python/ja4x.py`. `docs/specs/foxio/README.md` states the rule,
+`testdata/foxio-record/reference/python/ja4x.py`. `docs/specs/foxio/README.md` states the rule,
 and it names each path that the rule does not cover.
 
 **FoxIO publishes no text specification for JA4X at the pinned commit.** The image is the

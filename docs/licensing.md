@@ -65,10 +65,10 @@ different sets:
 | FoxIO record | How many methods it names |
 |---|---|
 | `License FAQ.md:5` | Twelve. |
-| `README.md:299` | Fifteen. |
+| `README.md:252` | Fifteen. |
 | `LICENSE:3` | Thirteen, and it spells the scanner `JA4SScan`. |
 
-The FoxIO record at `README.md:299` names fifteen methods, and the list above holds eleven
+The FoxIO record at `README.md:252` names fifteen methods, and the list above holds eleven
 names. **The two sets are different.** The FoxIO fifteen holds each of the eleven, and it
 adds JA4L-Delta, JA4Scan-TLS, JA4Scan-QUIC and JA4N.
 
