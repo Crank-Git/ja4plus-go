@@ -46,11 +46,11 @@ label.
 value, and a connection whose server measurement point never fills produces no value at
 all.
 
-**The value writes three parts on a TCP connection, and three on a QUIC connection.** The
+**The value writes three parts on a TCP connection, whether or not the connection carries TLS, and three on a QUIC connection.** The
 maintainer ruled on 2026-12-01 UTC in #888 that this library follows the Wireshark dissector.
 **The value lands on the second client packet that carries a payload**, and it never lands on
-the SYN-ACK frame. A packet that carries an HTTP request writes the value on its own frame,
-and the third part is the literal `tcp`. The third part of a QUIC value holds the protocol
+the SYN-ACK frame. A server packet at frame E that carries an HTTP request writes the value
+on its own frame, and the third part is the literal `tcp`. The third part of a QUIC value holds the protocol
 marker `quic`. R38 of `docs/specs/foxio/JA4L.md` states the rule.
 
 ## Four requirements that carry a provisional amendment
@@ -84,7 +84,7 @@ holds the entries, and this page states no count of them.
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
 #873 is the reversal path.
 
-**Ruling `#888` is provisional, and the maintainer ruled it on 2026-12-01 UTC.** The library
+**Ruling `#888` is the maintainer's, of 2026-12-01 UTC.** The library
 writes the value of the dissector, and the frozen per-stream record holds a different value
 for each entry. Each entry names the frozen record. Issue #888 is the reversal path.
 

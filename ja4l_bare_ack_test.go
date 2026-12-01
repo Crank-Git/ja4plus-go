@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// TestJA4LWritesOneClientValueAtTheBareACK holds the ruling of #896 and the frame of #888.
+// TestJA4LWritesOneClientValueOnFrameFThatMeasuresTheBareACK holds the ruling of #896 and the frame of #888.
 //
 // A TCP handshake followed by client data writes one JA4L-C value, and the value measures
 // the bare ACK. The dissector writes that one value alone. The second value of ruling #196
@@ -13,7 +13,7 @@ import (
 // reversed ruling #196 on 2026-12-01 UTC in #896, and Crank-Git/ja4plus#826 holds the other
 // half. The bare ACK itself writes no value, because the maintainer ruled on 2026-12-01 UTC
 // in #888 that the value lands on frame F.
-func TestJA4LWritesOneClientValueAtTheBareACK(t *testing.T) {
+func TestJA4LWritesOneClientValueOnFrameFThatMeasuresTheBareACK(t *testing.T) {
 	// The Client Hello of badcurveball.pcap follows the bare ACK by 7 microseconds. A client
 	// point that moved to the Client Hello would write part a as 2181, and the bare ACK gives
 	// 2177.

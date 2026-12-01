@@ -57,7 +57,7 @@ contract keeps unexported. The maintainer ruled that in issue #356 on 2026-08-13
 **The `Type` field holds `ja4l` for both labels.** So a caller reads the label of the value
 to tell the two methods apart, and it does not read the `Type` field.
 
-**The value writes three parts on a TCP connection, and three on a QUIC connection.**
+**The value writes three parts on a TCP connection, whether or not the connection carries TLS, and three on a QUIC connection.**
 The maintainer ruled on 2026-12-01 UTC in #888 that this library follows the Wireshark
 dissector, and R38 states the rule.
 
@@ -69,10 +69,12 @@ interval between point E and point F, and the third part of JA4LS is half of the
 between point D and point E. **The SYN-ACK frame and the bare ACK frame write no value.**
 `applicationPoint` in `ja4l.go` holds the rule.
 
-**A packet that carries an HTTP request writes both values on its own frame, and the third
-part is the literal `tcp`.** The dissector finds the HTTP item for a request and for no
-response, so a response frame writes nothing, and the value reaches frame F. `dissectedAsHTTP`
-in `ja4l.go` holds the test.
+**A server packet at frame E that carries an HTTP request writes both values on its own
+frame, and the third part is the literal `tcp`.** The dissector finds the HTTP item for a
+request and for no response, so a response frame writes nothing, and the value reaches frame
+F. **A request that is the first client payload packet after frame E fills point F and writes
+no value, and the connection writes none afterward.** `wireshark/source/packet-ja4.c:1385-1390`
+states that rule. `dissectedAsHTTP` in `ja4l.go` holds the test.
 
 **The third part of a QUIC value holds the protocol marker `quic`.** Issue #197 holds the
 reading, and `emitResult` in `ja4l.go` writes the marker.
@@ -144,7 +146,7 @@ holds the entries, and this page states no count of them.
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
 #873 is the reversal path.
 
-**Ruling `#888` is provisional, and the maintainer ruled it on 2026-12-01 UTC.** The library
+**Ruling `#888` is the maintainer's, of 2026-12-01 UTC.** The library
 writes the value of the dissector, and the frozen per-stream record holds a different value
 for the comparisons that the entries name. Each entry names the frozen record. Issue #888 is the
 reversal path.

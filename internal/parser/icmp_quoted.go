@@ -34,32 +34,23 @@ func quotesAPacket(icmpType uint8) bool {
 	}
 }
 
-// QuotedTCPHeader returns the TCP header that an ICMP error message of the packet quotes.
-// It returns nil when the packet carries no ICMP error message, and it returns nil when the
-// quoted bytes hold no complete TCP header.
+// QuotedTCPConnection returns the TCP header that an ICMP error message of the packet
+// quotes, and the source and destination addresses of the quoted IPv4 header. The addresses
+// name the direction of the connection that the quoted packet belongs to, and they are not
+// the addresses of the ICMP message. It returns nil and two empty strings when the packet
+// carries no ICMP error message, and when the quoted bytes hold no complete TCP header.
 //
 // The maintainer ruled split T1 on 2026-08-14, under #484, and the library reads that
 // header. `gopacket` decodes no IP layer and no TCP layer inside an ICMP payload, so
 // GetTCPLayer reads none of them and this function reads the payload itself. #484 is the
 // reversal path, and the port half is `Crank-Git/ja4plus#610`.
 //
+// The maintainer ruled on 2026-12-01 UTC, under #890, that a quoted SYN joins the connection
+// it names. `JA4TFingerprinter` keys its connection table by these addresses.
+//
 // The payload is untrusted input, so the read bounds the IP header length, the IP total
 // length, the TCP data offset and the TCP option list before it slices. It reads an IPv4
 // header alone, because no capture of the corpus carries an ICMPv6 error message.
-func QuotedTCPHeader(packet gopacket.Packet) *layers.TCP {
-	tcp, _, _ := QuotedTCPConnection(packet)
-
-	return tcp
-}
-
-// QuotedTCPConnection returns the TCP header that an ICMP error message quotes, and the
-// source and destination addresses of the quoted IPv4 header. The addresses name the
-// direction of the connection that the quoted packet belongs to, and they are not the
-// addresses of the ICMP message.
-//
-// The maintainer ruled on 2026-12-01 UTC, under #890, that a quoted SYN joins the connection
-// it names. `JA4TFingerprinter` keys its connection table by these addresses. It returns nil
-// and two empty strings in every case where `QuotedTCPHeader` returns nil.
 func QuotedTCPConnection(packet gopacket.Packet) (tcp *layers.TCP, srcIP, dstIP string) {
 	for _, layer := range innerLayers(packet) {
 		icmp, held := layer.(*layers.ICMPv4)

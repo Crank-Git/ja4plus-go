@@ -24,7 +24,8 @@ import (
 //
 // These tests hold the ruling, because the vector set names no key that a comparison could
 // separate. `.claude/rules/rulings.md` `## Where a ruling is recorded` requires a register
-// entry or a test, and this ruling carries both. Issue #543 is the reversal path.
+// entry or a test. The register holds no entry under #543, because ruling #888 closed the
+// four entries, so this ruling carries the test alone. Issue #543 is the reversal path.
 
 // ja4lSYNBitRulingIssue names the issue that holds the ruling of 2026-08-14.
 const ja4lSYNBitRulingIssue = "#543"

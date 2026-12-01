@@ -1107,9 +1107,11 @@ const conformanceMovingPointFingerprinter = "JA4LFingerprinter"
 // conformanceLastEmissionMethods names every per-stream method whose bare vector key
 // compares the last value the library reports.
 //
-// The maintainer ruled on 2026-08-12 in issue #196 that the harness compares the last JA4L
-// emission of one stream. `docs/specs/foxio/JA4L.md` R33 names the measurement point that
-// moves, and `ja4l_test.go` holds the rule that point B never moves.
+// The harness compares the last JA4L emission of one stream, because the reference
+// publishes the final state of its cache. The maintainer reversed ruling #196 on 2026-12-01
+// UTC in #896, so a TCP connection never moves point C. Point C of a QUIC connection moves
+// with every server Handshake packet, and `ja4l_test.go` holds the rule that point B never
+// moves. `docs/specs/foxio/JA4L.md` R33 records the Python rule that moved point C.
 //
 // The collapse reads one connection, and never one stream number. FoxIO writes one
 // per-stream entry for one connection, and two entries of one capture can carry one stream
@@ -1596,8 +1598,9 @@ func conformanceStreamValuesOfResult(result FingerprintResult) []conformanceMeth
 // batch program that publishes the final state of its cache, and this library is a streaming
 // interface that reports a value for each packet. A moved measurement point therefore
 // reports twice, and the last report holds the value that the reference publishes.
-// `docs/specs/foxio/JA4L.md` R33 names the measurement point that moves, and the maintainer
-// ruled on 2026-08-12 in issue #196.
+// Point C of a QUIC connection moves, so the last report holds the value that the reference
+// publishes. `docs/specs/foxio/JA4L.md` R33 records the Python rule that moved point C of a
+// TCP connection until #896.
 //
 // Every other method gains an occurrence number for the second value and for each value
 // after it. Such a method emits once per protocol, or once per request, so the second value
