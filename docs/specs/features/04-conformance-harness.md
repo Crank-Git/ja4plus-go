@@ -16,7 +16,7 @@ two methods on one capture. #35 removed the file, and the `Data touched` table r
 the removal.
 
 FoxIO publishes a corpus. It holds 38 captures, 37 per-stream vectors under
-`testdata/foxio-record/reference/python/test/testdata/`, and 37 per-packet vectors under `wireshark/test/testdata/`. The
+`python/test/testdata/` (fetched into `testdata/foxio-record/python/` since #874), and 37 per-packet vectors under `wireshark/test/testdata/`. The
 two vector sets cover different methods, so the harness needs both.
 
 This feature set fetches the corpus and tests every method against it. It produces the
@@ -250,7 +250,7 @@ No entity changes. The following files change.
 | Interface | Version | Documentation |
 |---|---|---|
 | FoxIO reference repository | Pinned in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4> |
-| FoxIO per-stream vectors | Pinned in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/python/test/testdata> |
+| FoxIO per-stream vectors | The frozen record, pinned in `testdata/foxio-record.pin` | <https://github.com/FoxIO-LLC/ja4/tree/16b96d95c220762cf658f67d678cda2aac95c81e/python/test/testdata> |
 | FoxIO per-packet vectors | Pinned in `testdata/foxio.pin` | <https://github.com/FoxIO-LLC/ja4/tree/main/wireshark/test/testdata> |
 | `actions/cache` | v4 | <https://github.com/actions/cache> |
 
