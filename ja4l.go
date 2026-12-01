@@ -547,6 +547,10 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 
 	// The server sends one to five Handshake packets. The client measurement starts at the
 	// last of them, so every server packet moves point C until point D fills.
+	// The dissector sets point C once, at the first of them (`wireshark/source/packet-ja4.c:1454-1458`),
+	// and Zeek sets it at the last (`zeek/scripts/fingerprints/ja4l/main.zeek:239,255`). The
+	// maintainer ruled on 2026-12-01 UTC, in #918, that the last one stands, as ruling #528
+	// states. Issue #918 is the reversal path.
 	if _, ok := conn.timestamps["B"]; ok {
 		if _, ok := conn.timestamps["D"]; !ok && !isClient {
 			conn.timestamps["C"] = ts

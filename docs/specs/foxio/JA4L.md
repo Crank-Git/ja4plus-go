@@ -70,6 +70,15 @@ readings.
   `zeek/scripts/fingerprints/ja4l/main.zeek:242`. Wireshark measures `timestamp_D` against `timestamp_C` at
   `wireshark/source/packet-ja4.c:1473`. Rust measures `t_d` against `t_c` at
   `rust/ja4/src/time/udp.rs:230`. Python measures `D` against `C` at `python/ja4.py:175`.
+  **The reference split on point C is ruled.** Zeek sets `server_handshake` on every server
+  Handshake packet at `zeek/scripts/fingerprints/ja4l/main.zeek:255`, and it returns at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:239` once `client_handshake` holds a value, so Zeek holds the
+  last server Handshake packet before the client Handshake packet. The Wireshark dissector
+  sets `timestamp_C` only while it is zero, at `wireshark/source/packet-ja4.c:1454-1458`, so it
+  holds the first. **The maintainer ruled on 2026-12-01 UTC, in #918, that point C is the last
+  server Handshake packet, and that ruling #528 stands for both repositories.** The library
+  follows Zeek, Rust and Python, and `TestJA4LMovesTheQUICClientPointToTheLastServerPacket`
+  holds the rule. Issue #918 is the reversal path.
 - **R9** — Zeek writes no JA4L value when the interval is negative. Zeek returns at
   `zeek/scripts/fingerprints/ja4l/main.zeek:131`, and reports an error at `zeek/scripts/fingerprints/ja4l/main.zeek:129`.
 - **R10** — Zeek states that JA4L cannot work when the packets arrive out of order. Zeek
