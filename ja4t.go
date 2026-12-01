@@ -115,7 +115,7 @@ func (f *JA4TFingerprinter) CleanupConnection(srcIP string, srcPort uint16, dstI
 	f.dropConnection(ja4tConnectionKey(dstIP, dstPort, srcIP, srcPort))
 }
 
-// ja4tConnectionKey names one direction of one connection by the reported address pair.
+// ja4tConnectionKey names one direction of one connection by the grouping address pair.
 func ja4tConnectionKey(srcIP string, srcPort uint16, dstIP string, dstPort uint16) string {
 	return fmt.Sprintf("%s:%d-%s:%d", srcIP, srcPort, dstIP, dstPort)
 }
@@ -133,7 +133,11 @@ func (f *JA4TFingerprinter) dropConnection(key string) {
 // A FIN or a RST ends the connection, so it removes both directions. The next SYN of that
 // address pair opens a new connection.
 func (f *JA4TFingerprinter) admitDirection(packet gopacket.Packet, tcp *layers.TCP) bool {
-	srcIP, dstIP, _, _ := parser.GetIPInfo(packet)
+	// The key reads the grouping pair, the innermost IP layer. The quoted SYN of
+	// `QuotedTCPConnection` names the inner pair too, so a tunneled SYN and its quoted copy
+	// meet, and two inner connections under one outer pair stay apart. `GetShardKey` reads
+	// the same pair.
+	srcIP, dstIP, _ := parser.GetGroupingIPInfo(packet)
 	srcPort, dstPort := uint16(tcp.SrcPort), uint16(tcp.DstPort)
 	opens := f.admitKey(ja4tConnectionKey(srcIP, srcPort, dstIP, dstPort), parser.GetPacketTimestamp(packet))
 
