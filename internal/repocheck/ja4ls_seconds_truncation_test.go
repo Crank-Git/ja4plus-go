@@ -84,43 +84,18 @@ func TestTheJA4LSVectorOfFrame128ReadsTheSubSecondFieldOfTheDelta(t *testing.T) 
 	}
 }
 
-func TestTheRegisterDeclinesTheJA4LSVectorOfFrame128UnderRuling127(t *testing.T) {
+// FoxIO commit `691bfe6f` rewrote `half_latency_us` of `wireshark/source/packet-ja4.c`, and it
+// reads the seconds and the nanoseconds of the interval. The vector at `aaf2113` holds
+// `2948_229_514055` on frame 128 of `browsers-x509.pcapng`. The maintainer ruled on 2026-12-01
+// UTC in #888 that the library follows the dissector, so the library writes that value, and
+// the comparison matches. A register entry for the key is a closed deviation.
+func TestTheRegisterHoldsNoEntryForTheJA4LSVectorOfFrame128SinceRuling888(t *testing.T) {
 	for _, entry := range readDeviationRegister(t) {
-		if entry.Key != ja4lsSecondsTruncationKey {
-			continue
+		if entry.Key == ja4lsSecondsTruncationKey {
+			t.Errorf("the register holds the entry %q under %s, and ruling #888 closed that deviation",
+				entry.Key, entry.Ruling)
 		}
-
-		if entry.Ruling != ja4lsSecondsTruncationRuling {
-			t.Errorf("entry %q names the ruling %q, and %s declines part c on a TCP connection",
-				entry.Key, entry.Ruling, ja4lsSecondsTruncationRuling)
-		}
-
-		// The library writes its value on the SYN-ACK frame, so it produces nothing here.
-		if !entry.Capability {
-			t.Errorf("entry %q reports a value decline, and the library produces no value on this frame",
-				entry.Key)
-		}
-
-		if entry.Ours != "" {
-			t.Errorf("entry %q records %q, and the library produces no value on this frame",
-				entry.Key, entry.Ours)
-		}
-
-		if entry.Theirs != ja4lsSecondsTruncationVector {
-			t.Errorf("entry %q records the reference value %q, and the vector holds %q",
-				entry.Key, entry.Theirs, ja4lsSecondsTruncationVector)
-		}
-
-		if !strings.Contains(entry.Reason, ja4lsSecondsTruncationIssue) {
-			t.Errorf("entry %q states the reason %q, and it names no reversal path",
-				entry.Key, entry.Reason)
-		}
-
-		return
 	}
-
-	t.Errorf("the register holds no entry for %q, and ruling %s declines that value",
-		ja4lsSecondsTruncationKey, ja4lsSecondsTruncationRuling)
 }
 
 func TestTheJA4LClusterPageAttributesEveryDeviation(t *testing.T) {

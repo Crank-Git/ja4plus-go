@@ -3,8 +3,6 @@ package repocheck
 import (
 	"strings"
 	"testing"
-
-	"github.com/Crank-Git/ja4plus-go/internal/deviations"
 )
 
 // The maintainer ruled issue #543 on 2026-08-14. The SYN bit test of ruling #126 reaches
@@ -35,8 +33,8 @@ var ja4lSYNBitRulingCitations = []string{
 	"rust/ja4/src/time/tcp.rs:214",
 }
 
-// ja4lSYNBitDeclines names each per-packet value that declines under the ruling, with the
-// value the library produces. The two captures are the only two of the corpus that open a
+// ja4lSYNBitDeclines names each per-packet value that declined under the ruling, with the
+// value the library produced before #888 moved every value to a payload frame. The two captures are the only two of the corpus that open a
 // connection with a SYN that carries one more flag bit.
 var ja4lSYNBitDeclines = map[string]string{
 	"gre-sample.pcap/12/JA4LS.1":     "22952_63",
@@ -45,43 +43,16 @@ var ja4lSYNBitDeclines = map[string]string{
 	"macos_tcp_flags.pcap/3/JA4L.1":  "62_64",
 }
 
-func TestTheRegisterDeclinesEachExtraFlagBitSYNValueUnderRuling126(t *testing.T) {
-	held := make(map[string]deviations.Entry)
+// The four values below left the register on 2026-12-01 UTC. The library produced each one on
+// the SYN-ACK frame, and the dissector produced none. The maintainer ruled in #888 that the
+// library writes each value on the frame that the dissector writes, so the library now writes
+// no value on those four frames, and each comparison matches. A register entry for one of
+// them is a closed deviation, and the conformance suite fails on it.
+func TestTheRegisterHoldsNoDeclineForAnExtraFlagBitSYNValueSinceRuling888(t *testing.T) {
 	for _, entry := range readDeviationRegister(t) {
-		held[entry.Key] = entry
-	}
-
-	for key, ours := range ja4lSYNBitDeclines {
-		entry, reached := held[key]
-		if !reached {
-			t.Errorf("the register holds no entry for %q, and the ruling of %s declines that value",
-				key, ja4lSYNBitRulingIssue)
-
-			continue
-		}
-
-		if entry.Ruling != "#126" {
-			t.Errorf("entry %q names the ruling %q, and the ruling of %s extends ruling #126",
-				key, entry.Ruling, ja4lSYNBitRulingIssue)
-		}
-
-		// The library produces the value, so the entry is a value decline.
-		if entry.Capability {
-			t.Errorf("entry %q reports a capability decline, and the library produces %q", key, ours)
-		}
-
-		if entry.Ours != ours {
-			t.Errorf("entry %q records %q, and the run produces %q", key, entry.Ours, ours)
-		}
-
-		// The vector file names no key for the method, so the reference value is empty.
-		if entry.Theirs != "" {
-			t.Errorf("entry %q records the reference value %q, and the vector file names no key",
-				key, entry.Theirs)
-		}
-
-		if !strings.Contains(entry.Reason, ja4lSYNBitRulingIssue) {
-			t.Errorf("entry %q states the reason %q, and it names no reversal path", key, entry.Reason)
+		if _, declined := ja4lSYNBitDeclines[entry.Key]; declined {
+			t.Errorf("the register holds the entry %q under %s, and ruling #888 closed that deviation",
+				entry.Key, entry.Ruling)
 		}
 	}
 }

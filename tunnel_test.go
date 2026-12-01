@@ -267,34 +267,31 @@ func TestJA4LReportsTheOuterAddressPairAndTheInnerPortPairOnTheERSPANAndVXLANCap
 		t.Fatalf("gre-erspan-vxlan.pcap holds no packet")
 	}
 
-	processor := NewProcessor()
-
-	var held bool
+	// The tunnel carries no payload frame that the dissector writes a value on, so the test
+	// reads the endpoints that the state of the fingerprinter reports. Ruling #888 moved each
+	// value to a payload frame, and this capture holds none.
+	fingerprinter := NewJA4L()
 
 	for _, packet := range packets {
-		results, _ := processor.ProcessPacket(packet)
-
-		for _, result := range results {
-			if result.Type != "ja4l" {
-				continue
-			}
-
-			held = true
-
-			if result.SrcIP != "100.20.9.2" || result.DstIP != "100.20.9.1" {
-				t.Errorf("JA4L reports the address pair %s and %s, and the vector holds 100.20.9.2 and 100.20.9.1",
-					result.SrcIP, result.DstIP)
-			}
-
-			if result.SrcPort != 65174 || result.DstPort != 80 {
-				t.Errorf("JA4L reports the port pair %d and %d, and the vector holds 65174 and 80",
-					result.SrcPort, result.DstPort)
-			}
+		if _, err := fingerprinter.ProcessPacket(packet); err != nil {
+			t.Fatalf("JA4L returns the error %v", err)
 		}
 	}
 
-	if !held {
-		t.Errorf("JA4L produces no value on gre-erspan-vxlan.pcap")
+	if len(fingerprinter.connections) == 0 {
+		t.Fatalf("JA4L holds no connection on gre-erspan-vxlan.pcap")
+	}
+
+	for _, conn := range fingerprinter.connections {
+		if conn.reportedSrcIP != "100.20.9.2" || conn.reportedDstIP != "100.20.9.1" {
+			t.Errorf("JA4L reports the address pair %s and %s, and the vector holds 100.20.9.2 and 100.20.9.1",
+				conn.reportedSrcIP, conn.reportedDstIP)
+		}
+
+		if conn.reportedSrcPort != 65174 || conn.reportedDstPort != 80 {
+			t.Errorf("JA4L reports the port pair %d and %d, and the vector holds 65174 and 80",
+				conn.reportedSrcPort, conn.reportedDstPort)
+		}
 	}
 }
 
@@ -410,8 +407,8 @@ func TestJA4LReadsTheInnerTimeToLiveOnTheGRECapture(t *testing.T) {
 
 			held = true
 
-			// The fingerprint reads `JA4L-C=<latency>_<time-to-live>`.
-			if !strings.HasSuffix(result.Fingerprint, "_64") {
+			// The fingerprint reads `JA4L-C=<latency>_<time-to-live>_<third part>`.
+			if parts := strings.Split(result.Fingerprint, "_"); len(parts) != 3 || parts[1] != "64" {
 				t.Errorf("JA4L produces %q, and the inner time-to-live of the client is 64",
 					result.Fingerprint)
 			}
@@ -446,18 +443,31 @@ func TestJA4LCleanupConnectionRemovesATunneledConnectionByTheReportedKey(t *test
 
 	fingerprinter := NewJA4L()
 
-	var result FingerprintResult
-
 	for _, packet := range packets {
-		results, _ := fingerprinter.ProcessPacket(packet)
-		if len(results) > 0 {
-			result = results[0]
-			break
+		if _, err := fingerprinter.ProcessPacket(packet); err != nil {
+			t.Fatalf("JA4L returns the error %v", err)
 		}
 	}
 
-	if result.Fingerprint == "" {
-		t.Fatalf("JA4L produces no value on gre-erspan-vxlan.pcap")
+	// The capture holds no payload frame that the dissector writes a value on, so the test
+	// reads the reported pair from the state, and it names the pair that a result would
+	// carry. Ruling #888 moved each value to a payload frame.
+	var result FingerprintResult
+
+	for _, conn := range fingerprinter.connections {
+		result = FingerprintResult{
+			Fingerprint: "reported pair of " + conn.connKey,
+			SrcIP:       conn.reportedSrcIP,
+			DstIP:       conn.reportedDstIP,
+			SrcPort:     conn.reportedSrcPort,
+			DstPort:     conn.reportedDstPort,
+		}
+
+		break
+	}
+
+	if result.SrcIP == "" {
+		t.Fatalf("JA4L holds no connection on gre-erspan-vxlan.pcap")
 	}
 
 	// The grouping key reads the inner pair, so the state table proves the two keys differ.

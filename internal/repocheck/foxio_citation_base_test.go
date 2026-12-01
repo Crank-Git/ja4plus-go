@@ -944,14 +944,11 @@ var foxioRegisterCitationShape = regexp.MustCompile(`[A-Za-z0-9_./-]+:[0-9]+(?:-
 // a citation adds its anchor here, and the test fails until it does.
 var foxioRegisterCitationAnchor = map[string]string{
 	"python/ja4.py:331": `delete_keys(['JA4L-S', 'JA4L-C'], final)`,
-	"testdata/foxio-record/reference/python/ja4.py:505": `if 'tcp' in x['protos']:`,
-	"python/ja4.py:601":  `#finalize_ja4ssh()`,
-	"python/ja4ssh.py:8": `ja4sh_stats = {`,
-	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266":      `if (tcp_flags == 0x02) {`,
-	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1279":      `if (tcp_flags == 0x012) {`,
+	"testdata/foxio-record/reference/python/ja4.py:505":                       `if 'tcp' in x['protos']:`,
+	"wireshark/source/packet-ja4.c:1338-1417":                                 `// JA4L - D, E, and F are application packets.`,
+	"python/ja4.py:601":                                                       `#finalize_ja4ssh()`,
+	"python/ja4ssh.py:8":                                                      `ja4sh_stats = {`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1296":      `(tcp_flags == 0x004)`,
-	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394": `!nstime_is_zero(&conn->timestamp_E)`,
-	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1373":      `latency2.nsecs / 2 / 1000`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408":      `"quic.long.packet_type"`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430": `get_value_ptr(field)) == 2`,
 	"testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1600":      `conn_lookup(ja4_data.proto, stream)`,

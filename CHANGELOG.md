@@ -13,11 +13,10 @@ never states the count that the issue first wrote, so the enumeration is a state
 present and never a history. Issue #42 put 254
 entries into `testdata/deviations.json`, and the register held no entry before that. Issue #197
 put 13 more entries into it, issue #223 put 4 more, issue #285 put
-159 more, issue #361 put 8 more, issue #375 put 12 more, issue #387 put 10 more, issue
+159 more, issue #361 put 2 more, issue #375 put 12 more, issue #387 put 10 more, issue
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
-issue #503 put 1 more, issue #126 put 4 more, issue #528 put 3 more, issue #229 put 1 more,
-issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, issue #888 put 14 more, and issue #896 put 44 more.
+issue #503 put 1 more, issue #528 put 3 more, issue #229 put 1 more,
+issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, issue #888 put 54 more, and issue #896 put 44 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -98,6 +97,13 @@ the difference.
 Issue #543 wrote the 6 entries of the ruling #126 count. The maintainer ruled on 2026-08-14
 that the SYN bit test of ruling #126 reaches JA4L, and `docs/specs/foxio/JA4L.md` R36 holds
 that ruling.
+**Ruling #888 of 2026-12-01 UTC then closed every entry of rulings #127 and #126, and it
+closed 6 entries of ruling #361.** The library writes each JA4L and JA4LS value on the frame
+that the dissector writes it, with the third part, so 154 entries of ruling #127, 4 entries of
+ruling #126, 6 entries of ruling #361 and the 14 first entries of ruling #888 each name a
+comparison that now matches. The same change wrote 54 entries of ruling #888 that name the
+frozen per-stream record. The sentences above record the earlier state, and the enumeration
+states the present.
 Issue #528 wrote the 3 entries of its own count. The maintainer ruled on 2026-08-14 that
 JA4L point C is the last QUIC server handshake packet, and the per-packet vector set reads
 the first one.
@@ -122,11 +128,11 @@ the value each one records. **The enumeration above already subtracts that remov
 reader adds nothing to it.** The removal lowered #197 from 14 entries to 13, and it lowered
 #361 from 28 entries to 8. A run on
 the current tree
-reports 1818 matches, 0
-deviations, 842 accepted deviations and 862 register keys. The run also reports 192 unaccepted
-uncovered values and 20 accepted uncovered values, and #361 states what an uncovered value is.
-An accepted deviation and an accepted uncovered value each name one register entry, so 842 and
-20 add up to the 862 register keys. A count that an entry below states therefore differs from
+reports 1846 matches, 0
+deviations, 724 accepted deviations and 738 register keys. The run also reports 166 unaccepted
+uncovered values and 14 accepted uncovered values, and #361 states what an uncovered value is.
+An accepted deviation and an accepted uncovered value each name one register entry, so 724 and
+14 add up to the 738 register keys. A count that an entry below states therefore differs from
 a fresh run.
 **The register now holds every deviation the run reports, so the run exits 0.**
 `.github/workflows/release.yml` gates its release job on `make conformance`, and that exit
@@ -922,6 +928,25 @@ that the interface declares.
 
 ### Changed
 
+- **JA4L and JA4LS follow the dissector: the value carries a third part, and it lands on a
+  payload frame.** The maintainer ruled on 2026-12-01 UTC in #888 that a TCP connection
+  writes both values on the frame that `wireshark/source/packet-ja4.c:1338-1417` writes
+  them. The bare ACK fills point C, the first client packet with a payload fills point D, the
+  next server packet with a payload fills point E, and the next client packet with a payload
+  fills point F. **Both values land on frame F with a third part**, which is half the interval
+  between D and E for JA4LS and half the interval between E and F for JA4L. A server packet
+  that carries an HTTP request writes both values on frame E with the token `tcp`. The
+  SYN-ACK frame and the bare ACK frame write no value. This reverses ruling #127, which
+  declined part c on a TCP connection, and the QUIC value keeps the marker `quic`.
+  **This is a behavior change under `v1`**, and Crank-Git/ja4plus#826 holds the other half.
+  The Zeek package writes a third part on a TLS connection alone, and it writes `q` on QUIC,
+  so Zeek values that differ are recorded differences. FoxIO commit `691bfe6f` also removes
+  the whole-second loss of the third part, which #652 read. `make conformance` reports 1818
+  matches, 0 deviations and 842 accepted deviations before, and 1846, 0 and 724 after. The
+  register holds 862 keys before and 738 after. The change removes 154 entries of ruling
+  #127, 4 of ruling #126, 6 of ruling #361 and the 14 first entries of ruling #888, and it
+  writes 54 entries of ruling #888 for the frozen per-stream record. Issue #888 holds the
+  ruling and the reversal path.
 - **JA4L-C writes the bare-ACK value alone, and the second value of ruling #196 is gone.**
   The maintainer ruled on 2026-12-01 UTC in #896 that a TCP connection writes one JA4L-C
   value, as the Wireshark dissector does, and that ruling reverses #196. The point of part a
@@ -1335,10 +1360,6 @@ that moves it. `docs/audit/conformance.md` owns the conformance figures.
   with no cookie leaves the fourth part empty. The dissector and the Zeek package write the
   separator before that empty part, and the library writes it once. #887 holds the work, and
   the register holds 18 provisional entries for it, under the ruling of 2026-12-01 UTC.
-- **The dissector writes a third field of JA4L and JA4LS on some frames, and the library
-  writes no value on them.** The library also writes a value on three frames of two
-  captures where the dissector writes none. FoxIO commit `691bfe6f` is the likely source.
-  #888 holds the work, and the register holds 16 provisional entries for it.
 - **JA4X does not decode the compressed certificate of RFC 8879.** The QUIC handshake of
   `chrome-cloudflare-quic-with-secrets.pcapng` carries one, and the dissector decodes it
   since FoxIO commit `bbe4ad15`. This is the capability decline of #492, and #889 holds the
