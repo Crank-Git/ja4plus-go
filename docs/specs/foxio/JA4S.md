@@ -104,7 +104,7 @@ The image labels the three parts `JA4S_a`, `JA4S_b` and `JA4S_c`.
   R18 and R19 state each value, and the same code serves both methods:
   `python/ja4.py:149-158`, `rust/ja4/src/tls.rs:635` and
   `wireshark/source/packet-ja4.c:1027`. **The maintainer ruling of 2026-10-01 UTC in issue
-  #801 covers JA4S as well as JA4**, and `Crank-Git/ja4plus#789` holds the port half.
+  #801 covers JA4S as well as JA4**, and `Crank-Git/ja4plus#789` holds the port half. **The maintainer reversed that ruling on 2026-11-30 UTC**, and issue #871 holds the new ruling. `docs/specs/foxio/JA4.md` R19 states it, and `set_ja4s_alpn` of `wireshark/source/packet-ja4.c` at `aaf21130` serves JA4S and JA4 alike.
 
 - **R15** — Part b is the one cipher suite the server chose. The image states `Cipher
   Suite Chosen`. `python/ja4.py:202` corroborates, and `zeek/src/ja4s.cc:89`

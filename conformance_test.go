@@ -3934,3 +3934,50 @@ func conformanceWriteReport(report *conformanceReport) error {
 
 	return nil
 }
+
+// TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest reads
+// `wireshark/ja4s-alpn.pcap` at FoxIO `aaf21130` and expects the values of
+// `test_ja4s_alpn_encoding` in `wireshark/test/test_tshark_output.py`.
+//
+// The maintainer ruled on 2026-11-30 UTC, in #871, to follow the FoxIO text at
+// `technical_details/JA4.md:95-101`. `Crank-Git/ja4plus#811` holds the port half and the table
+// of the eleven inputs. The capture holds 17 TLS ServerHello messages and one DTLS 1.2
+// ServerHello on UDP port 4433. The library reads no DTLS, so it writes no JA4S for the
+// last one, and #871 records that gap as out of scope.
+func TestTheJA4SALPNCaptureWritesTheValuesOfTheFoxIOWiresharkTest(t *testing.T) {
+	conformanceSkipWithoutNextCorpus(t)
+
+	codes := []string{
+		"00", "00", "hh", "h1", "20", "ab", "60", "21", "3b", "01", "hz", "08", "60", "ab", "ad", "3d",
+	}
+	want := []string{"t120000_002f_000000000000"}
+	wantRaw := []string{"t120000_002f_"}
+
+	for _, code := range codes {
+		want = append(want, "t1201"+code+"_002f_0b08e3dcc50f")
+		wantRaw = append(wantRaw, "t1201"+code+"_002f_0010")
+	}
+
+	packets := loadPCAP(t, filepath.Join(foxioNextCorpusDir, "wireshark", "ja4s-alpn.pcap"))
+	processor := NewProcessor()
+
+	var got, gotRaw []string
+
+	for _, packet := range packets {
+		results, _ := processor.ProcessPacket(packet)
+		for _, result := range results {
+			if method, fingerprint, held := conformanceMethodOfResultType(result); held && method == "JA4S" {
+				got = append(got, fingerprint)
+				gotRaw = append(gotRaw, result.Raw)
+			}
+		}
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("JA4S values = %q, want %q", got, want)
+	}
+
+	if !slices.Equal(gotRaw, wantRaw) {
+		t.Errorf("JA4S_r values = %q, want %q", gotRaw, wantRaw)
+	}
+}
