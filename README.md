@@ -6,6 +6,19 @@
 
 <p align="center"><b>JA4+ network fingerprinting for Go</b>, as a library and as one static binary.</p>
 
+> [!IMPORTANT]
+> **This repository is archived and read-only.**
+>
+> I am ending my contributions to and upkeep of both JA4+ libraries,
+> [ja4plus](https://github.com/Crank-Git/ja4plus) for Python and
+> [ja4plus-go](https://github.com/Crank-Git/ja4plus-go) for Go. FoxIO keeps changing JA4+,
+> removing reference implementations, and publishing sources that disagree with each other,
+> and keeping two languages consistent with that has become impractical. The code and every
+> published release stay available as they are.
+>
+> For help with JA4+, please contact the FoxIO team and use their implementation:
+> [FoxIO-LLC/ja4](https://github.com/FoxIO-LLC/ja4). Thank you.
+
 <div align="center">
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Crank-Git/ja4plus-go/ci.yml?branch=master&style=flat-square&label=ci&labelColor=025794)](https://github.com/Crank-Git/ja4plus-go/actions/workflows/ci.yml)
