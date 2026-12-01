@@ -8,9 +8,10 @@ import (
 )
 
 // The table is a verbatim copy of `http_method_map` in
-// `wireshark/source/packet-ja4.c` at FoxIO commit aaf2113, lines 1099 to 1143.
+// `wireshark/source/packet-ja4.c` at FoxIO commit aaf2113, lines 1106 to 1151, rows 1107 to 1149. The
+// dissector compares with `g_ascii_strcasecmp` at line 1160.
 // The maintainer ruled on 2026-12-01 UTC, in #906, that the method code follows it.
-// The port's issue holds the other half of the ruling.
+// The port's issue Crank-Git/ja4plus#830 holds the other half of the ruling.
 var ja4hDissectorMethodTable = [][2]string{
 	{"ACL", "ac"},
 	{"BASELINE-CONTROL", "ba"},

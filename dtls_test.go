@@ -1,6 +1,7 @@
 package ja4plus
 
 import (
+	"net"
 	"strings"
 	"testing"
 
@@ -19,31 +20,8 @@ import (
 func dtlsDatagram(t *testing.T, payload []byte, srcPort, dstPort layers.UDPPort) gopacket.Packet {
 	t.Helper()
 
-	ip := &layers.IPv4{
-		Version:  4,
-		IHL:      5,
-		TTL:      64,
-		Protocol: layers.IPProtocolUDP,
-		SrcIP:    []byte{10, 0, 0, 1},
-		DstIP:    []byte{10, 0, 0, 2},
-	}
-	udp := &layers.UDP{SrcPort: srcPort, DstPort: dstPort}
-
-	if err := udp.SetNetworkLayerForChecksum(ip); err != nil {
-		t.Fatalf("the test does not set the network layer: %v", err)
-	}
-
-	buffer := gopacket.NewSerializeBuffer()
-	options := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
-
-	if err := gopacket.SerializeLayers(buffer, options,
-		&layers.Ethernet{SrcMAC: []byte{1, 1, 1, 1, 1, 1}, DstMAC: []byte{2, 2, 2, 2, 2, 2},
-			EthernetType: layers.EthernetTypeIPv4},
-		ip, udp, gopacket.Payload(payload)); err != nil {
-		t.Fatalf("the test does not serialize the packet: %v", err)
-	}
-
-	return gopacket.NewPacket(buffer.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
+	return buildUDPPacketWithIPs(t, net.IP{10, 0, 0, 1}, net.IP{10, 0, 0, 2}, 64,
+		uint16(srcPort), uint16(dstPort), payload)
 }
 
 func TestJA4WritesTheProtocolCharacterDForADTLSClientHello(t *testing.T) {
