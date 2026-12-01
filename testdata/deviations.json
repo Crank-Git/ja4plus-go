@@ -2772,8 +2772,8 @@
     "capability": false,
     "ours": "40_128_quic",
     "theirs": "101_128_quic",
-    "ruling": "#927",
-    "reason": "Issue #927 of 2026-12-01 UTC reads every QUIC packet of a coalesced datagram as `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1408` does, and ruling #528 then moves point C to the last server Handshake packet that the vector reads at the first."
+    "ruling": "#528",
+    "reason": "The maintainer ruled in issue #918 on 2026-12-01 UTC that ruling #528 stands, so JA4L point C is the last QUIC server Handshake packet as Zeek holds it, and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1426-1430` pins the first one."
   },
   {
     "key": "tls3.pcapng/147/JA4L.1",

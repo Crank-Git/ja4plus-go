@@ -33,6 +33,7 @@ var dissectorMainPinLines = map[int]string{
 	1287: "(tcp_flags & 0x012) == 0x002",
 	1300: "(tcp_flags & 0x012) == 0x012",
 	1317: "tcp_flags == 0x004",
+	1435: `"quic.long.packet_type"`,
 	1498: `"ssh.direction"`,
 	1657: "hf_ja4x_raw",
 	1663: "http_req != -100",

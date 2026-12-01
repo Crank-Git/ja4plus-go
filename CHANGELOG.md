@@ -13,8 +13,8 @@ never states the count that the issue first wrote, so the enumeration is a state
 present and never a history. Issue #42 put 256
 entries into `testdata/deviations.json`, and the register held no entry before that. Issue #197
 put 13 more entries into it, issue #223 put 4 more, issue #361 put 2 more, issue #375 put 12 more, issue #387 put 10 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
-issue #503 put 1 more, issue #528 put 3 more, issue #229 put 1 more,
-issue #249 put 1 more, issue #650 put 12 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 89 more, issue #888 put 54 more, issue #896 put 44 more, issue #890 put 56 more, issue #895 put 72 more, and issue #927 put 5 more.
+issue #503 put 1 more, issue #528 put 4 more, issue #229 put 1 more,
+issue #249 put 1 more, issue #650 put 12 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 89 more, issue #888 put 54 more, issue #896 put 44 more, issue #890 put 56 more, issue #895 put 72 more, and issue #927 put 4 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
@@ -155,7 +155,7 @@ moved to ruling #927 with the value that the library produces. **Issue #927 supe
 for this case**, and the register holds no entry under ruling #449 today. Issue #927 removed the 4
 per-packet entries of ruling #449 that now match, because `ssh2.pcapng/1046/JA4L.1`,
 `ssh2.pcapng/1046/JA4LS.1`, `tls3.pcapng/297/JA4L.1` and `tls3.pcapng/297/JA4LS.1` each match
-the FoxIO value. It moved `tls3.pcapng/153/JA4L.1` to ruling #927 too, and it registered the two
+the FoxIO value. It moved `tls3.pcapng/153/JA4L.1` to ruling #528 with the reason of #918, because that row now differs by the last-packet reading of point C alone, and it registered the two
 per-stream `JA4L-C` comparisons of the same two connections, which the frozen record holds no
 value for. **The change moved 4 fingerprint values on 2 captures**, because the run reports 1996
 matches before it and 2000 after it, and the register held 662 keys before it and 660 after it.
@@ -1009,8 +1009,8 @@ that the interface declares.
 
 - **JA4L reads every QUIC packet of a datagram.** Issue #927 follows the order of authority
   of #874 on 2026-12-01 UTC. The Wireshark dissector runs its QUIC branch for each
-  `quic.long.packet_type` field of a frame (`wireshark/source/packet-ja4.c:1408`), and Zeek
-  raises one QUIC event for each packet (`zeek/scripts/fingerprints/ja4l/main.zeek:197,235`).
+  `quic.long.packet_type` field of a frame (`testdata/foxio/reference/wireshark/source/packet-ja4.c:1435`), and Zeek
+  raises one QUIC event for each packet (`testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek:199,238`).
   So the Handshake packet behind an Initial packet fills its point. `tls3.pcapng` stream 25
   now writes `271_128_quic`, and `ssh2.pcapng` stream 33 writes `279_128_quic`. **Issue #927
   supersedes ruling #449 for this case**, and the port half is `Crank-Git/ja4plus#826`.

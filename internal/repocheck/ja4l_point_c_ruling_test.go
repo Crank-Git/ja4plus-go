@@ -45,10 +45,14 @@ type ja4lPointCDecline struct {
 // ja4lPointCDeclines names each per-packet comparison that the point C reading alone
 // holds. A candidate that pins point C to the first server handshake packet closes these
 // three comparisons and no other one, measured with `make conformance` on 2026-08-14.
+// `tls3.pcapng/153/JA4L.1` joined them on 2026-12-01 UTC, because #927 reads the Handshake
+// packet that frame 149 coalesces behind its Initial packet, and the library then reads the
+// last server Handshake packet where the dissector reads the first.
 var ja4lPointCDeclines = map[string]ja4lPointCDecline{
 	"tls3.pcapng/147/JA4L.1": {ours: "59_128_quic", theirs: "90_128_quic"},
 	"tls3.pcapng/167/JA4L.1": {ours: "59_128_quic", theirs: "81_128_quic"},
 	"tls3.pcapng/312/JA4L.1": {ours: "45_128_quic", theirs: "83_128_quic"},
+	"tls3.pcapng/153/JA4L.1": {ours: "40_128_quic", theirs: "101_128_quic"},
 }
 
 func TestTheRegisterDeclinesEachFirstPacketPointCValueUnderRuling528(t *testing.T) {

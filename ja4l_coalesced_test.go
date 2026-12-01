@@ -15,7 +15,7 @@ func quicCoalescedServerPayload() []byte {
 }
 
 // TestJA4LReadsEveryQUICPacketOfACoalescedDatagram holds ruling #927 of 2026-12-01 UTC.
-// `wireshark/source/packet-ja4.c:1408` reads each `quic.long.packet_type` field of a frame,
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1435` reads each `quic.long.packet_type` field of a frame,
 // and the QUIC events of Zeek fire for each packet, so the Handshake packet behind the
 // Initial packet fills point C. The port half is Crank-Git/ja4plus#826. Issue #927 supersedes
 // ruling #449 for this case.

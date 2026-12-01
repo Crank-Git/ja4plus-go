@@ -520,8 +520,8 @@ func (f *JA4LFingerprinter) processUDP(packet gopacket.Packet) ([]FingerprintRes
 	}
 
 	// The reference reads every QUIC packet of a datagram, and each one fills its own point.
-	// `wireshark/source/packet-ja4.c:1408` runs once for each `quic.long.packet_type` field of
-	// a frame, and Zeek raises one QUIC event for each packet. Issue #927 holds the reading,
+	// `testdata/foxio/reference/wireshark/source/packet-ja4.c:1435` runs once for each `quic.long.packet_type` field of
+	// a frame, and Zeek raises one QUIC event for each packet (`testdata/foxio/reference/zeek/scripts/fingerprints/ja4l/main.zeek:199,238`). Issue #927 holds the reading,
 	// and the port half is Crank-Git/ja4plus#826.
 	// A datagram whose first length field the parser cannot bound reads as one packet, so
 	// a malformed tail never hides the packet before it.
