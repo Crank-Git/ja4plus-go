@@ -599,6 +599,12 @@ that the interface declares.
 
 ### Fixed
 
+- **JA4L reads the time-to-live of the opening SYN and of the first SYN-ACK, and a test holds
+  it.** The maintainer ruled on 2026-12-01 UTC in #919 that a retransmitted SYN or SYN-ACK
+  does not change part b, as `zeek/scripts/fingerprints/ja4l/main.zeek:91-104` does. The
+  dissector overwrites the value, and the ruling declines that. The library already kept the
+  first value, so no fingerprint moves, and `make conformance` reports no change. Rule R39 of
+  `docs/specs/foxio/JA4L.md` states it.
 - **JA4L writes no value after an HTTP request fills point F, and JA4T keys a connection by
   the innermost IP pair.** Batch #900 holds both repairs. A TCP connection whose first client
   payload after point E is an HTTP request fills point F and writes nothing, as
