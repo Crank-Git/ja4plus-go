@@ -118,8 +118,20 @@ func (f *JA4SFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 			connKey := fmt.Sprintf("%s:%d-%s:%d", groupSrcIP, srcPort, groupDstIP, dstPort)
 			reverseKey := fmt.Sprintf("%s:%d-%s:%d", groupDstIP, dstPort, groupSrcIP, srcPort)
 
+			// A DTLS ServerHello arrives whole in one datagram, so it needs no table. #897
+			// holds the ruling that JA4S reads it.
+			var dtlsErr error
+
+			sh, dtlsErr = parser.ParseDTLSServerHello(udp.Payload)
+			if dtlsErr != nil {
+				return nil, dtlsErr
+			}
+
 			// Check if this is a client Initial (to capture DCID)
 			ch, _ := parser.ParseQUICInitial(udp.Payload)
+			if sh != nil {
+				ch = nil
+			}
 			if ch != nil {
 				// Extract DCID from the packet for later server decryption
 				if len(udp.Payload) > 5 {
@@ -136,7 +148,7 @@ func (f *JA4SFingerprinter) ProcessPacket(packet gopacket.Packet) ([]Fingerprint
 			}
 
 			// Try as server Initial using stored DCID
-			if dcid, ok := f.quicDCIDs[reverseKey]; ok {
+			if dcid, ok := f.quicDCIDs[reverseKey]; ok && sh == nil {
 				var err error
 				sh, err = parser.ParseQUICServerInitial(udp.Payload, dcid)
 				if err != nil {

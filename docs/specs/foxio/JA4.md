@@ -56,7 +56,12 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
 
 - **R3** — A DTLS client hello produces the protocol character `d`. **The image states no
   DTLS character.** `technical_details/JA4.md:54` states it, and
-  `wireshark/source/packet-ja4.c:754` corroborates.
+  `wireshark/source/packet-ja4.c:754` corroborates. **The maintainer ruled on 2026-12-01
+  UTC, in #897, that this library reads a DTLS handshake and writes `d`.** The dissector
+  reads the DTLS version from `dtls.record.version` at `wireshark/source/packet-ja4.c:1014`,
+  so the version characters follow the record version. The Zeek baseline writes `t` for the
+  same capture, and `docs/specs/foxio/zeek.md` records that difference. Issue #897 is the
+  reversal path.
 
 - **R4** — Part a carries a 2-character TLS version. The image states `TLS version, 1.2 =
   “12”, 1.3 = “13”`. `python/common.py:16` corroborates.

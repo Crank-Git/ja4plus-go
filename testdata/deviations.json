@@ -2040,6 +2040,22 @@
     "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
   },
   {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X",
+    "capability": false,
+    "ours": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
+    "theirs": "",
+    "ruling": "#42",
+    "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
+  },
+  {
+    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4X.2",
+    "capability": false,
+    "ours": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
+    "theirs": "",
+    "ruling": "#42",
+    "reason": "The FoxIO Python implementation reads no QUIC handshake, so its expected-output file omits the stream."
+  },
+  {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:50280/JA4_o",
     "capability": false,
     "ours": "q13d0310h3_55b375c5d22e_045e0fa1773b",
@@ -4552,22 +4568,6 @@
     "reason": "The maintainer kept ruling #127 on 2026-08-15, so `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1362-1394` writes three parts on this frame and this library writes two parts earlier."
   },
   {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4X.1",
-    "capability": true,
-    "ours": "",
-    "theirs": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4X.2",
-    "capability": true,
-    "ours": "",
-    "theirs": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
     "key": "sigalg-grease.pcapng/2/JA4LS.1",
     "capability": false,
     "ours": "5403_120",
@@ -4622,70 +4622,6 @@
     "theirs": "5749_56_15994",
     "ruling": "#888",
     "reason": "The dissector writes this value on frame 10 with a third field, and this library writes no value on that frame, and the entry is provisional until #888 lands."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.1",
-    "capability": true,
-    "ours": "",
-    "theirs": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X.2",
-    "capability": true,
-    "ours": "",
-    "theirs": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X_r.1",
-    "capability": true,
-    "ours": "",
-    "theirs": "550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/51/JA4X_r.2",
-    "capability": true,
-    "ours": "",
-    "theirs": "550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X.1",
-    "capability": true,
-    "ours": "",
-    "theirs": "a373a9f83c6b_2bab15409345_7bf9a7bf7029",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X.2",
-    "capability": true,
-    "ours": "",
-    "theirs": "7d5dbb3783b4_a373a9f83c6b_44440d41940c",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X_r.1",
-    "capability": true,
-    "ours": "",
-    "theirs": "550406,55040a,550403_550406,550408,550407,55040a,550403_551d23,551d0e,551d11,551d0f,551d25,551d1f,551d20,2b06010505070101,551d13,2b06010401d679020402",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
-  },
-  {
-    "key": "chrome-cloudflare-quic-with-secrets.pcapng/8/JA4X_r.2",
-    "capability": true,
-    "ours": "",
-    "theirs": "550406,55040a,55040b,550403_550406,55040a,550403_551d0e,551d23,551d0f,551d25,551d13,2b06010505070101,551d1f,551d20",
-    "ruling": "#492",
-    "reason": "The library reads no certificate, because the QUIC handshake carries the compressed certificate of RFC 8879, and the library holds no decoder for it."
   },
   {
     "key": "gre-sample.pcap/22/JA4L.1",

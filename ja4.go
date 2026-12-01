@@ -134,7 +134,22 @@ func (f *JA4Fingerprinter) ProcessPacket(packet gopacket.Packet) ([]FingerprintR
 			return nil, foreignUDPLayerError(packet)
 		}
 
+		// A DTLS ClientHello arrives whole in one datagram, so it needs no table. #897 holds
+		// the ruling that JA4 reads it. A QUIC datagram never starts with a DTLS record,
+		// because a QUIC long header sets its top bit and a DTLS record type does not.
 		if len(udp.Payload) > 0 {
+			var err error
+
+			ch, err = parser.ParseDTLSClientHello(udp.Payload)
+			if err != nil {
+				return nil, err
+			}
+
+			srcPort = uint16(udp.SrcPort)
+			dstPort = uint16(udp.DstPort)
+		}
+
+		if ch == nil && len(udp.Payload) > 0 {
 			// DecryptQUICInitialCrypto returns the fragments it read beside a truncation
 			// error. The fingerprinter keeps them, because a whole client hello can sit
 			// in front of the truncated frame.
@@ -361,7 +376,12 @@ func ja4PartA(ch *parser.ClientHello) string {
 	version := ch.Version
 	sv := parser.FilterGreaseValues(ch.SupportedVersions)
 	if len(sv) > 0 {
+		// The dissector starts the maximum at the record version of a DTLS hello, as
+		// numbers. `wireshark/source/packet-ja4.c:1042` holds it. TLS starts at nothing.
 		maxV := sv[0]
+		if ch.IsDTLS && ch.Version > maxV {
+			maxV = ch.Version
+		}
 		for _, v := range sv[1:] {
 			if v > maxV {
 				maxV = v
