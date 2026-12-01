@@ -17,7 +17,7 @@ put 42 more entries into it, issue #197 put 13 more, issue #223 put 4 more, issu
 #441 put 108 more, issue #484 put 14 more, issue #491 put 2 more, issue #502 put 3 more,
 issue #503 put 1 more, issue #126 put 6 more, issue #528 put 3 more, issue #229 put 1 more,
 issue #249 put 1 more, issue #449 put 5 more, issue #650 put 12 more, issue #127 put 154
-more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, and issue #874 put 34 more.
+more, issue #492 put 10 more, issue #873 put 2 more, issue #871 put 4 more, issue #887 put 18 more, and issue #888 put 16 more.
 Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 `sigalg-grease.pcapng`. The vector pin moved to `16b96d95`, and that commit adds the capture.
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
