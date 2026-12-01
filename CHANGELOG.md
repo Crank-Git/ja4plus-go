@@ -223,8 +223,10 @@ that the interface declares.
   2026-12-01 UTC, and it changes no exported name. The maintainer ruled the character, and
   `technical_details/JA4.md:54` and `wireshark/source/packet-ja4.c:754` state it. A DTLS
   ClientHello and a DTLS ServerHello that one UDP datagram holds whole now give a value.
-  The version characters read the record version, as `wireshark/source/packet-ja4.c:1014`
-  does. A fragmented DTLS hello gives no value, because the library keeps no fragment table
+  The version characters read the Protocol Version of the hello. #903 records the
+  maintainer ruling of 2026-12-01 UTC: `technical_details/JA4.md` `### TLS and DTLS Version`
+  ranks above the dissector, which reads the record version at
+  `wireshark/source/packet-ja4.c:1014`. A fragmented DTLS hello gives no value, because the library keeps no fragment table
   for DTLS. The Zeek baseline of `tests.ja4-dtls` writes `t` for the same capture, and this
   library declines that character. The register holds no entry for it, because FoxIO marks
   the capture `notest` and the vectors hold no value for it. `TestTheDTLSCaptureWritesTheProtocolCharacterD`

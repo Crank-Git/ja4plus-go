@@ -36,13 +36,28 @@ func TestJA4WritesTheProtocolCharacterDForADTLSClientHello(t *testing.T) {
 		t.Fatalf("ProcessPacket = %v, %v, want one result", results, err)
 	}
 
-	// The part reads: protocol d, version d1 of the record, name d, 2 ciphers, 2 extensions, h2.
-	if !strings.HasPrefix(results[0].Fingerprint, "dd1d0202h2_") {
-		t.Errorf("Fingerprint = %q, want the prefix dd1d0202h2_", results[0].Fingerprint)
+	// The part reads: protocol d, version d2 of the hello, name d, although the record says 1.0, 2 ciphers, 2 extensions, h2.
+	if !strings.HasPrefix(results[0].Fingerprint, "dd2d0202h2_") {
+		t.Errorf("Fingerprint = %q, want the prefix dd2d0202h2_", results[0].Fingerprint)
 	}
 
 	if results[0].DstPort != 4433 {
 		t.Errorf("DstPort = %d, want 4433", results[0].DstPort)
+	}
+}
+
+// #903: a ServerHello of version 0xfefd inside a record of version 0xfeff writes d12 digits.
+func TestJA4SReadsTheHelloVersionOfADTLSServerHello(t *testing.T) {
+	hello := parser.BuildServerHello(0xfefd, 0x002f, nil)
+	payload := parser.BuildDTLSRecord(0xfeff, hello, nil)
+
+	results, err := NewJA4S().ProcessPacket(dtlsDatagram(t, payload, 4433, 40000))
+	if err != nil || len(results) != 1 {
+		t.Fatalf("ProcessPacket = %v, %v, want one result", results, err)
+	}
+
+	if !strings.HasPrefix(results[0].Fingerprint, "dd200") {
+		t.Errorf("Fingerprint = %q, want the prefix dd200", results[0].Fingerprint)
 	}
 }
 
@@ -70,11 +85,11 @@ func TestJA4ReturnsAnErrorForADTLSClientHelloThatTheDatagramCutsShort(t *testing
 	}
 }
 
-// The dissector takes the larger of the record version and each supported_versions value as
-// numbers. A DTLS 1.0 record version of 0xfeff therefore outranks the value 0xfefc, and a
+// The dissector takes the larger of the version and each supported_versions value as
+// numbers. A DTLS 1.0 hello version of 0xfeff therefore outranks the value 0xfefc, and a
 // reader that prefers the extension alone writes d3.
 // `wireshark/source/packet-ja4.c:1042` holds the maximum.
-func TestJA4TakesTheLargerOfTheRecordVersionAndTheExtensionForDTLS(t *testing.T) {
+func TestJA4TakesTheLargerOfTheHelloVersionAndTheExtensionForDTLS(t *testing.T) {
 	hello := &parser.ClientHello{IsDTLS: true, Version: 0xfeff, SupportedVersions: []uint16{0xfefc}}
 
 	if got := ja4PartA(hello); !strings.HasPrefix(got, "dd1") {

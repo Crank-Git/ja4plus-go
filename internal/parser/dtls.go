@@ -112,9 +112,10 @@ func tlsRecordOf(version uint16, handshakeType byte, body []byte) []byte {
 //
 // The reader strips the DTLS fields that TLS lacks, which are message_seq, the fragment
 // fields and the cookie, and then it hands the body to ParseClientHello.
-// `Version` holds the record version, and never the version of the hello.
-// `wireshark/source/packet-ja4.c:1014` reads `dtls.record.version`, so the reading follows
-// the dissector. #897 holds the ruling.
+// `Version` holds the Protocol Version of the hello, and never the record version.
+// `technical_details/JA4.md` `### TLS and DTLS Version` states that reading, and it ranks
+// above the dissector, which reads `dtls.record.version` at
+// `wireshark/source/packet-ja4.c:1014`. #903 holds the ruling.
 func ParseDTLSClientHello(payload []byte) (*ClientHello, error) {
 	version, body, err := dtlsHandshakeMessage(payload, TLSHandshakeClientHello)
 	if body == nil {
@@ -146,7 +147,6 @@ func ParseDTLSClientHello(payload []byte) (*ClientHello, error) {
 		return nil, err
 	}
 
-	hello.Version = version
 	hello.IsDTLS = true
 
 	return hello, err
@@ -155,9 +155,9 @@ func ParseDTLSClientHello(payload []byte) (*ClientHello, error) {
 // ParseDTLSServerHello parses a DTLS ServerHello from a UDP payload.
 // It returns nil, nil when the payload holds no complete DTLS ServerHello.
 //
-// `Version` holds the larger of the record version and each non-GREASE value of the
-// supported_versions extension, compared as numbers. `wireshark/source/packet-ja4.c:1014`
-// and `wireshark/source/packet-ja4.c:1042` read the two fields in that way.
+// `Version` holds the first non-GREASE value of the supported_versions extension when the
+// hello carries one, and the Protocol Version of the hello otherwise. It never holds the
+// record version. #903 holds the ruling.
 func ParseDTLSServerHello(payload []byte) (*ServerHello, error) {
 	version, body, err := dtlsHandshakeMessage(payload, TLSHandshakeServerHello)
 	if body == nil {
@@ -170,13 +170,6 @@ func ParseDTLSServerHello(payload []byte) (*ServerHello, error) {
 	}
 
 	hello.IsDTLS = true
-	hello.Version = version
-
-	for _, supported := range hello.SupportedVersions {
-		if !IsGreaseValue(supported) && supported > hello.Version {
-			hello.Version = supported
-		}
-	}
 
 	return hello, err
 }
