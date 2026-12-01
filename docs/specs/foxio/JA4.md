@@ -61,19 +61,16 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
   reads the DTLS version from `dtls.record.version` at `wireshark/source/packet-ja4.c:1014`,
   and the record version can differ from the version of the hello. **The maintainer ruled on
   2026-12-01 UTC, in #903, that a DTLS hello without `supported_versions` writes the Protocol
-  Version of the hello, and never the record version.** `technical_details/JA4.md`
-  `### TLS and DTLS Version` states the rule, and the text ranks above the dissector. When the hello carries `supported_versions`, the version is the highest non-GREASE value of
-  the extension, and the hello version plays no part. `technical_details/JA4.md`
-  `### TLS and DTLS Version` states: "If extension 0x002b exists (supported_versions), then
-  the version is the highest value in the extension." `wireshark/source/packet-ja4.c:31`
-  (`#define MAX_SSL_VERSION(a, b) ((a) > (b) ? (a) : (b))`) and
-  `zeek/scripts/fingerprints/ja4/helpers.zeek:106` compare the values as numbers, so the
-  inverted DTLS wire values keep the numeric order. The dissector also starts the maximum at
-  the record version, and Zeek starts it at zero; this library follows the text and Zeek. So
-  the version characters follow the hello version, and this library differs from the dissector
-  where the two fields differ. Issue #903 is the reversal path. The Zeek baseline writes `t` for the
-  same capture, and `docs/specs/foxio/zeek.md` records that difference. Issue #897 is the
-  reversal path.
+  Version of the hello, and never the record version.** `technical_details/JA4.md:58`
+  states the version rule, and the text ranks above the dissector. The dissector reads the
+  record version at `wireshark/source/packet-ja4.c:1014`, and it starts its maximum at that
+  version. Zeek starts the maximum at zero, and this library follows the text and Zeek. So
+  the version characters follow the hello version when no extension exists, and this library
+  differs from the dissector where the two fields differ. R7 and R8 state the case with
+  the extension. That case is a reading of rank 1 text under the order of authority of #874,
+  and it is no new ruling. The Zeek baseline writes `t` for the
+  same capture, and `docs/specs/foxio/zeek.md` records that difference. Issue #903 and
+  Issue #897 are the reversal paths. Crank-Git/ja4plus#828 holds the port half of #903.
 
 - **R4** — Part a carries a 2-character TLS version. The image states `TLS version, 1.2 =
   “12”, 1.3 = “13”`. `python/common.py:16` corroborates.
@@ -89,7 +86,9 @@ The image labels the three parts `JA4_a`, `JA4_b` and `JA4_c`.
 - **R7** — When the supported_versions extension is present, the version is the highest
   value that extension carries. **The image alone states no such rule.**
   `technical_details/JA4.md:58` states it, `python/ja4.py:267` corroborates, and
-  `rust/ja4/src/tls.rs:579` corroborates.
+  `rust/ja4/src/tls.rs:579` corroborates. The hello version plays no part, and the value is the highest by number.
+  `wireshark/source/packet-ja4.c:31` and `zeek/scripts/fingerprints/ja4/helpers.zeek:106`
+  compare the values as numbers, so the inverted DTLS wire values keep the numeric order.
 
 - **R8** — The highest-value search of R7 skips a GREASE value. `python/common.py:154`
   corroborates, and `rust/ja4/src/tls.rs:580` corroborates.

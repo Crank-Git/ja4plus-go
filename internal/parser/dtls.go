@@ -113,7 +113,7 @@ func tlsRecordOf(version uint16, handshakeType byte, body []byte) []byte {
 // The reader strips the DTLS fields that TLS lacks, which are message_seq, the fragment
 // fields and the cookie, and then it hands the body to ParseClientHello.
 // `Version` holds the Protocol Version of the hello, and never the record version.
-// `technical_details/JA4.md` `### TLS and DTLS Version` states that reading, and it ranks
+// `technical_details/JA4.md:58` states that reading, and it ranks
 // above the dissector, which reads `dtls.record.version` at
 // `wireshark/source/packet-ja4.c:1014`. #903 holds the ruling.
 func ParseDTLSClientHello(payload []byte) (*ClientHello, error) {

@@ -376,9 +376,10 @@ func ja4PartA(ch *parser.ClientHello) string {
 	version := ch.Version
 	sv := parser.FilterGreaseValues(ch.SupportedVersions)
 	if len(sv) > 0 {
-		// `technical_details/JA4.md` states that the version is the highest value in the
-		// extension, so the hello version plays no part. The dissector and Zeek compare the
-		// values as numbers, and so does this loop. #903 holds the ruling.
+		// `technical_details/JA4.md:58` states that the version is the highest value in the
+		// extension, so the hello version plays no part. That is a reading of rank 1 text, and
+		// the ruling of #903 covers only a hello without the extension. The dissector and Zeek
+		// compare the values as numbers, and so does this loop.
 		maxV := sv[0]
 		for _, v := range sv[1:] {
 			if v > maxV {
