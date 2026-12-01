@@ -5477,7 +5477,7 @@
     "ours": "781_238_9042",
     "theirs": "781_238",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "browsers-x509.pcapng/0/JA4L-S",
@@ -5485,7 +5485,7 @@
     "ours": "1907_112_343076",
     "theirs": "1907_112",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "browsers-x509.pcapng/1/JA4L-S",
@@ -5493,7 +5493,7 @@
     "ours": "7166_41_384963",
     "theirs": "7166_41",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "browsers-x509.pcapng/2/JA4L-S",
@@ -5501,7 +5501,7 @@
     "ours": "2948_229_514055",
     "theirs": "2948_229",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "chrome-cloudflare-quic-with-secrets.pcapng/0:57098/JA4L-S",
@@ -5509,7 +5509,7 @@
     "ours": "5749_56_15994",
     "theirs": "5749_56",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "gre-erspan-vxlan.pcap/0/JA4L-C",
@@ -5517,7 +5517,7 @@
     "ours": "",
     "theirs": "953_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "gre-erspan-vxlan.pcap/0/JA4L-S",
@@ -5525,7 +5525,7 @@
     "ours": "",
     "theirs": "997_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "http-empty-useragent.pcap/0/JA4L-S",
@@ -5533,7 +5533,7 @@
     "ours": "",
     "theirs": "26_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "http1-with-cookies.pcapng/0/JA4L-S",
@@ -5541,7 +5541,7 @@
     "ours": "",
     "theirs": "64_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "http2-with-cookies.pcapng/0/JA4L-S",
@@ -5549,7 +5549,7 @@
     "ours": "44840_117_48774",
     "theirs": "44840_117",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "https3-301-get.pcap/0/JA4L-S",
@@ -5557,7 +5557,7 @@
     "ours": "17805_50_18217",
     "theirs": "17805_50",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ipv6.pcapng/0/JA4L-S",
@@ -5565,7 +5565,7 @@
     "ours": "",
     "theirs": "18861_59",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/1/JA4L-S",
@@ -5573,7 +5573,7 @@
     "ours": "33804_227_35440",
     "theirs": "33804_227",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/10/JA4L-S",
@@ -5581,7 +5581,7 @@
     "ours": "53595_109_42401",
     "theirs": "53595_109",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/3/JA4L-S",
@@ -5589,7 +5589,7 @@
     "ours": "7096_245_3800",
     "theirs": "7096_245",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/5/JA4L-S",
@@ -5597,7 +5597,7 @@
     "ours": "14207_43_18819",
     "theirs": "14207_43",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/6/JA4L-C",
@@ -5605,7 +5605,7 @@
     "ours": "",
     "theirs": "32_128",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/6/JA4L-S",
@@ -5613,7 +5613,7 @@
     "ours": "",
     "theirs": "3915_57",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "latest.pcapng/9/JA4L-S",
@@ -5621,7 +5621,7 @@
     "ours": "42103_109_42502",
     "theirs": "42103_109",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "macos_tcp_flags.pcap/0/JA4L-S",
@@ -5629,7 +5629,7 @@
     "ours": "17255_63_25178",
     "theirs": "17255_63",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "sigalg-grease.pcapng/0/JA4L-S",
@@ -5637,7 +5637,7 @@
     "ours": "5403_120_40492",
     "theirs": "5403_120",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "socks-https-example.pcap/0/JA4L-S",
@@ -5645,7 +5645,7 @@
     "ours": "210_64_1594",
     "theirs": "210_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "socks-https-example.pcap/2/JA4L-S",
@@ -5653,7 +5653,7 @@
     "ours": "280_64_18934",
     "theirs": "280_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "socks-https-example.pcap/4/JA4L-S",
@@ -5661,7 +5661,7 @@
     "ours": "233_64_298",
     "theirs": "233_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "socks4-https.pcap/0/JA4L-S",
@@ -5669,7 +5669,7 @@
     "ours": "",
     "theirs": "40155_52",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh-r.pcap/0/JA4L-S",
@@ -5677,7 +5677,7 @@
     "ours": "32_64_9660",
     "theirs": "32_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh-r.pcap/1/JA4L-S",
@@ -5685,7 +5685,7 @@
     "ours": "4171_116_8099",
     "theirs": "4171_116",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh-r.pcap/2/JA4L-S",
@@ -5693,7 +5693,7 @@
     "ours": "3169_116_7225",
     "theirs": "3169_116",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh-scp-1050.pcap/0/JA4L-S",
@@ -5701,7 +5701,7 @@
     "ours": "38_64_1921",
     "theirs": "38_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2-malformed.pcap/0/JA4L-S",
@@ -5709,7 +5709,7 @@
     "ours": "462_60_984",
     "theirs": "462_60",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2-moloch-crash.pcap/0/JA4L-S",
@@ -5717,7 +5717,7 @@
     "ours": "462_60_984",
     "theirs": "462_60",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/11/JA4L-S",
@@ -5725,7 +5725,7 @@
     "ours": "49308_110_50750",
     "theirs": "49308_110",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/12/JA4L-S",
@@ -5733,7 +5733,7 @@
     "ours": "3217_119_5882",
     "theirs": "3217_119",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/13/JA4L-S",
@@ -5741,7 +5741,7 @@
     "ours": "18693_241_16515",
     "theirs": "18693_241",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/14/JA4L-S",
@@ -5749,7 +5749,7 @@
     "ours": "12897_50_15471",
     "theirs": "12897_50",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/15/JA4L-C",
@@ -5757,7 +5757,7 @@
     "ours": "",
     "theirs": "45_128",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/15/JA4L-S",
@@ -5765,7 +5765,7 @@
     "ours": "",
     "theirs": "6252_58",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/22/JA4L-C",
@@ -5773,7 +5773,7 @@
     "ours": "",
     "theirs": "50_128",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/22/JA4L-S",
@@ -5781,7 +5781,7 @@
     "ours": "",
     "theirs": "4272_58",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/5/JA4L-S",
@@ -5789,7 +5789,7 @@
     "ours": "12517_53_15110",
     "theirs": "12517_53",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/8/JA4L-S",
@@ -5797,7 +5797,7 @@
     "ours": "55492_235_57471",
     "theirs": "55492_235",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "sshv1.pcap/0/JA4L-S",
@@ -5805,7 +5805,7 @@
     "ours": "28494_61_44083",
     "theirs": "28494_61",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tcpdump-geneve.pcap/0/JA4L-S",
@@ -5813,7 +5813,7 @@
     "ours": "24_64_380",
     "theirs": "24_64",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls-alpn-h2.pcap/0/JA4L-S",
@@ -5821,7 +5821,7 @@
     "ours": "",
     "theirs": "18861_59",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/10/JA4L-S",
@@ -5829,7 +5829,7 @@
     "ours": "34691_38_35096",
     "theirs": "34691_38",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/11/JA4L-S",
@@ -5837,7 +5837,7 @@
     "ours": "2442_57_3520",
     "theirs": "2442_57",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/12/JA4L-S",
@@ -5845,7 +5845,7 @@
     "ours": "36498_35_37058",
     "theirs": "36498_35",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/13/JA4L-S",
@@ -5853,7 +5853,7 @@
     "ours": "33515_32_35062",
     "theirs": "33515_32",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/14/JA4L-S",
@@ -5861,7 +5861,7 @@
     "ours": "33738_33_35118",
     "theirs": "33738_33",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/7/JA4L-S",
@@ -5869,7 +5869,7 @@
     "ours": "34615_35_39381",
     "theirs": "34615_35",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/8/JA4L-C",
@@ -5877,7 +5877,7 @@
     "ours": "",
     "theirs": "14_128",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/8/JA4L-S",
@@ -5885,7 +5885,7 @@
     "ours": "",
     "theirs": "3181_57",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "tls3.pcapng/9/JA4L-S",
@@ -5893,7 +5893,7 @@
     "ours": "36549_35_36327",
     "theirs": "36549_35",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "v6.pcap/0/JA4L-S",
@@ -5901,7 +5901,7 @@
     "ours": "28494_61_44083",
     "theirs": "28494_61",
     "ruling": "#888",
-    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the entry is provisional under #888."
+    "reason": "The frozen record holds a value that `python/ja4.py` writes, and this library follows `wireshark/source/packet-ja4.c:1338-1417`, which writes a value only on the frame of a second client payload packet, and the per-packet vector holds no value on this connection, and the maintainer ruled this on 2026-12-01 UTC under #888."
   },
   {
     "key": "ssh2.pcapng/124/JA4T.1",

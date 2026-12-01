@@ -204,7 +204,7 @@ A delegated ruling is permitted only when every one of these is true.
    ranking above. **Whether a rule of the Zeek package, at rank 3, qualifies is an open
    question.** The grant of 2026-08-12 named rank 1 and rank 2 sources, and #874 added the
    Zeek package at rank 3 afterwards. The maintainer has not ruled the question, and this
-   file does not decide it.
+   file does not decide it. Issue #915 holds the question.
 2. Every FoxIO implementation enforces that rule. One implementation that departs makes
    the question a reference split, and this section bars a reference split.
 3. A recorded measurement proves the violation, and each citation names a file and a line.
@@ -370,10 +370,11 @@ Narrow condition 1 fails, and the choice is a genuine one.
 
 **#247 belongs to the maintainer, and the project manager ruled nothing.** The question is
 the JA4L part count on a TCP connection. `docs/specs/foxio/JA4L.md` R3 is a rank 1 image
-rule that states three parts, and ruling #127 declines part c on a TCP connection. The four
+rule that states three parts, and ruling #127 declined part c on a TCP connection. The four
 FoxIO implementations split two against two, so narrow condition 2 fails. The maintainer ruled the
 question on 2026-08-12, and round 25 of the `## Changelog` of `docs/specs/spec.md` records
-that ruling.
+that ruling. The maintainer superseded ruling #127 on 2026-12-01 UTC in #888, and the library
+writes the third part on a TCP connection now.
 
 ## Every ruling is reversible
 

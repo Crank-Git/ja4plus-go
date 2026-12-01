@@ -268,8 +268,8 @@ image.
   maintainer ruled that the SYN bit test of ruling #126 reaches JA4L, and not JA4T alone.**
   Two captures of the corpus open a connection with such a SYN, and they are
   `gre-sample.pcap` and `macos_tcp_flags.pcap`. `testdata/deviations.json` declined 6
-  per-packet values under ruling #126 for that reason, and ruling #888 closed 4 of them,
-  because the library writes no value on a SYN-ACK frame now. **Issue #543 holds the ruling
+  per-packet values under ruling #126 for that reason. All 6 entries left the register on
+  2026-12-01 UTC, because ruling #888 makes the library write no value on a SYN-ACK frame. **Issue #543 holds the ruling
   and the reversal path.** **The maintainer ruled on 2026-12-01 UTC, under #890, that ruling #543 stands.**
   The two Wireshark tests above read the frozen record. The dissector at `aaf2113` drops the
   congestion bits at `wireshark/source/packet-ja4.c:1284`, and it tests
@@ -299,8 +299,8 @@ image.
       point E and point F. Wireshark writes the two values at
       `wireshark/source/packet-ja4.c:1391-1417`, and `half_latency_us` at
       `wireshark/source/packet-ja4.c:283` reads the seconds and the microseconds.
-    - A packet that the dissector reads as HTTP writes both values on its own frame, and the
-      third part is the literal `tcp`. Wireshark tests `proto_find_first_finfo(tree,
+    - A server packet at frame E that the dissector reads as HTTP writes both values on its own
+      frame, and the third part is the literal `tcp`. Wireshark tests `proto_find_first_finfo(tree,
       proto_http)` at `wireshark/source/packet-ja4.c:1355`. The plugin primes the request
       fields alone, so the item exists for a request and for no response. Frame 6 of
       `https-connect.pcap` holds an HTTP response, and the per-packet vector writes no value

@@ -639,6 +639,11 @@ func (t *connectionTable) len() int {
 // and each one applies the sort below. This function returns a `connectionKey`, and
 // `GetShardKey` returns a formatted string.
 //
+// **The two copies differ in one case, and the project manager decided that difference on
+// 2026-12-01 UTC, under #890.** The library shard rule keys an ICMP error message that
+// quotes a TCP header by the connection it names, so a quoted SYN reaches the shard of its
+// connection. This function keys no such packet, and it returns false for it.
+//
 // **A change to the grouping rule changes both, and a change to one alone splits them.**
 // `GetShardKey` is exported and `.claude/rules/concurrency.md` names it, so the exported
 // rule decides and this function follows it. The Epic 13 cross-member review found the

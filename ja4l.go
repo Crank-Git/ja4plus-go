@@ -421,13 +421,19 @@ func (f *JA4LFingerprinter) applicationPoint(conn *connState, source string, pay
 		}
 	}
 
-	if _, held := conn.timestamps["E"]; held && fromClient && !http {
+	if _, held := conn.timestamps["E"]; held && fromClient {
 		if _, held := conn.timestamps["F"]; !held {
+			// Point F fills on the first client payload after E, whether or not it is HTTP.
+			// An HTTP request fills the point and writes nothing, so the connection never
+			// writes a value afterward. `wireshark/source/packet-ja4.c:1385-1390` fills
+			// `timestamp_F` before it tests `!is_http`.
 			conn.timestamps["F"] = ts
 
-			serverThird := conn.timestamps["E"].Sub(conn.timestamps["D"])
-			clientThird := ts.Sub(conn.timestamps["E"])
-			results = f.writeBothValues(conn, ts, "", serverThird, clientThird)
+			if !http {
+				serverThird := conn.timestamps["E"].Sub(conn.timestamps["D"])
+				clientThird := ts.Sub(conn.timestamps["E"])
+				results = f.writeBothValues(conn, ts, "", serverThird, clientThird)
+			}
 		}
 	}
 

@@ -22,7 +22,7 @@ Issue #797 wrote 9 entries on 2026-10-01 UTC, and each one names the capture
 4 entries carried ruling #795, because the library reassembled no ClientHello that spans two
 TCP segments. **Issue #795 removed those 4 entries on 2026-10-01 UTC**, because the library
 now reassembles the ClientHello, and each of the 4 comparisons matches the FoxIO value. 4 more
-carry ruling #127 and 1 more carried ruling #196, which #896 removed,
+carried ruling #127 and 1 more carried ruling #196, which #896 removed,
 because the maintainer ruled that each one matches an entry of `badcurveball.pcap`. **The 9
 entries moved no fingerprint value of an earlier capture**, because the vectors of the 38
 earlier captures are byte-identical at the two commits.
@@ -567,6 +567,13 @@ that the interface declares.
 
 ### Fixed
 
+- **JA4L writes no value after an HTTP request fills point F, and JA4T keys a connection by
+  the innermost IP pair.** Batch #900 holds both repairs. A TCP connection whose first client
+  payload after point E is an HTTP request fills point F and writes nothing, as
+  `wireshark/source/packet-ja4.c:1385-1390` does, and a later client packet writes no value.
+  JA4T keys each direction by the grouping pair, so a tunneled SYN and its quoted copy give
+  one value, and two inner connections under one outer pair give two. `make conformance`
+  reports no change.
 - **JA4 now produces a value for a TLS ClientHello that spans more than one TCP segment.**
   Issue #795 records the defect. A post-quantum key share makes the hello of a current
   browser longer than one segment, and the library produced no JA4 value for it.
@@ -950,9 +957,10 @@ that the interface declares.
 - **JA4L-C writes the bare-ACK value alone, and the second value of ruling #196 is gone.**
   The maintainer ruled on 2026-12-01 UTC in #896 that a TCP connection writes one JA4L-C
   value, as the Wireshark dissector does, and that ruling reverses #196. The point of part a
-  lands on the first packet that carries `ACK` and no `SYN` and holds the relative sequence
-  number `1` and the relative acknowledgment number `1`. A later packet of that shape writes
-  no value. The second value rested on the deleted `python/ja4.py:561` and
+  lands on the first bare ACK that holds the relative sequence number `1` and the relative
+  acknowledgment number `1`. A bare ACK carries `ACK`, no payload, and none of `SYN`, `FIN`,
+  `RST`, `PSH` and `URG`, and `holdsABareACK` states that test. A later packet of that shape
+  writes no value. The second value rested on the deleted `python/ja4.py:561` and
   `python/common.py:101`. **This is a behavior change under `v1`**, and Crank-Git/ja4plus#826
   holds the other half. The change removes the 42 entries of ruling #196, and it removes 4
   orphan entries of rulings #126 and #888 that named the frame of the second value. It writes

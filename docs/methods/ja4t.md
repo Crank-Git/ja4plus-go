@@ -107,5 +107,7 @@ library writes one entry for each option byte. The Zeek package is the one outli
 
 ## Where the register records a difference
 
-**`testdata/deviations.json` holds no entry whose key names JA4T**, measured on this
-branch. So this method carries no accepted difference from a FoxIO value.
+**`testdata/deviations.json` holds entries under ruling `#890` whose key names JA4T.** Each
+one records a frozen-record comparison where the library follows the dissector and the Zeek
+package, and writes a value only for the SYN that opened the connection. The register owns
+the entry count.

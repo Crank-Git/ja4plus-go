@@ -322,7 +322,9 @@ func closeConnectionWindow(fingerprinters []Fingerprinter, srcIP string, srcPort
 // GetShardKey acquires no lock and holds no state.
 //
 // **`monitorConnectionKey` in `cmd/ja4plus/watch.go` holds a second copy of this grouping
-// rule.** #80 wrote it for the connection table of `ja4plus watch`, and it returns a
+// rule, and the copy differs in one case.** The rule here keys an ICMP error message that
+// quotes a TCP header, and the copy keys none. The project manager decided that difference
+// on 2026-12-01 UTC, under #890. #80 wrote it for the connection table of `ja4plus watch`, and it returns a
 // `connectionKey` where this method returns a formatted string. **A change to the rule
 // below changes that function too.** This method is exported and it decides the rule; that
 // function follows it. The Epic 13 cross-member review found the pair, and issue #614 holds

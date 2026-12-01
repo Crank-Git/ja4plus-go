@@ -1240,11 +1240,12 @@ func TestTheHarnessNumbersTheSecondAndLaterJA4HValuesOfOneStream(t *testing.T) {
 	}
 }
 
-// The maintainer ruled on 2026-08-12 in issue #196 that the harness compares the last JA4L
-// emission of one stream. Round 15 states the ruling, and round 20 reverses no part of it.
+// The harness compares the last JA4L emission of one stream. The maintainer reversed ruling
+// #196 on 2026-12-01 UTC in #896, and the last-emission rule stays for the point C of a QUIC
+// connection that moves.
 //
-// `docs/specs/foxio/JA4L.md` R33 names the measurement point that moves. The reference is a
-// batch program that publishes the final state of its cache, so the last report holds the
+// `docs/specs/foxio/JA4L.md` R33 records the Python rule that moved point C of a TCP
+// connection. The reference is a batch program that publishes the final state of its cache, so the last report holds the
 // value the reference publishes.
 func TestTheHarnessComparesTheLastJA4LValueOfOneStream(t *testing.T) {
 	for _, method := range []string{"JA4L-C", "JA4L-S"} {

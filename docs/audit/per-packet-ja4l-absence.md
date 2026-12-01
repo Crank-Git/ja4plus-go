@@ -14,6 +14,12 @@ generator publishes no JA4L key for them.
 **Every count of this page comes from one conformance run on 2026-08-14**, against
 `origin/batch/530-ruled-entries-and-readings` at `5c2f852`.
 
+**The maintainer superseded ruling #196 on 2026-12-01 UTC, and this page records the state
+of 2026-08-14.** Ruling #896 reversed #196, so the register holds no entry under #196. Ruling
+#888 moved the TCP value to frame F, so the library writes no value on the two frames that
+this page names. Read each statement below about ruling #196, and about the 35 and 41
+entries, as a dated record.
+
 ## The four answers, in one table
 
 | N | The question | The answer |
