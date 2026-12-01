@@ -38,8 +38,10 @@ const ja4tConnectionEvictionInterval = 1000
 //
 // One JA4TFingerprinter serves one goroutine. It holds state that no lock guards.
 // Give each goroutine its own instance, or share one SyncProcessor.
-// `Processor.GetShardKey` returns one key for both directions of a connection, so a shard
-// holds every direction of the connections it follows.
+// `Processor.GetShardKey` returns one key for both directions of a connection, and for an
+// ICMP error message that quotes a TCP header it returns the key of the connection the
+// header names. So a shard holds every direction of its connections and every quoted SYN
+// of them.
 type JA4TFingerprinter struct {
 	// connections names each direction of a connection that sent a packet. A SYN writes a
 	// value only when its direction is absent.

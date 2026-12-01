@@ -81,6 +81,9 @@ callers who share one instance.
   connection.
 - **FR-concurrency-19** — `GetShardKey` returns the same key for every packet of one QUIC
   connection, including a packet that carries a changed connection identifier.
+- **FR-concurrency-19a** — `GetShardKey` returns, for an ICMP error message that quotes a
+  TCP header, the key of the connection that header names. The maintainer ruled in #890, on
+  2026-12-01 UTC, that a quoted SYN joins its connection.
 
 ### The tests
 

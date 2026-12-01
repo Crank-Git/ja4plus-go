@@ -235,3 +235,89 @@ func TestJA4TJoinsAQuotedSYNToNoOtherAddressPair(t *testing.T) {
 		t.Errorf("a SYN of another address pair wrote %d values, want 1", len(got))
 	}
 }
+
+// A quoted SYN arrives in an ICMP packet, and the packet carries neither a TCP layer nor a UDP
+// layer. `GetShardKey` therefore reads the quoted header, so the quoted SYN reaches the shard
+// that holds the connection. A shard that held no connection entry would write a second
+// value for it. #890 holds the ruling.
+
+// buildQuotedConnectionReply returns a SYN-ACK of the connection that the quoted SYN opens.
+func buildQuotedConnectionReply(t *testing.T) gopacket.Packet {
+	t.Helper()
+
+	eth := &layers.Ethernet{
+		SrcMAC:       []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x02},
+		DstMAC:       []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x01},
+		EthernetType: layers.EthernetTypeIPv4,
+	}
+	ip := &layers.IPv4{
+		SrcIP:    []byte{172, 16, 225, 46},
+		DstIP:    []byte{172, 16, 225, 48},
+		Protocol: layers.IPProtocolTCP,
+		Version:  4,
+		TTL:      64,
+	}
+	tcp := &layers.TCP{SrcPort: 22, DstPort: 55606, SYN: true, ACK: true, Window: 65535}
+	_ = tcp.SetNetworkLayerForChecksum(ip)
+
+	buf := gopacket.NewSerializeBuffer()
+	opts := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
+	if err := gopacket.SerializeLayers(buf, opts, eth, ip, tcp); err != nil {
+		t.Fatalf("the serializer failed: %v", err)
+	}
+
+	return gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
+}
+
+func TestGetShardKeyGivesAQuotedSYNTheKeyOfTheConnectionItNames(t *testing.T) {
+	proc := NewProcessor()
+
+	want := proc.GetShardKey(buildQuotedConnectionSYN(t))
+	if want == "" {
+		t.Fatal("GetShardKey returned an empty key for a TCP packet")
+	}
+
+	if got := proc.GetShardKey(buildICMPQuotedSYNPacket(t, 0x02)); got != want {
+		t.Errorf("GetShardKey returned %q for the quoted SYN, want %q", got, want)
+	}
+	if got := proc.GetShardKey(buildQuotedConnectionReply(t)); got != want {
+		t.Errorf("GetShardKey returned %q for the reply, want %q", got, want)
+	}
+}
+
+func TestShardedProcessorsWriteOneJA4TValueForAQuotedSYNAndItsConnection(t *testing.T) {
+	packets := []gopacket.Packet{
+		buildICMPQuotedSYNPacket(t, 0x02),
+		buildQuotedConnectionSYN(t),
+		buildICMPQuotedSYNPacket(t, 0x02),
+	}
+
+	for shards := 2; shards <= 16; shards++ {
+		router := NewProcessor()
+		procs := make([]*Processor, shards)
+		for i := range procs {
+			procs[i] = NewProcessor()
+		}
+
+		values := 0
+		for _, packet := range packets {
+			key := router.GetShardKey(packet)
+			results, _ := procs[shardIndex(key, shards)].ProcessPacket(packet)
+			for _, result := range results {
+				if result.Type == "ja4t" {
+					values++
+				}
+			}
+		}
+
+		if values != 1 {
+			t.Errorf("%d shards wrote %d JA4T values for one connection, want 1", shards, values)
+		}
+	}
+}
+
+func TestGetShardKeyReturnsAnEmptyKeyForAnICMPPacketThatQuotesNoTCPHeader(t *testing.T) {
+	if got := NewProcessor().GetShardKey(buildShardKeyICMPPacket()); got != "" {
+		t.Errorf("GetShardKey returned %q for an ICMP packet that quotes no header, want an empty key", got)
+	}
+}
