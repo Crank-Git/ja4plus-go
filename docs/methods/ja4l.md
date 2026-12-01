@@ -115,16 +115,17 @@ the reversal path.
 ## Where the register records a difference
 
 **The register keys the two vector sets differently, so JA4L reaches two key forms.** The
-per-stream form is `JA4L-C`, and the per-packet form is `JA4L.1`. The counts below were
-measured on this branch.
+per-stream form is `JA4L-C`, and the per-packet form is `JA4L.1`. `testdata/deviations.json`
+holds the entries, and this page states no count of them.
 
-| Key | Ruling | Entries |
-|---|---|---|
-| `JA4L-C` | `#197` | 7 |
-| `JA4L-C` | `#361` | 4 |
-| `JA4L.1` | `#196` | 38 |
-| `JA4L.1` | `#126` | 4 |
-| `JA4L.1` | `#528` | 3 |
+| Key | Rulings |
+|---|---|
+| `JA4L-C` | `#197`, `#361`, `#873` |
+| `JA4L.1` | `#196`, `#126`, `#528` |
+
+**Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4L reads the time-to-live of the
+innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
+#873 is the reversal path.
 
 **Ruling `#196` is the maintainer's, of 2026-08-12.** **Ruling `#126` and ruling `#528`
 each reached this table on 2026-08-14.** The [JA4LS](ja4ls.md) page holds the server half

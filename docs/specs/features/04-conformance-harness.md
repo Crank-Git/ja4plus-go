@@ -39,9 +39,13 @@ deviation list that Epic 5 closes.
 
 - **FR-conformance-1** — `testdata/foxio.pin` names one full FoxIO commit hash. It names
   the commit of the captures, the vectors and the reference tree that every reading cites.
-  #797 added a second pin on 2026-10-01 UTC, and #801 removed it.
+  #797 added a second pin on 2026-10-01 UTC, and #801 removed it. **#875 added
+  `testdata/foxio-next.pin` on 2026-11-30 UTC**, and it names the commit `aaf21130`. #874
+  moves `testdata/foxio.pin` to that commit and removes the second pin.
 - **FR-conformance-2** — `scripts/fetch-corpus.sh` fetches the captures, the vectors and
-  the reference tree from one archive, at the commit in `testdata/foxio.pin`.
+  the reference tree from one archive, at the commit in `testdata/foxio.pin`. It fetches a
+  second archive at the commit in `testdata/foxio-next.pin`, into `testdata/foxio-next/`,
+  until #874 removes that pin.
 - **FR-conformance-3** — The script writes the captures to `testdata/foxio/pcap/`.
 - **FR-conformance-4** — The script writes the per-stream vectors to
   `testdata/foxio/python/`.
@@ -158,9 +162,10 @@ deviation list that Epic 5 closes.
   pull request.
 - **FR-conformance-35** — The CI job fails when the suite reports any deviation.
 - **FR-conformance-36** — The CI job fails when the suite skips.
-- **FR-conformance-37** — The CI job caches the corpus by the pinned commit and by the
-  hash of `scripts/fetch-corpus.sh`. That script decides which directories a complete
-  corpus holds, so a layout change misses the cache.
+- **FR-conformance-37** — The CI job caches the corpus by the pinned commit, by the commit
+  of `testdata/foxio-next.pin` and by the hash of `scripts/fetch-corpus.sh`. That script
+  decides which directories a complete corpus holds, so a layout change misses the cache.
+  A move of the second pin misses it too.
 
 ## User flows
 
@@ -173,8 +178,8 @@ deviation list that Epic 5 closes.
 
 ### CI gates a pull request
 
-1. The workflow restores the corpus from the cache, keyed by the pinned commit and by the
-   hash of `scripts/fetch-corpus.sh`.
+1. The workflow restores the corpus from the cache, keyed by the pinned commit, by the
+   second pinned commit and by the hash of `scripts/fetch-corpus.sh`.
 2. The workflow runs `make corpus` when the cache misses.
 3. The workflow runs `make conformance`.
 4. The job fails when the suite reports a deviation.

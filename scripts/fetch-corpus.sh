@@ -17,12 +17,15 @@
 # The corpus is FoxIO-licensed material, so `.gitignore` keeps `testdata/foxio/` and
 # `testdata/foxio-next/` out of the repository. Never commit a fetched file.
 #
-# The script writes four directories.
+# The script writes four directories for the main pin and three for the second pin.
 #
 #   testdata/foxio/pcap/        the captures
 #   testdata/foxio/python/      the per-stream vectors
 #   testdata/foxio/wireshark/   the per-packet vectors
 #   testdata/foxio/reference/   the rest of the FoxIO repository
+#   testdata/foxio-next/pcap/        the captures at the second pin
+#   testdata/foxio-next/wireshark/   the per-packet vectors at the second pin
+#   testdata/foxio-next/reference/   the rest of the FoxIO repository at the second pin
 #
 # `.claude/rules/rulings.md` requires a reading to cite a file and a line at the pinned
 # commit. The reference tree holds each cited file under the name the FoxIO repository

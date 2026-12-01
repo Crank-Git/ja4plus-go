@@ -210,6 +210,16 @@ func TestTheCorpusCacheKeyReadsThePinnedCommit(t *testing.T) {
 	}
 }
 
+// FR-conformance-37 — the cache key reads the second pin of #875, so a move of
+// `testdata/foxio-next.pin` misses the cache and the next run fetches the second corpus.
+func TestTheCorpusCacheKeyReadsTheSecondPinnedCommit(t *testing.T) {
+	for _, key := range corpusCacheKeys(t, readRepoFile(t, ".github/workflows/ci.yml")) {
+		if !strings.Contains(key, "steps.pin.outputs.next") {
+			t.Errorf("the corpus cache key is %q, and it reads no second pinned commit", key)
+		}
+	}
+}
+
 func TestFetchCorpusWritesTheCapturesAndTheVectors(t *testing.T) {
 	requireCorpusFetchTools(t)
 
