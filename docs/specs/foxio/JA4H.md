@@ -206,3 +206,11 @@ A reading is a conclusion about a source. None of these carries a rule.
 - **Reading 3** — **The example value of the image holds the Accept-Language value
   `enus`.** Part a is `ge20cr13enus`: `ge`, `20`, `c`, `r`, `13`, `enus`. R14 explains why
   the value holds no hyphen.
+
+- **Reading 4** — **The dissector and the Zeek package write an empty cookie part of a raw
+  value as an empty string between two underscores.** `wireshark/source/packet-ja4.c:626`
+  joins four parts with `_` for `JA4H_r`, and `zeek/src/ja4h.cc:70` joins four parts with
+  the delimiter. So a request with no cookie ends in `__`. The frozen record at `16b96d95`
+  holds one underscore, because `python/ja4h.py:80` appends the cookie parts only when the
+  request holds a cookie. The #874 ruling ranks the dissector above the record, and #887
+  moved this library to the four-part shape.

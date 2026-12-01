@@ -116,7 +116,9 @@ keys, and ruling `#887` covers the raw keys of the requests that carry no cookie
 
 > The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set.
 
-**Ruling `#887` records a provisional difference.** The dissector and the Zeek package write
-two underscores at the end of a raw value with an empty cookie part, and this library writes
-one. The maintainer ruled on 2026-12-01 UTC that each entry stays provisional until #887
-lands, and then it leaves the register.
+**Ruling `#887` records an accepted difference from the frozen record.** The dissector and the
+Zeek package write two underscores at the end of a raw value with an empty cookie part, and
+this library writes the same two. The frozen per-stream record of `16b96d95` holds one
+underscore, so each of those per-stream comparisons stays in the register. The maintainer
+ruled on 2026-12-01 UTC that the frozen record ranks below the dissector and the Zeek
+package. Ruling `#887` supersedes ruling `#285` for the raw forms.
