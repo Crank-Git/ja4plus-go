@@ -2030,10 +2030,10 @@ func TestJA4H_ProducesNoDuplicateForARetransmissionOfAPipelinedSegment(t *testin
 // and `testdata/foxio-record/reference/python/ja4h.py:68` sorts it by name too. The two cookie
 // fields of the raw sorted form therefore hold the two strings the base value hashes.
 //
-// The two references disagree on one point, and #285 holds that question. Wireshark writes
-// four fields always, and the FoxIO Python reference writes three when the request holds no
-// cookie. `Raw` follows `RawOriginalOrder`, which #274 built in the Python shape, so one
-// ruling on #285 moves both fields together.
+// The two references disagree on one point. Wireshark writes four fields always, and the
+// FoxIO Python reference writes three when the request holds no cookie. The #874 ruling of
+// 2026-12-01 UTC ranks the dissector above the frozen record, so #887 moved `Raw` and
+// `RawOriginalOrder` to the four-field shape together. #285 held the earlier ruling.
 
 // TestJA4H_RawHoldsTheSortedCookieOrder holds the per-packet vector value verbatim.
 //
@@ -2082,20 +2082,17 @@ func TestJA4H_RawHoldsTheSortedCookieOrder(t *testing.T) {
 	}
 }
 
-// TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie holds the three-field
-// shape that `RawOriginalOrder` already carries.
+// TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie holds the four-field
+// shape that the dissector writes for a request with no cookie.
 //
-// `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields under
-// `if 'cookie_fields' in x`, so a request with no cookie ends after one underscore.
-// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` writes two trailing
-// underscores for the same request. **#285 held that reference split, and the maintainer
-// ruled it on 2026-08-12. The library keeps the per-stream shape.** This test fails when a
-// later ruling reverses the shape, which is the point of it.
+// `testdata/foxio/reference/wireshark/source/packet-ja4.c:626` joins four parts with an
+// underscore each, so the two empty cookie parts leave two trailing underscores. The frozen
+// record's `testdata/foxio-record/reference/python/ja4h.py:82` appends the two cookie fields
+// only when the request holds a cookie, so it ends after one underscore. **#285 ruled the
+// per-stream shape on 2026-08-12. The #874 ruling of 2026-12-01 UTC superseded #285 for the
+// raw forms, and #887 holds the change.** This test fails when a later ruling reverses it.
 //
-// `Crank-Git/ja4plus` holds no issue for this question, and the port needs no change. The
-// port writes the same three-field shape. `ja4plus/fingerprinters/ja4h.py:532` builds
-// `f"{part_a}_{headers_str}_"`. Lines 535 to 538 append the two cookie fields only when the
-// request carries a cookie. The docstring at lines 516 to 518 states the same rule.
+// The port carries the same work at `Crank-Git/ja4plus#814`.
 func TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie(t *testing.T) {
 	raw := "GET /p HTTP/1.1\r\n" +
 		"Host: example.com\r\n" +
@@ -2168,7 +2165,8 @@ func TestJA4H_RawReachesTheReassembledPath(t *testing.T) {
 // fields only when the request holds a cookie.
 
 // TestJA4H_RawOriginalOrderEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie holds the
-// three-field shape that 68 of the 89 per-stream vector values carry.
+// four-field shape of the dissector. 68 of the 89 per-stream vector values of the frozen record
+// end one underscore short, and the register holds each one under ruling #887.
 //
 // The expected value is the `JA4H_ro` value of
 // `testdata/foxio-record/python/CVE-2018-6794.pcap.json`, reproduced verbatim.
