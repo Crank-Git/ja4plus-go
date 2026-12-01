@@ -44,7 +44,9 @@ const compressedCertificateHeaderLength = 2 + 3 + 3
 // zstdMaxWindowBytes bounds the window that a zstd stream asks the decoder to hold.
 //
 // RFC 8878 section 3.1.1.1.2 states 8 MB as the window every decoder must support, and the
-// bound of this file equals it. A stream that asks for more is not a certificate.
+// bound of this file equals it. A stream that asks for more is not a certificate. A lower
+// bound near the 1 MiB output would reject a compliant peer that declares a wide window for
+// a small message, and the decoder holds the window for one call only.
 const zstdMaxWindowBytes = 8 << 20
 
 // DecompressCertificate returns the Certificate message that the body of one
@@ -64,8 +66,11 @@ const zstdMaxWindowBytes = 8 << 20
 // MaxUncompressedCertificateBytes, for bytes that the algorithm refuses, and for an output
 // whose length differs from the stated one. RFC 8879 section 4 requires the receiver to
 // abort in the last case.
-// It reads at most the stated length plus one byte of output, so a decompression bomb costs
-// no more memory than the bound allows. It never panics.
+// It reads at most the stated length plus one byte of output. The memory bound has two
+// parts. The zstd decoder allocates its whole window at once, so a zstd stream costs at most
+// zstdMaxWindowBytes plus the output. The brotli reader grows its history with the output,
+// so a brotli bomb costs a small multiple of the 1 MiB output bound, about 8 MiB measured
+// on 2026-12-01 UTC. It never panics.
 func DecompressCertificate(body []byte) ([]byte, error) {
 	if len(body) < compressedCertificateHeaderLength {
 		return nil, fmt.Errorf("parser: the compressed certificate holds %d bytes, and its header needs %d",

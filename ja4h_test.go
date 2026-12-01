@@ -1760,8 +1760,8 @@ func TestJA4H_DropsAHeaderWithAnEmptyNameFromPartAAndFromPartB(t *testing.T) {
 
 // The maintainer ruled on 2026-12-01 UTC, in #906, that the method code follows the
 // 43-method table of the dissector. That ruling replaces the reading of the port's issue
-// #219, which took the first two characters of any method. The port's half of the ruling
-// is the port's issue for #906. `ja4h_method_table_test.go` holds the whole table, and the
+// #219, which took the first two characters of any method. The port's issue
+// `Crank-Git/ja4plus#830` holds the method table question of #906. `ja4h_method_table_test.go` holds the whole table, and the
 // cases below read the method code through the packet path.
 
 // ja4hMethodCode returns the first two characters of part a of the JA4H value.
@@ -2088,7 +2088,7 @@ func TestJA4H_RawHoldsTheSortedCookieOrder(t *testing.T) {
 // per-stream shape on 2026-08-12. The #874 ruling of 2026-12-01 UTC superseded #285 for the
 // raw forms, and #887 holds the change.** This test fails when a later ruling reverses it.
 //
-// The port carries the same work at `Crank-Git/ja4plus#814`.
+// The port carries the same work at `Crank-Git/ja4plus#823`.
 func TestJA4H_RawEndsAfterTheHeaderNamesWhenTheRequestHoldsNoCookie(t *testing.T) {
 	raw := "GET /p HTTP/1.1\r\n" +
 		"Host: example.com\r\n" +

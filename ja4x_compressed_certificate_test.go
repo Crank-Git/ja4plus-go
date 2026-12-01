@@ -73,7 +73,8 @@ func ja4xCompressedServer(t *testing.T) (*Processor, *parser.TLS13RecordKeys) {
 //
 // The FoxIO dissector reads handshake type 25 beside handshake type 11 through
 // `IS_CERTIFICATE_HANDSHAKE` at `packet-ja4.c:35`. The maintainer ruled the decoder in on
-// 2026-12-01 UTC, and issue #889 is the reversal path.
+// 2026-12-01 UTC, and issue #889 is the reversal path. The decoder has no port half, because
+// the port decrypts no traffic.
 func TestTheProcessorReadsTheCertificateOfAProtectedCompressedCertificate(t *testing.T) {
 	leaf := tls13TestCertificate(t, "compressed-leaf.example")
 	issuer := tls13TestCertificate(t, "compressed-issuer.example")

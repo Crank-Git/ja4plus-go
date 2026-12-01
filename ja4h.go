@@ -699,6 +699,8 @@ func (f *JA4HFingerprinter) CleanupConnection(srcIP string, srcPort uint16, dstI
 // ComputeJA4H extracts the TCP payload from a packet, parses it as an HTTP
 // request, and returns the JA4H fingerprint string. Returns "" if the packet
 // does not contain an HTTP request.
+// A packet with no TCP payload takes the UDP path: a datagram with either port at 1900, the
+// SSDP port, is read as one HTTP request, as the dissector does. #895 built that path.
 // It returns "" for a request whose body the packet does not complete, because the ruling of
 // #455 states that such a request reaches no value. One rule governs every path that
 // produces a JA4H value.
@@ -793,9 +795,9 @@ func ja4hLanguageCode(value string) string {
 }
 
 // ja4hMethodCodes holds the 43 methods of `http_method_map` in
-// `wireshark/source/packet-ja4.c` at FoxIO commit aaf2113 (lines 1099 to 1143), with the
-// method in lowercase. The dissector compares with `g_ascii_strcasecmp`, so the lookup
-// lowercases the method. The maintainer ruled on 2026-12-01 UTC, in #906, that the method
+// `wireshark/source/packet-ja4.c` at FoxIO commit aaf2113 (lines 1106 to 1151, rows 1107 to 1149), with the
+// method in lowercase. The dissector compares with `g_ascii_strcasecmp` at line 1160, so the lookup
+// lowercases the ASCII letters of the method. The maintainer ruled on 2026-12-01 UTC, in #906, that the method
 // code follows the table. The table gives `PRI` and `PURGE` the same code `pr`.
 var ja4hMethodCodes = map[string]string{
 	"acl":               "ac",
@@ -847,10 +849,23 @@ var ja4hMethodCodes = map[string]string{
 // It returns `00` for a method that the table does not hold, as the dissector does at
 // `wireshark/source/packet-ja4.c:1157`.
 func ja4hMethodCodeOf(method string) string {
-	if code, ok := ja4hMethodCodes[strings.ToLower(method)]; ok {
+	if code, ok := ja4hMethodCodes[ja4hASCIILower(method)]; ok {
 		return code
 	}
 	return "00"
+}
+
+// ja4hASCIILower lowercases the ASCII letters of s and leaves every other byte alone.
+// `g_ascii_strcasecmp` folds ASCII alone, and `strings.ToLower` also folds the Kelvin sign
+// U+212A to `k`, so a method that holds that sign would match `MKCOL` here and not in the
+// dissector.
+func ja4hASCIILower(s string) string {
+	return strings.Map(func(r rune) rune {
+		if r >= 'A' && r <= 'Z' {
+			return r + ('a' - 'A')
+		}
+		return r
+	}, s)
 }
 
 // ja4hPartA builds part a of the JA4H value from a parsed HTTP request.

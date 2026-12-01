@@ -108,8 +108,10 @@ and it calls `parser.TruncatedHash` for part c and for part d. **So one request 
 
 `testdata/deviations.json` holds the entries under `JA4H.1`, `JA4H_r.1` and `JA4H_ro.1`.
 Count them with the ruling field of that file, because this page states no count. Two
-rulings cover them. Ruling `#285` covers the raw keys, and ruling `#887` covers the raw
-keys of the requests that carry no cookie.
+rulings cover them. Ruling `#887` covers the `JA4H_ro` keys and the `JA4H_ro.1` and
+`JA4H_ro.2` keys of the per-stream set. Ruling `#895` covers the `JA4H` and `JA4H_ro` keys of
+the SSDP streams, with the numbered keys `.2`, `.3` and `.4`. Ruling `#285` holds no entry
+today.
 
 **The library reads an HTTP request over UDP on port 1900.** The maintainer ruled on
 2026-12-01 UTC that JA4H follows the Wireshark dissector, and #895 built it. The dissector
@@ -119,7 +121,7 @@ state. A datagram on another port produces no value. The method code of `M-SEARC
 as `packet-ja4.c` holds it. Ruling `#441` is reversed, and issue #895 is the reversal path.
 The port half is `Crank-Git/ja4plus#824`.
 
-**Ruling `#285` records a disagreement between the two FoxIO vector sets.**
+**Ruling `#285` recorded a disagreement between the two FoxIO vector sets, and it holds no entry today.**
 
 > The two FoxIO vector sets disagree on the JA4H shape, and the maintainer ruled on 2026-08-12 that this library follows the per-stream set.
 
@@ -128,4 +130,12 @@ Zeek package write two underscores at the end of a raw value with an empty cooki
 this library writes the same two. The frozen per-stream record of `16b96d95` holds one
 underscore, so each of those per-stream comparisons stays in the register. The maintainer
 ruled on 2026-12-01 UTC that the frozen record ranks below the dissector and the Zeek
-package. Ruling `#887` supersedes ruling `#285` for the raw forms.
+package. Ruling `#887` supersedes ruling `#285` for the raw forms. It also covers the
+trailing comma of the cookie lists in the `JA4H_ro.1` keys: the dissector and the Zeek
+package write no trailing comma, and the frozen record writes one.
+
+**The method code follows the table of the dissector.** The maintainer ruled on 2026-12-01
+UTC, in #906, that a method of the 43-method table writes its code and any other method
+writes `00`. So `PROPFIND` writes `pf` and `MKCOL` writes `ml`. The match folds the case of
+ASCII letters alone, as `g_ascii_strcasecmp` does. The port's issue `Crank-Git/ja4plus#830`
+holds the other half.

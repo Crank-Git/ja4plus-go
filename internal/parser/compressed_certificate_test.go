@@ -198,6 +198,7 @@ func TestDecompressCertificateRejectsCompressedBytesThatAreNotAStream(t *testing
 	}
 }
 
+// The decompressor has no port half under #889, because the port decrypts no traffic.
 func FuzzDecompressCertificate(f *testing.F) {
 	message := compressedCertificateTestMessage()
 

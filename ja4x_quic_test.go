@@ -136,7 +136,8 @@ func ja4xQUICServerPacket(t *testing.T, packet []byte) gopacket.Packet {
 
 // TestTheProcessorReadsTheCertificateOfAQUICHandshakeThatSpansTwoPackets holds the QUIC half
 // of #889: the server sends the Certificate message in CRYPTO frames of two Handshake
-// packets, and the second packet completes it.
+// packets, and the second packet completes it. The decoder has no port half, because the
+// port decrypts no traffic.
 //
 // The FoxIO dissector reads frame 51 of `chrome-cloudflare-quic-with-secrets.pcapng` the same
 // way, and the conformance suite holds that capture.

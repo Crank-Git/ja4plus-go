@@ -3,6 +3,14 @@
 This page is a reading. **It moves no fingerprint value.** Issue #442 produced it, under
 Epic #441.
 
+**Supersession of 2026-12-01 UTC.** Three later rulings replace three readings of this page,
+and the dated history below stays as measured. #895 reversed ruling #441: the library now
+fingerprints an SSDP request over UDP port 1900, so a statement that the library produces no
+value for it is history. #906 replaced the method rule: the method code follows the table of
+the dissector, and a method outside the table writes `00`. #887 replaced ruling #285 for the
+raw forms, and the register holds no entry under #285 today. The 21 `JA4H_ro.1` entries that
+stayed under #285 moved to #887 in the batch gate round of #899.
+
 **#442 added no register entry, and #467 added 108 of them for cause 4.**
 `### The maintainer ruled split S1 on 2026-08-13` below states the ruling those entries
 record.
