@@ -860,6 +860,13 @@ func TestTCPOptionEntriesStopsAtAMalformedLengthOfAnUnnamedOption(t *testing.T) 
 // `testdata/foxio-record/reference/zeek/scripts/fingerprints/ja4t/main.zeek:64` and `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` each test the whole
 // flag byte against `0x02`, so each one declines a SYN that carries the ECN flags.
 //
+// **The maintainer ruled on 2026-12-01 UTC, under #890, that ruling #126 stands.** The
+// dissector at `aaf2113` masks the flags, and it drops the congestion bits at
+// `wireshark/source/packet-ja4.c:1284` before it tests
+// `(tcp_flags & 0x012) == 0x002` at `wireshark/source/packet-ja4.c:1287`. The lines above
+// read the frozen record, where the dissector tests the flags for equality. No fingerprint
+// value moves, and #890 is the reversal path.
+//
 // The ruling of 2026-08-13 cites the `0xC2` assertion at `testdata/foxio-record/reference/rust/ja4/src/tcp.rs:158`, and that
 // line holds the comment above the assertion. This file cites `:154`, which holds the
 // assertion at the commit in `testdata/foxio.pin`.

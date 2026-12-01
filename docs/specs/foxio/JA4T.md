@@ -240,3 +240,30 @@ and `docs/specs/features/17-active-scan.md` states what this project builds from
   <https://github.com/Crank-Git/ja4plus/blob/v1.3.0/ja4plus/utils/tcp_options.py#L115-L118>.
   **No capture of the corpus holds an option of another length**, so no vector separates
   the two readings. `ja4t_test.go` holds the separating packets.
+
+- **R32** — **Reference split. The maintainer ruled it on 2026-12-01 UTC.** The Zeek package
+  reads the SYN that opened the connection alone, and the Wireshark dissector writes a value
+  on every SYN. **Every citation of this rule reads the pin, and each one carries the path
+  `testdata/foxio/reference/`, because the other citations of this page read the frozen
+  record.** Zeek returns at `testdata/foxio/reference/zeek/scripts/fingerprints/ja4t/main.zeek:86-90`
+  when the connection holds a SYN already or when the client sent a packet before the SYN.
+  The script states the reason: `Only the SYN that opened the connection counts. This skips
+  SYN retransmissions and connections picked up mid-stream.` The dissector keeps no such
+  state. It tests each frame at `testdata/foxio/reference/wireshark/source/packet-ja4.c:1287`.
+  **The library reads the opening SYN alone.** A retransmitted SYN and a connection picked up
+  mid-stream write no value. The 25 dissector values of `ssh2.pcapng` on a repeated SYN are
+  register entries under ruling #890. A SYN that an ICMP error message quotes writes a value
+  each time, because the Zeek script reads no ICMP message and ruling #484 holds that
+  reading. **Issue #890 holds the ruling and the reversal path.** The port holds the same
+  rule, in `Crank-Git/ja4plus#829`.
+- **R33** — **The maintainer ruled on 2026-12-01 UTC, under #890, that rulings #126 and
+  #543 and FR-parity-42 stand.** R19, R29 and R30 read the frozen record, where the
+  dissector tests the flags for equality. The Wireshark dissector at the pin drops the congestion
+  bits at `testdata/foxio/reference/wireshark/source/packet-ja4.c:1284`. It tests a SYN at
+  `testdata/foxio/reference/wireshark/source/packet-ja4.c:1287`, as
+  `(tcp_flags & 0x012) == 0x002`. It tests a SYN-ACK at
+  `testdata/foxio/reference/wireshark/source/packet-ja4.c:1300`, as
+  `(tcp_flags & 0x012) == 0x012`. It tests a RST at
+  `testdata/foxio/reference/wireshark/source/packet-ja4.c:1317`, as `tcp_flags == 0x004`.
+  The library reads the SYN bit, the ACK bit and the RST bit, so no fingerprint value moves.
+  **Issue #890 is the reversal path.**
