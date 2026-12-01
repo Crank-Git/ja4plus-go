@@ -549,9 +549,9 @@ func TestTheStreamAdapterNamesTheStreamByTheStreamField(t *testing.T) {
 // connection and never one stream number. FoxIO writes the stream number `0` for two
 // connections of `chrome-cloudflare-quic-with-secrets.pcapng`. The first one carries TCP on
 // the source port `57098`, and the second one carries QUIC on the source port `50280`. The
-// client point of the TCP connection never moves, so the library reports `30_64` for it, the
-// bare-ACK value. Issue #896 removed the second value `149_64` on 2026-12-01 UTC. Issue #215
-// holds the reading.
+// client point of the TCP connection never moves, so the library reports `30_64_830` for it, the
+// bare-ACK value with the third part of #888. Issue #896 removed the second value `149_64` on
+// 2026-12-01 UTC. Issue #215 holds the reading.
 //
 // Issue #250 separates the two connections, so each one keeps the bare key `JA4L-C` and the
 // stream name carries the source port.
@@ -574,8 +574,8 @@ func TestTheStreamAdapterReportsOneJA4LCValuePerConnectionOnChromeCloudflareQuic
 	produced := conformanceProducedByStream(t, capture, packets, shape)
 
 	tcp := conformanceKey{Capture: capture, Stream: "0:57098", Method: "JA4L-C"}
-	if produced[tcp] != "30_64" {
-		t.Errorf("the harness reports %q for %q, and the value of the TCP connection is `30_64`",
+	if produced[tcp] != "30_64_830" {
+		t.Errorf("the harness reports %q for %q, and the value of the TCP connection is `30_64_830`",
 			produced[tcp], tcp)
 	}
 

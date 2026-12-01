@@ -14,6 +14,22 @@ import (
 func buildVXLANTCPPacketWithTTLs(t *testing.T, fromClient, syn, ack bool, outerTTL, innerTTL uint8) gopacket.Packet {
 	t.Helper()
 
+	seq, ackNumber := handshakeSequenceNumbers(syn, ack)
+
+	return buildVXLANTCPStreamPacket(t, fromClient, syn, ack, outerTTL, innerTTL, seq, ackNumber, nil)
+}
+
+// buildVXLANTCPStreamPacket returns one VXLAN packet that carries a TCP packet with explicit
+// sequence numbers and a payload.
+func buildVXLANTCPStreamPacket(
+	t *testing.T,
+	fromClient, syn, ack bool,
+	outerTTL, innerTTL uint8,
+	seq, ackNumber uint32,
+	payload []byte,
+) gopacket.Packet {
+	t.Helper()
+
 	srcIP, dstIP := tunnelInnerSrcIP, tunnelInnerDstIP
 	srcPort, dstPort := layers.TCPPort(tunnelInnerSrcPort), layers.TCPPort(tunnelInnerDstPort)
 	if !fromClient {
@@ -43,7 +59,6 @@ func buildVXLANTCPPacketWithTTLs(t *testing.T, fromClient, syn, ack bool, outerT
 		SrcIP: net.ParseIP(srcIP), DstIP: net.ParseIP(dstIP),
 		Protocol: layers.IPProtocolTCP, Version: 4, TTL: innerTTL,
 	}
-	seq, ackNumber := handshakeSequenceNumbers(syn, ack)
 	innerTCP := &layers.TCP{
 		SrcPort: srcPort, DstPort: dstPort, SYN: syn, ACK: ack,
 		Seq: seq, Ack: ackNumber, Window: 64240,
@@ -55,7 +70,7 @@ func buildVXLANTCPPacketWithTTLs(t *testing.T, fromClient, syn, ack bool, outerT
 	buf := gopacket.NewSerializeBuffer()
 	opts := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
 	err := gopacket.SerializeLayers(buf, opts, outerEth, outerIP, outerUDP,
-		&layers.VXLAN{ValidIDFlag: true, VNI: 100}, innerEth, innerIP, innerTCP)
+		&layers.VXLAN{ValidIDFlag: true, VNI: 100}, innerEth, innerIP, innerTCP, gopacket.Payload(payload))
 	if err != nil {
 		t.Fatalf("SerializeLayers returns the error %v", err)
 	}
@@ -73,31 +88,26 @@ func TestJA4LWritesTheInnerTimeToLiveOfATunneledTCPConnection(t *testing.T) {
 	fp := NewJA4L()
 	base := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 
-	syn := buildVXLANTCPPacketWithTTLs(t, true, true, false, 200, 50)
-	syn.Metadata().Timestamp = base
-	if results, _ := fp.ProcessPacket(syn); len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %v", results)
+	send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = base.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+
+		return results
 	}
 
-	synAck := buildVXLANTCPPacketWithTTLs(t, false, true, true, 200, 60)
-	synAck.Metadata().Timestamp = base.Add(250 * time.Millisecond)
-	results, err := fp.ProcessPacket(synAck)
-	if err != nil || len(results) != 1 {
-		t.Fatalf("SYN-ACK: got %v and %v, want one result", results, err)
-	}
-	if results[0].Fingerprint != "JA4L-S=125000_60" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", results[0].Fingerprint, "JA4L-S=125000_60")
-	}
+	one := []byte("x")
 
-	ack := buildVXLANTCPPacketWithTTLs(t, true, false, true, 200, 50)
-	ack.Metadata().Timestamp = base.Add(375 * time.Millisecond)
-	results, err = fp.ProcessPacket(ack)
-	if err != nil || len(results) != 1 {
-		t.Fatalf("ACK: got %v and %v, want one result", results, err)
-	}
-	if results[0].Fingerprint != "JA4L-C=62500_50" {
-		t.Errorf("ACK: Fingerprint = %q, want %q", results[0].Fingerprint, "JA4L-C=62500_50")
-	}
+	send(buildVXLANTCPPacketWithTTLs(t, true, true, false, 200, 50), 0)
+	send(buildVXLANTCPPacketWithTTLs(t, false, true, true, 200, 60), 250*time.Millisecond)
+	send(buildVXLANTCPPacketWithTTLs(t, true, false, true, 200, 50), 375*time.Millisecond)
+	send(buildVXLANTCPStreamPacket(t, true, false, true, 200, 50, 1, 1, one), 380*time.Millisecond)
+	send(buildVXLANTCPStreamPacket(t, false, false, true, 200, 60, 1, 2, one), 390*time.Millisecond)
+	results := send(buildVXLANTCPStreamPacket(t, true, false, true, 200, 50, 2, 2, one), 400*time.Millisecond)
+
+	ja4lWantValues(t, "frame F", results, "JA4L-S=125000_60_5000", "JA4L-C=62500_50_5000")
 }
 
 // JA4L writes the time-to-live of the innermost IP layer on a tunneled QUIC flow.

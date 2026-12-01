@@ -179,12 +179,16 @@ image.
   write two parts. Zeek appends part c at `zeek/scripts/fingerprints/ja4l/main.zeek:162`. Wireshark writes three
   parts at `wireshark/source/packet-ja4.c:1408`. Rust writes two parts at
   `rust/ja4/src/time/tcp.rs:188`. Python writes two parts at `python/ja4.py:172`.
-  **Issue #127 holds the question.**
+  **The maintainer ruled on 2026-12-01 UTC in #888 that this library follows Wireshark and
+  writes the third part, and R38 states the rule.** Issue #127 holds the earlier ruling, which
+  declined part c on a TCP connection.
 - **R30** — **Reference split.** Wireshark writes the literal `tcp` in the third position
   on an HTTP connection, and Zeek writes no such marker. Wireshark writes the format
   `"%d_%d_tcp"` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1348` and at
   `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354`. Zeek writes part c only as a latency, at
-  `zeek/scripts/fingerprints/ja4l/main.zeek:162`. **Issue #127 holds the question.**
+  `zeek/scripts/fingerprints/ja4l/main.zeek:162`. **The maintainer ruled on 2026-12-01 UTC in
+  #888 that this library follows Wireshark, and R38 states the rule.** Issue #127 holds the
+  earlier ruling, which declined the `tcp` literal.
 - **R31** — **Reference split.** The four implementations write three different third parts
   on a QUIC connection. Zeek writes `"q"` at `zeek/scripts/fingerprints/ja4l/main.zeek:234` and at
   `zeek/scripts/fingerprints/ja4l/main.zeek:253`. Wireshark writes the format `"%d_%d_quic"` at
@@ -263,12 +267,47 @@ image.
   `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` is one line, and JA4T and JA4L both read it. **The
   maintainer ruled that the SYN bit test of ruling #126 reaches JA4L, and not JA4T alone.**
   Two captures of the corpus open a connection with such a SYN, and they are
-  `gre-sample.pcap` and `macos_tcp_flags.pcap`. `testdata/deviations.json` declines 6
-  per-packet values under ruling #126 for that reason. **Issue #543 holds the ruling and
-  the reversal path.** **The maintainer ruled on 2026-12-01 UTC, under #890, that ruling #543 stands.**
+  `gre-sample.pcap` and `macos_tcp_flags.pcap`. `testdata/deviations.json` declined 6
+  per-packet values under ruling #126 for that reason, and ruling #888 closed 4 of them,
+  because the library writes no value on a SYN-ACK frame now. **Issue #543 holds the ruling
+  and the reversal path.** **The maintainer ruled on 2026-12-01 UTC, under #890, that ruling #543 stands.**
   The two Wireshark tests above read the frozen record. The dissector at `aaf2113` drops the
   congestion bits at `wireshark/source/packet-ja4.c:1284`, and it tests
   `(tcp_flags & 0x012) == 0x002` at `wireshark/source/packet-ja4.c:1287` and
   `(tcp_flags & 0x012) == 0x012` at `wireshark/source/packet-ja4.c:1300`. The library reads the
   SYN bit and the ACK bit, so no fingerprint value moves.
 - **R37** — **The maintainer ruled on 2026-11-30 UTC that part b reads the TTL of the innermost IP layer.** FoxIO `aaf21130` changed Zeek to read the inner header. `zeek/scripts/fingerprints/ja4l/main.zeek:83` states that `get_current_packet_header()` carries the tunnel TTL, and `zeek/scripts/fingerprints/ja4l/main.zeek:95` reads `pkt$ttl` from `connection_SYN_packet`, which the inner headers build. The baseline `zeek/testing/Baseline/tests.ja4-conn-geneve/output` holds `125000_60` for JA4L-S and `62500_50` for JA4L-C on the Geneve capture that FoxIO `aaf21130` adds. The Wireshark dissector reports no JA4L value in a tunnel, so Zeek decides. The library wrote the outer TTL `200` until this ruling. `testdata/deviations.json` registers the 2 per-stream values of `gre-sample.pcap`, because the Python vector holds the outer TTL there. **Issue #873 holds the ruling and the reversal path**, and Crank-Git/ja4plus#813 holds the other half.
+- **R38** — **The maintainer ruled on 2026-12-01 UTC that JA4L and JA4LS follow the Wireshark
+  dissector on a TCP connection.** `wireshark/source/packet-ja4.c:1338-1417` states the rule.
+  The Zeek package decides nothing here, because the two disagree. Zeek writes a third part
+  on a TLS connection alone, at `zeek/scripts/fingerprints/ja4l/main.zeek:192` and
+  `zeek/scripts/fingerprints/ja4l/main.zeek:161`, it writes `q` on QUIC at
+  `zeek/scripts/fingerprints/ja4l/main.zeek:234`, and it writes each value once at the end of
+  the connection. Ruling #127 declined part c on a TCP connection, and #888 reverses it.
+    - The bare ACK fills point C. The packet holds the flags `ACK` alone, with the three
+      congestion bits cleared, no payload, the relative sequence number `1` and the relative
+      acknowledgment number `1`. Wireshark tests the packet at
+      `wireshark/source/packet-ja4.c:1323` and at `:1332`.
+    - A packet that carries a payload reads the roles that the SYN fixed. Point D is the first
+      client packet with a payload after point C, point E is the first server packet with a
+      payload after point D, and point F is the next client packet with a payload after point
+      E. Wireshark requires a time-to-live of the client and of the server before it reads a
+      payload packet, and it tests it at `wireshark/source/packet-ja4.c:1345`.
+    - Both values land on frame F. Part a of JA4LS measures point B against point A. Part a of
+      JA4L measures point C against point B. The third part of JA4LS is half of the interval
+      between point D and point E, and the third part of JA4L is half of the interval between
+      point E and point F. Wireshark writes the two values at
+      `wireshark/source/packet-ja4.c:1391-1417`, and `half_latency_us` at
+      `wireshark/source/packet-ja4.c:283` reads the seconds and the microseconds.
+    - A packet that the dissector reads as HTTP writes both values on its own frame, and the
+      third part is the literal `tcp`. Wireshark tests `proto_find_first_finfo(tree,
+      proto_http)` at `wireshark/source/packet-ja4.c:1355`. The plugin primes the request
+      fields alone, so the item exists for a request and for no response. Frame 6 of
+      `https-connect.pcap` holds an HTTP response, and the per-packet vector writes no value
+      there. It writes the value on frame 8, which holds the Client Hello.
+    - The SYN-ACK frame and the bare ACK frame write no value. The library wrote the two-part
+      value there until ruling #888.
+    - The frozen per-stream record holds the two-part value that `python/ja4.py` writes, and
+      the record holds a value on a connection that has no frame F. `testdata/deviations.json`
+      registers each such per-stream comparison under #888. Crank-Git/ja4plus#826 holds the
+      port half, and issue #888 is the reversal path.

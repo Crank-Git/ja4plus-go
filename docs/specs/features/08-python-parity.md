@@ -120,10 +120,15 @@ builds the method itself.
 - **FR-parity-16** — `JA4LFingerprinter` reports one client value for one connection.
 - **FR-parity-17** — `JA4LFingerprinter` reports one server value for one connection.
 - **FR-parity-18** — A retransmitted SYN-ACK produces no second server value.
-- **FR-parity-19** — A JA4L value on a TCP connection holds two timing parts.
+- **FR-parity-19** — A JA4L value on a TCP connection holds three parts: the latency, the
+  time-to-live and a third part. **The maintainer ruled on 2026-12-01 UTC in #888 that the
+  third part follows the Wireshark dissector**, and the requirement read `two timing parts`
+  until that ruling. `docs/specs/foxio/JA4L.md` R38 states the rule.
 - **FR-parity-20** — A JA4L value and a JA4LS value on a QUIC connection hold `quic` as a
   third part.
-- **FR-parity-21** — No JA4L value and no JA4LS value holds the literal `tcp`.
+- **FR-parity-21** — No JA4L value and no JA4LS value of a connection that carries no HTTP
+  request holds the literal `tcp`. A server packet that carries an HTTP request writes the
+  literal, under ruling #888.
 - **FR-parity-22** — The register holds one value decline for each JA4L comparison of the
   three reference files that publish no JA4L key. The port writes five keys, because a port
   key names a capture and a method. A key of this repository names a capture, a stream and a

@@ -63,57 +63,27 @@ func buildTCPPacketWithIPs(t testing.TB, srcIP, dstIP net.IP, ttl uint8, srcPort
 	return gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
 }
 
+// TestJA4L_FullHandshake plays one TCP connection and reads the two values of frame F.
+// The handshake and the first two payload packets write no value. Ruling #888 moved both
+// values to frame F, as `wireshark/source/packet-ja4.c:1391-1417` does.
 func TestJA4L_FullHandshake(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
+	plan := ja4lStandardPlan()
+	plan.ServerTTL = 64
 
-	// SYN: client -> server at t=0
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	results, err := fp.ProcessPacket(synPkt)
-	if err != nil {
-		t.Fatalf("SYN: unexpected error: %v", err)
-	}
-	if len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %d", len(results))
+	results := playJA4L(t, NewJA4L(), plan)
+
+	for _, name := range []string{"SYN", "SYN-ACK", "ACK", "D", "E"} {
+		if len(results[name]) != 0 {
+			t.Errorf("%s: expected no results, got %v", name, ja4lFingerprints(results[name]))
+		}
 	}
 
-	// SYN-ACK: server -> client at t=100ms
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	results, err = fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-	if len(results) != 1 {
-		t.Fatalf("SYN-ACK: expected 1 result, got %d", len(results))
-	}
-	if !strings.HasPrefix(results[0].Fingerprint, "JA4L-S=") {
-		t.Errorf("SYN-ACK: expected JA4L-S prefix, got %q", results[0].Fingerprint)
-	}
-	expected := "JA4L-S=50000_64"
-	if results[0].Fingerprint != expected {
-		t.Errorf("SYN-ACK: got %q, want %q", results[0].Fingerprint, expected)
-	}
-	if results[0].Type != "ja4l" {
-		t.Errorf("SYN-ACK: type got %q, want %q", results[0].Type, "ja4l")
-	}
+	ja4lWantValues(t, "frame F", results["F"], "JA4L-S=50000_64_20000", "JA4L-C=50000_64_10000")
 
-	// ACK: client -> server at t=200ms
-	ackPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt.Metadata().Timestamp = baseTime.Add(200 * time.Millisecond)
-	results, err = fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("ACK: unexpected error: %v", err)
-	}
-	if len(results) != 1 {
-		t.Fatalf("ACK: expected 1 result, got %d", len(results))
-	}
-	expected = "JA4L-C=50000_64"
-	if results[0].Fingerprint != expected {
-		t.Errorf("ACK: got %q, want %q", results[0].Fingerprint, expected)
+	for _, result := range results["F"] {
+		if result.Type != "ja4l" {
+			t.Errorf("type got %q, want %q", result.Type, "ja4l")
+		}
 	}
 }
 
@@ -151,66 +121,49 @@ func TestJA4L_MissingSYN(t *testing.T) {
 // TestJA4L_MinimumLatency holds the value of a zero interval. Issue #809 removed a floor
 // of 1, and each FoxIO implementation writes 0 for this interval.
 func TestJA4L_MinimumLatency(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
+	// Every point carries the timestamp of the SYN, so every interval is zero.
+	results := playJA4L(t, NewJA4L(), ja4lPlan{})
 
-	// SYN at t=0
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
-
-	// The SYN-ACK carries the timestamp of the SYN, so the interval is zero.
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime
-	results, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if len(results) != 1 {
-		t.Fatalf("expected 1 result, got %d", len(results))
-	}
-	expected := "JA4L-S=0_64"
-	if results[0].Fingerprint != expected {
-		t.Errorf("min latency: got %q, want %q", results[0].Fingerprint, expected)
-	}
+	ja4lWantValues(t, "frame F", results["F"], "JA4L-S=0_57_0", "JA4L-C=0_64_0")
 }
 
 // TestJA4LWritesNoSecondValueForARepeatedBareACK holds the client point rule on a repeated
 // bare ACK.
 //
 // A repeated bare ACK holds the relative sequence number `1` and the relative
-// acknowledgment number `1`, and the point already sits on the first one. The dissector
-// writes the first value alone. The maintainer ruled on 2026-12-01 UTC in #896 that JA4L-C
-// writes the bare-ACK value alone, and that ruling reverses #196.
+// acknowledgment number `1`, and the point already sits on the first one. The point never
+// moves, so the client value reads the first bare ACK. The maintainer ruled on 2026-12-01 UTC
+// in #896 that the point never moves, and that ruling reverses #196.
 func TestJA4LWritesNoSecondValueForARepeatedBareACK(t *testing.T) {
 	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+	base := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	clientIP := net.IP{192, 168, 1, 1}
 	serverIP := net.IP{10, 0, 0, 1}
 
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
+	send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = base.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
 
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(50 * time.Millisecond)
-	_, _ = fp.ProcessPacket(synAckPkt)
-
-	ackPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	results, _ := fp.ProcessPacket(ackPkt)
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=25000_64" {
-		t.Errorf("first bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=25000_64")
+		return results
 	}
 
-	ackPkt2 := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt2.Metadata().Timestamp = baseTime.Add(150 * time.Millisecond)
-	results, _ = fp.ProcessPacket(ackPkt2)
-	if len(results) != 0 {
-		t.Errorf("second bare ACK: expected no results, got %v", results)
-	}
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, 1000, 0, nil), 0)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, true, true, 5000, 1001, nil), 50*time.Millisecond)
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, 1001, 5001, nil), 100*time.Millisecond)
+
+	// A second bare ACK 50 ms later moves no point.
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, 1001, 5001, nil), 150*time.Millisecond)
+
+	payload := []byte("client-bytes")
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, 1001, 5001, payload), 160*time.Millisecond)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, false, true, 5001, 1013, payload), 200*time.Millisecond)
+	results := send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, 1013, 5013, payload), 210*time.Millisecond)
+
+	// Part a of the client value is half of the 50 ms between the SYN-ACK and the first bare ACK.
+	ja4lWantValues(t, "frame F", results, "JA4L-S=25000_64_20000", "JA4L-C=25000_64_5000")
 }
 
 func TestJA4L_Reset(t *testing.T) {
@@ -240,21 +193,6 @@ func TestJA4L_Reset(t *testing.T) {
 	}
 }
 
-func buildTCPPacketWithIPv6(t *testing.T, srcIP, dstIP net.IP, hopLimit uint8, srcPort, dstPort uint16, syn, ack bool) gopacket.Packet {
-	t.Helper()
-	eth := &layers.Ethernet{SrcMAC: []byte{0, 0, 0, 0, 0, 1}, DstMAC: []byte{0, 0, 0, 0, 0, 2}, EthernetType: layers.EthernetTypeIPv6}
-	ip := &layers.IPv6{SrcIP: srcIP, DstIP: dstIP, NextHeader: layers.IPProtocolTCP, HopLimit: hopLimit}
-	seq, acknum := handshakeSequenceNumbers(syn, ack)
-	tcp := &layers.TCP{SrcPort: layers.TCPPort(srcPort), DstPort: layers.TCPPort(dstPort), SYN: syn, ACK: ack, Seq: seq, Ack: acknum, Window: 65535}
-	_ = tcp.SetNetworkLayerForChecksum(ip)
-	buf := gopacket.NewSerializeBuffer()
-	opts := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
-	if err := gopacket.SerializeLayers(buf, opts, eth, ip, tcp); err != nil {
-		t.Fatalf("failed to serialize IPv6 packet: %v", err)
-	}
-	return gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
-}
-
 // TestJA4L_IPv6Handshake holds the observed time-to-live ruling of #128.
 //
 // The maintainer ruled on 2026-08-11 UTC, in the second comment of #128. The library reads
@@ -272,56 +210,22 @@ func buildTCPPacketWithIPv6(t *testing.T, srcIP, dstIP net.IP, hopLimit uint8, s
 // rule for IPv6, so the port's code is the whole evidence.
 //
 // `GetIPInfo` in `internal/parser/packet.go` returns the hop limit, and this test proves
-// that an IPv6 handshake reaches a value. #128 is the reversal path, and a reversal changes
+// that an IPv6 connection reaches a value. #128 is the reversal path, and a reversal changes
 // the port as well.
 func TestJA4L_IPv6Handshake(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.ParseIP("2001:db8::1")
-	serverIP := net.ParseIP("2001:db8::2")
+	plan := ja4lStandardPlan()
+	plan.ClientIP = net.ParseIP("2001:db8::1")
+	plan.ServerIP = net.ParseIP("2001:db8::2")
+	plan.ServerTTL = 64
 
-	// SYN: client -> server at t=0
-	synPkt := buildTCPPacketWithIPv6(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	results, err := fp.ProcessPacket(synPkt)
-	if err != nil {
-		t.Fatalf("SYN: unexpected error: %v", err)
-	}
-	if len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %d", len(results))
-	}
+	results := playJA4L(t, NewJA4L(), plan)
 
-	// SYN-ACK: server -> client at t=100ms
-	synAckPkt := buildTCPPacketWithIPv6(t, serverIP, clientIP, 64, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	results, err = fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-	if len(results) != 1 {
-		t.Fatalf("SYN-ACK: expected 1 result, got %d", len(results))
-	}
-	expected := "JA4L-S=50000_64"
-	if results[0].Fingerprint != expected {
-		t.Errorf("SYN-ACK: got %q, want %q", results[0].Fingerprint, expected)
-	}
-	if results[0].Type != "ja4l" {
-		t.Errorf("SYN-ACK: type got %q, want %q", results[0].Type, "ja4l")
-	}
+	ja4lWantValues(t, "frame F", results["F"], "JA4L-S=50000_64_20000", "JA4L-C=50000_64_10000")
 
-	// ACK: client -> server at t=200ms
-	ackPkt := buildTCPPacketWithIPv6(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt.Metadata().Timestamp = baseTime.Add(200 * time.Millisecond)
-	results, err = fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("ACK: unexpected error: %v", err)
-	}
-	if len(results) != 1 {
-		t.Fatalf("ACK: expected 1 result, got %d", len(results))
-	}
-	expected = "JA4L-C=50000_64"
-	if results[0].Fingerprint != expected {
-		t.Errorf("ACK: got %q, want %q", results[0].Fingerprint, expected)
+	for _, result := range results["F"] {
+		if result.Type != "ja4l" {
+			t.Errorf("type got %q, want %q", result.Type, "ja4l")
+		}
 	}
 }
 
@@ -373,78 +277,38 @@ func TestJA4L_DistanceUtils(t *testing.T) {
 	}
 }
 
-// TestJA4L_ServerAndClientAreDistinct is the canonical verification
-// that JA4L emits BOTH a server-side latency fingerprint (JA4L-S) and a
-// client-side latency fingerprint (JA4L-C) as distinct, distinguishable
-// values. This covers what some documentation calls "JA4LS"... there is
-// no separate JA4LS fingerprint type in the FoxIO spec; the server
-// variant is already emitted by NewJA4L() as JA4L-S.
-//
-// Added in v0.3 as part of the ja4monitor forensic workbench work. If
-// JA4L ever stops emitting the -S variant, the downstream detail view's
-// server-latency display will silently break, so this test exists as a
-// regression gate.
+// TestJA4L_ServerAndClientAreDistinct guards against a regression where the server
+// measurement and the client measurement collapse into one value. Frame F writes the server
+// value first and the client value second, and the two values differ in label and in content.
 func TestJA4L_ServerAndClientAreDistinct(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
+	plan := ja4lStandardPlan()
+	plan.SynAck = 50 * time.Millisecond
 
-	// Full three-way handshake.
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	if _, err := fp.ProcessPacket(synPkt); err != nil {
-		t.Fatalf("SYN: %v", err)
+	results := playJA4L(t, NewJA4L(), plan)["F"]
+	if len(results) != 2 {
+		t.Fatalf("frame F should emit 2 results, got %d", len(results))
 	}
 
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(50 * time.Millisecond)
-	synAckResults, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: %v", err)
+	// 1. The server value comes first and carries the JA4L-S label.
+	if !strings.HasPrefix(results[0].Fingerprint, "JA4L-S=") {
+		t.Errorf("server fingerprint = %q, want JA4L-S= prefix", results[0].Fingerprint)
 	}
 
-	ackPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	ackResults, err := fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("ACK: %v", err)
+	// 2. The client value comes second and carries the JA4L-C label.
+	if !strings.HasPrefix(results[1].Fingerprint, "JA4L-C=") {
+		t.Errorf("client fingerprint = %q, want JA4L-C= prefix", results[1].Fingerprint)
 	}
 
-	// 1. Both results should be emitted.
-	if len(synAckResults) != 1 {
-		t.Fatalf("SYN-ACK should emit 1 result, got %d", len(synAckResults))
-	}
-	if len(ackResults) != 1 {
-		t.Fatalf("ACK should emit 1 result, got %d", len(ackResults))
-	}
-
-	// 2. The server-side result must be JA4L-S.
-	if !strings.HasPrefix(synAckResults[0].Fingerprint, "JA4L-S=") {
-		t.Errorf("server fingerprint = %q, want JA4L-S= prefix",
-			synAckResults[0].Fingerprint)
-	}
-
-	// 3. The client-side result must be JA4L-C.
-	if !strings.HasPrefix(ackResults[0].Fingerprint, "JA4L-C=") {
-		t.Errorf("client fingerprint = %q, want JA4L-C= prefix",
-			ackResults[0].Fingerprint)
-	}
-
-	// 4. Both results carry the same Type ("ja4l"). Consumers distinguish
+	// 3. Both results carry the same Type ("ja4l"). Consumers distinguish
 	// them by the value prefix, not by Type. This matters for the
 	// detail view, which displays all JA4L events on one timeline row.
-	if synAckResults[0].Type != "ja4l" {
-		t.Errorf("server Type = %q, want ja4l", synAckResults[0].Type)
-	}
-	if ackResults[0].Type != "ja4l" {
-		t.Errorf("client Type = %q, want ja4l", ackResults[0].Type)
+	if results[0].Type != "ja4l" || results[1].Type != "ja4l" {
+		t.Errorf("types = %q and %q, want ja4l for both", results[0].Type, results[1].Type)
 	}
 
-	// 5. Server and client values must be textually different.
-	if synAckResults[0].Fingerprint == ackResults[0].Fingerprint {
-		t.Errorf("server and client fingerprints should differ, got %q for both",
-			synAckResults[0].Fingerprint)
+	// 4. Server and client values must be textually different.
+	if results[0].Fingerprint == results[1].Fingerprint {
+		t.Errorf("server and client fingerprints should differ, got %q for both", results[0].Fingerprint)
 	}
 }
 
@@ -874,37 +738,32 @@ func TestJA4LProducesNoValueWhenBothUDPPortsAre443(t *testing.T) {
 	}
 }
 
-// TestJA4LHalvesTheServerLatencyOfBadcurveballPcap holds the rule that the reference
-// states. `docs/specs/foxio/JA4L.md` R6 states that part a is half of the measured time.
-// R6 cites four FoxIO reference implementations that each divide by 2.
+// TestJA4LHalvesTheServerLatencyOfBadcurveballPcap holds the rounding rule of part a.
+// `docs/specs/foxio/JA4L.md` R6 states that each FoxIO implementation divides by 2 and
+// truncates.
+//
 // The test builds the handshake of `badcurveball.pcap` stream 0 rather than reads the
 // capture. That handshake spans 1563 microseconds and carries the server TTL 238.
 // The FoxIO per-stream vector holds `JA4L-S` of `781_238`, and 1563 / 2 truncates to 781.
 // A rounded half gives 782, so this handshake separates the two rounding rules.
 // Issue #166 holds the reading.
 func TestJA4LHalvesTheServerLatencyOfBadcurveballPcap(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
-
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(synPkt); len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %v", results)
+	plan := ja4lPlan{
+		ServerTTL: 238,
+		SynAck:    1563 * time.Microsecond,
+		Ack:       (1563 + 4355) * time.Microsecond,
+		D:         (1563 + 4355) * time.Microsecond,
+		E:         (1563 + 4355) * time.Microsecond,
+		F:         (1563 + 4355) * time.Microsecond,
 	}
 
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, 238, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(1563 * time.Microsecond)
-	results, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
+	results := playJA4L(t, NewJA4L(), plan)["F"]
+	if len(results) != 2 {
+		t.Fatalf("frame F: expected 2 results, got %d", len(results))
 	}
-	if len(results) != 1 {
-		t.Fatalf("SYN-ACK: expected 1 result, got %d", len(results))
-	}
-	if results[0].Fingerprint != "JA4L-S=781_238" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", results[0].Fingerprint, "JA4L-S=781_238")
+
+	if !strings.HasPrefix(results[0].Fingerprint, "JA4L-S=781_238_") {
+		t.Errorf("Fingerprint = %q, want the prefix %q", results[0].Fingerprint, "JA4L-S=781_238_")
 	}
 }
 
@@ -913,30 +772,22 @@ func TestJA4LHalvesTheServerLatencyOfBadcurveballPcap(t *testing.T) {
 // against the SYN-ACK. The time here is 4355 microseconds, which truncates to 2177.
 // Issue #166 holds the reading.
 func TestJA4LHalvesTheClientLatency(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
-
-	synPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
-
-	synAckPkt := buildTCPPacketWithIPs(t, serverIP, clientIP, 238, 443, 12345, true, true)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(1563 * time.Microsecond)
-	_, _ = fp.ProcessPacket(synAckPkt)
-
-	ackPkt := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	ackPkt.Metadata().Timestamp = baseTime.Add((1563 + 4355) * time.Microsecond)
-	results, err := fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("ACK: unexpected error: %v", err)
+	plan := ja4lPlan{
+		ServerTTL: 238,
+		SynAck:    1563 * time.Microsecond,
+		Ack:       (1563 + 4355) * time.Microsecond,
+		D:         (1563 + 4355) * time.Microsecond,
+		E:         (1563 + 4355) * time.Microsecond,
+		F:         (1563 + 4355) * time.Microsecond,
 	}
-	if len(results) != 1 {
-		t.Fatalf("ACK: expected 1 result, got %d", len(results))
+
+	results := playJA4L(t, NewJA4L(), plan)["F"]
+	if len(results) != 2 {
+		t.Fatalf("frame F: expected 2 results, got %d", len(results))
 	}
-	if results[0].Fingerprint != "JA4L-C=2177_64" {
-		t.Errorf("ACK: Fingerprint = %q, want %q", results[0].Fingerprint, "JA4L-C=2177_64")
+
+	if !strings.HasPrefix(results[1].Fingerprint, "JA4L-C=2177_64_") {
+		t.Errorf("Fingerprint = %q, want the prefix %q", results[1].Fingerprint, "JA4L-C=2177_64_")
 	}
 }
 
@@ -1056,15 +907,13 @@ func TestJA4LMovesNoClientPointForAPacketThatAcknowledgesPayload(t *testing.T) {
 	}
 }
 
-// TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6 holds the first half of the
-// complete request rule.
+// TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6 holds the rule that the request
+// moves no client point.
 //
-// `testdata/foxio-record/reference/python/common.py:77-83` returns a separate cache for a packet
-// whose highest layer is `http` or `http2`. That cache holds no point `A` and no point `B`,
-// so a packet carrying a whole HTTP request moves the client point of no connection.
-//
-// Stream 6 of `latest.pcapng` sends one complete `GET` request. The reference `JA4L-C` is
-// `32_128`, which is the bare ACK. Issue #196 holds the reading.
+// Stream 6 of `latest.pcapng` sends one complete `GET` request. The frozen record holds
+// `JA4L-C` as `32_128`, which is the bare ACK. The request fills point D, so the point of the
+// client value stays on the bare ACK. #888 moved the value to frame F, and part a of the client
+// value is still `32`.
 func TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
@@ -1076,49 +925,54 @@ func TestJA4LKeepsTheClientPointOnTheBareACKOfLatestPcapngStream6(t *testing.T) 
 		serverISN uint32 = 3731049676
 	)
 
-	synPkt := buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, true, false, clientISN, 0, nil)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
+	send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = baseTime.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
 
-	synAckPkt := buildTCPStreamPacket(t, serverIP, clientIP, 57, 80, 52939, true, true, serverISN, clientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(7831 * time.Microsecond)
-	results, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-S=3915_57" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", got, "JA4L-S=3915_57")
+		return results
 	}
 
-	ackPkt := buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, false, true, clientISN+1, serverISN+1, nil)
-	ackPkt.Metadata().Timestamp = baseTime.Add(7896 * time.Microsecond)
-	results, err = fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("bare ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=32_128" {
-		t.Errorf("bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=32_128")
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, true, false, clientISN, 0, nil), 0)
+
+	if results := send(buildTCPStreamPacket(t, serverIP, clientIP, 57, 80, 52939, true, true, serverISN, clientISN+1, nil),
+		7831*time.Microsecond); len(results) != 0 {
+		t.Errorf("SYN-ACK: expected no results, got %v", results)
 	}
 
-	// The request holds the blank line that ends the header block, so it moves no point.
+	if results := send(buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, false, true, clientISN+1, serverISN+1, nil),
+		7896*time.Microsecond); len(results) != 0 {
+		t.Errorf("bare ACK: expected no results, got %v", results)
+	}
+
+	// The request fills point D, and it writes no value.
 	request := []byte("GET /roots/dstrootcax3.crl HTTP/1.1\r\nHost: crl.identrust.com\r\n\r\n")
-	requestPkt := buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, false, true, clientISN+1, serverISN+1, request)
-	requestPkt.Metadata().Timestamp = baseTime.Add(8091 * time.Microsecond)
-	results, err = fp.ProcessPacket(requestPkt)
-	if err != nil {
-		t.Fatalf("complete request: unexpected error: %v", err)
-	}
-	if len(results) != 0 {
+	if results := send(buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, false, true, clientISN+1, serverISN+1, request),
+		8091*time.Microsecond); len(results) != 0 {
 		t.Errorf("complete request: expected no results, got %v", results)
 	}
+
+	// The response fills point E. A response carries no HTTP item, so it writes no value.
+	response := []byte("HTTP/1.1 200 OK\r\n\r\n")
+	if results := send(buildTCPStreamPacket(t, serverIP, clientIP, 57, 80, 52939, false, true, serverISN+1,
+		clientISN+1+uint32(len(request)), response), 9000*time.Microsecond); len(results) != 0 {
+		t.Errorf("response: expected no results, got %v", results)
+	}
+
+	// A non-request payload of the client fills point F, and it writes both values.
+	results := send(buildTCPStreamPacket(t, clientIP, serverIP, 128, 52939, 80, false, true, clientISN+1+uint32(len(request)),
+		serverISN+1+uint32(len(response)), []byte("tail")), 9500*time.Microsecond)
+	ja4lWantValues(t, "frame F", results, "JA4L-S=3915_57_454", "JA4L-C=32_128_250")
 }
 
 // TestJA4LWritesTheBareACKValueAloneOnHttpEmptyUseragentPcap holds the bare-ACK rule on
 // the three request packets of `http-empty-useragent.pcap`.
 //
-// The client bare ACK writes the one value, and neither the server bare ACK of frame 4 nor
-// the request line writes a second one. The maintainer ruled on 2026-12-01 UTC in #896 that
-// JA4L-C writes the bare-ACK value alone, and that ruling reverses #196.
+// The client bare ACK fills point C, and neither the server bare ACK of frame 4 nor the request
+// line moves it. The request fills point D and writes no value. The maintainer ruled on
+// 2026-12-01 UTC in #896 that the point never moves, and #888 moved the value to frame F.
 func TestJA4LWritesTheBareACKValueAloneOnHttpEmptyUseragentPcap(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
@@ -1129,58 +983,47 @@ func TestJA4LWritesTheBareACKValueAloneOnHttpEmptyUseragentPcap(t *testing.T) {
 		serverISN uint32 = 3940423380
 	)
 
-	synPkt := buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, true, false, clientISN, 0, nil)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
+	send := func(name string, packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = baseTime.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("%s: unexpected error: %v", name, err)
+		}
 
-	synAckPkt := buildTCPStreamPacket(t, loopback, loopback, 55, 9200, 57722, true, true, serverISN, clientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(53 * time.Microsecond)
-	_, _ = fp.ProcessPacket(synAckPkt)
-
-	ackPkt := buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true, clientISN+1, serverISN+1, nil)
-	ackPkt.Metadata().Timestamp = baseTime.Add(63 * time.Microsecond)
-	results, err := fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("client bare ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=5_64" {
-		t.Errorf("client bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=5_64")
+		return results
 	}
 
-	// The point sits on the client bare ACK, so this server bare ACK writes no second value.
-	serverAck := buildTCPStreamPacket(t, loopback, loopback, 55, 9200, 57722, false, true, serverISN+1, clientISN+1, nil)
-	serverAck.Metadata().Timestamp = baseTime.Add(74 * time.Microsecond)
-	results, err = fp.ProcessPacket(serverAck)
-	if err != nil {
-		t.Fatalf("server bare ACK: unexpected error: %v", err)
-	}
-	if len(results) != 0 {
-		t.Errorf("server bare ACK: expected no results, got %v", results)
-	}
-
-	// The request line holds no blank line, and it still writes no second value.
-	requestLine := buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
-		clientISN+1, serverISN+1, []byte("GET / HTTP/1.0\n"))
-	requestLine.Metadata().Timestamp = baseTime.Add(355780 * time.Microsecond)
-	results, err = fp.ProcessPacket(requestLine)
-	if err != nil {
-		t.Fatalf("request line: unexpected error: %v", err)
-	}
-	if len(results) != 0 {
-		t.Errorf("request line: expected no results, got %v", results)
+	for name, results := range map[string][]FingerprintResult{
+		"SYN": send("SYN", buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, true, false, clientISN, 0, nil), 0),
+		"SYN-ACK": send("SYN-ACK", buildTCPStreamPacket(t, loopback, loopback, 55, 9200, 57722, true, true,
+			serverISN, clientISN+1, nil), 53*time.Microsecond),
+		"client bare ACK": send("client bare ACK", buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
+			clientISN+1, serverISN+1, nil), 63*time.Microsecond),
+		// The point sits on the client bare ACK, so this server bare ACK moves nothing.
+		"server bare ACK": send("server bare ACK", buildTCPStreamPacket(t, loopback, loopback, 55, 9200, 57722, false, true,
+			serverISN+1, clientISN+1, nil), 74*time.Microsecond),
+		// The request line fills point D.
+		"request line": send("request line", buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
+			clientISN+1, serverISN+1, []byte("GET / HTTP/1.0\n")), 355780*time.Microsecond),
+		// A second client payload packet before any server payload fills no point.
+		"header line": send("header line", buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
+			clientISN+16, serverISN+1, []byte("User-Agent:\n")), 355849*time.Microsecond),
+	} {
+		if len(results) != 0 {
+			t.Errorf("%s: expected no results, got %v", name, ja4lFingerprints(results))
+		}
 	}
 
-	// The header line starts at the relative sequence number 16, so it moves no point.
-	headerLine := buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
-		clientISN+16, serverISN+1, []byte("User-Agent:\n"))
-	headerLine.Metadata().Timestamp = baseTime.Add(355849 * time.Microsecond)
-	results, err = fp.ProcessPacket(headerLine)
-	if err != nil {
-		t.Fatalf("header line: unexpected error: %v", err)
+	// The server answers and the client sends once more. Point E and point F fill, and the
+	// client value still measures the bare ACK: 10 microseconds halve to 5.
+	if results := send("response", buildTCPStreamPacket(t, loopback, loopback, 55, 9200, 57722, false, true,
+		serverISN+1, clientISN+28, []byte("HTTP/1.0 200 OK\n")), 356000*time.Microsecond); len(results) != 0 {
+		t.Errorf("response: expected no results, got %v", ja4lFingerprints(results))
 	}
-	if len(results) != 0 {
-		t.Errorf("header line: expected no results, got %v", results)
-	}
+
+	results := send("tail", buildTCPStreamPacket(t, loopback, loopback, 64, 57722, 9200, false, true,
+		clientISN+28, serverISN+17, []byte("tail")), 356200*time.Microsecond)
+	ja4lWantValues(t, "frame F", results, "JA4L-S=26_55_110", "JA4L-C=5_64_100")
 }
 
 // TestJA4LMovesNoServerPointForARepeatedSynAck holds the rule that point B never moves.
@@ -1191,12 +1034,10 @@ func TestJA4LWritesTheBareACKValueAloneOnHttpEmptyUseragentPcap(t *testing.T) {
 // `ja4plus/fingerprinters/ja4l.py:456-461` holds the same rule, and the port measured the
 // repeat on `ssh2.pcapng` stream 15 in its issue #272.
 //
-// Every FoxIO reference agrees here, so this is a reading and not a ruling. The maintainer
-// ruled on 2026-08-12 in issue #196 that the conformance harness compares the last emission,
-// which is what makes a repeated server value reach the comparison.
+// Every FoxIO reference agrees here, so this is a reading and not a ruling.
 //
 // The test holds FR-parity-17, FR-parity-18 and FR-parity-23. It builds two SYN-ACK packets,
-// and it asserts one server value.
+// and it asserts that the server value measures the first one.
 func TestJA4LMovesNoServerPointForARepeatedSynAck(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
@@ -1208,30 +1049,38 @@ func TestJA4LMovesNoServerPointForARepeatedSynAck(t *testing.T) {
 		serverISN uint32 = 2000
 	)
 
-	synPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
+	send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = baseTime.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
 
-	synAckPkt := buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, true, true, serverISN, clientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(12504 * time.Microsecond)
-	results, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
+		return results
 	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-S=6252_58" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", got, "JA4L-S=6252_58")
-	}
+
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil), 0)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, true, true, serverISN, clientISN+1, nil),
+		12504*time.Microsecond)
 
 	// The server repeats the SYN-ACK. The packet moves no point, and it reports no value.
-	repeatPkt := buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, true, true, serverISN, clientISN+1, nil)
-	repeatPkt.Metadata().Timestamp = baseTime.Add(18334 * time.Microsecond)
-	results, err = fp.ProcessPacket(repeatPkt)
-	if err != nil {
-		t.Fatalf("repeated SYN-ACK: unexpected error: %v", err)
-	}
-	if len(results) != 0 {
+	if results := send(buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, true, true, serverISN, clientISN+1, nil),
+		18334*time.Microsecond); len(results) != 0 {
 		t.Errorf("repeated SYN-ACK: expected no results, got %v", results)
 	}
+
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, nil),
+		30000*time.Microsecond)
+
+	payload := []byte("bytes")
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, payload),
+		30100*time.Microsecond)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, false, true, serverISN+1, clientISN+6, payload),
+		30300*time.Microsecond)
+
+	results := send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+6, serverISN+6, payload),
+		30400*time.Microsecond)
+	ja4lWantValues(t, "frame F", results, "JA4L-S=6252_58_100", "JA4L-C=8748_64_50")
 }
 
 // TestJA4LMovesNoClientPointWhenTheCaptureHoldsNoSYN holds the guard that a relative number
@@ -1264,61 +1113,39 @@ func TestJA4LMovesNoClientPointWhenTheCaptureHoldsNoSYN(t *testing.T) {
 	}
 }
 
-// TestJA4LWritesTwoPartsOnATCPConnectionInGeneve holds the TCP half of the ruling of
-// issue #127 in this repository. The port's issue #127 rules the JA4 ALPN value instead,
-// so a reader who reads that number bare reaches the wrong ruling. Issue #255 records the
-// collision. The ruling writes two parts on a TCP connection, and it declines the third part
-// that Wireshark writes there. Every candidate answer to the open QUIC question keeps this
-// part count, so this test holds under each one. `docs/specs/foxio/JA4L.md` R29 records the
-// split, R30 records the `tcp` literal that this project declines, and R35 records the open
-// question.
+// TestJA4LWritesThreePartsOnATCPConnectionInGeneve holds the TCP half of ruling #888.
 //
 // The `tcpdump-geneve.pcap` frame 13 per-packet vector holds `ja4.ja4l` as `93_64_124` and
 // `ja4.ja4ls` as `24_64_380`. The third number of each one is the Wireshark part c, which
 // `docs/specs/foxio/JA4L.md` R24 names as the numerator of `ja4.ja4l_delta`. The vector
-// holds that delta as `1.3`, and `124 / 93` reads `1.3`. This test holds the part count,
-// so it fails when a repair writes a marker on a TCP connection. Port issue #225 holds the
-// other half.
+// holds that delta as `1.3`, and `124 / 93` reads `1.3`. #127 declined part c until the
+// maintainer ruled on 2026-12-01 UTC in #888 that this library follows the dissector. This test
+// builds the packets that reach those two values, so it fails when a repair drops part c.
+// Port issue #225 holds the other half of #127, and Crank-Git/ja4plus#826 holds the other
+// half of #888.
 //
-// The test holds FR-parity-19. TestJA4LWritesNoTCPLiteralInAnyValue holds FR-parity-21, which
-// reads the same ruling over a TCP connection and a QUIC connection together.
-func TestJA4LWritesTwoPartsOnATCPConnectionInGeneve(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
-
-	syn := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 50000, 443, true, false)
-	syn.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(syn); len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %v", results)
+// The test holds FR-parity-19. TestJA4LWritesNoTCPLiteralOnAConnectionWithoutHTTP holds
+// FR-parity-21.
+func TestJA4LWritesThreePartsOnATCPConnectionInGeneve(t *testing.T) {
+	plan := ja4lPlan{
+		ServerTTL:  64,
+		ClientPort: 50000,
+		SynAck:     48 * time.Microsecond,
+		Ack:        234 * time.Microsecond,
+		D:          300 * time.Microsecond,
+		E:          1060 * time.Microsecond,
+		F:          1308 * time.Microsecond,
 	}
 
-	synAck := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 50000, true, true)
-	synAck.Metadata().Timestamp = baseTime.Add(48 * time.Microsecond)
-	serverResults, err := fp.ProcessPacket(synAck)
-	if err != nil {
-		t.Fatalf("SYN-ACK: %v", err)
-	}
-	if len(serverResults) != 1 {
-		t.Fatalf("SYN-ACK: expected one result, got %v", serverResults)
-	}
-	if serverResults[0].Fingerprint != "JA4L-S=24_64" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", serverResults[0].Fingerprint, "JA4L-S=24_64")
+	results := playJA4L(t, NewJA4L(), plan)
+
+	for _, name := range []string{"SYN", "SYN-ACK", "ACK", "D", "E"} {
+		if len(results[name]) != 0 {
+			t.Errorf("%s: expected no results, got %v", name, ja4lFingerprints(results[name]))
+		}
 	}
 
-	bareACK := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 50000, 443, false, true)
-	bareACK.Metadata().Timestamp = baseTime.Add(234 * time.Microsecond)
-	clientResults, err := fp.ProcessPacket(bareACK)
-	if err != nil {
-		t.Fatalf("bare ACK: %v", err)
-	}
-	if len(clientResults) != 1 {
-		t.Fatalf("bare ACK: expected one result, got %v", clientResults)
-	}
-	if clientResults[0].Fingerprint != "JA4L-C=93_64" {
-		t.Errorf("bare ACK: Fingerprint = %q, want %q", clientResults[0].Fingerprint, "JA4L-C=93_64")
-	}
+	ja4lWantValues(t, "frame F", results["F"], "JA4L-S=24_64_380", "JA4L-C=93_64_124")
 }
 
 // TestJA4LWritesThreePartsOnAQUICConnectionInSsh2Pcapng holds the ruling of issue #197.
@@ -1409,67 +1236,41 @@ func TestJA4LTimesASecondConnectionOnOneGroupingKeyFromItsOwnPoints(t *testing.T
 		secondServerISN uint32 = 700000
 	)
 
+	// connection plays one connection from the offset `start`, and it returns the results of
+	// the last packet. The payload packets are one byte each.
+	connection := func(start time.Duration, clientISN, serverISN uint32, synAck, ack time.Duration) []FingerprintResult {
+		send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+			packet.Metadata().Timestamp = baseTime.Add(start + at)
+			results, err := fp.ProcessPacket(packet)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+
+			return results
+		}
+
+		one := []byte("x")
+
+		send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil), 0)
+		send(buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, true, true, serverISN, clientISN+1, nil), synAck)
+		send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, nil), ack)
+		send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, one), ack+10*time.Millisecond)
+		send(buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, false, true, serverISN+1, clientISN+2, one), ack+20*time.Millisecond)
+
+		return send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+2, serverISN+2, one), ack+30*time.Millisecond)
+	}
+
 	// The first connection completes, and it reports both values.
-	syn := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, firstClientISN, 0, nil)
-	syn.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(syn); len(results) != 0 {
-		t.Fatalf("first SYN: expected no results, got %v", results)
-	}
-
-	synAck := buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, true, true, firstServerISN, firstClientISN+1, nil)
-	synAck.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	results, err := fp.ProcessPacket(synAck)
-	if err != nil {
-		t.Fatalf("first SYN-ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-S=50000_64" {
-		t.Errorf("first SYN-ACK: Fingerprint = %q, want %q", got, "JA4L-S=50000_64")
-	}
-
-	ack := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, firstClientISN+1, firstServerISN+1, nil)
-	ack.Metadata().Timestamp = baseTime.Add(200 * time.Millisecond)
-	results, err = fp.ProcessPacket(ack)
-	if err != nil {
-		t.Fatalf("first ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=50000_64" {
-		t.Errorf("first ACK: Fingerprint = %q, want %q", got, "JA4L-C=50000_64")
-	}
+	ja4lWantValues(t, "first connection", connection(0, firstClientISN, firstServerISN, 100*time.Millisecond, 200*time.Millisecond),
+		"JA4L-S=50000_64_5000", "JA4L-C=50000_64_5000")
 
 	// The second connection reuses the grouping key 10 seconds later, and no caller calls
-	// CleanupConnection between the two.
-	secondStart := baseTime.Add(10 * time.Second)
-
-	syn2 := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, secondClientISN, 0, nil)
-	syn2.Metadata().Timestamp = secondStart
-	if results, _ := fp.ProcessPacket(syn2); len(results) != 0 {
-		t.Fatalf("second SYN: expected no results, got %v", results)
-	}
-
-	// The second server value measures the second SYN and the second SYN-ACK. Without the
-	// restart the point B guard keeps the first timestamp, and the packet reports nothing.
-	synAck2 := buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, true, true, secondServerISN, secondClientISN+1, nil)
-	synAck2.Metadata().Timestamp = secondStart.Add(150 * time.Millisecond)
-	results, err = fp.ProcessPacket(synAck2)
-	if err != nil {
-		t.Fatalf("second SYN-ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-S=75000_64" {
-		t.Errorf("second SYN-ACK: Fingerprint = %q, want %q", got, "JA4L-S=75000_64")
-	}
-
-	// The second client value measures the second SYN-ACK and the second bare ACK. Without
-	// the restart it measures the first SYN-ACK, and the value grows with the age of the
+	// CleanupConnection between the two. Without the restart the point B guard keeps the first
+	// timestamp, and the client value measures the first SYN-ACK and grows with the age of the
 	// state.
-	ack2 := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, secondClientISN+1, secondServerISN+1, nil)
-	ack2.Metadata().Timestamp = secondStart.Add(320 * time.Millisecond)
-	results, err = fp.ProcessPacket(ack2)
-	if err != nil {
-		t.Fatalf("second ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=85000_64" {
-		t.Errorf("second ACK: Fingerprint = %q, want %q", got, "JA4L-C=85000_64")
-	}
+	ja4lWantValues(t, "second connection",
+		connection(10*time.Second, secondClientISN, secondServerISN, 150*time.Millisecond, 320*time.Millisecond),
+		"JA4L-S=75000_64_5000", "JA4L-C=85000_64_5000")
 }
 
 // TestJA4LKeepsPointAWhenARepeatedSYNCarriesTheSameInitialSequenceNumber holds the point A
@@ -1491,78 +1292,59 @@ func TestJA4LKeepsPointAWhenARepeatedSYNCarriesTheSameInitialSequenceNumber(t *t
 		serverISN uint32 = 5000
 	)
 
-	syn := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil)
-	syn.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(syn); len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %v", results)
+	send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = baseTime.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+
+		return results
 	}
 
-	repeated := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil)
-	repeated.Metadata().Timestamp = baseTime.Add(40 * time.Millisecond)
-	if results, _ := fp.ProcessPacket(repeated); len(results) != 0 {
-		t.Fatalf("repeated SYN: expected no results, got %v", results)
-	}
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil), 0)
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil), 40*time.Millisecond)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, true, true, serverISN, clientISN+1, nil), 100*time.Millisecond)
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, nil), 150*time.Millisecond)
 
-	// The value measures the first SYN. A restart here would measure the repeated SYN, and
-	// the value would read 30000.
-	synAck := buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, true, true, serverISN, clientISN+1, nil)
-	synAck.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	results, err := fp.ProcessPacket(synAck)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-S=50000_64" {
-		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", got, "JA4L-S=50000_64")
-	}
+	one := []byte("x")
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, one), 160*time.Millisecond)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 64, 443, 12345, false, true, serverISN+1, clientISN+2, one), 170*time.Millisecond)
+	results := send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+2, serverISN+2, one), 180*time.Millisecond)
+
+	// The server value measures the first SYN. A restart at the repeated SYN would measure the
+	// repeated SYN, and part a would read 30000.
+	ja4lWantValues(t, "frame F", results, "JA4L-S=50000_64_5000", "JA4L-C=25000_64_5000")
 }
 
 // TestJA4LHoldsOneClientValueForOneConnection holds FR-parity-16.
 //
 // The connection holds one client measurement point, and it writes one client value. A later
 // packet of the same shape writes no second value. The maintainer ruled on 2026-12-01 UTC in
-// #896 that JA4L-C writes the bare-ACK value alone, and that ruling reverses #196. The
-// conformance harness still compares the last emission, which #196 ruled, and that emission
-// is now the only one.
+// #896 that the point never moves, and that ruling reverses #196. The conformance harness
+// still compares the last emission, which #196 ruled, and that emission is now the only one.
 //
 // Port issue #272 holds the other half of FR-parity-16.
 func TestJA4LHoldsOneClientValueForOneConnection(t *testing.T) {
 	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
 
-	syn := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, true, false)
-	syn.Metadata().Timestamp = baseTime
-	if results, _ := fp.ProcessPacket(syn); len(results) != 0 {
-		t.Fatalf("SYN: expected no results, got %v", results)
+	results := playJA4L(t, fp, ja4lStandardPlan())
+	if len(results["F"]) != 2 {
+		t.Fatalf("frame F: expected the server value and the client value, got %v", ja4lFingerprints(results["F"]))
 	}
 
-	synAck := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, true, true)
-	synAck.Metadata().Timestamp = baseTime.Add(50 * time.Millisecond)
-	if results, _ := fp.ProcessPacket(synAck); len(results) != 1 {
-		t.Fatalf("SYN-ACK: expected one result, got %v", results)
-	}
+	// A later packet of the client writes no second value. Point F holds a time already.
+	later := buildTCPStreamPacket(t, net.IP{192, 168, 1, 1}, net.IP{10, 0, 0, 1}, 64, 12345, 443, false, true,
+		ja4lClientISN+1+24, ja4lServerISN+1+19, []byte("more"))
+	later.Metadata().Timestamp = time.Date(2024, 1, 1, 0, 0, 1, 0, time.UTC)
 
-	firstACK := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 443, false, true)
-	firstACK.Metadata().Timestamp = baseTime.Add(100 * time.Millisecond)
-	firstResults, err := fp.ProcessPacket(firstACK)
+	got, err := fp.ProcessPacket(later)
 	if err != nil {
-		t.Fatalf("first bare ACK: unexpected error: %v", err)
-	}
-	if len(firstResults) != 1 {
-		t.Fatalf("first bare ACK: expected one result, got %v", firstResults)
+		t.Fatalf("later packet: unexpected error: %v", err)
 	}
 
-	// The second packet runs from the server to the client. The point sits on the first
-	// packet, so the second packet writes no value.
-	secondACK := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 12345, false, true)
-	secondACK.Metadata().Timestamp = baseTime.Add(150 * time.Millisecond)
-	secondResults, err := fp.ProcessPacket(secondACK)
-	if err != nil {
-		t.Fatalf("second bare ACK: unexpected error: %v", err)
-	}
-	if len(secondResults) != 0 {
-		t.Fatalf("second bare ACK: expected no results, got %v", secondResults)
+	if len(got) != 0 {
+		t.Fatalf("later packet: expected no results, got %v", ja4lFingerprints(got))
 	}
 
 	// The connection holds one client point, so the state map holds one entry for `C`.
@@ -1570,37 +1352,26 @@ func TestJA4LHoldsOneClientValueForOneConnection(t *testing.T) {
 	if !held {
 		t.Fatalf("the fingerprinter holds no connection, and it holds %v", fp.connections)
 	}
+
 	if _, held := conn.timestamps["C"]; !held {
 		t.Errorf("the connection holds no client point, and it holds %v", conn.timestamps)
 	}
 }
 
-// TestJA4LWritesNoTCPLiteralInAnyValue holds FR-parity-21.
+// TestJA4LWritesNoTCPLiteralOnAConnectionWithoutHTTP holds FR-parity-21.
 //
-// `docs/specs/foxio/JA4L.md` R30 records the split that this project declines. Wireshark
-// writes the format `"%d_%d_tcp"` at `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1348` and at
-// `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1354`, and Zeek writes no such marker at
-// `zeek/scripts/fingerprints/ja4l/main.zeek:162`. The maintainer ruled on issue #247, and round 25 of the
-// `## Changelog` of `docs/specs/spec.md` records it: "The maintainer ruled on #247, and
-// `#127` stands."
-//
-// The library writes a marker for a QUIC connection alone, at `ja4l.go:487-489`. This test
-// reads a TCP connection and a QUIC connection together, so it fails when a repair writes the
-// literal `tcp` on either one. Port issue #225 holds the other half.
-func TestJA4LWritesNoTCPLiteralInAnyValue(t *testing.T) {
-	fp := NewJA4L()
+// `docs/specs/foxio/JA4L.md` R30 records that Wireshark writes the format `"%d_%d_tcp"` for a
+// packet that carries the HTTP item. Ruling #888 follows the dissector, and the literal
+// belongs to that case alone. A TCP connection that carries no HTTP request writes a
+// latency as the third part, and a QUIC connection writes the marker `quic`. This test reads
+// the two together, so it fails when a repair writes the literal `tcp` on either one.
+// Port issue #225 holds the other half.
+func TestJA4LWritesNoTCPLiteralOnAConnectionWithoutHTTP(t *testing.T) {
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	clientIP := net.IP{192, 168, 1, 1}
 	serverIP := net.IP{10, 0, 0, 1}
 
-	syn := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 50000, 443, true, false)
-	syn.Metadata().Timestamp = baseTime
-	synAck := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 443, 50000, true, true)
-	synAck.Metadata().Timestamp = baseTime.Add(48 * time.Microsecond)
-	bareACK := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 50000, 443, false, true)
-	bareACK.Metadata().Timestamp = baseTime.Add(234 * time.Microsecond)
-
-	tcpValues := ja4lCollectValues(t, fp, syn, synAck, bareACK)
+	tcpValues := ja4lFingerprints(playJA4L(t, NewJA4L(), ja4lStandardPlan())["F"])
 	if len(tcpValues) != 2 {
 		t.Fatalf("the TCP connection reports %d values, and it must report the server value and the client value: %v",
 			len(tcpValues), tcpValues)
@@ -1621,9 +1392,15 @@ func TestJA4LWritesNoTCPLiteralInAnyValue(t *testing.T) {
 			len(quicValues), quicValues)
 	}
 
-	for _, value := range append(tcpValues, quicValues...) {
+	for _, value := range tcpValues {
 		if strings.Contains(value, "tcp") {
-			t.Errorf("the value %q holds the literal tcp, and R30 records the split that this project declines", value)
+			t.Errorf("the value %q holds the literal tcp on a connection without HTTP", value)
+		}
+	}
+
+	for _, value := range quicValues {
+		if !strings.HasSuffix(value, "_quic") {
+			t.Errorf("the value %q does not end with the marker quic", value)
 		}
 	}
 }
@@ -1661,8 +1438,10 @@ func TestTheRegisterHoldsAJA4LDeclineForEveryFileThatPublishesNoJA4LKey(t *testi
 	// produces no JA4L value needs none. `tls-handshake.pcapng` holds QUIC Initial packets
 	// alone, so no connection of it fills point C or point D, and issue #447 moved the
 	// server emission to the point D frame. Issue #447 therefore removed the 20 entries of
-	// that capture, and the run now reaches no JA4L comparison for it.
-	declineCaptures := []string{"CVE-2018-6794.pcap", "https-connect.pcap"}
+	// that capture, and the run now reaches no JA4L comparison for it. `CVE-2018-6794.pcap`
+	// holds no bare ACK that fills point C, so #888 moved the value to a frame that the
+	// capture never reaches, and the #361 declines of that capture left the register.
+	declineCaptures := []string{"https-connect.pcap"}
 
 	declines := make(map[string]int, len(captures))
 
@@ -1732,181 +1511,6 @@ func ja4lCollectValues(t *testing.T, fp *JA4LFingerprinter, packets ...gopacket.
 	return values
 }
 
-// #685 read the JA4L request completeness gate on 2026-08-15 UTC, and this file holds the
-// separating packet of that reading.
-//
-// **The gate held two fixed byte groups, `\r\n\r\n` and `\n\n`, and the pair declined the
-// terminator `\n\r\n`.** So one request moved the JA4L client measurement point, and a
-// request with any other terminator did not.
-//
-// **The reading found its own deciding source, and it is not the ruling of #298.** #298
-// ruled the header block terminator of `internal/parser/http.go`, which answers where a
-// JA4H value ends its header block. This gate answers a different question: does the
-// reference route the packet to a cache that holds no measurement point.
-// `testdata/foxio-record/reference/python/common.py:78` routes on `hl`. `testdata/foxio-record/reference/python/ja4.py:389` sets `hl` from the layer name
-// that tshark reports. So the Wireshark HTTP dissector decides.
-//
-// **Wireshark v4.6.0 reads `\n\r\n` as a complete header block.** `epan/tvbuff.c:4203`
-// compiles the line-end pattern over both `\r` and `\n`, so a bare line feed ends a line.
-// `epan/req_resp_hdrs.c:143` then breaks out of the header loop on the first line of
-// length 0. The two readings reach one repair, and they reach it for two reasons.
-//
-// **No capture of the FoxIO corpus holds a mixed terminator**, so this test builds the
-// packet that no vector reaches. `.claude/rules/rulings.md` `## Where a ruling is recorded`
-// asks for exactly that. **Issue #685 is the reversal path.**
-
-// mixedLineEndingRequest holds an HTTP request whose header block ends `\n\r\n`.
-// Each header line ends with one line feed, and the empty line ends with `\r\n`.
-const mixedLineEndingRequest = "GET / HTTP/1.1\nHost: example.com\n\r\n"
-
-// buildJA4LPayloadACK builds the bare ACK of a handshake, and it carries one payload.
-// The initial sequence numbers of the connection are 0, so the absolute 1 that this packet
-// carries is the relative 1 that clientPoint reads.
-//
-// **`buildTCPStreamPacket` in `ja4l_test.go` builds the same packet, and it reads IPv6 as
-// well.** This helper fixes the sequence numbers and the ports that its own case needs, and
-// that caller takes both. **A later change may fold the two together.** Batch #708 recorded
-// the duplication and made no code change, because a consolidation of a test helper is no
-// documentation repair.
-func buildJA4LPayloadACK(t testing.TB, srcIP, dstIP net.IP, ttl uint8, payload string) gopacket.Packet {
-	t.Helper()
-	eth := &layers.Ethernet{
-		SrcMAC:       []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x01},
-		DstMAC:       []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x02},
-		EthernetType: layers.EthernetTypeIPv4,
-	}
-	ip := &layers.IPv4{
-		SrcIP:    srcIP,
-		DstIP:    dstIP,
-		Protocol: layers.IPProtocolTCP,
-		Version:  4,
-		TTL:      ttl,
-	}
-	tcp := &layers.TCP{
-		SrcPort: layers.TCPPort(12345),
-		DstPort: layers.TCPPort(80),
-		ACK:     true,
-		Seq:     1,
-		Ack:     1,
-		Window:  65535,
-	}
-	_ = tcp.SetNetworkLayerForChecksum(ip)
-	buf := gopacket.NewSerializeBuffer()
-	opts := gopacket.SerializeOptions{FixLengths: true, ComputeChecksums: true}
-	err := gopacket.SerializeLayers(buf, opts, eth, ip, tcp, gopacket.Payload([]byte(payload)))
-	if err != nil {
-		t.Fatalf("failed to serialize the packet: %v", err)
-	}
-
-	return gopacket.NewPacket(buf.Bytes(), layers.LayerTypeEthernet, gopacket.Default)
-}
-
-func TestTheRequestGateReadsEveryPairOfLineEndingsAsOneTerminator(t *testing.T) {
-	cases := []struct {
-		name    string
-		payload string
-		held    bool
-	}{
-		{
-			name:    "two carriage return line feeds",
-			payload: "GET / HTTP/1.1\r\nHost: example.com\r\n\r\n",
-			held:    true,
-		},
-		{
-			name:    "two line feeds",
-			payload: "GET / HTTP/1.1\nHost: example.com\n\n",
-			held:    true,
-		},
-		{
-			name:    "a carriage return line feed and then a line feed",
-			payload: "GET / HTTP/1.1\r\nHost: example.com\r\n\n",
-			held:    true,
-		},
-		{
-			name:    "a line feed and then a carriage return line feed",
-			payload: mixedLineEndingRequest,
-			held:    true,
-		},
-		{
-			name:    "no empty line",
-			payload: "GET / HTTP/1.1\r\nHost: example.com\r\n",
-			held:    false,
-		},
-		{
-			name:    "no request line",
-			payload: "not a request\r\n\r\n",
-			held:    false,
-		},
-	}
-
-	for _, one := range cases {
-		t.Run(one.name, func(t *testing.T) {
-			read := holdsACompleteHTTPRequest([]byte(one.payload))
-			if read != one.held {
-				t.Errorf("the gate reports %t for %q, and the reading of #685 states %t",
-					read, one.payload, one.held)
-			}
-		})
-	}
-}
-
-// ja4lClientValueForPayload drives a whole handshake and returns the JA4L-C value that the
-// third packet produces. It returns the empty string when the packet produces none.
-func ja4lClientValueForPayload(t *testing.T, payload string) string {
-	t.Helper()
-	base := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{192, 168, 1, 1}
-	serverIP := net.IP{10, 0, 0, 1}
-
-	fingerprinter := NewJA4L()
-
-	syn := buildTCPPacketWithIPs(t, clientIP, serverIP, 64, 12345, 80, true, false)
-	syn.Metadata().Timestamp = base
-	if _, err := fingerprinter.ProcessPacket(syn); err != nil {
-		t.Fatalf("the SYN packet returned an error: %v", err)
-	}
-
-	synAck := buildTCPPacketWithIPs(t, serverIP, clientIP, 64, 80, 12345, true, true)
-	synAck.Metadata().Timestamp = base.Add(100 * time.Millisecond)
-	if _, err := fingerprinter.ProcessPacket(synAck); err != nil {
-		t.Fatalf("the SYN-ACK packet returned an error: %v", err)
-	}
-
-	request := buildJA4LPayloadACK(t, clientIP, serverIP, 64, payload)
-	request.Metadata().Timestamp = base.Add(150 * time.Millisecond)
-	results, err := fingerprinter.ProcessPacket(request)
-	if err != nil {
-		t.Fatalf("the request packet returned an error: %v", err)
-	}
-
-	for _, result := range results {
-		if strings.HasPrefix(result.Fingerprint, "JA4L-C=") {
-			return result.Fingerprint
-		}
-	}
-
-	return ""
-}
-
-func TestAMixedLineEndingRequestMovesNoClientMeasurementPoint(t *testing.T) {
-	// The positive control proves that this harness reaches the client measurement point.
-	// A payload that ends no header block reaches the cache of any other TCP packet, so it
-	// moves the point and it completes a value. Without this control the negative case
-	// below would pass for any reason that produces no result at all.
-	partial := "GET / HTTP/1.1\r\nHost: example.com\r\n"
-	if value := ja4lClientValueForPayload(t, partial); value == "" {
-		t.Fatalf("the partial request produced no JA4L-C value, so this test proves nothing"+
-			" about the gate; the harness reaches no client measurement point for %q", partial)
-	}
-
-	// The reference routes a packet that tshark reports as `http` to a cache that holds no
-	// measurement point, so a whole request completes no JA4L-C value.
-	if value := ja4lClientValueForPayload(t, mixedLineEndingRequest); value != "" {
-		t.Errorf("the request packet produced %q, and the reading of #685 states that"+
-			" a whole request moves no client measurement point", value)
-	}
-}
-
 // TestJA4LReportsNoServerValueOnAReorderedCapture records what this library does today when
 // a capture delivers the SYN-ACK before the SYN. It builds the packet sequence that separates
 // the two packet orders, because no FoxIO vector reaches it.
@@ -1963,17 +1567,17 @@ func TestJA4LReportsNoServerValueOnAReorderedCapture(t *testing.T) {
 	}
 }
 
-// TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture records the gap that
-// issue #212 measures against `testdata/foxio-record/reference/python/ja4.py`.
+// TestJA4LReportsBothValuesOnFrameFOfAReorderedCapture records the effect of #888 on the
+// gap that issue #212 measured against `testdata/foxio-record/reference/python/ja4.py`.
 //
 // `testdata/foxio-record/reference/python/ja4.py:563` calls `calculate_ja4_latency` on the bare ACK, and
 // `testdata/foxio-record/reference/python/ja4.py:165-168` reports JA4L-S there whenever the connection holds both server
-// points. The packet order moves neither test. This library reports the client value alone on
-// that packet, so a reordered capture reaches no server value at all.
+// points. The dissector reports both values on frame F, so a reordered capture that holds the
+// SYN, the SYN-ACK and the three payload packets reaches both of them there.
 //
 // This test asserts the present behavior, and it states no rule. Issue #212 holds the open
 // question.
-func TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture(t *testing.T) {
+func TestJA4LReportsBothValuesOnFrameFOfAReorderedCapture(t *testing.T) {
 	fp := NewJA4L()
 	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	clientIP := net.IP{192, 168, 1, 1}
@@ -1984,29 +1588,31 @@ func TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture(t *testing
 		serverISN uint32 = 2000
 	)
 
-	synAckPkt := buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, true, true, serverISN, clientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(12504 * time.Microsecond)
-	if _, err := fp.ProcessPacket(synAckPkt); err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
+	send := func(packet gopacket.Packet, at time.Duration) []FingerprintResult {
+		packet.Metadata().Timestamp = baseTime.Add(at)
+		results, err := fp.ProcessPacket(packet)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+
+		return results
 	}
 
-	synPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil)
-	synPkt.Metadata().Timestamp = baseTime
-	if _, err := fp.ProcessPacket(synPkt); err != nil {
-		t.Fatalf("SYN: unexpected error: %v", err)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, true, true, serverISN, clientISN+1, nil), 12504*time.Microsecond)
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, true, false, clientISN, 0, nil), 0)
+
+	// The bare ACK completes the handshake, and it reports no value.
+	if results := send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, nil),
+		24000*time.Microsecond); len(results) != 0 {
+		t.Errorf("bare ACK: expected no results, got %v", ja4lFingerprints(results))
 	}
 
-	// The bare ACK completes the handshake. It reports the client value, and it reports no
-	// server value.
-	ackPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, nil)
-	ackPkt.Metadata().Timestamp = baseTime.Add(24000 * time.Microsecond)
-	results, err := fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("bare ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=5748_64" {
-		t.Errorf("bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=5748_64")
-	}
+	one := []byte("x")
+	send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+1, serverISN+1, one), 24100*time.Microsecond)
+	send(buildTCPStreamPacket(t, serverIP, clientIP, 58, 443, 12345, false, true, serverISN+1, clientISN+2, one), 24300*time.Microsecond)
+	results := send(buildTCPStreamPacket(t, clientIP, serverIP, 64, 12345, 443, false, true, clientISN+2, serverISN+2, one), 24700*time.Microsecond)
+
+	ja4lWantValues(t, "frame F", results, "JA4L-S=6252_58_100", "JA4L-C=5748_64_200")
 }
 
 // The tests of this file hold part a of a JA4L value for an interval below 2 microseconds.
@@ -2025,55 +1631,35 @@ func TestJA4LReportsOnlyTheClientValueOnTheBareACKOfAReorderedCapture(t *testing
 // The port writes `int((end - start) / LATENCY_DIVISOR)` at
 // `ja4plus/fingerprinters/ja4l.py:422` of tag `v1.3.0`, with no floor.
 
-// The two hosts and the two initial sequence numbers serve every connection of this file.
-var (
-	ja4lSubMicrosecondClient = net.IP{192, 168, 1, 1}
-	ja4lSubMicrosecondServer = net.IP{10, 0, 0, 1}
-)
-
-const (
-	ja4lSubMicrosecondClientISN uint32 = 1000
-	ja4lSubMicrosecondServerISN uint32 = 2000
-)
-
-// ja4lHandshake sends the SYN, the SYN-ACK and the bare ACK of one connection at the three
-// offsets from one base time. It returns the results of the SYN-ACK and of the bare ACK.
+// ja4lHandshake plays one connection with the three offsets for the SYN, the SYN-ACK and the
+// bare ACK, and it returns the two results of frame F. The three payload packets follow the
+// bare ACK by 1, 2 and 3 microseconds, so no later interval moves the value of part a.
 func ja4lHandshake(t *testing.T, syn, synAck, ack time.Duration) (server, client []FingerprintResult) {
 	t.Helper()
 
-	fp := NewJA4L()
-	base := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-
-	synPkt := buildTCPStreamPacket(t, ja4lSubMicrosecondClient, ja4lSubMicrosecondServer, 64, 12345, 443,
-		true, false, ja4lSubMicrosecondClientISN, 0, nil)
-	synPkt.Metadata().Timestamp = base.Add(syn)
-	if _, err := fp.ProcessPacket(synPkt); err != nil {
-		t.Fatalf("SYN: unexpected error: %v", err)
+	plan := ja4lPlan{
+		ClientTTL: 64,
+		ServerTTL: 58,
+		Syn:       syn,
+		SynAck:    synAck,
+		Ack:       ack,
+		D:         ack + time.Microsecond,
+		E:         ack + 2*time.Microsecond,
+		F:         ack + 3*time.Microsecond,
 	}
 
-	synAckPkt := buildTCPStreamPacket(t, ja4lSubMicrosecondServer, ja4lSubMicrosecondClient, 58, 443, 12345,
-		true, true, ja4lSubMicrosecondServerISN, ja4lSubMicrosecondClientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = base.Add(synAck)
-	server, err := fp.ProcessPacket(synAckPkt)
-	if err != nil {
-		t.Fatalf("SYN-ACK: unexpected error: %v", err)
+	results := playJA4L(t, NewJA4L(), plan)["F"]
+	if len(results) != 2 {
+		t.Fatalf("frame F: expected the server value and the client value, got %v", ja4lFingerprints(results))
 	}
 
-	ackPkt := buildTCPStreamPacket(t, ja4lSubMicrosecondClient, ja4lSubMicrosecondServer, 64, 12345, 443,
-		false, true, ja4lSubMicrosecondClientISN+1, ja4lSubMicrosecondServerISN+1, nil)
-	ackPkt.Metadata().Timestamp = base.Add(ack)
-	client, err = fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("bare ACK: unexpected error: %v", err)
-	}
-
-	return server, client
+	return results[:1], results[1:]
 }
 
 func TestJA4LWritesZeroForAServerIntervalOfOneMicrosecond(t *testing.T) {
 	server, _ := ja4lHandshake(t, 0, time.Microsecond, 100*time.Microsecond)
 
-	if got, want := ja4lLastFingerprint(t, server), "JA4L-S=0_58"; got != want {
+	if got, want := ja4lLastFingerprint(t, server), "JA4L-S=0_58_0"; got != want {
 		t.Errorf("SYN-ACK: Fingerprint = %q, want %q", got, want)
 	}
 }
@@ -2081,7 +1667,7 @@ func TestJA4LWritesZeroForAServerIntervalOfOneMicrosecond(t *testing.T) {
 func TestJA4LWritesZeroForAClientIntervalOfOneMicrosecond(t *testing.T) {
 	_, client := ja4lHandshake(t, 0, 100*time.Microsecond, 101*time.Microsecond)
 
-	if got, want := ja4lLastFingerprint(t, client), "JA4L-C=0_64"; got != want {
+	if got, want := ja4lLastFingerprint(t, client), "JA4L-C=0_64_0"; got != want {
 		t.Errorf("bare ACK: Fingerprint = %q, want %q", got, want)
 	}
 }
@@ -2102,24 +1688,24 @@ func TestJA4LWritesOneForANegativeInterval(t *testing.T) {
 			syn:        50 * time.Microsecond,
 			synAck:     0,
 			ack:        100 * time.Microsecond,
-			wantServer: "JA4L-S=1_58",
-			wantClient: "JA4L-C=50_64",
+			wantServer: "JA4L-S=1_58_0",
+			wantClient: "JA4L-C=50_64_0",
 		},
 		{
 			name:       "the bare ACK carries a timestamp before the SYN-ACK",
 			syn:        0,
 			synAck:     100 * time.Microsecond,
 			ack:        50 * time.Microsecond,
-			wantServer: "JA4L-S=50_58",
-			wantClient: "JA4L-C=1_64",
+			wantServer: "JA4L-S=50_58_0",
+			wantClient: "JA4L-C=1_64_0",
 		},
 		{
 			name:       "the bare ACK carries a timestamp 1 microsecond before the SYN-ACK",
 			syn:        0,
 			synAck:     100 * time.Microsecond,
 			ack:        99 * time.Microsecond,
-			wantServer: "JA4L-S=50_58",
-			wantClient: "JA4L-C=1_64",
+			wantServer: "JA4L-S=50_58_0",
+			wantClient: "JA4L-C=1_64_0",
 		},
 	}
 

@@ -10,8 +10,9 @@ mockups: []
 ## Purpose
 
 JA4LS is the server form of the JA4L latency method. **This project emits the value, and
-it emits no second type.** `ja4l.go:183` and `ja4l.go:381` each write a `JA4L-S=` label, and
-`ja4l.go:493` writes `Type: "ja4l"` for every result of the fingerprinter.
+it emits no second type.** `writeBothValues` and `processUDP` in `ja4l.go` each write a
+`JA4L-S=` label through `emitResult`, and `emitResult` writes `Type: "ja4l"` for every result of
+the fingerprinter.
 
 **This section read `This project does not implement it` and cited `ja4l.go:198` until
 2026-08-13, and both statements were wrong.** `ja4l.go:198` holds `return nil, nil`. The
@@ -61,8 +62,8 @@ it.
 https://github.com/Crank-Git/ja4plus-go/issues/60#issuecomment-5275948279. The requirement was
 wrong, and the code
 was right. It read `JA4LFingerprinter` emits a result whose `Type` is `ja4ls` before that
-ruling. `ja4l.go:183` and `ja4l.go:381` each emit the server value today, and `ja4l.go:493`
-writes `Type: "ja4l"` for every result. `## Behaviour rules` below states that JA4LS reaches
+ruling. `writeBothValues` and `processUDP` in `ja4l.go` each emit the server value today, and
+`emitResult` writes `Type: "ja4l"` for every result. `## Behaviour rules` below states that JA4LS reaches
 no type of its own, so the file contradicted itself. `ja4plus/processor.py:106` at `v1.1.0`
 registers `("ja4l", JA4LFingerprinter)`, so the port writes one type for both methods. The
 `Type` field is part of the surface that `v1.0.0` freezes. #60 records the measurement.
@@ -78,11 +79,24 @@ to the distance formula of R19, which `CalculateDistance` holds and no fingerpri
 **The maintainer confirms both rulings or reverses them, and #60 is the reversal path.**
 Neither amendment changes code, and `ja4ls_test.go` holds each one as a test.
 
+**The maintainer ruled on 2026-12-01 UTC in #888 that JA4LS follows the dissector.** FR-ja4ls-3
+holds the ruling. `FR-parity-19` named two parts on a TCP connection, and ruling #127 declined
+the third part, so this ruling reverses #127 for JA4LS. The Zeek package writes a third part
+on a TLS connection alone, and it writes `q` on QUIC, so the Zeek values that differ are
+recorded differences. Issue #888 is the reversal path, and Crank-Git/ja4plus#826 holds the
+port half.
+
 - **FR-ja4ls-1** — `JA4LFingerprinter` emits the JA4LS value in a result whose `Type` is
   `ja4l`. The `JA4L-S=` label of the fingerprint names the method.
 - **FR-ja4ls-2** — The JA4LS value measures the server side of the connection.
-- **FR-ja4ls-3** — The value holds two timing parts on a TCP connection, under
-  FR-parity-19.
+- **FR-ja4ls-3** — The value holds a third part on a TCP connection, under ruling #888 of
+  2026-12-01 UTC. The third part is half of the interval between the first client packet that
+  carries a payload and the next server packet that carries a payload. The connection writes
+  the value on the second client packet that carries a payload, as
+  `wireshark/source/packet-ja4.c:1338-1417` does.
+- **FR-ja4ls-3a** — A server packet that carries an HTTP request writes the value on its own
+  frame, and the third part is the literal `tcp`, under ruling #888.
+- **FR-ja4ls-3b** — The SYN-ACK frame writes no JA4LS value, under ruling #888.
 - **FR-ja4ls-4** — The value holds `quic` as a third part on a QUIC connection, under
   FR-parity-20.
 - **FR-ja4ls-5** — The fingerprinter reports one JA4LS value for one connection.
@@ -94,7 +108,8 @@ Neither amendment changes code, and `ja4ls_test.go` holds each one as a test.
 - **FR-ja4ls-8** — The first part is half of the interval between the two measurement
   points. No propagation factor reaches the value.
 - **FR-ja4ls-9** — A connection that reaches no server measurement point produces no JA4LS
-  value.
+  value. A TCP connection that holds no bare ACK, or that holds fewer than two client packets
+  with a payload and one server packet with a payload, produces no JA4LS value.
 
 ### The interface
 

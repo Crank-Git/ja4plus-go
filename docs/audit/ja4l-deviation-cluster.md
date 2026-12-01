@@ -11,7 +11,13 @@ Issue #443 produced it, under Epic #441. `.claude/rules/rulings.md` states who r
 `## Cause 3 — the QUIC client measurement point, and a reference split` below records the
 ruling, the re-measurement and the three register entries it wrote.
 
-**The maintainer kept ruling #127 on 2026-08-15 UTC, so cause 1 is settled.** Comment
+**The maintainer ruled on 2026-12-01 UTC in #888 that this library follows the Wireshark
+dissector, and that ruling reverses ruling #127.** The library writes the third part on the
+frame that the dissector writes it, so the register holds no entry under ruling #127 today.
+**The sections below record the state of 2026-08-15 UTC, and they decide nothing today.**
+`docs/specs/foxio/JA4L.md` R38 states the rule that replaced them.
+
+**The maintainer kept ruling #127 on 2026-08-15 UTC, so cause 1 was settled until #888.** Comment
 5299851784 of issue #441 holds the decline of the reversal. Issue #682 wrote the 149 entries
 that record the price. Issue #127 is the reversal path.
 

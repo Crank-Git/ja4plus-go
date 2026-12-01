@@ -17,10 +17,11 @@ to R4 of `docs/specs/foxio/JA4L.md` hold the reading, and the image example is
 |---|---|---|
 | a | The one-way latency, in microseconds. | R5 to R10 |
 | b | The observed time-to-live of the client packet. | R11 to R13 |
-| c | The one-way application handshake latency. | R14 to R16 |
+| c | The one-way application latency of the connection. | R14 to R16, R38 |
 
 **Part a is half of the interval between two measurement points.** R6 holds the reading.
-**On a TCP connection the two points are the client ACK and the server SYN-ACK**, under R7.
+**On a TCP connection the two points are the bare ACK of the client and the SYN-ACK of the
+server**, under R7.
 **On a QUIC connection they are the client handshake packet and the last server handshake
 packet**, under R8.
 
@@ -56,13 +57,25 @@ contract keeps unexported. The maintainer ruled that in issue #356 on 2026-08-13
 **The `Type` field holds `ja4l` for both labels.** So a caller reads the label of the value
 to tell the two methods apart, and it does not read the `Type` field.
 
-**The value writes two parts on a TCP connection, and three on a QUIC connection.** The two
-parts are part a and part b of the table above. **The third part of a QUIC value holds the
-protocol marker `quic`, and it holds no application handshake latency.** Issue #197 and
-issue #127 hold the reading, and `emitResult` in `ja4l.go` writes the marker.
+**The value writes three parts on a TCP connection, and three on a QUIC connection.**
+The maintainer ruled on 2026-12-01 UTC in #888 that this library follows the Wireshark
+dissector, and R38 states the rule.
 
-**So this library writes no part c of the image form.** Ruling #127 declines it on a TCP
-connection, and R29 of `docs/specs/foxio/JA4L.md` records the reference split behind it.
+**The two values of a TCP connection land on one frame, and that frame is later than the
+handshake.** The bare ACK fills point C. The first client packet with a payload fills point
+D, the next server packet with a payload fills point E, and the next client packet with a
+payload fills point F. **Frame F writes both values.** The third part of JA4L is half of the
+interval between point E and point F, and the third part of JA4LS is half of the interval
+between point D and point E. **The SYN-ACK frame and the bare ACK frame write no value.**
+`applicationPoint` in `ja4l.go` holds the rule.
+
+**A packet that carries an HTTP request writes both values on its own frame, and the third
+part is the literal `tcp`.** The dissector finds the HTTP item for a request and for no
+response, so a response frame writes nothing, and the value reaches frame F. `dissectedAsHTTP`
+in `ja4l.go` holds the test.
+
+**The third part of a QUIC value holds the protocol marker `quic`.** Issue #197 holds the
+reading, and `emitResult` in `ja4l.go` writes the marker.
 
 **The latency is half of the interval, in microseconds, and an interval of 0 or 1
 microsecond writes `0`.** Every FoxIO implementation writes `0` for that interval, and #809
@@ -90,7 +103,9 @@ whose two ports are both 443, or neither, reaches no value.
 ## Four questions that the FoxIO implementations split on
 
 **The part count.** R29 records that the Zeek package and the Wireshark dissector write
-three parts, and that the reference Rust and the reference Python write two.
+three parts, and that the reference Rust and the reference Python write two. The maintainer
+ruled on 2026-12-01 UTC in #888 that this library writes three parts on a TCP connection, as
+the dissector does. The frozen record of the Python value stays a recorded difference.
 
 **The protocol marker on QUIC.** R31 records four different answers.
 
@@ -111,7 +126,8 @@ and the port half is `Crank-Git/ja4plus#613`.
 **The SYN selection rule of ruling #126 reaches JA4L.** A SYN packet with a clear ACK bit
 is the packet that fills point A, for JA4L as well as for JA4T.
 `testdata/foxio-record/reference/wireshark/source/packet-ja4.c:1266` is one line, and both methods read it. Issue #543 is
-the reversal path.
+the reversal path. The dissector of the current pin ignores the other flag bits of a SYN, so the
+register holds no entry under ruling #126 for JA4L since #888.
 
 ## Where the register records a difference
 
@@ -121,20 +137,21 @@ holds the entries, and this page states no count of them.
 
 | Key | Rulings |
 |---|---|
-| `JA4L-C` | `#197`, `#361`, `#873`, `#896` |
-| `JA4L.1` | `#126`, `#127`, `#229`, `#449`, `#528`, `#888` |
+| `JA4L-C` | `#197`, `#361`, `#873`, `#888`, `#896` |
+| `JA4L.1` | `#229`, `#449`, `#528` |
 
 **Ruling `#873` is the maintainer's, of 2026-11-30 UTC.** JA4L reads the time-to-live of the
 innermost IP layer, and the Python vector of `gre-sample.pcap` holds the outer value. Issue
 #873 is the reversal path.
 
-**Ruling `#888` is provisional, and the maintainer ruled it on 2026-12-01 UTC.** The
-dissector writes a third field on one frame of a connection, and this library writes the
-two-field value on the frames before it. Each entry leaves the register when #888 lands.
+**Ruling `#888` is provisional, and the maintainer ruled it on 2026-12-01 UTC.** The library
+writes the value of the dissector, and the frozen per-stream record holds a different value
+for the comparisons that the entries name. Each entry names the frozen record. Issue #888 is the
+reversal path.
 
 **Ruling `#896` is the maintainer's, of 2026-12-01 UTC, and it reverses ruling #196.** The
 frozen per-stream record holds the second value of the Python implementation, so each entry
 of #896 records a per-stream comparison where the record and this library differ.
-**Ruling `#126` and ruling `#528`
-each reached this table on 2026-08-14.** The [JA4LS](ja4ls.md) page holds the server half
+**Ruling `#528` reached this table on 2026-08-14, and
+ruling `#126` and ruling `#127` left it on 2026-12-01 UTC.** The [JA4LS](ja4ls.md) page holds the server half
 of the same table.

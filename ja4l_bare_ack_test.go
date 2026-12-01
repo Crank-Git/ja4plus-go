@@ -1,54 +1,40 @@
 package ja4plus
 
 import (
-	"net"
 	"testing"
 	"time"
 )
 
-// TestJA4LWritesOneClientValueAtTheBareACK holds the ruling of #896.
+// TestJA4LWritesOneClientValueAtTheBareACK holds the ruling of #896 and the frame of #888.
 //
-// A TCP handshake followed by a client data packet writes one JA4L-C value, the bare-ACK
-// value. The dissector writes that value alone. The second value of ruling #196 rested on
-// the deleted `python/ja4.py:561` and `python/common.py:101`. The maintainer reversed ruling
-// #196 on 2026-12-01 UTC in #896, and Crank-Git/ja4plus#826 holds the other half.
+// A TCP handshake followed by client data writes one JA4L-C value, and the value measures
+// the bare ACK. The dissector writes that one value alone. The second value of ruling #196
+// rested on the deleted `python/ja4.py:561` and `python/common.py:101`. The maintainer
+// reversed ruling #196 on 2026-12-01 UTC in #896, and Crank-Git/ja4plus#826 holds the other
+// half. The bare ACK itself writes no value, because the maintainer ruled on 2026-12-01 UTC
+// in #888 that the value lands on frame F.
 func TestJA4LWritesOneClientValueAtTheBareACK(t *testing.T) {
-	fp := NewJA4L()
-	baseTime := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
-	clientIP := net.IP{172, 130, 128, 76}
-	serverIP := net.IP{54, 226, 182, 138}
-
-	const (
-		clientISN uint32 = 2717333804
-		serverISN uint32 = 1253214926
-	)
-
-	synPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 55318, 443, true, false, clientISN, 0, nil)
-	synPkt.Metadata().Timestamp = baseTime
-	_, _ = fp.ProcessPacket(synPkt)
-
-	synAckPkt := buildTCPStreamPacket(t, serverIP, clientIP, 238, 443, 55318, true, true, serverISN, clientISN+1, nil)
-	synAckPkt.Metadata().Timestamp = baseTime.Add(1563 * time.Microsecond)
-	_, _ = fp.ProcessPacket(synAckPkt)
-
-	ackPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 55318, 443, false, true, clientISN+1, serverISN+1, nil)
-	ackPkt.Metadata().Timestamp = baseTime.Add(5918 * time.Microsecond)
-	results, err := fp.ProcessPacket(ackPkt)
-	if err != nil {
-		t.Fatalf("bare ACK: unexpected error: %v", err)
-	}
-	if got := ja4lLastFingerprint(t, results); got != "JA4L-C=2177_64" {
-		t.Errorf("bare ACK: Fingerprint = %q, want %q", got, "JA4L-C=2177_64")
+	// The Client Hello of badcurveball.pcap follows the bare ACK by 7 microseconds. A client
+	// point that moved to the Client Hello would write part a as 2181, and the bare ACK gives
+	// 2177.
+	plan := ja4lPlan{
+		ServerTTL: 238,
+		SynAck:    1563 * time.Microsecond,
+		Ack:       5918 * time.Microsecond,
+		D:         5925 * time.Microsecond,
+		E:         6000 * time.Microsecond,
+		F:         6100 * time.Microsecond,
 	}
 
-	clientHello := []byte{0x16, 0x03, 0x01, 0x02, 0x00, 0x01, 0x00, 0x01, 0xfc}
-	helloPkt := buildTCPStreamPacket(t, clientIP, serverIP, 64, 55318, 443, false, true, clientISN+1, serverISN+1, clientHello)
-	helloPkt.Metadata().Timestamp = baseTime.Add(5925 * time.Microsecond)
-	results, err = fp.ProcessPacket(helloPkt)
-	if err != nil {
-		t.Fatalf("Client Hello: unexpected error: %v", err)
+	results := playJA4L(t, NewJA4L(), plan)
+
+	if len(results["ACK"]) != 0 {
+		t.Errorf("bare ACK: expected no value, got %v", ja4lFingerprints(results["ACK"]))
 	}
-	if len(results) != 0 {
-		t.Errorf("Client Hello: expected no second JA4L-C value, got %v", results)
+
+	if len(results["D"]) != 0 {
+		t.Errorf("Client Hello: expected no second JA4L-C value, got %v", ja4lFingerprints(results["D"]))
 	}
+
+	ja4lWantValues(t, "frame F", results["F"], "JA4L-S=781_238_37", "JA4L-C=2177_64_50")
 }
