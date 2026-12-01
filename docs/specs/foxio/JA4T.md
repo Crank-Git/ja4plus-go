@@ -132,16 +132,15 @@ and `docs/specs/features/17-active-scan.md` states what this project builds from
     of them states a count.
   - **#369 applied ten delays on 2026-08-13, under a delegation the maintainer widened on
     that date.** **`.claude/rules/rulings.md` now holds the widened delegation, under
-    `### The widened delegation of 2026-08-13`.** That section admits a deleted FoxIO
-    text specification, which ranked at 3 on that date and ranks at 4 under #874, where no
-    image contradicts it. It names that decisive
-    case 2. #398 landed the section on 2026-08-13, so a later reader finds the rule in the
-    tree rather than in an issue.
+    `### The widened delegation of 2026-08-13`.** That section admits a deleted FoxIO text
+    specification, which ranked 3 then and ranks 4 under #874. It names that decisive case
+    2. #398 landed the section on 2026-08-13, so a later reader finds the rule in the tree
+    rather than in an issue.
   - **The maintainer has not confirmed the ruling, so it is provisional.** **#369 holds the
     reversal path, and it also holds the reset value past the bound.**
-  - **This question leaves the narrow delegation of 2026-08-12.** The deciding source is a deleted text specification,
-    so narrow condition 1 fails. One implementation departs, so narrow condition 2
-    fails. That condition names a reference split.
+  - **This question leaves the narrow delegation of 2026-08-12.** The deciding source is a deleted text
+    specification, so narrow condition 1 fails. One implementation departs, so narrow
+    condition 2 fails. That condition names a reference split.
     `### How the two delegations relate` states the separation. It names #369 question 1 as
     the question that fails the narrow conditions and meets decisive case 2.
   - **No image addresses the part e count, so the deleted text specification outranks no
