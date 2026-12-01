@@ -370,26 +370,20 @@ func TLSVersionString(version uint16) string {
 // ALPNValue returns the two ALPN characters that JA4 and JA4S carry.
 //
 // It returns `00` when the protocol list is empty, and when the first ALPN value is empty.
-// Otherwise it writes one character for the first byte and one for the last byte. A
-// one-byte value therefore writes its character twice.
+// Otherwise it reads the first byte and the last byte of the first value. A one-byte value
+// uses that byte at both ends.
 //
-//   - A byte inside the printable ASCII range 0x20-0x7E writes itself.
-//   - A byte of 0x80 or higher writes `9`.
-//   - A control byte at either end makes the whole value `99`.
+//   - If both bytes are ASCII alphanumeric (0x30-0x39, 0x41-0x5A or 0x61-0x7A), the result
+//     is the two bytes.
+//   - Otherwise the result is the high hex digit of the first byte and the low hex digit of
+//     the last byte, in lower case.
 //
-// The maintainer ruled the first two rules on 2026-10-01 UTC. Issue #801 holds the ruling
-// and is the reversal path, and `Crank-Git/ja4plus#789` holds the port half. The ruling
-// follows `python/ja4.py:156-157` and `rust/ja4/src/tls.rs:635-647` at `16b96d95`, and
-// `docs/specs/foxio/JA4.md` R18 and R19 record the split it settles.
+// The rule is the FoxIO text at `technical_details/JA4.md:95-101`, and FoxIO commit
+// `aaf21130` applies it in `set_ja4s_alpn` of `wireshark/source/packet-ja4.c`. The
+// maintainer ruled it on 2026-11-30 UTC. Issue #871 holds the ruling and is the reversal
+// path, and `Crank-Git/ja4plus#811` holds the port half and the table of measured inputs.
+// The ruling reverses #801, which followed FoxIO Python and Rust until FoxIO deleted both.
 // `ja4_test.go` holds the separating packets.
-//
-// The maintainer confirmed the third rule on 2026-10-01 UTC, under #801. A control byte is
-// a byte below 0x20 or the byte 0x7F, and it keeps the `99` of `Crank-Git/ja4plus#162`.
-// Both FoxIO implementations read the tshark escape text of a control byte, and
-// `docs/specs/foxio/JA4.md` Reading 5 states that no wire byte reaches that value.
-//
-// The FoxIO vector `tls-non-ascii-alpn.pcapng` holds `99` for the first ALPN value
-// `0xba 0xad`, and each rule above writes `99` for it.
 func ALPNValue(protocols []string) string {
 	if len(protocols) == 0 {
 		return "00"
@@ -399,35 +393,20 @@ func ALPNValue(protocols []string) string {
 		return "00"
 	}
 
-	firstChar, firstOK := alpnEndCharacter(first[0])
-	lastChar, lastOK := alpnEndCharacter(first[len(first)-1])
-	if !firstOK || !lastOK {
-		return "99"
+	firstByte := first[0]
+	lastByte := first[len(first)-1]
+	if alpnIsAlphanumeric(firstByte) && alpnIsAlphanumeric(lastByte) {
+		return string([]byte{firstByte, lastByte})
 	}
-	// The string comes from a byte slice, because each character is one byte of 0x7E or
-	// lower. `%c` would write a byte above 0x7F as two UTF-8 bytes.
-	return string([]byte{firstChar, lastChar})
+
+	const hexDigits = "0123456789abcdef"
+	return string([]byte{hexDigits[firstByte>>4], hexDigits[lastByte&0x0f]})
 }
 
-// alpnEndCharacter returns the character that one end byte of an ALPN value writes. It
-// returns false for a control byte, and the ruling of #801 makes the whole value `99` for
-// that byte.
-func alpnEndCharacter(b byte) (byte, bool) {
-	switch {
-	case alpnIsPrintableASCII(b):
-		return b, true
-	case b >= 0x80:
-		return '9', true
-	default:
-		return 0, false
-	}
-}
-
-// alpnIsPrintableASCII reports whether b falls inside the printable ASCII range
-// 0x20-0x7E. A byte outside that range reaches the two FoxIO implementations as tshark
-// text rather than as a byte, and they then disagree.
-func alpnIsPrintableASCII(b byte) bool {
-	return b >= 0x20 && b <= 0x7E
+// alpnIsAlphanumeric reports whether b is an ASCII digit or letter. FoxIO limits the
+// characters of the ALPN field to those ranges.
+func alpnIsAlphanumeric(b byte) bool {
+	return (b >= '0' && b <= '9') || (b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z')
 }
 
 // parseSNI extracts the hostname from SNI extension data.
